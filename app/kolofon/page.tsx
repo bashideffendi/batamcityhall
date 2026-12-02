@@ -39,7 +39,11 @@ export default function Kolofon() {
         </p>
 
         <h2>Grafis</h2>
-        <p>Ilustrasi bergaya cetak Riso dibuat khusus untuk situs ini.</p>
+        <p>
+          Ilustrasi kartu dan hidangan dibuat dengan AI dalam gaya sketsa tinta dan cat air. Bentuk Pulau Batam
+          pada kartu cuaca mengikuti data peta. Kartu Radar Hujan memakai contoh citra dari
+          Meteorological Service Singapore.
+        </p>
         <p>
           Peta isometrik Barelang di sampul beranda dibuat dengan AI dari data OpenStreetMap dan ditampilkan dengan
           OpenSeadragon. Tempat di Jelajahi Peta dari Google Maps; data kota dari HANG JEBAT (Disperkimtan), BP Batam,

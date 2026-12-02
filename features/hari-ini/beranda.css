@@ -818,10 +818,6 @@
   height: auto;
   margin-bottom: 4px;
 }
-:root[data-theme="dark"] .br-hidangan img {
-  background: var(--bch-paper-2);
-  border-radius: 4px;
-}
 .br-hidangan .bch-data {
   color: var(--bch-ink-muted);
   font-size: 0.75rem;

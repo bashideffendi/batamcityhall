@@ -68,4 +68,4 @@ Pemilik meminta gambar kartu dan ikon dirancang ulang dengan Codex, bergaya sket
 GAYA_FILE=tools/grafis/codex/gaya-sketsa.txt node tools/grafis/codex/gambar-codex.mjs tools/grafis/codex/manifes.json tools/grafis/codex/hasil 4
 ```
 
-Hasil mentah (PNG, ±2,5 MB per gambar) ada di `codex/hasil/` dan tidak ikut repo. Status 16 November 2026: 2 dari 61 selesai (`loket-cuaca`, `sub-gelombang`); sisanya berhenti karena kuota Codex akun pemilik habis. Sesudah lengkap: periksa semua gambar berdampingan, buat ulang yang tidak selaras, ubah ke WebP berukuran sama dengan berkas lama di `public/grafis/`, ganti seluruhnya sekaligus (jangan dicampur dengan grafis Riso), lalu sebut gambar buatan AI di Kolofon.
+Hasil mentah PNG disimpan di luar repo. Set 61 grafis di `public/grafis/` diganti pada 2 Desember 2026. Simpan ilustrasi hidangan tanpa bingkai dan pertahankan latar transparan pada varian kecilnya. Pastikan kartu Radar Hujan dan Tinggi Gelombang memakai ukuran, bingkai, dan geometri Batam yang sama. Ambil bentuk pulau dari geometri proyek. Gunakan contoh citra asli untuk lapisan hujan. Kredit ilustrasi AI dan citra radar ada di Kolofon.

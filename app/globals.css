@@ -837,6 +837,15 @@ h4 {
   background: var(--bch-paper-2);
   border-radius: 4px;
 }
+:root[data-theme="dark"] .bch-grafis:is(
+  [src^="/grafis/loket-"],
+  [src^="/grafis/bagian/"],
+  [src^="/grafis/hidangan/"],
+  [src^="/grafis/panduan/"],
+  [src="/grafis/cerita-nongsa.webp"]
+) {
+  background: transparent;
+}
 @media (max-width: 800px) {
   .bch-pembuka {
     grid-template-columns: minmax(0, 1fr) 72px;

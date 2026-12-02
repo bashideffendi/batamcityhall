@@ -10,6 +10,8 @@ Asal kode: hujandibatam `45281a64de5fe068de9d95b9bbc73ba4eb5af4db`, batam-bites 
 
 Sejak rombak menu November 2026: CCTV pindah ke `/cctv`, klaster kamera diganti titik berdiri sendiri, dan tombol bahasa Makan disembunyikan. Terjemahan tetap ada di kode. Alamat lama dialihkan di `next.config.ts`, redirect situs lama di `deploy/situs-lama/` sudah menunjuk alamat baru.
 
+Kartu Radar Hujan dan Tinggi Gelombang memakai satu bingkai dengan geometri Batam yang sama. Ilustrasi hidangan memakai latar transparan, termasuk versi kecil pada daftar tempat.
+
 ## hujandibatam → /cuaca
 
 ### Fitur

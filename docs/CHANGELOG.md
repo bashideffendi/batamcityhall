@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-02 · Ilustrasi cat air Barelang
+
+- Ganti 61 ilustrasi kartu, bagian, cerita, panduan, dan hidangan. Ilustrasi hidangan mengikuti bentuk sajiannya dengan latar transparan, termasuk 32 varian kecil untuk daftar.
+- Kartu Radar Hujan dan Tinggi Gelombang memakai bentuk dan cakupan peta yang sama dari geometri Batam. Kartu Radar Hujan memakai contoh citra asli MSS.
+- Kolofon menyebut penggunaan AI untuk ilustrasi.
+
 ## 2026-11-16 · Perapian arsitektur dari temuan audit
 
 Empat temuan audit kode 16 November 2026 yang berupa perombakan struktur, dikerjakan atas perintah pemilik sesudah perbaikan peta hujan. Tampilan dan teks situs tidak berubah: teks tampil 3.083 halaman hasil build dibandingkan sebelum dan sesudah, hasilnya sama persis.

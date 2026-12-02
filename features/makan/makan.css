@@ -358,10 +358,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
-:root[data-theme="dark"] .mk-baris-gambar {
-  background: var(--bch-paper-2);
+.mk-baris-gambar img[data-foto] {
+  object-fit: cover;
 }
 .mk-baris-isi {
   min-width: 0;
@@ -631,10 +631,6 @@
   width: 100%;
   height: auto;
   margin-bottom: var(--bch-space-2);
-}
-:root[data-theme="dark"] .mk-ubin img {
-  background: var(--bch-paper-2);
-  border-radius: 4px;
 }
 .mk-ubin-nama {
   font: 500 1.1875rem/1.15 var(--bch-font-display);
@@ -1333,9 +1329,6 @@
   justify-content: center;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--bch-rule);
-  border-radius: 4px;
-  background: white;
 }
 .mk-galeri-ilustrasi img {
   display: block;

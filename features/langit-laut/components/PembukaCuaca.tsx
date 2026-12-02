@@ -96,7 +96,7 @@ export function IsiCuaca() {
         {ENTRI.map((e) => (
           <li key={e.href}>
             <Link href={e.href} prefetch={false}>
-              <Image className="bch-grafis" src={e.grafis} alt="" width={746} height={466} unoptimized loading="lazy" />
+              <Image className="bch-grafis" src={e.grafis} alt="" width={960} height={720} unoptimized loading="lazy" />
               <span className="judul">{e.judul}</span>
               <span className="ket">{e.ket}</span>
             </Link>
