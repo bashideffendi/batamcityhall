@@ -1,5 +1,6 @@
 "use client";
 
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import Link from "next/link";
 import { areaMap, categoryMap, ferryMap, haversineKm } from "../lib/data";
@@ -50,7 +51,7 @@ export default function BarisTempat({ place, Judul = "h3", nomor, ringkas = fals
       {!ringkas && (
         <span className="mk-baris-gambar" aria-hidden="true">
           <Image
-            src={foto?.src ?? grafisHidanganKecil(place.category)}
+            src={foto?.src ?? versiIlustrasi(grafisHidanganKecil(place.category))}
             alt=""
             width={176}
             height={176}

@@ -1,5 +1,6 @@
 "use client";
 
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import Link from "next/link";
 import KisiPintu from "@/components/site/KisiPintu";
@@ -62,13 +63,13 @@ const ENTRI = [
     href: "/cuaca/hujan",
     judul: "Radar Hujan",
     ket: "Hujan 2,5 jam terakhir, diperbarui setiap 5 menit.",
-    grafis: "/grafis/sub-radar.webp",
+    grafis: versiIlustrasi("/grafis/sub-radar.webp"),
   },
   {
     href: "/cuaca/gelombang",
     judul: "Tinggi Gelombang",
     ket: "Prakiraan gelombang dan angin di perairan Batam.",
-    grafis: "/grafis/sub-gelombang.webp",
+    grafis: versiIlustrasi("/grafis/sub-gelombang.webp"),
   },
 ];
 

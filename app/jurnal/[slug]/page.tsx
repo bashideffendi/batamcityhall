@@ -1,3 +1,4 @@
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,7 +45,7 @@ export default async function HalamanTulisan({ params }: { params: Promise<{ slu
           <time dateTime={t.tanggal}>{tanggalTulisan(t.tanggal)}</time>
         </p>
       </header>
-      <Image className="bch-grafis" src={t.gambar} alt="" width={1200} height={800} unoptimized priority />
+      <Image className="bch-grafis" src={versiIlustrasi(t.gambar)} alt="" width={1200} height={800} unoptimized priority />
       <div className="bch-tulisan-isi">
         {t.isi.map((p) => (
           <p key={p}>{p}</p>

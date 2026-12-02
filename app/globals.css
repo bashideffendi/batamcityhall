@@ -842,7 +842,7 @@ h4 {
   [src^="/grafis/bagian/"],
   [src^="/grafis/hidangan/"],
   [src^="/grafis/panduan/"],
-  [src="/grafis/cerita-nongsa.webp"]
+  [src^="/grafis/cerita-nongsa.webp"]
 ) {
   background: transparent;
 }

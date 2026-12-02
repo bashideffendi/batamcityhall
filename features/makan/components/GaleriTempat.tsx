@@ -1,5 +1,6 @@
 "use client";
 
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as PE } from "react";
 import { useFotoTempat } from "@/features/konten/useFotoTempat";
@@ -27,7 +28,7 @@ function GaleriKosong({ kategori }: { kategori: string }) {
     <figure className="mk-galeri" data-pola="kosong">
       <div className="mk-galeri-kisi" tabIndex={0} role="group" aria-label={t("gallery")}>
         <span className="mk-galeri-ilustrasi">
-          <Image src={grafisHidangan(kategori)} alt="" width={960} height={960} priority unoptimized />
+          <Image src={versiIlustrasi(grafisHidangan(kategori))} alt="" width={960} height={960} priority unoptimized />
         </span>
         {Array.from({ length: BINGKAI_KOSONG }, (_, i) => (
           <BingkaiKosong key={i} nomor={i + 1} />

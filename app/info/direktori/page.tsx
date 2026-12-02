@@ -1,3 +1,4 @@
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import { kaidahJudul } from "@/lib/judul";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -32,7 +33,7 @@ export default function Direktori() {
             </p>
           </>
         }
-        ilustrasi={<Image className="bch-grafis" src="/grafis/loket-informasi.webp" alt="" width={480} height={480} priority unoptimized />}
+        ilustrasi={<Image className="bch-grafis" src={versiIlustrasi("/grafis/loket-informasi.webp")} alt="" width={480} height={480} priority unoptimized />}
       >
         <section className="bch-seksi" aria-labelledby="dir-keperluan">
           <h2 id="dir-keperluan" className="bch-judul-seksi">

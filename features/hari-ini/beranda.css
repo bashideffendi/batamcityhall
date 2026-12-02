@@ -656,6 +656,17 @@
   font-size: 1.5rem;
   line-height: 1.2;
 }
+.br-judul-bergambar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bch-space-2);
+}
+.br-judul-bergambar img {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
 .br-baris {
   flex: 1;
   margin: 0;

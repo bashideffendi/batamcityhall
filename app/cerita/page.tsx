@@ -1,3 +1,4 @@
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import type { Metadata } from "next";
 import Image from "next/image";
 import KisiPintu from "@/components/site/KisiPintu";
@@ -31,7 +32,7 @@ export default function SejarahBudaya() {
       </div>
       {pilihan && (
         <section className="bch-seksi-rapat bch-sorotan" aria-labelledby="sb-pilihan">
-          <Image className="bch-grafis" src={pilihan.gambar} alt="" width={720} height={480} unoptimized loading="lazy" />
+          <Image className="bch-grafis" src={versiIlustrasi(pilihan.gambar)} alt="" width={720} height={480} unoptimized loading="lazy" />
           <div>
             <p className="bch-kicker m-0">Dari Jurnal</p>
             <h2 id="sb-pilihan">{pilihan.judul}</h2>

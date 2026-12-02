@@ -1,5 +1,6 @@
 "use client";
 
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import dynamic from "next/dynamic";
 import { KIRIMAN_AKTIF } from "@/lib/site";
 import Image from "next/image";
@@ -96,7 +97,7 @@ function EntriPanduan({ g, utama = false }: { g: Panduan; utama?: boolean }) {
     <Link href={`/makan/panduan/${g.id}`} className="mk-entri" data-utama={utama || undefined}>
       <span className="mk-entri-gambar" data-persegi={g.berurut ? undefined : ""}>
         <Image
-          src={g.grafis}
+          src={versiIlustrasi(g.grafis)}
           alt=""
           width={g.berurut ? 1440 : 960}
           height={960}
@@ -300,7 +301,7 @@ function KepalaHidangan({ kategori }: { kategori: string }) {
         <h1 className="mk-judul">{nama}</h1>
         <p className="bch-lede">{miring(DEK_HIDANGAN[kategori]?.[lang] ?? "")}</p>
       </div>
-      <Image className="bch-grafis" src={grafisHidangan(kategori)} alt="" width={960} height={960} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(grafisHidangan(kategori))} alt="" width={960} height={960} priority unoptimized />
     </div>
   );
 }
@@ -382,7 +383,7 @@ function KepalaFeri({ aktif }: { aktif: string }) {
           ))}
         </div>
       </div>
-      <Image className="bch-grafis" src="/grafis/panduan/dekat-feri.webp" alt="" width={1440} height={960} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi("/grafis/panduan/dekat-feri.webp")} alt="" width={1440} height={960} priority unoptimized />
     </div>
   );
 }
@@ -440,7 +441,7 @@ function KepalaPanduan({ g }: { g: Panduan }) {
           {durasi && ` · ${durasi}`}
         </p>
       </div>
-      <Image className="bch-grafis" src={g.grafis} alt="" width={g.berurut ? 1440 : 960} height={960} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(g.grafis)} alt="" width={g.berurut ? 1440 : 960} height={960} priority unoptimized />
     </div>
   );
 }

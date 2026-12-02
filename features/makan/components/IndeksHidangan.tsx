@@ -1,5 +1,6 @@
 "use client";
 
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import Link from "next/link";
 import { categoryMap } from "../lib/acuan";
@@ -30,13 +31,13 @@ export default function IndeksHidangan({
               <li key={id}>
                 {jumlah[id] ? (
                   <Link href={`/makan/hidangan/${slugHidangan(id)}`} className="mk-ubin">
-                    <Image src={grafisHidangan(id)} alt="" width={480} height={480} loading="lazy" unoptimized />
+                    <Image src={versiIlustrasi(grafisHidangan(id))} alt="" width={480} height={480} loading="lazy" unoptimized />
                     <span className="mk-ubin-nama">{catName(lang, categoryMap[id])}</span>
                     <span className="mk-ubin-n">{jumlah[id]}</span>
                   </Link>
                 ) : (
                   <span className="mk-ubin" data-kosong>
-                    <Image src={grafisHidangan(id)} alt="" width={480} height={480} loading="lazy" unoptimized />
+                    <Image src={versiIlustrasi(grafisHidangan(id))} alt="" width={480} height={480} loading="lazy" unoptimized />
                     <span className="mk-ubin-nama">{catName(lang, categoryMap[id])}</span>
                     <span className="mk-ubin-n">Belum Ada</span>
                   </span>

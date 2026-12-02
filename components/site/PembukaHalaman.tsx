@@ -1,3 +1,4 @@
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -9,7 +10,7 @@ export default function PembukaHalaman({ judul, gambar, children }: { judul: str
         <h1>{judul}</h1>
         {children}
       </div>
-      <Image className="bch-grafis" src={`/grafis/bagian/${gambar}.webp`} alt="" width={320} height={320} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(`/grafis/bagian/${gambar}.webp`)} alt="" width={320} height={320} priority unoptimized />
     </header>
   );
 }

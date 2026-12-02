@@ -1,3 +1,4 @@
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
@@ -102,12 +103,15 @@ export default async function Beranda() {
 
         <div className="br-dasbor">
           <section className="br-modul" aria-labelledby="br-makanan">
-            <h2 id="br-makanan">Makanan</h2>
+            <h2 id="br-makanan" className="br-judul-bergambar">
+              Makanan
+              <Image src={versiIlustrasi("/grafis/loket-makan.webp")} alt="" width={64} height={40} unoptimized loading="lazy" />
+            </h2>
             <ul className="br-hidangan">
               {HIDANGAN_BERANDA.map((id) => (
                 <li key={id}>
                   <Link href={`/makan/hidangan/${slugHidangan(id)}`} prefetch={false}>
-                    <Image src={grafisHidanganKecil(id)} alt="" width={160} height={160} unoptimized loading="lazy" />
+                    <Image src={versiIlustrasi(grafisHidanganKecil(id))} alt="" width={160} height={160} unoptimized loading="lazy" />
                     <span>{kaidahJudul(categoryMap[id]?.name_id ?? "")}</span>
                     <span className="bch-data">{categoryCounts[id] ?? 0}</span>
                   </Link>
@@ -120,7 +124,10 @@ export default async function Beranda() {
           </section>
 
           <section className="br-modul" aria-labelledby="br-cctv">
-            <h2 id="br-cctv">CCTV</h2>
+            <h2 id="br-cctv" className="br-judul-bergambar">
+              CCTV
+              <Image src={versiIlustrasi("/grafis/bagian/cctv.webp")} alt="" width={64} height={40} unoptimized loading="lazy" />
+            </h2>
             <ul className="br-baris">
               {KAMERA.map((c) => (
                 <li key={c.slug}>
@@ -189,7 +196,7 @@ export default async function Beranda() {
               <Link href={`/jurnal/${jurnal.slug}`} prefetch={false}>
                 <Image
                   className="bch-grafis"
-                  src={jurnal.gambar}
+                  src={versiIlustrasi(jurnal.gambar)}
                   alt=""
                   width={720}
                   height={480}

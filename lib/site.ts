@@ -1,5 +1,6 @@
 // Identitas situs, menu, dan teks wajib. Struktur menu: koreksi pemilik 5 November 2026. Nama Barelang.co: keputusan pemilik 11 November 2026 (sebelumnya Batam City Hall).
 
+import { versiIlustrasi } from "@/lib/ilustrasi";
 export const SITE_NAME = "Barelang.co";
 /** Logo di kepala, sampul, dan kaki: BARELANG huruf besar tanpa .co, Plus Jakarta Sans (pemilik, 11 Nov 2026). */
 export const SITE_LOGO = "Barelang";
@@ -53,7 +54,7 @@ const BAGIAN_LOKER: Bagian = {
   href: "/loker",
   lede: "Lowongan kerja di Batam",
   aktifDi: ["/loker"],
-  grafis: "/grafis/bagian/loker.webp",
+  grafis: versiIlustrasi("/grafis/bagian/loker.webp"),
   isi: [],
 };
 
@@ -65,7 +66,7 @@ export const BAGIAN: Bagian[] = [
     href: "/cuaca",
     lede: "Radar hujan, gelombang, peringatan dini, kualitas udara, dan gempa",
     aktifDi: ["/cuaca"],
-    grafis: "/grafis/loket-cuaca.webp",
+    grafis: versiIlustrasi("/grafis/loket-cuaca.webp"),
     isi: [
       { label: "Radar Hujan", href: "/cuaca/hujan" },
       { label: "Tinggi Gelombang", href: "/cuaca/gelombang" },
@@ -80,7 +81,7 @@ export const BAGIAN: Bagian[] = [
     href: "/cctv",
     lede: "Kamera lalu lintas di jalan utama Batam",
     aktifDi: ["/cctv"],
-    grafis: "/grafis/bagian/cctv.webp",
+    grafis: versiIlustrasi("/grafis/bagian/cctv.webp"),
     isi: [],
   },
   {
@@ -89,7 +90,7 @@ export const BAGIAN: Bagian[] = [
     href: "/jalan",
     lede: "Trans Batam, feri, dan pompong",
     aktifDi: ["/jalan"],
-    grafis: "/grafis/loket-transportasi.webp",
+    grafis: versiIlustrasi("/grafis/loket-transportasi.webp"),
     isi: [
       { label: "Trans Batam", href: "/jalan/trans-batam" },
       { label: "Feri", href: "/jalan/feri" },
@@ -104,7 +105,7 @@ export const BAGIAN: Bagian[] = [
     href: "/info",
     lede: "Nomor darurat, direktori, dan panduan urusan",
     aktifDi: ["/info"],
-    grafis: "/grafis/loket-informasi.webp",
+    grafis: versiIlustrasi("/grafis/loket-informasi.webp"),
     isi: [
       { label: "Nomor Darurat", href: "/info/darurat" },
       { label: "Direktori", href: "/info/direktori" },
@@ -119,7 +120,7 @@ export const BAGIAN: Bagian[] = [
     href: "/makan",
     lede: "117 tempat makan, dari kopitiam sampai gonggong",
     aktifDi: ["/makan"],
-    grafis: "/grafis/loket-makan.webp",
+    grafis: versiIlustrasi("/grafis/loket-makan.webp"),
     isi: [
       { label: "Hidangan", href: "/makan/hidangan" },
       { label: "Kawasan", href: "/makan/kawasan" },
@@ -136,7 +137,7 @@ export const BAGIAN: Bagian[] = [
     href: "/things-to-do",
     lede: "Acara sepanjang tahun dan tempat untuk dikunjungi",
     aktifDi: ["/things-to-do"],
-    grafis: "/grafis/bagian/agenda.webp",
+    grafis: versiIlustrasi("/grafis/bagian/agenda.webp"),
     isi: [],
   },
   {
@@ -145,7 +146,7 @@ export const BAGIAN: Bagian[] = [
     href: "/berita",
     lede: "Judul terbaru tentang Batam dari media lokal",
     aktifDi: ["/berita"],
-    grafis: "/grafis/bagian/berita.webp",
+    grafis: versiIlustrasi("/grafis/bagian/berita.webp"),
     isi: [],
   },
   {
@@ -154,7 +155,7 @@ export const BAGIAN: Bagian[] = [
     href: "/jurnal",
     lede: "Tulisan tentang Batam",
     aktifDi: ["/jurnal"],
-    grafis: "/grafis/bagian/jurnal.webp",
+    grafis: versiIlustrasi("/grafis/bagian/jurnal.webp"),
     isi: [],
   },
   {
@@ -163,7 +164,7 @@ export const BAGIAN: Bagian[] = [
     href: "/infografik",
     lede: "Data Batam dalam satu gambar",
     aktifDi: ["/infografik"],
-    grafis: "/grafis/bagian/infografik.webp",
+    grafis: versiIlustrasi("/grafis/bagian/infografik.webp"),
     isi: [],
   },
   {
@@ -172,7 +173,7 @@ export const BAGIAN: Bagian[] = [
     href: "/dataset",
     lede: "Data tentang Kota Batam dari lima portal data, dalam satu tempat",
     aktifDi: ["/dataset"],
-    grafis: "/grafis/bagian/dataset.webp",
+    grafis: versiIlustrasi("/grafis/bagian/dataset.webp"),
     isi: [],
   },
   {
@@ -181,7 +182,7 @@ export const BAGIAN: Bagian[] = [
     href: "/cerita",
     lede: "Sejarah, kampung tua, nama jalan, kamus, dan kartu pos",
     aktifDi: ["/cerita", "/kartu-pos"],
-    grafis: "/grafis/loket-cerita.webp",
+    grafis: versiIlustrasi("/grafis/loket-cerita.webp"),
     isi: [
       { label: "Sejarah Batam", href: "/cerita/sejarah" },
       { label: "Kampung Tua", href: "/cerita/kampung-tua" },
@@ -198,7 +199,7 @@ export const BAGIAN: Bagian[] = [
     href: "/komunitas",
     lede: "Komunitas kreatif, olahraga, dan budaya di Batam",
     aktifDi: ["/komunitas"],
-    grafis: "/grafis/bagian/komunitas.webp",
+    grafis: versiIlustrasi("/grafis/bagian/komunitas.webp"),
     isi: [],
   },
   {
@@ -207,7 +208,7 @@ export const BAGIAN: Bagian[] = [
     href: "/tukang",
     lede: "Jasa yang direkomendasikan warga",
     aktifDi: ["/tukang"],
-    grafis: "/grafis/loket-tukang.webp",
+    grafis: versiIlustrasi("/grafis/loket-tukang.webp"),
     isi: [
       { label: "Daftar Tukang", href: "/tukang" },
       ...(KIRIMAN_AKTIF ? [{ label: "Kirim Rekomendasi", href: "/tukang/rekomendasi" }] : []),
