@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-03 · Peta Hari Ini lebih mudah dibaca
+
+- Peta dasar laut biru abu-abu rata dan darat krem. Beranda menampilkan cuplikan radar MSS dengan warna asli, di bawah garis pantai, label, dan jalur feri.
+- Legenda menampilkan waktu dan skala intensitas. Ia membedakan tidak terpantau hujan dari data yang belum tersedia atau belum diperbarui, serta menaut ke Radar Hujan.
+
 ## 2026-12-02 · Ilustrasi cat air Barelang
 
 - Ganti 61 ilustrasi kartu, bagian, cerita, panduan, dan hidangan. Ilustrasi hidangan mengikuti bentuk sajiannya dengan latar transparan, termasuk 32 varian kecil untuk daftar.

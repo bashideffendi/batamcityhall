@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { barisFeriSingapura, hitungFeri, ringkasHariIni } from "@/features/jalan/feri-terakhir";
 import { useEntriFeri } from "@/features/jalan/useFeri";
 import { useMedia, useNow, useOffline } from "@/features/langit-laut/hooks/useBrowser";
-import { BATAS_PONSEL, GAMBAR_DESKTOP, GAMBAR_PONSEL } from "./peta-dasar";
+import { BATAS_PONSEL, GAMBAR_DESKTOP, GAMBAR_PONSEL, GARIS_DESKTOP, GARIS_PONSEL } from "./peta-dasar";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import { IconWarn } from "@/features/langit-laut/components/icons";
 import type {
@@ -22,6 +22,7 @@ import { gempaRelevan, ringkasGempa, sebutTsunami } from "@/features/langit-laut
 import { rainyKec, type RainLevel } from "@/features/langit-laut/lib/kecamatan";
 import { currentSlot, warnAt } from "@/features/langit-laut/lib/perairan";
 import { statusUntukBatam } from "@/features/langit-laut/lib/peringatan-cuaca";
+import { LEGEND, LEGEND_LABELS, RADAR_BOUNDS, radarCitra } from "@/features/langit-laut/lib/radar";
 import { jamDari, kategoriUdara, type UdaraResponse } from "@/features/langit-laut/lib/udara";
 import { arahLengkap, fmtM, joinNames, ktToKmh, radarView, RADAR_OLD_MIN } from "@/features/langit-laut/lib/status";
 import { setDiperbarui } from "@/lib/diperbarui";
@@ -47,6 +48,7 @@ function kalimatLaut(e: PerairanEntry | null): string {
 }
 
 type Hujan = { nama: string[]; level: RainLevel; jumlah: number; deras: string };
+type RadarPeta = "memuat" | "tersedia" | "lama" | "gagal";
 function hujanBatam(echo: EchoSummary | null): Hujan | null {
   const r = rainyKec(echo?.kec);
   if (!r.length) return null;
@@ -97,6 +99,10 @@ export default function HariIni() {
 
   const echo = terputus ? null : (frames.data?.echo ?? null);
   const hujan = hujanBatam(echo);
+  let radarPeta: RadarPeta = "memuat";
+  if (!offline && rv.latest && !terputus) radarPeta = "tersedia";
+  else if (terputus && jam) radarPeta = "lama";
+  else if (frames.error || frames.data || offline) radarPeta = "gagal";
   const slot = currentSlot(perairan.data, now).entry;
   const { current } = warnAt(perairan.data?.warns, now);
   const tingkatPeringatan = current.status === "ok" && current.text ? current.text.replace(/^Peringatan gelombang /, "") : null;
@@ -150,7 +156,14 @@ export default function HariIni() {
         )}
       </div>
 
-      <PetaHariIni hujan={hujan} jam={jam} jamFeri={baris?.jam ?? null} />
+      <PetaHariIni
+        hujan={hujan}
+        radar={radarPeta}
+        adaRingkasan={!!echo && (!!echo.kec || !echo.near)}
+        citra={radarPeta === "tersedia" && rv.latest ? radarCitra(rv.latest.ts) : null}
+        jam={jam}
+        jamFeri={baris?.jam ?? null}
+      />
 
       <div className="br-angka">
         <dl>
@@ -257,9 +270,9 @@ export default function HariIni() {
 }
 
 // ---- Peta Hari Ini (PEDOMAN 5.1) ----
-type Bingkai = { w: number; h: number; lon: [number, number]; lat: [number, number]; gambar: string; skala: number };
-const DESKTOP: Bingkai = { w: 760, h: 780, lon: [103.8, 104.26], lat: [0.7703, 1.2424], gambar: GAMBAR_DESKTOP, skala: 9.77 };
-const PONSEL: Bingkai = { w: 358, h: 400, lon: [103.84, 104.16], lat: [0.895, 1.2525], gambar: GAMBAR_PONSEL, skala: 14.04 };
+type Bingkai = { w: number; h: number; lon: [number, number]; lat: [number, number]; gambar: string; garis: string; skala: number };
+const DESKTOP: Bingkai = { w: 760, h: 780, lon: [103.8, 104.26], lat: [0.7703, 1.2424], gambar: GAMBAR_DESKTOP, garis: GARIS_DESKTOP, skala: 9.77 };
+const PONSEL: Bingkai = { w: 358, h: 400, lon: [103.84, 104.16], lat: [0.895, 1.2525], gambar: GAMBAR_PONSEL, garis: GARIS_PONSEL, skala: 14.04 };
 
 const proyeksi = (b: Bingkai, lat: number, lon: number) => ({
   x: ((lon - b.lon[0]) / (b.lon[1] - b.lon[0])) * b.w,
@@ -283,69 +296,68 @@ const GEO = [
   { nama: "Rempang", kelas: "geo", ...dariPersen(69.57, 71.47) },
   { nama: "Selat Singapura", kelas: "laut", ...dariPersen(43.48, 1.57) },
 ];
-/** Tempat catatan berbingkai, dalam persen bingkai. */
-const SLOT: Record<"desktop" | "ponsel", { x: number; y: number }[]> = {
-  desktop: [
-    { x: 3, y: 62 },
-    { x: 2, y: 27 },
-    { x: 3, y: 80 },
-  ],
-  ponsel: [
-    { x: 2, y: 62 },
-    { x: 2, y: 30 },
-    { x: 2, y: 80 },
-  ],
-};
-
-type DataPeta = Record<string, { d: string; label: [number, number] }>;
-
-function PetaHariIni({ hujan, jam, jamFeri }: { hujan: Hujan | null; jam: string; jamFeri: string | null }) {
+function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam, jamFeri }: {
+  hujan: Hujan | null;
+  radar: RadarPeta;
+  adaRingkasan: boolean;
+  citra: string | null;
+  jam: string;
+  jamFeri: string | null;
+}) {
   const ponsel = useMedia(BATAS_PONSEL);
   const b = ponsel ? PONSEL : DESKTOP;
-  // Geometri kecamatan hanya dimuat kalau memang ada yang hujan.
-  const [geo, setGeo] = useState<{ desktop: DataPeta; ponsel: DataPeta } | null>(null);
-  const adaHujan = !!hujan;
-  useEffect(() => {
-    if (!adaHujan || geo) return;
-    let hidup = true;
-    import("./kecamatan-peta.json").then((m) => {
-      if (hidup) setGeo(m.default as unknown as { desktop: DataPeta; ponsel: DataPeta });
-    });
-    return () => {
-      hidup = false;
-    };
-  }, [adaHujan, geo]);
-  const peta = geo ? (ponsel ? geo.ponsel : geo.desktop) : null;
-  const nama = hujan?.nama ?? [];
-  const catatan = nama.length > 3 ? [] : nama;
-  const slot = SLOT[ponsel ? "ponsel" : "desktop"];
+  const [citraDimuat, setCitraDimuat] = useState<string | null>(null);
+  const [citraGagal, setCitraGagal] = useState<string | null>(null);
+  const [[selatan, barat], [utara, timur]] = RADAR_BOUNDS;
+  const kiriAtas = proyeksi(b, utara, barat);
+  const kananBawah = proyeksi(b, selatan, timur);
+  const gagal = citra !== null && citra === citraGagal;
+  const siap = !gagal && citra !== null && citra === citraDimuat;
   const persen = (v: number, total: number) => `${(v / total) * 100}%`;
+  let ringkasRadar = "Memuat radar";
+  if (gagal) ringkasRadar = "Citra radar belum dapat dimuat";
+  else if (radar === "lama") ringkasRadar = `Data radar belum diperbarui sejak pukul ${jam} WIB`;
+  else if (radar === "gagal") ringkasRadar = "Data radar belum tersedia";
+  else if (siap) {
+    if (!adaRingkasan) ringkasRadar = "Ringkasan hujan per kecamatan belum tersedia";
+    else if (!hujan) ringkasRadar = "Belum ada hujan yang terpantau di Batam";
+    else {
+      const lokasi = hujan.jumlah <= 3 ? joinNames(hujan.nama) : `${hujan.jumlah} kecamatan`;
+      ringkasRadar = `Hujan terpantau di ${lokasi}`;
+    }
+  }
 
   return (
-    <figure className="br-peta-hari" data-peta-hari-ini data-hujan={nama.length}>
+    <figure className="br-peta-hari" data-peta-hari-ini data-hujan={hujan?.jumlah ?? 0}>
+      <div className="br-kepala-peta">
+        <b className="bch-kicker">Peta Hari Ini</b>
+        {siap && <span>Radar · {jam} WIB</span>}
+      </div>
       <div className="br-bingkai" style={{ aspectRatio: `${b.w} / ${b.h}` }}>
         <Image src={b.gambar} alt="" width={b.w} height={b.h} loading="eager" fetchPriority="high" unoptimized className="bch-grafis" />
-        <svg viewBox={`0 0 ${b.w} ${b.h}`} aria-hidden="true">
-          <defs>
-            <pattern id="br-arsir" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="5" stroke="#0078BF" strokeWidth="1.7" />
-            </pattern>
-          </defs>
-          <g style={{ mixBlendMode: "multiply" }}>
-            {peta && nama.map((n) => peta[n] && <path key={n} d={peta[n].d} fill="url(#br-arsir)" data-kecamatan={n} />)}
-          </g>
-          {peta &&
-            catatan.map((n, i) => {
-              const a = peta[n];
-              if (!a) return null;
-              return (
-                <g key={n}>
-                  <line x1={a.label[0]} y1={a.label[1]} x2={(slot[i].x / 100) * b.w + 46} y2={(slot[i].y / 100) * b.h} stroke="#161616" strokeWidth="1.2" />
-                  <circle cx={a.label[0]} cy={a.label[1]} r="3" fill="#161616" />
-                </g>
-              );
-            })}
-        </svg>
+        {citra && !gagal && (
+          <Image
+            key={citra}
+            src={citra}
+            alt=""
+            width={480}
+            height={480}
+            unoptimized
+            className="br-citra-radar"
+            style={{
+              left: persen(kiriAtas.x, b.w),
+              top: persen(kiriAtas.y, b.h),
+              width: persen(kananBawah.x - kiriAtas.x, b.w),
+              height: persen(kananBawah.y - kiriAtas.y, b.h),
+              opacity: siap ? 0.9 : 0,
+            }}
+            onLoad={() => setCitraDimuat(citra)}
+            onError={() => setCitraGagal(citra)}
+          />
+        )}
+        {siap && (
+          <Image src={b.garis} alt="" width={b.w} height={b.h} unoptimized className="br-garis-peta" />
+        )}
         {LABEL.filter((l) => !(ponsel && l.nama.startsWith("Bandara"))).map((l) => {
           const p = proyeksi(b, l.lat, l.lon);
           if (p.x < 0 || p.x > b.w || p.y < 0 || p.y > b.h) return null;
@@ -364,18 +376,6 @@ function PetaHariIni({ hujan, jam, jamFeri }: { hujan: Hujan | null; jam: string
             </span>
           );
         })}
-        {catatan.map((n, i) => (
-          <div key={n} className="br-catatan-peta" style={{ left: `${slot[i].x}%`, top: `${slot[i].y}%` }}>
-            <span>Hujan {hujan?.level}</span>
-            <br />
-            {n} · pukul {jam} WIB
-          </div>
-        ))}
-        {nama.length > 3 && (
-          <div className="br-catatan-peta" style={{ left: `${slot[0].x}%`, top: `${slot[0].y}%` }}>
-            <span>Hujan di {nama.length} kecamatan</span>
-          </div>
-        )}
         {jamFeri && (
           <div className="br-catatan-peta" data-feri style={{ left: ponsel ? "52%" : "57%", top: "3%" }}>
             <span>Feri ke Singapura</span>
@@ -388,9 +388,21 @@ function PetaHariIni({ hujan, jam, jamFeri }: { hujan: Hujan | null; jam: string
           <span>5 km</span>
         </div>
       </div>
-      <figcaption>
-        <b className="bch-kicker">Peta</b> Arsiran biru di darat: kecamatan yang hujan menurut radar
-        {jam ? ` pukul ${jam} WIB` : ""}. Garis merah putus-putus: rute feri ke Singapura, skematis.
+      <figcaption className="br-legenda-peta">
+        <span className="br-status-radar">{ringkasRadar}</span>
+        {siap && (
+          <div className="br-skala-radar" role="group" aria-label="Intensitas hujan">
+            <div className="br-batang-radar" aria-hidden="true">
+              {LEGEND.map((warna) => <i key={warna} style={{ backgroundColor: warna }} />)}
+            </div>
+            <div className="br-kelas-radar">{LEGEND_LABELS.map((kelas) => <span key={kelas}>{kelas}</span>)}</div>
+          </div>
+        )}
+        <span className="br-kunci-peta">
+          <i className="br-sampel-feri" aria-hidden="true" />
+          Rute feri ke Singapura (skematis)
+        </span>
+        <Link href="/cuaca/hujan" prefetch={false}>Lihat Radar Hujan →</Link>
       </figcaption>
     </figure>
   );

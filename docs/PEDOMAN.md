@@ -444,9 +444,9 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
 - Bila feri hari ini sudah habis: baris Feri berisi "Habis" dengan keterangan "Keberangkatan pertama besok pukul {07.30} WIB".
 
 **Peta Hari Ini** (peta pajangan, 5.1)
-- Catatan berbingkai untuk setiap kecamatan yang hujan, paling banyak tiga: "Hujan ringan" (baris pertama), lalu "{Bulang} · pukul {09.40} WIB". Bila lebih dari tiga kecamatan, cukup satu catatan: "Hujan di {4} kecamatan".
+- Ringkasan kecamatan yang terpantau hujan ditulis di bawah peta, agar label dan citra di atas peta tidak tertutup. Sebut nama hingga tiga kecamatan; bila lebih dari tiga, sebut jumlahnya.
 - Catatan feri: "Feri ke Singapura" lalu "terakhir pukul {20.30} WIB".
-- Keterangan di bawah peta: PETA · Arsiran biru menandai kecamatan yang sedang hujan menurut radar pukul {09.40} WIB. Garis merah putus-putus adalah rute feri ke Singapura, digambar skematis.
+- Legenda menampilkan skala asli radar MSS dari ringan hingga lebat, waktu citra yang berhasil dimuat, dan garis putus-putus biru abu-abu untuk rute feri skematis. Bedakan tidak terpantau hujan dari data radar yang belum tersedia atau belum diperbarui.
 
 **Peta Tempat** (peta kerja, 5.2)
 - Penanda: PETA
@@ -1329,7 +1329,7 @@ Ada dua jenis peta. **Peta pajangan** dibaca sekali lihat dan tidak bisa digeser
 ### 5.1 Peta Hari Ini (Peta Pajangan)
 
 - Dipakai di beranda, desktop dan ponsel.
-- **Dasar:** gambar statis dari 4.7. Isinya darat kuning Riso, laut biru dengan titik raster yang makin rapat ke pantai, garis pantai, batas kecamatan, dan rute feri skematis ke Singapura.
+- **Dasar:** WebP dari geometri BIG, dibuat dengan `node scripts/build-peta-hari-ini.mjs`. Laut biru abu-abu rata dan darat krem, dengan garis pantai, batas kecamatan, dan rute feri skematis ke Singapura. Tidak ada pola pada laut yang bisa terbaca sebagai hujan.
 - **Proyeksi** (sama dengan gambar dasar):
 
 | Versi | Ukuran bingkai | Bujur | Lintang |
@@ -1340,7 +1340,7 @@ Ada dua jenis peta. **Peta pajangan** dibaca sekali lihat dan tidak bisa digeser
   Rumus: x = (bujur − bujur_min) ÷ (bujur_max − bujur_min) × lebar; y = (lintang_max − lintang) ÷ (lintang_max − lintang_min) × tinggi.
 
 - **Lapisan langsung** di atas gambar, dalam satu SVG dengan `viewBox` yang sama:
-  - arsiran hujan: poligon kecamatan yang sedang hujan dari `data/wilayah/kecamatan-kepri.geojson`, diisi pola garis miring 45° biru Riso (lebar garis 1,7, jarak 5), dengan `mix-blend-mode: multiply`;
+  - citra radar terbaru: cuplikan MSS dari route situs, dipasang menurut batas koordinat yang sama dengan Radar Hujan. Pertahankan warna intensitas asli. Garis pantai dan rute feri dirender lagi di atas citra; saat citra tidak tersedia, tampilkan peta dasar dan status data;
   - catatan berbingkai dan garis penunjuknya (4.5, isi di 3.2);
   - label tempat sebagai HTML: Batam Centre, Harbour Bay, Sekupang, Nongsapura, dan Bandara Hang Nadim (12,5 px, tebal 700, halo putih);
   - nama pulau (kapital 11 px, tebal 800) dan nama perairan (Newsreader miring 15 px, warna tautan).

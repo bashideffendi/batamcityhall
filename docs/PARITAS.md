@@ -12,6 +12,8 @@ Sejak rombak menu November 2026: CCTV pindah ke `/cctv`, klaster kamera diganti 
 
 Kartu Radar Hujan dan Tinggi Gelombang memakai satu bingkai dengan geometri Batam yang sama. Ilustrasi hidangan memakai latar transparan, termasuk versi kecil pada daftar tempat.
 
+Peta Hari Ini menampilkan cuplikan terbaru dengan warna intensitas asli MSS dan merangkum hujan menurut kecamatan. Untuk memutar waktu atau mengubah cakupan, buka Radar Hujan dari legenda peta.
+
 ## hujandibatam → /cuaca
 
 ### Fitur

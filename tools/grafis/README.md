@@ -1,6 +1,6 @@
 # Skrip Grafis Riso
 
-Skrip ini membuat grafis bergaya cetak Riso untuk Batam City Hall (pedoman 4.7 dan 5.1). Hasilnya sudah ada di folder `grafis/`. Skrip hanya perlu dijalankan bila ingin membuat atau mengubah grafis.
+Skrip lama ini membuat grafis bergaya cetak Riso untuk Batam City Hall (pedoman 4.7). `node scripts/build-peta-hari-ini.mjs` membuat peta dasar dan lapisan garis pantai dari geometri BIG untuk Peta Hari Ini. Citra radar dimuat saat halaman dibuka.
 
 ## Kebutuhan
 
@@ -11,11 +11,11 @@ Skrip ini membuat grafis bergaya cetak Riso untuk Batam City Hall (pedoman 4.7 d
 ## Menjalankan
 
 ```bash
-# peta hari ini (dengan dan tanpa arsiran hujan), ilustrasi loket, ilustrasi cerita
-python3 tools/grafis/riso.py public/grafis data/wilayah/kecamatan-kepri.geojson all
+# peta beranda desktop dan ponsel beserta lapisan garis di atas radar
+node scripts/build-peta-hari-ini.mjs
 
-# hanya peta dasar tanpa arsiran hujan (dipakai di produksi)
-python3 tools/grafis/riso.py public/grafis data/wilayah/kecamatan-kepri.geojson dasar
+# pratinjau grafis Riso lama di folder terpisah
+python3 tools/grafis/riso.py grafis-riso-contoh data/wilayah/kecamatan-kepri.geojson all
 
 # ilustrasi submenu cuaca, ilustrasi kepiting, contoh peta radar, peta detail
 python3 tools/grafis/riso2.py public/grafis data/wilayah/kecamatan-kepri.geojson

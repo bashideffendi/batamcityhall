@@ -22,6 +22,7 @@
 .br-peta-hari {
   grid-area: peta;
   margin: 0;
+  --br-garis-feri: #4e6473;
 }
 .br-angka {
   grid-area: angka;
@@ -101,13 +102,31 @@
 }
 
 /* Peta Hari Ini */
+.br-kepala-peta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bch-space-2);
+  padding-block: var(--bch-space-2);
+  border-top: 1px solid var(--bch-rule-strong);
+  color: var(--bch-ink);
+}
+.br-kepala-peta span {
+  font: 400 0.75rem/1.3 var(--bch-font-mono);
+  color: var(--bch-ink-muted);
+}
 .br-bingkai {
   position: relative;
   overflow: hidden;
   line-height: 1.4;
 }
-.br-bingkai svg {
+.br-citra-radar,
+.br-garis-peta {
   position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.br-garis-peta {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -137,7 +156,7 @@
   height: 7px;
   margin-top: -3.5px;
   border-radius: 50%;
-  background: #f15060;
+  background: var(--br-garis-feri);
   box-shadow: 0 0 0 1.5px #fff;
 }
 .br-geo {
@@ -149,6 +168,7 @@
   text-transform: uppercase;
   color: #3b3b3b;
   white-space: nowrap;
+  text-shadow: 0 0 3px #fff, 0 0 4px #fff;
 }
 .br-laut {
   position: absolute;
@@ -158,6 +178,7 @@
   font-size: 15px;
   color: #0067a5;
   white-space: nowrap;
+  text-shadow: 0 0 3px #fff, 0 0 4px #fff;
 }
 .br-catatan-peta {
   position: absolute;
@@ -170,11 +191,8 @@
   white-space: nowrap;
   color: #161616;
 }
-.br-catatan-peta > span:first-child {
-  color: #0067a5;
-}
 .br-catatan-peta[data-feri] {
-  border-color: #f15060;
+  border-color: var(--br-garis-feri);
 }
 .br-catatan-peta[data-feri] > span:first-child {
   color: #161616;
@@ -199,9 +217,48 @@
   font-size: 0.84375rem;
   color: var(--bch-ink-muted);
 }
-.br-peta-hari figcaption .bch-kicker {
+.br-legenda-peta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--bch-space-1) var(--bch-space-3);
+}
+.br-status-radar {
   color: var(--bch-ink);
-  margin-right: var(--bch-space-2);
+  font-weight: 600;
+  flex-basis: 100%;
+}
+.br-kunci-peta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.br-skala-radar {
+  flex: 0 1 189px;
+  min-width: 189px;
+  font-size: 0.75rem;
+}
+.br-batang-radar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  outline: 1px solid var(--bch-rule);
+}
+.br-batang-radar i {
+  flex: 1;
+}
+.br-kelas-radar {
+  display: grid;
+  grid-template-columns: 4fr 2fr 3fr;
+  margin-top: 3px;
+}
+.br-sampel-feri {
+  flex: none;
+  width: 19px;
+  border-top: 2px dashed var(--br-garis-feri);
+}
+:root[data-theme="dark"] .br-sampel-feri {
+  border-color: #a2b6c5;
 }
 
 /* Seksi berikutnya */
@@ -581,7 +638,8 @@
   .br-peta-hari {
     margin-inline: calc(var(--bch-gutter) * -1);
   }
-  .br-peta-hari figcaption {
+  .br-peta-hari figcaption,
+  .br-kepala-peta {
     padding-inline: var(--bch-gutter);
   }
 
