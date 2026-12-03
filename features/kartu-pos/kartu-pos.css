@@ -1,27 +1,99 @@
-/* Kartu pos A6. Warna kartu tetap terang di kedua tema, karena dicetak di kertas putih. */
+.kp-halaman {
+  --kp-rule: color-mix(in srgb, var(--bch-paper) 81%, var(--bch-ink));
+  --kp-panel: color-mix(in srgb, var(--bch-paper) 96%, var(--bch-ink));
+  --kp-aksen: #285650;
+  --kp-galat: #923b4b;
+}
+:root[data-theme="dark"] .kp-halaman {
+  --kp-aksen: #a5c9bf;
+  --kp-galat: #f1a8ad;
+}
+.kp-kepala {
+  max-width: 48rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
 .kp-judul {
-  margin: var(--bch-space-2) 0 0;
+  margin: 0;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.98;
+}
+.kp-kepala .bch-lede {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  text-wrap: pretty;
 }
 .kp-tata {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.64fr) minmax(300px, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
   align-items: start;
-  margin-top: var(--bch-space-5);
 }
 .kp-pratinjau {
+  position: sticky;
+  top: 1rem;
   display: grid;
-  gap: var(--bch-space-3);
+  gap: 0.9rem;
+  min-width: 0;
+  padding: clamp(0.85rem, 2.3vw, 1.5rem);
+  border: 1px solid var(--kp-rule);
+  background: var(--kp-panel);
+  scroll-margin-top: 1rem;
 }
+.kp-pratinjau-kepala,
+.kp-rincian {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.kp-pratinjau-kepala h2 {
+  margin: 0;
+  font: 650 0.875rem/1.25 var(--bch-font-sans);
+}
+.kp-sisi {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--kp-rule);
+  border-radius: 6px;
+}
+.kp-sisi button {
+  appearance: none;
+  min-height: 40px;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--bch-ink-muted);
+  font: 600 0.8125rem/1 var(--bch-font-sans);
+  cursor: pointer;
+}
+.kp-sisi button[aria-pressed="true"] {
+  color: var(--bch-ink);
+  background: var(--bch-paper);
+  box-shadow: 0 0 0 1px var(--kp-rule);
+}
+.kp-rincian {
+  margin: 0;
+  color: var(--bch-ink-muted);
+  font-size: 0.8125rem;
+}
+.kp-rincian span:first-child { color: var(--bch-ink); font-weight: 600; }
+
+/* The card is a fixed print shape; typography scales with its own width. */
 .kp-depan,
 .kp-belakang {
   position: relative;
   aspect-ratio: 148 / 105;
+  min-width: 0;
   overflow: hidden;
-  background: white;
-  color: black;
-  border: 1px solid var(--bch-garis-isian);
+  color: #222c28;
+  background: #fcfaf4;
   container-type: inline-size;
+}
+.kp-pratinjau :is(.kp-depan, .kp-belakang) {
+  box-shadow: 0 1px 2px #16161616, 0 12px 28px -20px #16161665;
+  outline: 1px solid #27363120;
 }
 .kp-depan img {
   display: block;
@@ -31,142 +103,209 @@
 }
 .kp-salam {
   position: absolute;
-  left: 6cqw;
-  top: 6cqw;
+  inset: 7cqw auto auto 7cqw;
+  max-width: 47cqw;
   margin: 0;
-  font: 500 9cqw/1 var(--bch-font-display);
-  letter-spacing: -0.02em;
+  color: #25302b;
+  font: 550 10.8cqw/0.94 var(--bch-font-display, Georgia, serif);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
+.kp-salam[data-nama-panjang] { font-size: 7.15cqw; }
 .kp-salam span {
   display: block;
-  margin-bottom: 1cqw;
-  font: 700 1.9cqw/1 var(--bch-font-sans);
-  letter-spacing: 0.14em;
+  margin-bottom: 1.35cqw;
+  font: 750 1.78cqw/1.15 var(--bch-font-sans, Arial, sans-serif);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.kp-belakang {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+
+.kp-belakang::before {
+  content: "";
+  position: absolute;
+  inset: 18cqw auto 9cqw 53.5cqw;
+  border-left: 1px solid #a6a8a1;
+}
+.kp-jenis,
+.kp-merek {
+  position: absolute;
+  left: 7cqw;
+  margin: 0;
+  color: #3f5550;
+}
+.kp-jenis {
+  top: 7cqw;
+  font: 750 1.9cqw/1.2 var(--bch-font-sans, Arial, sans-serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.kp-merek {
+  bottom: 4.6cqw;
+  font: 650 1.65cqw/1.2 var(--bch-font-sans, Arial, sans-serif);
+}
+.kp-pesan,
+.kp-alamat {
+  position: absolute;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
 .kp-pesan {
-  padding: 6cqw 4cqw 6cqw 6cqw;
-  border-right: 1px solid black;
-  margin-block: 5cqw;
-  padding-block: 1cqw;
-  font: 400 2.9cqw/1.5 var(--bch-font-display);
+  inset: 18cqw 49cqw 9.5cqw 7cqw;
+  font: 400 2.85cqw/1.4 var(--bch-font-display, Georgia, serif);
   white-space: pre-wrap;
-  overflow: hidden;
 }
-.kp-pesan p {
-  margin: 0;
-}
-.kp-dari {
-  margin-top: 2cqw !important;
+.kp-pesan[data-rapat] { font-size: 2.15cqw; line-height: 1.2; }
+.kp-pesan p,
+.kp-alamat p { margin: 0; text-align: start; }
+.kp-pesan .kp-dari {
+  margin-top: 1.9cqw;
   font-style: italic;
-}
-.kp-alamat {
-  position: relative;
-  padding: 26cqw 6cqw 0 4cqw;
-  font: 400 2.5cqw/1 var(--bch-font-sans);
-}
-.kp-alamat p {
-  min-height: 6.4cqw;
-  margin: 0;
-  padding-top: 2.6cqw;
-  border-bottom: 1px solid black;
-  white-space: nowrap;
-  overflow: hidden;
 }
 .kp-perangko {
   position: absolute;
-  top: 5cqw;
-  right: 6cqw;
-  width: 13cqw;
-  height: 16cqw;
-  border: 1px dashed black;
+  inset: 6cqw 7cqw auto auto;
+  display: grid;
+  place-items: center;
+  width: 13.25cqw;
+  height: 15.5cqw;
+  border: 1px dashed #78928a;
+  color: #4c6960;
+  font: 500 1.35cqw/1.2 var(--bch-font-sans, Arial, sans-serif);
 }
-.kp-merek {
-  position: absolute;
-  left: 6cqw;
-  bottom: 3cqw;
-  margin: 0;
-  font: 600 1.8cqw/1 var(--bch-font-display);
+.kp-alamat {
+  inset: 28cqw 7cqw 9cqw 57cqw;
+  font: 400 2.2cqw/1.24 var(--bch-font-sans, Arial, sans-serif);
 }
+.kp-alamat p {
+  box-sizing: border-box;
+  min-height: 7.2cqw;
+  padding-top: 2.25cqw;
+  padding-bottom: 0.55cqw;
+  border-bottom: 1px solid #a6a8a1;
+}
+.kp-alamat .kp-untuk { font-weight: 650; }
+.kp-alamat[data-rapat] { font-size: 1.95cqw; line-height: 1.2; }
+.kp-alamat[data-rapat] p { min-height: 6.2cqw; padding-top: 1cqw; }
+
 .kp-isian {
   display: grid;
-  gap: var(--bch-space-3);
-}
-.kp-isian .bch-btn {
-  justify-self: start;
-}
-.kp-catatan {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--bch-ink-muted);
+  min-width: 0;
+  gap: 1.25rem;
 }
 .kp-desain {
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 .kp-desain legend {
   padding: 0;
-  margin-bottom: var(--bch-space-2);
-  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-weight: 650;
 }
-.kp-desain > div {
+.kp-pilihan {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.kp-desain label {
+.kp-pilihan label {
   position: relative;
   display: grid;
   gap: 4px;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  padding: 4px 4px 6px;
+  border: 1px solid var(--kp-rule);
+  color: var(--bch-ink-muted);
+  font-size: 0.78rem;
+  text-align: center;
   cursor: pointer;
 }
-.kp-desain input {
+.kp-pilihan input {
   position: absolute;
-  opacity: 0;
-}
-.kp-desain img {
-  display: block;
+  inset: 0;
   width: 100%;
-  height: auto;
-  outline: 1px solid var(--bch-garis-isian);
-  outline-offset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
-.kp-desain label[data-pilih] img {
-  outline: 3px solid var(--bch-riso-blue);
-  outline-offset: -3px;
+.kp-pilihan img { display: block; width: 100%; height: auto; }
+.kp-pilihan label:hover { color: var(--bch-ink); border-color: var(--kp-aksen); }
+.kp-pilihan label[data-pilih] {
+  font-weight: 700;
+  color: var(--bch-ink);
+  border-color: var(--kp-aksen);
+  box-shadow: inset 0 0 0 1px var(--kp-aksen);
 }
-.kp-desain input:focus-visible + img {
-  outline: 3px solid var(--bch-ink);
+.kp-pilihan label:has(input:focus-visible),
+.kp-sisi button:focus-visible {
+  outline: 2px solid var(--bch-ink);
   outline-offset: 2px;
 }
-.kp-cetak {
-  display: none;
+.kp-form {
+  display: grid;
+  gap: 0.875rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--kp-rule);
+}
+.kp-nama {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.kp-label-sebaris {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.kp-label-sebaris span {
+  color: var(--bch-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.kp-form :is(.bch-input, .bch-select) { border-radius: 5px; }
+.kp-form textarea { resize: vertical; }
+.kp-aksi {
+  display: grid;
+  gap: 0.55rem;
+}
+.kp-aksi .kp-tombol {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 5px;
+  color: var(--bch-paper);
+  background: var(--bch-ink);
+}
+.kp-aksi .kp-tombol:disabled { opacity: 0.5; }
+.kp-catatan,
+.kp-galat {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.kp-catatan { color: var(--bch-ink-muted); }
+.kp-galat { color: var(--kp-galat); }
+.kp-kembali, .kp-cetak { display: none; }
+@media screen {
+  .kp-cetak[data-ukur] {
+    position: fixed;
+    inset: 0 auto auto 0;
+    display: block;
+    width: 148mm;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 @media (max-width: 800px) {
-  .kp-tata {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--bch-space-5);
-  }
+  .kp-tata { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .kp-pratinjau { position: static; }
+  .kp-kembali { display: block; justify-self: center; margin-block: 0.35rem; }
 }
 
-/* Cetak: hanya kartu, satu sisi per halaman A6 mendatar. */
 @media print {
-  @page {
-    size: 148mm 105mm;
-    margin: 0;
-  }
-  /* Yang disembunyikan harus lepas dari alur halaman, kalau tidak muncul lembar kosong. */
-  html,
-  body,
-  main,
-  .bch-page {
+  @page { size: 148mm 105mm; margin: 0; }
+  html, body, main, .kp-halaman {
     height: auto;
     min-height: 0;
     margin: 0;
@@ -174,30 +313,15 @@
     max-width: none;
     background: none;
   }
-  body > *:not(main) {
-    display: none !important;
-  }
-  .bch-page > *:not(.kp-cetak) {
-    display: none !important;
-  }
+  body > *:not(main),
+  .kp-halaman > *:not(.kp-cetak) { display: none !important; }
   .kp-cetak {
     display: block;
     width: 148mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
-  .kp-cetak section {
-    width: 148mm;
-    height: 105mm;
-    break-after: page;
-    overflow: hidden;
-  }
-  .kp-cetak section:last-child {
-    break-after: auto;
-  }
-  .kp-cetak .kp-depan,
-  .kp-cetak .kp-belakang {
-    width: 148mm;
-    height: 105mm;
-    border: 0;
-    aspect-ratio: auto;
-  }
+  .kp-cetak section { width: 148mm; height: 105mm; break-after: page; overflow: hidden; }
+  .kp-cetak section:last-child { break-after: auto; }
+  .kp-cetak :is(.kp-depan, .kp-belakang) { width: 148mm; height: 105mm; aspect-ratio: auto; }
 }

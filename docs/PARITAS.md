@@ -14,6 +14,8 @@ Kartu Radar Hujan dan Tinggi Gelombang memakai satu bingkai dengan geometri Bata
 
 Peta Hari Ini menampilkan cuplikan terbaru dengan warna intensitas asli MSS dan merangkum hujan menurut kecamatan. Untuk memutar waktu atau mengubah cakupan, buka Radar Hujan dari legenda peta.
 
+Kartu Pos tetap dapat diisi dan dicetak dari peramban. Koleksi cat air menyiapkan dua sisi A6 terpisah. Bagian kaki situs menggunakan pemisah tipis.
+
 ## hujandibatam → /cuaca
 
 ### Fitur

@@ -18,10 +18,6 @@ export default function SiteFooter() {
   ];
   return (
     <footer className="bch-footer">
-      <svg className="bch-pita" viewBox="0 0 1440 30" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,16 C120,4 240,26 360,16 S600,4 720,16 960,26 1080,16 1320,4 1440,16 V30 H0Z" fill="#0078BF" fillOpacity=".85" />
-        <path d="M0,22 C140,30 260,10 400,20 S660,30 800,20 1060,10 1200,20 1380,30 1440,22 V30 H0Z" fill="#0078BF" fillOpacity=".5" />
-      </svg>
       <div className="bch-footer-inner">
         <div className="bch-footer-atas">
           <div className="bch-footer-identitas">

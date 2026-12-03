@@ -40,7 +40,7 @@ export default function Kolofon() {
 
         <h2>Grafis</h2>
         <p>
-          Ilustrasi kartu dan hidangan dibuat dengan AI dalam gaya sketsa tinta dan cat air. Bentuk Pulau Batam
+          Ilustrasi kartu situs, hidangan, dan koleksi Kartu Pos dibuat dengan AI dalam gaya sketsa tinta dan cat air. Bentuk Pulau Batam
           pada kartu cuaca mengikuti data peta. Kartu Radar Hujan memakai contoh citra dari
           Meteorological Service Singapore.
         </p>

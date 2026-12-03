@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-03 · Koleksi Kartu Pos dan kaki halaman
+
+- Enam ilustrasi cat air, pilihan pratinjau depan dan belakang, serta tata letak cetak A6. Kolofon menyebut penggunaan AI. Pesan dan alamat tetap diproses di perangkat.
+- Gelombang biru di atas kaki halaman diganti dengan pemisah tipis dan warna latar ringan yang mengikuti tema.
+
 ## 2026-12-03 · Peta Hari Ini lebih mudah dibaca
 
 - Peta dasar laut biru abu-abu rata dan darat krem. Beranda menampilkan cuplikan radar MSS dengan warna asli, di bawah garis pantai, label, dan jalur feri.

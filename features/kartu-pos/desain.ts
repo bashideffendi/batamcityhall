@@ -12,5 +12,8 @@ export const DESAIN = [
 /** Versi 874 x 620 untuk pilihan desain dan beranda. Berkas aslinya dipakai untuk kartu besar dan cetak. */
 export const gambarLayar = (gambar: string) => gambar.replace("/kartu-pos/", "/kartu-pos/layar/");
 
+/** Versi baru untuk kedua ukuran, agar cache tidak memakai ilustrasi sebelum koleksi cat air. */
+export const versiGambarKartu = (gambar: string) => `${gambar}?v=cat-air-1`;
+
 /** Judul kartu. Nama kecamatan datang dari data, huruf kapitalnya sudah benar. */
 export const salamDari = (tempat: string) => tempat.trim() || "Batam";

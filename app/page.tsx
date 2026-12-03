@@ -1,4 +1,5 @@
 import { versiIlustrasi } from "@/lib/ilustrasi";
+import { versiGambarKartu } from "@/features/kartu-pos/desain";
 import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
@@ -220,7 +221,7 @@ export default async function Beranda() {
             <Link href="/kartu-pos" prefetch={false}>
               <Image
                 className="bch-grafis"
-                src="/kartu-pos/layar/selat.webp"
+                src={versiGambarKartu("/kartu-pos/layar/selat.webp")}
                 alt=""
                 width={874}
                 height={620}
