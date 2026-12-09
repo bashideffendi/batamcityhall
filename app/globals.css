@@ -836,6 +836,7 @@ h4 {
 }
 :root[data-theme="dark"] .bch-grafis:is(
   [src^="/grafis/loket-"],
+  [src^="/grafis/jelajahi-"],
   [src^="/grafis/bagian/"],
   [src^="/grafis/hidangan/"],
   [src^="/grafis/panduan/"],

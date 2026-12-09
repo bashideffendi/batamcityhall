@@ -30,7 +30,7 @@ const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;
 // Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026.
 const JELAJAHI = [
   { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", gambar: "/grafis/sub-radar.webp" },
-  { href: "/cuaca/gelombang", nama: "Tinggi Gelombang", ket: "Perairan Batam", gambar: "/grafis/sub-gelombang.webp" },
+  { href: "/cuaca/gelombang", nama: "Tinggi Gelombang", ket: "Perairan Batam", gambar: "/grafis/jelajahi-gelombang.webp" },
   { href: "/cctv", nama: "CCTV", ket: `${MAPPED_CAMS.length} Kamera`, gambar: "/grafis/bagian/cctv.webp" },
   { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", gambar: "/grafis/loket-transportasi.webp" },
   { href: "/makan", nama: "Makanan", ket: `${places.length} Tempat`, gambar: "/grafis/loket-makan.webp" },

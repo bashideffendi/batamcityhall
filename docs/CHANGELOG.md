@@ -7,6 +7,7 @@
 - Porsi Batam 79,58% dari wisman Kepri dan total Kepri 2.027.037 sudah cocok dengan rilis BPS Kepri, jadi tidak diubah. Kedua ralat dicatat di Log Koreksi.
 - **Skill `produksi-berita`** dipindah dari repo situs ke skill pengguna (`~/.claude/skills/produksi-berita/`), atas permintaan pemilik: skill dipakai untuk menulis ke depan, bukan bagian dari kode situs. Pemeriksa naskah kini mencari repo situs sendiri. `periksaNaskah()` di `scripts/cek-bahasa.mjs` tetap ada karena dipakai pemeriksa itu.
 - **Batam Dulu:** formulir foto lama yang masih tertutup tidak lagi menampilkan kolom unggah berkas. Kolomnya kini sama dengan formulir saat dibuka, yang hanya meminta keterangan foto; tes e2e mengikuti mode formulir di server.
+- **Beranda, Jelajahi Batam:** ubin Tinggi Gelombang memakai ilustrasi cat air baru buatan Codex (`/grafis/jelajahi-gelombang.webp`), berlatar transparan dan bertepi lembut seperti ubin lain, tanpa kotak terang di tema gelap. Gambar lama `sub-gelombang.webp` tetap dipakai di pembuka halaman Cuaca. Ubin Radar Hujan menyusul setelah kuota Codex pulih.
 
 ## 2026-12-09 · Beranda bergaya media dan skill produksi berita
 
