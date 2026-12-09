@@ -260,25 +260,36 @@ function periksaData(file) {
   kunjungi(akar, null, "");
 }
 
-const berkasKode = ["app", "features", "components", "lib"]
-  .flatMap((d) => jalani(join(ROOT, d)))
-  .filter((p) => /\.tsx?$/.test(p) && !/\.d\.ts$/.test(p));
-berkasKode.forEach(periksaKode);
-DATA_TAMPIL.forEach(periksaData);
-
-const ringkas = process.argv.includes("--ringkas");
-if (temuan.length) {
-  const perBerkas = new Map();
-  for (const t of temuan) perBerkas.set(t.file, (perBerkas.get(t.file) ?? 0) + 1);
-  const perAturan = new Map();
-  for (const t of temuan) perAturan.set(t.aturan, (perAturan.get(t.aturan) ?? 0) + 1);
-  if (ringkas) {
-    console.log([...perAturan].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}=${v}`).join(" "));
-    for (const [f, n] of [...perBerkas].sort((a, b) => b[1] - a[1])) console.log(String(n).padStart(5), f);
-  } else {
-    for (const t of temuan) console.log(`${t.file}:${t.baris} [${t.aturan}] "${t.cocok}" — ${t.teks}`);
-  }
-  console.error(`\ncek-bahasa: ${temuan.length} temuan di ${perBerkas.size} berkas.`);
-  process.exit(1);
+/** Periksa satu naskah teks biasa, baris per baris (draf Jurnal dari skill produksi-berita). */
+export function periksaNaskah(teks, file = "data/jurnal/draf") {
+  const awal = temuan.length;
+  teks.split(/\r?\n/).forEach((baris, i) => periksa(baris, file, i + 1));
+  return temuan.splice(awal);
 }
-console.log("cek-bahasa: lulus.");
+
+// Pemeriksaan seluruh situs berjalan kecuali pemanggil sengaja mengimpor berkas ini sebagai pustaka
+// (set globalThis.CEK_BAHASA_PUSTAKA sebelum import dinamis). Bawaannya tetap memeriksa, jadi prebuild tidak bisa lolos diam-diam.
+if (!globalThis.CEK_BAHASA_PUSTAKA) {
+  const berkasKode = ["app", "features", "components", "lib"]
+    .flatMap((d) => jalani(join(ROOT, d)))
+    .filter((p) => /\.tsx?$/.test(p) && !/\.d\.ts$/.test(p));
+  berkasKode.forEach(periksaKode);
+  DATA_TAMPIL.forEach(periksaData);
+
+  const ringkas = process.argv.includes("--ringkas");
+  if (temuan.length) {
+    const perBerkas = new Map();
+    for (const t of temuan) perBerkas.set(t.file, (perBerkas.get(t.file) ?? 0) + 1);
+    const perAturan = new Map();
+    for (const t of temuan) perAturan.set(t.aturan, (perAturan.get(t.aturan) ?? 0) + 1);
+    if (ringkas) {
+      console.log([...perAturan].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}=${v}`).join(" "));
+      for (const [f, n] of [...perBerkas].sort((a, b) => b[1] - a[1])) console.log(String(n).padStart(5), f);
+    } else {
+      for (const t of temuan) console.log(`${t.file}:${t.baris} [${t.aturan}] "${t.cocok}" — ${t.teks}`);
+    }
+    console.error(`\ncek-bahasa: ${temuan.length} temuan di ${perBerkas.size} berkas.`);
+    process.exit(1);
+  }
+  console.log("cek-bahasa: lulus.");
+}

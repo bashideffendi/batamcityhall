@@ -21,3 +21,6 @@ test-results/
 
 # Gambar mentah buatan Codex (PNG besar). Yang dipakai situs adalah hasil olahannya di public/grafis.
 /tools/grafis/codex/hasil/
+
+# Draf tulisan Jurnal dan lembar faktanya (skill produksi-berita). Yang terbit masuk data/jurnal/tulisan.json.
+/konten/draf/
