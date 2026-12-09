@@ -6,6 +6,7 @@
 - **Batam dalam Angka:** delapan baris wisman yang hanya bersumber artikel Tempo dihapus, termasuk pertumbuhan Januari—November 2024 "+8,23%" yang tidak cocok dengan angkanya sendiri (seharusnya sekitar 11,9%). Angka 2023, 2024, dan Desember 2024 tetap, dengan sumber pertama yang baru. Ditambah jumlah setahun penuh 2018, 2019, dan 2022.
 - Porsi Batam 79,58% dari wisman Kepri dan total Kepri 2.027.037 sudah cocok dengan rilis BPS Kepri, jadi tidak diubah. Kedua ralat dicatat di Log Koreksi.
 - **Skill `produksi-berita`** dipindah dari repo situs ke skill pengguna (`~/.claude/skills/produksi-berita/`), atas permintaan pemilik: skill dipakai untuk menulis ke depan, bukan bagian dari kode situs. Pemeriksa naskah kini mencari repo situs sendiri. `periksaNaskah()` di `scripts/cek-bahasa.mjs` tetap ada karena dipakai pemeriksa itu.
+- **Batam Dulu:** formulir foto lama yang masih tertutup tidak lagi menampilkan kolom unggah berkas. Kolomnya kini sama dengan formulir saat dibuka, yang hanya meminta keterangan foto; tes e2e mengikuti mode formulir di server.
 
 ## 2026-12-09 · Beranda bergaya media dan skill produksi berita
 

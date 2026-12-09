@@ -75,8 +75,8 @@ export default function BatamDulu() {
               Formulir ini belum dibuka, jadi tidak ada data yang terkirim atau disimpan.
             </p>
             <p className="bch-measure">
-              Nanti warga bisa mengirim foto keluarga, dengan izin dan kredit nama, berlisensi CC BY. Sementara itu,
-              ceritakan fotonya lewat{" "}
+              Nanti warga bisa mengirim keterangan foto lama keluarga, dengan kredit nama, berlisensi CC BY. Moderator
+              menghubungi pengirim sebelum meminta berkas fotonya. Sementara itu, ceritakan fotonya lewat{" "}
               <Link href="/kontribusi" prefetch={false}>
                 Cara Berkontribusi
               </Link>
@@ -85,24 +85,24 @@ export default function BatamDulu() {
             <fieldset className="sj-form-tutup" disabled>
               <legend>Kirim foto lama (belum dibuka)</legend>
               <label className="bch-field">
-                Tahun atau perkiraan tahun
-                <input className="bch-input" type="text" name="tahun" />
+                Judul atau isi foto
+                <input className="bch-input" type="text" name="judul" />
               </label>
               <label className="bch-field">
-                Lokasi di foto
+                Lokasi foto
                 <input className="bch-input" type="text" name="lokasi" />
               </label>
               <label className="bch-field">
-                Nama untuk kredit
-                <input className="bch-input" type="text" name="kredit" />
+                Tahun atau perkiraan tahun
+                <input className="bch-input" type="text" name="perkiraan_tahun" />
               </label>
               <label className="bch-field">
-                Berkas foto
-                <input className="bch-input" type="file" name="foto" />
+                Nama untuk kredit foto
+                <input className="bch-input" type="text" name="kredit" />
               </label>
               <label className="sj-centang">
-                <input type="checkbox" name="izin" />
-                Foto ini milik saya atau keluarga saya, dan saya izinkan tayang dengan lisensi CC BY.
+                <input type="checkbox" name="punya_hak" />
+                Foto ini milik saya, atau saya berhak membagikannya.
               </label>
               <button type="button" className="bch-btn">
                 Belum bisa dikirim

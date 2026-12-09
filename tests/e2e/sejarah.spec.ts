@@ -118,8 +118,14 @@ test.describe("Batam Dulu", () => {
     await page.goto("/cerita/dulu");
     await expect(page.locator("main img")).toHaveCount(0);
     await expect(page.locator("main")).toContainText("Belum ada foto lama");
-    // Formulir hanya menerima keterangan foto, bukan berkas foto.
-    await expect(page.getByRole("button", { name: "Kirim keterangan foto" })).toBeVisible();
+    // Formulir hanya menerima keterangan foto, bukan berkas foto, baik saat terbuka maupun tertutup.
+    // Mode formulir mengikuti server: tanpa Supabase di produksi, formulir tampil tertutup dan tidak bisa diisi.
+    if ((await page.locator("[data-form-tutup]").count()) > 0) {
+      await expect(page.getByRole("button", { name: "Belum bisa dikirim" })).toBeDisabled();
+      await expect(page.getByLabel("Judul atau isi foto")).toBeDisabled();
+    } else {
+      await expect(page.getByRole("button", { name: "Kirim keterangan foto" })).toBeVisible();
+    }
     await expect(page.locator('main input[type="file"]')).toHaveCount(0);
     await expect(page.locator("[data-sa]")).toHaveCount(arsip.length);
   });
