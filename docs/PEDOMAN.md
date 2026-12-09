@@ -26,7 +26,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 3. **Hanya Bahasa Indonesia yang tampil.** Tombol ID, EN, dan 中 dihapus. Terjemahan tetap di kode untuk nanti. Bagian 2.10 tidak berlaku selama itu.
 > 4. **Title Case untuk semua label pendek:** menu, submenu, tab, saringan, tombol, judul kolom, label status, jenis jasa. Kalimat tetap kapital awal. Entri kamus mengikuti kamus. Ini menggantikan kalimat terakhir butir 3 koreksi sebelumnya.
 > 5. **Teks tidak penting dihapus.** Slogan di kepala dan kaki halaman hilang. Baris darurat (112, 110, 113, 115, 119) tampil di puncak setiap halaman.
-> 6. **Beranda adalah dasbor:** cuaca dan laut hari ini, berita, Things to Do, transportasi, peta, makanan, CCTV, layanan warga, Jurnal, kartu pos. Setiap modul punya tautan Selengkapnya.
+> 6. **Beranda bergaya media di bawah sampul peta** (pemilik 9 Des 2026, menggantikan "beranda adalah dasbor"): sampul peta isometrik tetap di atas, lalu tulisan Jurnal utama dengan agenda, deretan poster Infografik, kolom Hari Ini di Batam (Peta Hari Ini dan angka), Dari Media Lain, Kata Hari Ini, Jelajahi Batam (tujuh ubin), Seri Sejarah, dan peta Cari Tempat di bawahnya. Rincian di 3.2.
 > 7. **Halaman bagian rapat:** judul, keterangan bila perlu, lalu isi. Tidak ada ruang kosong besar.
 > 8. **Peta tanpa klaster.** Titik tidak pernah digabung dan tidak ada angka gabungan. Saat jauh tampil titik kecil supaya sebarannya terlihat, ikon mulai zoom 13. Kamera di koordinat yang sama dikipas di layar, datanya tidak berubah. Ini menggantikan aturan klaster di bagian 5. Peta selalu di dalam wadah halaman, kecuali di ponsel.
 > 9. **Jurnal terpisah dari Berita.** Tulisan memakai judul, nama penulis, tanggal, dan narasi rata kanan-kiri, bukan poin-poin.
@@ -411,6 +411,17 @@ Route boleh tetap. Ganti labelnya saja. Disetujui pemilik pada 5 November 2026.
 | Catatan data di bawah halaman | Data dihimpun pada November 2026. Sebagian lokasi masih perkiraan. [Kirim koreksi] |
 
 ### 3.2 Beranda
+
+**Susunan sejak 9 Desember 2026** (keputusan pemilik; teks contoh di bawah tetap berlaku untuk isi tiap bagian). Pemilik menilai beranda dasbor "kurang terlihat sebagai web media". Peta tetap ada: "desain ini kan dibawah peta, tidak saling tumpang tindih".
+
+1. Sampul peta isometrik selebar layar (keputusan sampul di atas).
+2. Kolom kiri: tulisan Jurnal terbaru sebagai H1 halaman, dengan gambar, ringkasan, penulis, tanggal, dan sampai tiga agenda mendatang. Di bawahnya label INFOGRAFIK dan poster tegak berjajar (ponsel empat, desktop tiga), judul di bawah poster.
+3. Kolom kanan: HARI INI DI BATAM (baris angka hujan, gelombang, kualitas udara, feri, dan gempa bila relevan, lalu Peta Hari Ini), DARI MEDIA LAIN (tiga judul), KATA HARI INI.
+4. JELAJAHI BATAM selebar halaman: Radar Hujan, Tinggi Gelombang, CCTV, Transportasi, Makanan, Things to Do, Layanan Warga. Ikonnya cat air tanpa bingkai, senada satu sama lain.
+5. SERI SEJARAH BATAM: lima bab pertama esai sejarah.
+6. Cari Tempat di Batam (peta kerja).
+
+Di ponsel urutannya: tulisan utama, Hari Ini, Infografik, Jelajahi Batam, Seri Sejarah, Dari Media Lain, Kata Hari Ini. Modul Feri, Transportasi, Makanan, CCTV, Layanan Warga, Batam dalam Angka, dan promosi Kartu Pos tidak lagi tampil di beranda; isinya tetap di halaman masing-masing dan lewat Jelajahi Batam.
 
 **Judul halaman (tag title):** Batam City Hall: Informasi Kota Batam
 

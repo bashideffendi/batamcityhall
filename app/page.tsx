@@ -1,97 +1,166 @@
 import { versiIlustrasi } from "@/lib/ilustrasi";
-import { versiGambarKartu } from "@/features/kartu-pos/desain";
 import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
 import JsonLd from "@/components/site/JsonLd";
 import SampulBeranda from "@/components/site/SampulBeranda";
-import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import BeritaWidget from "@/features/berita/BeritaWidget";
-import { daftarAcara, daftarKata } from "@/features/budaya/data";
-import { DATASET } from "@/features/dataset/data";
-import { DAFTAR_KATEGORI, slugKategori, tempatDiKategori } from "@/features/direktori/data";
-import { angkaBeranda } from "@/features/hari-ini/angka-beranda";
+import { daftarKata } from "@/features/budaya/data";
+import { tempatDiKategori } from "@/features/direktori/data";
 import HariIniMuat from "@/features/hari-ini/HariIniMuat";
 import { ringkasKata } from "@/features/hari-ini/kata-hari-ini";
-import ModulAcara from "@/features/hari-ini/ModulAcara";
-import ModulFeri from "@/features/hari-ini/ModulFeri";
 import ModulKata from "@/features/hari-ini/ModulKata";
 import { BATAS_PONSEL, GAMBAR_DESKTOP, GAMBAR_PONSEL } from "@/features/hari-ini/peta-dasar";
+import Poster from "@/features/infografik/Poster";
 import { tanggalTulisan } from "@/features/jurnal/data";
-import { semuaTulisan } from "@/features/konten/baca";
+import { agendaMendatang, semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
-import { categoryCounts, categoryMap, places } from "@/features/makan/lib/data";
-import { grafisHidanganKecil, slugHidangan } from "@/features/makan/lib/hidangan";
+import { places } from "@/features/makan/lib/data";
 import PetaMuat from "@/features/peta/PetaMuat";
+import { ESAI } from "@/features/sejarah/esai";
 import { grafLd, organisasi, situsWeb } from "@/lib/data-terstruktur";
 import { kaidahJudul } from "@/lib/judul";
 import "@/features/hari-ini/beranda.css";
+import "@/features/hari-ini/media.css";
+import "@/features/infografik/infografik.css";
 
 // Jumlah dihitung dari data saat build (PEDOMAN 5.3).
 const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;
 
-const HIDANGAN_BERANDA = ["seafood", "sop-ikan", "kopitiam", "makanan-padang", "bakso-mie-ayam", "kue-jajanan"];
-
-const TRANSPORTASI = [
-  { href: "/jalan/trans-batam", nama: "Trans Batam", ket: "9 koridor · Rp5.000" },
-  { href: "/jalan/feri", nama: "Feri", ket: "Singapura, Johor, pulau sekitar" },
-  { href: "/jalan/pompong", nama: "Pompong", ket: "Ke pulau sekitar Batam" },
-  { href: "/jalan/feri/panduan", nama: "Panduan Menyeberang", ket: "Paspor dan barang bawaan" },
+// Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026.
+const JELAJAHI = [
+  { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", gambar: "/grafis/sub-radar.webp" },
+  { href: "/cuaca/gelombang", nama: "Tinggi Gelombang", ket: "Perairan Batam", gambar: "/grafis/sub-gelombang.webp" },
+  { href: "/cctv", nama: "CCTV", ket: `${MAPPED_CAMS.length} Kamera`, gambar: "/grafis/bagian/cctv.webp" },
+  { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", gambar: "/grafis/loket-transportasi.webp" },
+  { href: "/makan", nama: "Makanan", ket: `${places.length} Tempat`, gambar: "/grafis/loket-makan.webp" },
+  { href: "/things-to-do", nama: "Things to Do", ket: "Acara dan Tempat", gambar: "/grafis/bagian/agenda.webp" },
+  { href: "/info", nama: "Layanan Warga", ket: "Direktori", gambar: "/grafis/loket-informasi.webp" },
 ];
 
-const KATEGORI_LAYANAN = ["kesehatan", "keamanan_darurat", "akomodasi", "ibadah", "pendidikan", "wisata"];
-
-// Satu kamera per kecamatan, supaya contohnya tersebar.
-const KAMERA = [...new Map(MAPPED_CAMS.map((c) => [c.area, c])).values()].slice(0, 5);
-
-// Dihitung saat build dari data yang sama dengan Infografik dan Kamus.
-const ANGKA = angkaBeranda();
+const SERI = ESAI.slice(0, 5);
 const KATA = daftarKata().map(ringkasKata);
-
-function Selengkapnya({ href, tentang }: { href: string; tentang: string }) {
-  return <TautanSelengkapnya href={href} tentang={tentang} className="bch-aksi br-selengkapnya" />;
-}
 
 export const revalidate = 300;
 
 export default async function Beranda() {
-  // Peta Hari Ini adalah gambar terbesar di layar pertama. Hanya satu yang diunduh, sesuai lebar layar.
-  preload(GAMBAR_DESKTOP, { as: "image", fetchPriority: "high", media: `not all and ${BATAS_PONSEL}` });
-  preload(GAMBAR_PONSEL, { as: "image", fetchPriority: "high", media: BATAS_PONSEL });
-  // Tulisan terbaru menjadi judul sampul; kartu Jurnal di bawah memuat tulisan berikutnya supaya tidak tampil dua kali.
-  const [sampul, jurnal] = await semuaTulisan();
-  const acara = daftarAcara().map((a) => ({ id: a.id, nama: kaidahJudul(a.nama), bulan: a.bulan, lokasi: a.lokasi }));
-  const layanan = DAFTAR_KATEGORI.filter((k) => KATEGORI_LAYANAN.includes(k.kategori));
+  // Peta Hari Ini adalah gambar terbesar setelah sampul. Hanya satu yang diunduh, sesuai lebar layar.
+  preload(GAMBAR_DESKTOP, { as: "image", media: `not all and ${BATAS_PONSEL}` });
+  preload(GAMBAR_PONSEL, { as: "image", media: BATAS_PONSEL });
+  const [[utama], infografik, agenda] = await Promise.all([semuaTulisan(), semuaInfografik(), agendaMendatang()]);
 
   return (
     <>
       <SampulBeranda
-        tulisan={
-          sampul ? { href: `/jurnal/${sampul.slug}`, label: `Jurnal · ${sampul.rubrik}`, judul: sampul.judul } : null
-        }
+        tulisan={utama ? { href: `/jurnal/${utama.slug}`, label: `Jurnal · ${utama.rubrik}`, judul: utama.judul } : null}
       />
       <div className="br-halaman">
         <JsonLd data={grafLd(organisasi(), situsWeb())} />
-        <HariIniMuat />
+        <div className="mx">
+          <div className="mx-kiri">
+            {utama && (
+              <article className="mx-utama">
+                <Link href={`/jurnal/${utama.slug}`} prefetch={false}>
+                  <Image className="bch-grafis" src={versiIlustrasi(utama.gambar)} alt="" width={720} height={480} unoptimized />
+                  <p className="bch-kicker">Jurnal · {utama.rubrik}</p>
+                  <h1 className="mx-judul-utama">{utama.judul}</h1>
+                  <p className="mx-ringkas">{utama.ringkasan}</p>
+                  <p className="bch-data">
+                    {utama.penulis} · {tanggalTulisan(utama.tanggal)}
+                  </p>
+                </Link>
+                {agenda.length > 0 && (
+                  <ul className="mx-terkait" aria-label="Agenda Mendatang">
+                    <li>
+                      <span className="bch-kicker">Agenda</span>
+                    </li>
+                    {agenda.slice(0, 3).map((a) => (
+                      <li key={a.id}>
+                        <Link href="/things-to-do" prefetch={false}>
+                          {kaidahJudul(a.nama)}
+                          <span className="bch-data">{tanggalTulisan(a.mulai)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            )}
 
-        <div className="br-dasbor">
-          <BeritaWidget />
+            {infografik.length > 0 && (
+              <section className="mx-seksi mx-terbaru" aria-labelledby="mx-infografik">
+                <h2 id="mx-infografik" className="mx-label">
+                  <span>Infografik</span>
+                  <Link className="bch-aksi" href="/infografik" prefetch={false}>
+                    Semua Infografik →
+                  </Link>
+                </h2>
+                <ul className="mx-igs">
+                  {infografik.slice(0, 4).map((i) => (
+                    <li key={i.slug}>
+                      <Link className="mx-ig" href={`/infografik/${i.slug}`} prefetch={false}>
+                        {/* Sampul hanya hiasan: isinya dibaca di halaman infografik. */}
+                        <span className="ig-sampul" aria-hidden="true">
+                          {i.poster ? (
+                            <Poster id={i.poster} />
+                          ) : (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={i.gambar?.src} alt="" width={i.gambar?.w} height={i.gambar?.h} loading="lazy" />
+                          )}
+                        </span>
+                        <span className="ket">
+                          <span className="bch-kicker">{i.rubrik}</span>
+                          <span className="judul">{i.judul}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          <ModulFeri />
+            <BeritaWidget judul="Dari Media Lain" />
+          </div>
 
-          <section className="br-modul" aria-labelledby="br-transportasi">
-            <h2 id="br-transportasi">Transportasi</h2>
-            <ul className="br-baris">
-              {TRANSPORTASI.map((t) => (
-                <li key={t.href}>
-                  <Link href={t.href} prefetch={false}>
-                    <span>{t.nama}</span>
-                    <span className="ket">{t.ket}</span>
+          <div className="mx-kanan">
+            <HariIniMuat ringkas />
+            <ModulKata daftar={KATA} />
+          </div>
+
+          <section className="mx-seksi mx-bagian-alat" aria-labelledby="mx-jelajahi">
+            <h2 id="mx-jelajahi" className="mx-label">
+              <span>Jelajahi Batam</span>
+            </h2>
+            <ul className="mx-alat">
+              {JELAJAHI.map((j) => (
+                <li key={j.href}>
+                  <Link href={j.href} prefetch={false}>
+                    <Image className="bch-grafis" src={versiIlustrasi(j.gambar)} alt="" width={320} height={320} unoptimized loading="lazy" />
+                    <b>{j.nama}</b>
+                    <span>{j.ket}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Selengkapnya href="/jalan" tentang="Transportasi" />
+          </section>
+
+          <section className="mx-seksi mx-bagian-seri" aria-labelledby="mx-seri">
+            <h2 id="mx-seri" className="mx-label">
+              <span>Seri Sejarah Batam</span>
+              <Link className="bch-aksi" href="/cerita/sejarah#esai" prefetch={false}>
+                Semua Bab →
+              </Link>
+            </h2>
+            <ol className="mx-seri">
+              {SERI.map((b) => (
+                <li key={b.id}>
+                  <Link href="/cerita/sejarah#esai" prefetch={false}>
+                    <span className="bch-data">{b.label}</span>
+                    <span className="judul">{b.judul}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </section>
         </div>
 
@@ -101,140 +170,6 @@ export default async function Beranda() {
           </h2>
           <PetaMuat jumlahTanpaTitik={{ hotel: JUMLAH_HOTEL }} />
         </section>
-
-        <div className="br-dasbor">
-          <section className="br-modul" aria-labelledby="br-makanan">
-            <h2 id="br-makanan" className="br-judul-bergambar">
-              Makanan
-              <Image src={versiIlustrasi("/grafis/loket-makan.webp")} alt="" width={64} height={40} unoptimized loading="lazy" />
-            </h2>
-            <ul className="br-hidangan">
-              {HIDANGAN_BERANDA.map((id) => (
-                <li key={id}>
-                  <Link href={`/makan/hidangan/${slugHidangan(id)}`} prefetch={false}>
-                    <Image src={versiIlustrasi(grafisHidanganKecil(id))} alt="" width={160} height={160} unoptimized loading="lazy" />
-                    <span>{kaidahJudul(categoryMap[id]?.name_id ?? "")}</span>
-                    <span className="bch-data">{categoryCounts[id] ?? 0}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link href="/makan" className="bch-aksi br-selengkapnya" prefetch={false}>
-              Semua {places.length} Tempat →
-            </Link>
-          </section>
-
-          <section className="br-modul" aria-labelledby="br-cctv">
-            <h2 id="br-cctv" className="br-judul-bergambar">
-              CCTV
-              <Image src={versiIlustrasi("/grafis/bagian/cctv.webp")} alt="" width={64} height={40} unoptimized loading="lazy" />
-            </h2>
-            <ul className="br-baris">
-              {KAMERA.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/cctv?cam=${c.slug}`} prefetch={false}>
-                    <span>{c.name}</span>
-                    <span className="ket">{c.area}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link href="/cctv" className="bch-aksi br-selengkapnya" prefetch={false}>
-              Semua {MAPPED_CAMS.length} Kamera →
-            </Link>
-          </section>
-
-          <section className="br-modul" aria-labelledby="br-layanan">
-            <h2 id="br-layanan">Layanan Warga</h2>
-            <ul className="br-baris">
-              {layanan.map((k) => (
-                <li key={k.kategori}>
-                  <Link href={`/info/direktori/${slugKategori(k.kategori)}`} prefetch={false}>
-                    <span>{kaidahJudul(k.nama)}</span>
-                    <span className="bch-data ket">{tempatDiKategori(k.kategori).length.toLocaleString("id-ID")}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Selengkapnya href="/info" tentang="Layanan Warga" />
-          </section>
-        </div>
-
-        <div className="br-dasbor">
-          <section className="br-modul" aria-labelledby="br-acara">
-            <h2 id="br-acara">Things to Do</h2>
-            <ModulAcara acara={acara} />
-            <Selengkapnya href="/things-to-do" tentang="Things to Do" />
-          </section>
-
-          <section className="br-modul" aria-labelledby="br-bilangan">
-            <h2 id="br-bilangan">Batam dalam Angka</h2>
-            <ul className="br-bilangan">
-              {ANGKA.map((a) => (
-                <li key={a.label}>
-                  <Link href={a.href} prefetch={false}>
-                    <span className="nilai">{a.nilai}</span>
-                    <span className="label">{a.label}</span>
-                    <span className="ket">{a.ket}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="br-aksi-ganda">
-              <Selengkapnya href="/cerita/angka" tentang="Batam dalam Angka" />
-              <Link href="/dataset" className="bch-aksi br-selengkapnya" prefetch={false}>
-                {DATASET.length.toLocaleString("id-ID")} Dataset →
-              </Link>
-            </div>
-          </section>
-
-          <ModulKata daftar={KATA} />
-        </div>
-
-        <div className="br-penutup">
-          {jurnal && (
-            <section className="br-jurnal" aria-labelledby="br-jurnal">
-              <Link href={`/jurnal/${jurnal.slug}`} prefetch={false}>
-                <Image
-                  className="bch-grafis"
-                  src={versiIlustrasi(jurnal.gambar)}
-                  alt=""
-                  width={720}
-                  height={480}
-                  unoptimized
-                  loading="lazy"
-                />
-                <span className="teks">
-                  <span className="bch-kicker">Jurnal · {jurnal.rubrik}</span>
-                  <span id="br-jurnal" className="judul">
-                    {jurnal.judul}
-                  </span>
-                  <span className="ringkas">{jurnal.ringkasan}</span>
-                  <span className="bch-data">
-                    {jurnal.penulis} · {tanggalTulisan(jurnal.tanggal)}
-                  </span>
-                </span>
-              </Link>
-            </section>
-          )}
-          <section className="br-kartu-pos" aria-labelledby="br-kartu-pos">
-            <Link href="/kartu-pos" prefetch={false}>
-              <Image
-                className="bch-grafis"
-                src={versiGambarKartu("/kartu-pos/layar/selat.webp")}
-                alt=""
-                width={874}
-                height={620}
-                unoptimized
-                loading="lazy"
-              />
-              <span className="judul" id="br-kartu-pos">
-                Kartu Pos dari Batam
-              </span>
-              <span className="ringkas">Pilih desain, tulis pesan, lalu cetak.</span>
-            </Link>
-          </section>
-        </div>
       </div>
     </>
   );

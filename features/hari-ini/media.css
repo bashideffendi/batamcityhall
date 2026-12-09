@@ -1,0 +1,479 @@
+/* Beranda bergaya media, di bawah sampul peta (keputusan pemilik 9 Desember 2026).
+   Ponsel: satu kolom, urutan diatur dengan order. Desktop: 8 kolom tulisan, 4 kolom Hari Ini. */
+.mx {
+  --mx-bidang: color-mix(in srgb, var(--bch-ink) 7%, var(--bch-paper));
+  display: flex;
+  flex-direction: column;
+  color: var(--bch-ink);
+}
+.mx a {
+  color: inherit;
+  text-decoration: none;
+}
+.mx-kiri,
+.mx-kanan {
+  display: contents;
+}
+.mx-utama {
+  order: 1;
+}
+.mx .br-ringkas {
+  order: 2;
+}
+.mx-terbaru {
+  order: 3;
+}
+.mx-bagian-alat {
+  order: 4;
+}
+.mx-bagian-seri {
+  order: 5;
+}
+.mx .bch-berita-widget {
+  order: 6;
+}
+.mx-kanan > .br-modul:last-child {
+  order: 7;
+}
+
+/* Label bagian: garis tebal di atas, huruf kapital kecil. */
+.mx-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 0 12px;
+  border-top: 2px solid var(--bch-rule-strong);
+  font: 800 0.8125rem/1.2 var(--bch-font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.mx-label .bch-aksi,
+.mx-label .bch-data {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--bch-link);
+  white-space: nowrap;
+}
+.mx-label .bch-data {
+  font-weight: 500;
+  color: var(--bch-ink-muted);
+}
+
+/* Tulisan utama */
+.mx-utama > a {
+  display: grid;
+  gap: 10px;
+}
+.mx-utama .bch-grafis {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  margin-bottom: 4px;
+}
+.mx-utama p {
+  margin: 0;
+}
+.mx-judul-utama {
+  margin: 0;
+  font: 500 2.25rem/1.06 var(--bch-font-display);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.mx-utama > a:hover .mx-judul-utama {
+  color: var(--bch-link);
+}
+.mx-ringkas {
+  font: 400 1.0625rem/1.5 var(--bch-font-display);
+  color: var(--bch-ink-muted);
+}
+main .mx-utama p {
+  text-align: start;
+  hyphens: manual;
+}
+.mx-terkait {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--bch-rule);
+  display: grid;
+  gap: 8px;
+}
+.mx-terkait a {
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  position: relative;
+  font: 600 0.9375rem/1.35 var(--bch-font-sans);
+}
+.mx-terkait a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: var(--bch-link);
+}
+.mx-terkait .bch-data {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--bch-ink-muted);
+}
+
+.mx-seksi,
+.mx .br-ringkas,
+.mx .bch-berita-widget,
+.mx-kanan > .br-modul:last-child {
+  margin-top: 36px;
+}
+
+/* Infografik: poster tegak berjajar, judul di bawahnya. */
+.mx-igs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+.mx-ig {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--mx-bidang);
+}
+.mx-ig .ig-sampul {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.mx-ig .ig-poster {
+  border-radius: 0;
+}
+.mx-ig .ket {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px 14px;
+}
+.mx-ig .bch-kicker {
+  font-size: 0.625rem;
+}
+.mx-ig .judul {
+  font: 500 1.0625rem/1.2 var(--bch-font-display);
+  letter-spacing: -0.01em;
+}
+.mx-ig:hover .judul {
+  color: var(--bch-link);
+}
+
+/* Hari Ini di Batam versi ringkas */
+.mx .br-ringkas {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.br-ringkas .br-hari {
+  order: 1;
+}
+.br-ringkas .br-angka {
+  order: 2;
+}
+.br-ringkas .br-peta-hari {
+  order: 3;
+  margin-top: var(--bch-space-4);
+}
+/* Skala radar lebih lebar supaya Ringan, Sedang, Lebat tidak berdempetan. */
+.br-ringkas .br-skala-radar {
+  flex: 1 1 100%;
+  max-width: 320px;
+}
+.br-ringkas .br-memuat {
+  margin: 0;
+  color: var(--bch-ink-muted);
+}
+.br-ringkas .br-angka dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--bch-rule);
+}
+.br-ringkas .br-angka dl > div {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2px;
+  padding: 12px 12px 12px 0;
+}
+.br-ringkas .br-angka dl > div[hidden] {
+  display: none;
+}
+.br-ringkas .br-angka dl > div:nth-child(even of :not([hidden])) {
+  padding-left: 14px;
+  border-left: 1px solid var(--bch-rule);
+}
+.br-ringkas .br-angka dl > div[data-baris="gempa"] {
+  grid-column: 1 / -1;
+  padding-left: 0;
+  border-left: 0;
+}
+.br-ringkas .br-angka dt {
+  font: 700 0.6875rem/1.2 var(--bch-font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bch-ink-muted);
+}
+.br-ringkas .br-angka .nilai {
+  grid-column: 1;
+  grid-row: auto;
+  text-align: start;
+  font-size: 1.625rem;
+}
+.br-ringkas .br-angka .ket {
+  font-size: 0.8125rem;
+}
+
+/* Dari Media Lain: di desktop tiga judul berjajar di bawah Infografik. */
+.mx .bch-berita-daftar {
+  margin: 0;
+}
+
+/* Berita dan Kata Hari Ini memakai judul modul biasa: disamakan dengan label bagian. */
+.mx .br-modul > h2 {
+  padding: 10px 0 12px;
+  border-top: 2px solid var(--bch-rule-strong);
+  border-bottom: 0;
+  font: 800 0.8125rem/1.2 var(--bch-font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Jelajahi Batam: ikon cat air tanpa bingkai. */
+.mx-alat {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 10px;
+}
+.mx-alat li {
+  flex: 0 0 calc((100% - 30px) / 4);
+  min-width: 0;
+}
+.mx-alat a {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  text-align: center;
+}
+.mx-alat .bch-grafis {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.mx-alat b {
+  font: 700 0.75rem/1.25 var(--bch-font-sans);
+}
+.mx-alat a:hover b {
+  color: var(--bch-link);
+}
+.mx-alat span {
+  display: none;
+  font: 500 0.6875rem/1.3 var(--bch-font-mono);
+  color: var(--bch-ink-muted);
+}
+
+/* Seri Sejarah: kartu bab, digeser ke samping di ponsel. */
+.mx-seri {
+  list-style: none;
+  margin: 0 calc(-1 * var(--bch-gutter));
+  padding: 0 var(--bch-gutter) 4px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mx-seri li {
+  flex: 0 0 68%;
+  max-width: 280px;
+  counter-increment: bab;
+}
+.mx-seri a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 132px;
+  padding: 14px;
+  background: var(--mx-bidang);
+  box-sizing: border-box;
+}
+.mx-seri a::before {
+  content: "Bab " counter(bab);
+  font: 800 0.6875rem/1 var(--bch-font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bch-link);
+}
+.mx-seri .bch-data {
+  font-size: 0.75rem;
+  color: var(--bch-ink-muted);
+}
+.mx-seri .judul {
+  margin-top: auto;
+  padding-top: 14px;
+  font: 500 1.25rem/1.15 var(--bch-font-display);
+  letter-spacing: -0.012em;
+}
+.mx-seri a:hover .judul {
+  color: var(--bch-link);
+}
+
+@media (min-width: 900px) {
+  .mx {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 40px;
+    align-items: start;
+  }
+  .mx-kiri {
+    display: block;
+    grid-column: 1 / span 8;
+  }
+  .mx-kanan {
+    display: block;
+    grid-column: 9 / span 4;
+  }
+  .mx-kanan > :first-child {
+    margin-top: 0;
+  }
+  .mx-utama > a {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+    align-content: start;
+  }
+  .mx-utama .bch-grafis {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+  }
+  .mx-utama > a > :not(img) {
+    grid-column: 2;
+  }
+  .mx-utama .bch-kicker {
+    margin-top: 6px;
+  }
+  .mx-judul-utama {
+    font-size: 2.625rem;
+    line-height: 1.04;
+  }
+  .mx-ringkas {
+    font-size: 1.125rem;
+  }
+  .mx-terkait {
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+    align-items: baseline;
+    margin-top: 22px;
+    padding-top: 14px;
+  }
+  .mx-terbaru {
+    margin-top: 40px;
+  }
+  .mx-igs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .mx-igs > li:nth-child(n + 4) {
+    display: none;
+  }
+  .mx-ig .ket {
+    padding: 14px 16px 18px;
+    gap: 6px;
+  }
+  .mx-ig .bch-kicker {
+    font-size: 0.6875rem;
+  }
+  .mx-ig .judul {
+    font-size: 1.25rem;
+  }
+  .br-ringkas .br-peta-hari {
+    margin-inline: 0;
+  }
+  .mx-bagian-alat,
+  .mx-bagian-seri {
+    grid-column: 1 / -1;
+    margin-top: 48px;
+  }
+  .mx-alat {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .mx-alat a {
+    justify-items: start;
+    text-align: left;
+  }
+  .mx-alat b {
+    font-size: 1rem;
+  }
+  .mx-alat span {
+    display: block;
+    font-size: 0.75rem;
+  }
+  .mx-seri {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    gap: 16px;
+  }
+  .mx-seri li {
+    flex: 1 1 0;
+    max-width: none;
+  }
+  .mx-seri a {
+    min-height: 164px;
+    padding: 18px;
+  }
+  .mx-seri .judul {
+    font-size: 1.375rem;
+  }
+  .mx-label,
+  .mx .br-modul > h2 {
+    font-size: 0.875rem;
+  }
+  .mx .bch-berita-widget {
+    margin-top: 40px;
+  }
+  .mx .bch-berita-daftar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .mx .bch-berita-daftar > li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--bch-rule);
+    border-bottom: 0;
+  }
+  .mx .bch-berita-daftar .bch-berita-meta {
+    margin-top: auto;
+  }
+  .mx .bch-berita-daftar a {
+    padding-block: 0;
+    font-size: 1.125rem;
+  }
+}

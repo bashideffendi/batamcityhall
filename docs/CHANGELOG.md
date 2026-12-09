@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-09 · Beranda bergaya media dan skill produksi berita
+
+- **Beranda:** di bawah sampul peta isometrik kini ada susunan media. Tulisan Jurnal terbaru menjadi H1 dengan agenda mendatang, poster Infografik berjajar, kolom Hari Ini di Batam versi ringkas (angka dan Peta Hari Ini), Dari Media Lain, Kata Hari Ini, tujuh ubin Jelajahi Batam, dan lima bab Seri Sejarah. Peta Cari Tempat tetap di bawahnya. Modul feri, transportasi, makanan, CCTV, layanan, angka, dan promosi kartu pos tidak lagi di beranda. PEDOMAN keputusan 6 dan 3.2 diperbarui.
+- **Skill `produksi-berita`** (`.claude/skills/produksi-berita/`): alur menulis tulisan Jurnal dari bahan yang bisa dibuktikan, dengan lembar fakta per tulisan, kerangka tujuh jenis tulisan, ringkasan etika (Kode Etik Jurnalistik, Pedoman Pemberitaan Media Siber, pedoman AI Dewan Pers 2025, perlindungan anak), dan pola judul, teras, atribusi, serta angka dari pembacaan Tempo, Tirto, Katadata, Kumparan, dan Narasi. Draf disimpan di `konten/draf/` (tidak ikut git) dan diperiksa `scripts/periksa-naskah.mjs` di folder skill.
+- `scripts/cek-bahasa.mjs` mengekspor `periksaNaskah()` supaya aturan bahasa situs bisa dipakai untuk draf. Pemeriksaan seluruh situs tetap berjalan seperti biasa.
+
 ## 2026-12-03 · Koleksi Kartu Pos dan kaki halaman
 
 - Enam ilustrasi cat air, pilihan pratinjau depan dan belakang, serta tata letak cetak A6. Kolofon menyebut penggunaan AI. Pesan dan alamat tetap diproses di perangkat.

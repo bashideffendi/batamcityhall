@@ -415,7 +415,7 @@ test.describe("Hari ini di beranda", () => {
     await tiruSumber(page);
     await page.goto("/");
     const hari = page.locator(".br-pertama");
-    await expect(hari).toContainText("Hari ini di Batam");
+    await expect(hari).toContainText(/Hari ini di Batam/i);
     await expect(hari.locator('[data-baris="hujan"]')).toBeVisible();
     await expect(hari.locator('[data-baris="gelombang"]')).toBeVisible();
     await expect(hari).not.toContainText(/Tidak ada peringatan|aman/i);
@@ -528,7 +528,7 @@ test.describe("peringatan cuaca di kotak Hari Ini", () => {
     await tiruSumber(page);
     await tiruPeringatan(page, [PERINGATAN_LUAR]);
     await page.goto("/");
-    await expect(page.locator(".br-pertama")).toContainText("Hari ini di Batam");
+    await expect(page.locator(".br-pertama")).toContainText(/Hari ini di Batam/i);
     await expect(page.locator('.br-pertama [data-baris="feri"]')).toBeVisible();
     await expect(page.locator('.br-pertama [data-baris="cuaca"]')).toHaveCount(0);
   });

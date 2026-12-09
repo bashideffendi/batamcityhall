@@ -477,7 +477,13 @@ test.describe("pin di peta beranda", () => {
   });
 
   test("ada jalan ke daftar direktori lewat papan ketik", async ({ page }) => {
+    // Sejak beranda media (9 Des 2026) jalannya lewat ubin Layanan Warga di Jelajahi Batam, lalu daftar kategori di /info.
     await page.goto("/");
+    const layanan = page.locator('section[aria-labelledby="mx-jelajahi"] a[href="/info"]');
+    await layanan.focus();
+    await expect(layanan).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/info$/);
     await expect(page.locator('#isi a[href^="/info/direktori/"]').first()).toBeVisible();
   });
 });

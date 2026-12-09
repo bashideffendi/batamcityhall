@@ -119,3 +119,4 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Kualitas Udara di `/cuaca/udara` dan baris Hari Ini (9 Nov 2026): tambahan, tidak ada di situs lama — unit dan e2e, tayang 9 Nov 2026
 - Direktori diperbesar dengan 3.423 tempat dari data terbuka Overture (9 Nov 2026): tambahan — unit dan e2e, tayang 10 Nov 2026; diganti 11 Nov 2026 dengan 11.447 tempat dari data Google Maps pemilik (`data/tempat-google.json`), 682 bertanda Rekomendasi — unit dan e2e
 - Sampul beranda peta isometrik interaktif dengan menu di pita bawah (9 Nov 2026): tambahan, purwarupa — e2e, tayang 10 Nov 2026
+- Beranda bergaya media di bawah sampul (9 Des 2026): susunan baru, bukan fitur baru; feri terakhir tetap di kotak Hari Ini, jadwal lengkap di /jalan/feri — e2e

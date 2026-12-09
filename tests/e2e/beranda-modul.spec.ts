@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Modul beranda: Feri ke Singapura, Batam dalam Angka, Kata Hari Ini. Semua /api/* ditiru supaya tidak memanggil MSS,
+// Beranda bergaya media di bawah sampul: tulisan utama, Infografik, Hari Ini, Jelajahi Batam, Seri Sejarah, Kata Hari Ini. Semua /api/* ditiru supaya tidak memanggil MSS,
 // BMKG, atau feed berita. Jadwal feri diambil dari /jalan/feri/terakhir.json milik situs sendiri.
 
 test.beforeEach(async ({ page }) => {
@@ -20,49 +20,54 @@ test.beforeEach(async ({ page }) => {
 const pada = (page: Page, tgl: string, jam: string) => page.clock.setFixedTime(new Date(`${tgl}T${jam}:00+07:00`));
 const modul = (page: Page, id: string) => page.locator(`section[aria-labelledby="${id}"]`);
 
-test.describe("Feri ke Singapura", () => {
-  test("tiga jam berikutnya per pelabuhan, dari jadwal yang tidak diragukan", async ({ page }) => {
+test.describe("beranda bergaya media", () => {
+  test("tulisan Jurnal terbaru menjadi H1 dan menaut ke tulisannya", async ({ page }) => {
+    await page.goto("/");
+    const utama = page.locator(".mx-utama");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(utama.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(utama.locator("a").first()).toHaveAttribute("href", /^\/jurnal\/[a-z0-9-]+$/);
+    await expect(utama.locator(".bch-data").first()).toContainText("Redaksi Barelang.co");
+  });
+
+  test("infografik tampil sebagai poster dan menaut ke halamannya", async ({ page }) => {
+    await page.goto("/");
+    const kartu = modul(page, "mx-infografik").locator("a.mx-ig");
+    await expect(kartu).toHaveCount(4);
+    await expect(kartu.first()).toHaveAttribute("href", /^\/infografik\/[a-z0-9-]+$/);
+    await expect(kartu.first().locator(".ig-sampul")).toBeVisible();
+    await expect(modul(page, "mx-infografik").locator(".ig-poster").first()).toBeVisible();
+    await expect(modul(page, "mx-infografik").getByRole("link", { name: "Semua Infografik →" })).toHaveAttribute("href", "/infografik");
+  });
+
+  test("Jelajahi Batam berisi tujuh bagian pilihan pemilik", async ({ page }) => {
+    await page.goto("/");
+    const tautan = modul(page, "mx-jelajahi").getByRole("link");
+    await expect(tautan).toHaveCount(7);
+    const href = await tautan.evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+    expect(href).toEqual(["/cuaca/hujan", "/cuaca/gelombang", "/cctv", "/jalan", "/makan", "/things-to-do", "/info"]);
+  });
+
+  test("Seri Sejarah memuat lima bab pertama", async ({ page }) => {
+    await page.goto("/");
+    const bab = modul(page, "mx-seri").locator(".mx-seri li");
+    await expect(bab).toHaveCount(5);
+    await expect(bab.first()).toContainText("Dari Prasejarah ke Bulang");
+  });
+
+  test("Hari Ini di Batam ringkas: tanpa H1 sendiri, peta dan angka tetap ada", async ({ page }) => {
     await pada(page, "2026-11-09", "14:00");
     await page.goto("/");
-    const feri = modul(page, "br-feri");
-    await expect(feri.getByRole("heading", { name: "Feri ke Singapura" })).toBeVisible();
-    const btc = feri.locator('li[data-feri="btc-hfc"]');
-    await expect(btc).toContainText("Batam Centre—HarbourFront");
-    await expect(btc).toContainText("14.10 · 15.20 · 16.30");
-    await expect(feri.locator('li[data-feri="btc-tmft"]')).toContainText("Habis, besok 08.00");
-    // Jam yang tepat sekarang masih dihitung berikutnya.
-    await expect(feri.locator('li[data-feri="hb-hfc"]')).toContainText("14.00 · 15.30 · 16.30");
-    // Rute akhir pekan tidak tampil di hari Senin.
-    await expect(feri.locator('li[data-feri="wfc-hfc"]')).toHaveCount(0);
-    await expect(feri).toContainText("Jam WIB. Jadwal per");
-    await expect(btc.getByRole("link")).toHaveAttribute("href", "/jalan/feri#btc-hfc");
+    const kini = page.locator(".br-pertama.br-ringkas");
+    await expect(kini.getByRole("heading", { level: 2, name: /Hari Ini di Batam/ })).toBeVisible();
+    await expect(kini.locator("[data-peta-hari-ini]")).toBeVisible();
+    await expect(kini.locator('[data-baris="feri"]')).toBeVisible();
+    await expect(kini.locator('[data-baris="angin"]')).toBeHidden();
   });
 
-  test("lewat jam terakhir: semua habis, dengan jam pertama besok", async ({ page }) => {
-    await pada(page, "2026-11-09", "21:30");
+  test("peta Cari Tempat tetap ada di bawahnya", async ({ page }) => {
     await page.goto("/");
-    const baris = modul(page, "br-feri").locator("li[data-feri]");
-    await expect(baris.first()).toBeVisible();
-    for (const t of await baris.allTextContents()) expect(t).toMatch(/Habis, besok \d{2}\.\d{2}/);
-  });
-
-  test("rute Waterfront tampil di akhir pekan", async ({ page }) => {
-    await pada(page, "2026-11-07", "09:00");
-    await page.goto("/");
-    await expect(modul(page, "br-feri").locator('li[data-feri="wfc-hfc"]')).toContainText("13.20 · 14.50");
-  });
-});
-
-test.describe("Batam dalam Angka", () => {
-  test("empat angka menaut ke Infografik dan halaman angka", async ({ page }) => {
-    await page.goto("/");
-    const m = modul(page, "br-bilangan");
-    await expect(m.locator(".br-bilangan li")).toHaveCount(4);
-    await expect(m.getByRole("link", { name: /1,30—1,39 juta/ })).toHaveAttribute("href", "/infografik/penduduk-batam-dari-1965");
-    await expect(m.getByRole("link", { name: /±73%/ })).toHaveAttribute("href", "/infografik/batam-sebagian-besar-laut");
-    await expect(m.getByRole("link", { name: /1\.613\.202/ })).toHaveAttribute("href", "/infografik/wisman-batam-2025");
-    await expect(m.getByRole("link", { name: /Kecamatan/ })).toContainText("64 kelurahan");
-    await expect(m.getByRole("link", { name: /\d+ Dataset/ })).toHaveAttribute("href", "/dataset");
+    await expect(page.getByRole("heading", { level: 2, name: "Cari Tempat di Batam" })).toBeAttached();
   });
 });
 
@@ -90,12 +95,8 @@ test.describe("tautan Selengkapnya", () => {
   test("tampil Selengkapnya, pembaca layar mendengar tujuannya", async ({ page }) => {
     await page.goto("/");
     const tujuan = [
-      ["Transportasi", "/jalan"],
-      ["Layanan Warga", "/info"],
-      ["Things to Do", "/things-to-do"],
-      ["Batam dalam Angka", "/cerita/angka"],
       ["Berita", "/berita"],
-      ["Jadwal Feri", "/jalan/feri"],
+      ["Cuaca dan Laut", "/cuaca"],
     ];
     for (const [nama, href] of tujuan) {
       const a = page.getByRole("link", { name: `Selengkapnya tentang ${nama}`, exact: true });
@@ -109,17 +110,14 @@ test.describe("tautan Selengkapnya", () => {
 
 test.describe("aksesibilitas", () => {
   for (const tema of ["light", "dark"] as const) {
-    test(`tiga modul lolos axe, tema ${tema}`, async ({ page }) => {
+    test(`beranda media lolos axe, tema ${tema}`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("bch-theme", t), tema);
       await pada(page, "2026-11-09", "14:00");
       await page.goto("/");
-      await expect(modul(page, "br-feri").locator("li[data-feri]").first()).toBeVisible();
+      await expect(page.locator('.br-ringkas [data-baris="feri"]')).toBeVisible();
       await expect(modul(page, "br-kata").locator("[data-kata]")).toBeVisible();
-      const { violations } = await new AxeBuilder({ page })
-        .include('section[aria-labelledby="br-feri"]')
-        .include('section[aria-labelledby="br-bilangan"]')
-        .include('section[aria-labelledby="br-kata"]')
-        .analyze();
+      // Sampul poster di kartu Infografik hanya gambar kecil (aria-hidden); judulnya ditulis lagi di bawahnya.
+      const { violations } = await new AxeBuilder({ page }).include(".mx").exclude(".ig-sampul").analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }

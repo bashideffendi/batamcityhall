@@ -9,7 +9,12 @@ const KAKI = "Proyek independen warga Batam. Tanpa iklan.";
 const ADA_TILE = existsSync(join(process.cwd(), "public", "tiles", "batam.pmtiles"));
 
 const ASAL_PETA = new URL(PETA_SAMPUL.dzi).origin;
-const petaSiap = (page: Page) => expect(page.locator(".ll-peta .maplibregl-canvas")).toBeVisible({ timeout: 45_000 });
+// Peta Cari Tempat baru dimuat saat mendekati layar. Sejak beranda media (9 Des 2026) letaknya di bawah, jadi digulir dulu.
+const keCariTempat = (page: Page) => page.locator("#br-tempat").scrollIntoViewIfNeeded();
+const petaSiap = async (page: Page) => {
+  await keCariTempat(page);
+  await expect(page.locator(".ll-peta .maplibregl-canvas")).toBeVisible({ timeout: 45_000 });
+};
 
 // Kotak Hari Ini memanggil route yang menarik data MSS dan BMKG. Tes tidak boleh membebani server mereka.
 test.beforeEach(async ({ page }) => {
@@ -54,8 +59,9 @@ test.describe("teks wajib", () => {
     await expect(page.locator("main")).toContainText("OpenStreetMap");
     await expect(page.locator("main")).toContainText("Protomaps");
     await page.goto("/");
+    await keCariTempat(page);
     await expect(page.locator("#isi")).toContainText("OpenStreetMap");
-    await expect(page.locator("#isi")).toContainText("Protomaps");
+    await expect(page.locator("#isi")).toContainText("Protomaps", { timeout: 45_000 });
   });
 });
 
@@ -172,7 +178,8 @@ test.describe("aksesibilitas", () => {
         await page.addInitScript((t) => localStorage.setItem("bch-theme", t), tema);
         await page.goto(path);
         if (path === "/" && ADA_TILE) await petaSiap(page);
-        const { violations } = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").analyze();
+        // Sampul poster di kartu Infografik hanya gambar kecil (aria-hidden); isinya dibaca di halaman infografik.
+        const { violations } = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").exclude(".ig-sampul").analyze();
         expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       });
     }

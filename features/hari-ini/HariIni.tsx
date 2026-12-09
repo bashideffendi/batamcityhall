@@ -69,8 +69,12 @@ function judulUtama(a: { peringatan: string | null; terputus: boolean; hujan: Hu
 
 const kapital = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 
-/** Bagian pertama beranda: judul utama, paragraf pembuka, baris angka, dan Peta Hari Ini. */
-export default function HariIni() {
+/**
+ * Hari Ini di Batam: Peta Hari Ini dan baris angka. Versi lengkap memuat judul utama dan paragraf pembuka;
+ * versi ringkas tampil di kolom kanan beranda bergaya media (9 Desember 2026), tanpa H1 karena H1 beranda
+ * adalah judul tulisan Jurnal utama.
+ */
+export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
   const offline = useOffline();
   const now = useNow(TICK_MS);
   const frames = useResource<FramesResponse>("/api/frames", SEGAR_MS, true, false);
@@ -135,13 +139,24 @@ export default function HariIni() {
           : "Peringatan gelombang: tidak ada untuk perairan Batam.";
 
   return (
-    <section className="br-pertama" aria-labelledby="br-judul">
+    <section className={ringkas ? "br-pertama br-ringkas" : "br-pertama"} aria-labelledby="br-judul">
       <div className="br-hari">
-        <p className="bch-kicker bch-penanda-biru m-0">Hari ini di Batam{jam && ` · Pukul ${jam} WIB`}</p>
-        <h1 id="br-judul" className="br-judul">
-          {judul}
-        </h1>
-        {(paragrafLaut || paragrafFeri) && <p className="br-pembuka">{[paragrafLaut, paragrafFeri].filter(Boolean).join(" ")}</p>}
+        {ringkas ? (
+          <h2 id="br-judul" className="mx-label">
+            <span>Hari Ini di Batam</span>
+            {jam && <span className="bch-data">Pukul {jam} WIB</span>}
+          </h2>
+        ) : (
+          <>
+            <p className="bch-kicker bch-penanda-biru m-0">Hari ini di Batam{jam && ` · Pukul ${jam} WIB`}</p>
+            <h1 id="br-judul" className="br-judul">
+              {judul}
+            </h1>
+          </>
+        )}
+        {(paragrafLaut || paragrafFeri) && (
+          <p className={ringkas ? "br-pembuka sr-only" : "br-pembuka"}>{[paragrafLaut, paragrafFeri].filter(Boolean).join(" ")}</p>
+        )}
         {sCuaca.jenis === "aktif" && (
           <p className="bch-note br-peringatan" data-tone="danger" data-baris="cuaca">
             <Link href="/cuaca/peringatan" prefetch={false}>
@@ -163,6 +178,7 @@ export default function HariIni() {
         citra={radarPeta === "tersedia" && rv.latest ? radarCitra(rv.latest.ts) : null}
         jam={jam}
         jamFeri={baris?.jam ?? null}
+        sempit={ringkas}
       />
 
       <div className="br-angka">
@@ -201,7 +217,7 @@ export default function HariIni() {
                   : "Memuat data"}
             </dd>
           </div>
-          <div data-baris="angin">
+          <div data-baris="angin" hidden={ringkas}>
             <dt>
               <Link href="/cuaca/gelombang" prefetch={false}>
                 Angin
@@ -296,13 +312,15 @@ const GEO = [
   { nama: "Rempang", kelas: "geo", ...dariPersen(69.57, 71.47) },
   { nama: "Selat Singapura", kelas: "laut", ...dariPersen(43.48, 1.57) },
 ];
-function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam, jamFeri }: {
+function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam, jamFeri, sempit = false }: {
   hujan: Hujan | null;
   radar: RadarPeta;
   adaRingkasan: boolean;
   citra: string | null;
   jam: string;
   jamFeri: string | null;
+  /** Di kolom kanan beranda peta selebar ponsel: label bandara terpotong di tepi, jadi disembunyikan seperti di ponsel. */
+  sempit?: boolean;
 }) {
   const ponsel = useMedia(BATAS_PONSEL);
   const b = ponsel ? PONSEL : DESKTOP;
@@ -358,7 +376,7 @@ function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam, jamFeri }: {
         {siap && (
           <Image src={b.garis} alt="" width={b.w} height={b.h} unoptimized className="br-garis-peta" />
         )}
-        {LABEL.filter((l) => !(ponsel && l.nama.startsWith("Bandara"))).map((l) => {
+        {LABEL.filter((l) => !((ponsel || sempit) && l.nama.startsWith("Bandara"))).map((l) => {
           const p = proyeksi(b, l.lat, l.lon);
           if (p.x < 0 || p.x > b.w || p.y < 0 || p.y > b.h) return null;
           return (
