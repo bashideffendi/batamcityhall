@@ -451,48 +451,49 @@
       ]
     },
     {
-      "id": "fi-031",
+      "id": "fi-069",
       "topik": "wisman",
-      "indikator": "Kunjungan wisman Jan–Nov 2023",
-      "angka": "1.043.078",
-      "nilai": 1043078,
+      "indikator": "Kunjungan wisman setahun penuh 2018",
+      "angka": "1.887.284",
+      "nilai": 1887284,
       "satuan": "kunjungan",
-      "tahun": 2023,
-      "periode": "Jan–Nov 2023",
+      "tahun": 2018,
+      "periode": null,
       "status": null,
-      "catatan": null,
+      "catatan": "Data BPS Kota Batam.",
       "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
+        "https://mediacenter.batam.go.id/2020/02/05/kunjungan-wisman-2019-naik-321-persen/"
       ]
     },
     {
-      "id": "fi-032",
+      "id": "fi-070",
       "topik": "wisman",
-      "indikator": "Kunjungan wisman Jan–Nov 2024",
-      "angka": "1.166.849",
-      "nilai": 1166849,
+      "indikator": "Kunjungan wisman setahun penuh 2019",
+      "angka": "1.947.943",
+      "nilai": 1947943,
       "satuan": "kunjungan",
-      "tahun": 2024,
-      "periode": "Jan–Nov 2024",
+      "tahun": 2019,
+      "periode": null,
       "status": null,
-      "catatan": null,
+      "catatan": "Data BPS Kota Batam. Masih di atas angka 2025.",
       "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
+        "https://mediacenter.batam.go.id/2020/02/05/kunjungan-wisman-2019-naik-321-persen/"
       ]
     },
     {
-      "id": "fi-033",
+      "id": "fi-071",
       "topik": "wisman",
-      "indikator": "Pertumbuhan wisman Jan–Nov 2024 vs Jan–Nov 2023",
-      "angka": "+8,23%",
-      "nilai": 8.23,
-      "satuan": "persen",
-      "tahun": 2024,
-      "periode": "Jan–Nov 2024",
+      "indikator": "Kunjungan wisman setahun penuh 2022",
+      "angka": "565.936",
+      "nilai": 565936,
+      "satuan": "kunjungan",
+      "tahun": 2022,
+      "periode": null,
       "status": null,
-      "catatan": null,
+      "catatan": "Data Dinas Pariwisata Kepulauan Riau dan Disbudpar Batam sama.",
       "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
+        "https://satudata.kepriprov.go.id/katalogdata/rincian?id=perkembangan-kunjungan-wisatawan-mancanegara-berdasarkan-pintu-masuk-dinas-pariwisata-provinsi-kepulauan-riau-tahun-2023",
+        "https://satudata.batam.go.id/data/detail/statistikjumlahwisatawanmancanegara2c2022-202320250kotabatamzo7qdx"
       ]
     },
     {
@@ -505,9 +506,10 @@
       "tahun": 2023,
       "periode": null,
       "status": null,
-      "catatan": "data BPS Kota Batam yang dikutip Sekda Batam Jefridin kepada Bisnis.com",
+      "catatan": "Data Dinas Pariwisata Kepulauan Riau. Penjumlahan data bulanan Disbudpar Batam memberi 1.190.765.",
       "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
+        "https://satudata.kepriprov.go.id/katalogdata/rincian?id=perkembangan-kunjungan-wisatawan-mancanegara-berdasarkan-pintu-masuk-dinas-pariwisata-provinsi-kepulauan-riau-tahun-2023",
+        "https://satudata.batam.go.id/data/detail/statistikjumlahwisatawanmancanegara2c2022-202320250kotabatamzo7qdx"
       ]
     },
     {
@@ -522,7 +524,9 @@
       "status": null,
       "catatan": "data BPS Kota Batam yang dikutip Sekda Batam Jefridin kepada Bisnis.com",
       "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
+        "https://sumatra.bisnis.com/read/20250210/534/1838085/sebanyak-13-juta-wisman-kunjungi-batam-pada-2024",
+        "https://batamkota.bps.go.id/id/news/2025/11/04/58/surplus-neraca-perdagangan-kota-batam-melanjutkan-tren-positif--ekspor-tumbuh-5-93-persen.html",
+        "https://satudata.batam.go.id/data/detail/statistikjumlahwisatawanmancanegara2c2022-202320250kotabatamzo7qdx"
       ]
     },
     {
@@ -537,82 +541,7 @@
       "status": null,
       "catatan": null,
       "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
-      ]
-    },
-    {
-      "id": "fi-037",
-      "topik": "wisman",
-      "indikator": "5 negara teratas Nov 2024: Singapura",
-      "angka": "58.917",
-      "nilai": 58917,
-      "satuan": "kunjungan",
-      "tahun": 2024,
-      "periode": "Nov 2024",
-      "status": null,
-      "catatan": null,
-      "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
-      ]
-    },
-    {
-      "id": "fi-038",
-      "topik": "wisman",
-      "indikator": "5 negara teratas Nov 2024: Malaysia",
-      "angka": "24.375",
-      "nilai": 24375,
-      "satuan": "kunjungan",
-      "tahun": 2024,
-      "periode": "Nov 2024",
-      "status": null,
-      "catatan": null,
-      "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
-      ]
-    },
-    {
-      "id": "fi-039",
-      "topik": "wisman",
-      "indikator": "5 negara teratas Nov 2024: Tiongkok",
-      "angka": "3.913",
-      "nilai": 3913,
-      "satuan": "kunjungan",
-      "tahun": 2024,
-      "periode": "Nov 2024",
-      "status": null,
-      "catatan": null,
-      "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
-      ]
-    },
-    {
-      "id": "fi-040",
-      "topik": "wisman",
-      "indikator": "5 negara teratas Nov 2024: India",
-      "angka": "3.092",
-      "nilai": 3092,
-      "satuan": "kunjungan",
-      "tahun": 2024,
-      "periode": "Nov 2024",
-      "status": null,
-      "catatan": null,
-      "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
-      ]
-    },
-    {
-      "id": "fi-041",
-      "topik": "wisman",
-      "indikator": "5 negara teratas Nov 2024: Filipina",
-      "angka": "1.897",
-      "nilai": 1897,
-      "satuan": "kunjungan",
-      "tahun": 2024,
-      "periode": "Nov 2024",
-      "status": null,
-      "catatan": null,
-      "sumber_url": [
-        "https://www.tempo.co/hiburan/kunjungan-wisman-meningkat-ke-batam-50-persen-turis-singapura-1189736"
+        "https://satudata.batam.go.id/data/detail/statistikjumlahwisatawanmancanegara2c2022-202320250kotabatamzo7qdx"
       ]
     },
     {

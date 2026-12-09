@@ -214,17 +214,12 @@ export const PENDUDUK: TitikPenduduk[] = dataPenduduk.map((b) => ({
 
 export type TitikWisman = {
   tahun: number;
-  jumlah: number | null;
-  rentang: [number, number] | null;
+  jumlah: number;
   teks: string;
 };
-
-// Tahun 2023 tidak punya satu angka di file ini, hanya rentang antarsumber.
-const RENTANG_WISMAN: Record<number, [number, number]> = { 2023: [1_100_000, 1_190_000] };
 
 export const WISMAN: TitikWisman[] = dataWisman.map((b) => ({
   tahun: b.tahun,
   jumlah: b.jumlah,
-  rentang: b.jumlah == null ? (RENTANG_WISMAN[b.tahun] ?? null) : null,
-  teks: rapiTeks(b.kunjungan_tabel).replace("beda sumber", "berbeda sumber"),
+  teks: rapiTeks(b.kunjungan_tabel),
 }));

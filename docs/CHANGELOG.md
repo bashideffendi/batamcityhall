@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-10 · Ralat data wisman dan skill berita dipindah
+
+- **Sejarah:** wisman 2025 (1.613.202) tidak lagi disebut rekor, karena BPS Kota Batam mencatat 1.947.943 kunjungan pada 2019. Grafik wisman memakai angka pasti 2022 (565.936) dan 2023 (1.192.931) dari Dinas Pariwisata Kepulauan Riau, ditambah 2018 dan 2019. Batang rentang 2023 dan gayanya dihapus.
+- **Batam dalam Angka:** delapan baris wisman yang hanya bersumber artikel Tempo dihapus, termasuk pertumbuhan Januari—November 2024 "+8,23%" yang tidak cocok dengan angkanya sendiri (seharusnya sekitar 11,9%). Angka 2023, 2024, dan Desember 2024 tetap, dengan sumber pertama yang baru. Ditambah jumlah setahun penuh 2018, 2019, dan 2022.
+- Porsi Batam 79,58% dari wisman Kepri dan total Kepri 2.027.037 sudah cocok dengan rilis BPS Kepri, jadi tidak diubah. Kedua ralat dicatat di Log Koreksi.
+- **Skill `produksi-berita`** dipindah dari repo situs ke skill pengguna (`~/.claude/skills/produksi-berita/`), atas permintaan pemilik: skill dipakai untuk menulis ke depan, bukan bagian dari kode situs. Pemeriksa naskah kini mencari repo situs sendiri. `periksaNaskah()` di `scripts/cek-bahasa.mjs` tetap ada karena dipakai pemeriksa itu.
+
 ## 2026-12-09 · Beranda bergaya media dan skill produksi berita
 
 - **Beranda:** di bawah sampul peta isometrik kini ada susunan media. Tulisan Jurnal terbaru menjadi H1 dengan agenda mendatang, poster Infografik berjajar, kolom Hari Ini di Batam versi ringkas (angka dan Peta Hari Ini), Dari Media Lain, Kata Hari Ini, tujuh ubin Jelajahi Batam, dan lima bab Seri Sejarah. Peta Cari Tempat tetap di bawahnya. Modul feri, transportasi, makanan, CCTV, layanan, angka, dan promosi kartu pos tidak lagi di beranda. PEDOMAN keputusan 6 dan 3.2 diperbarui.

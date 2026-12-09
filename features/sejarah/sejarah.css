@@ -285,12 +285,6 @@ html[data-gerak="tenang"] .sj-penanda {
 .sj-batang {
   fill: var(--bch-sea-ink);
 }
-.sj-batang-rentang {
-  fill: var(--bch-paper-3);
-  stroke: var(--bch-sea-ink);
-  stroke-width: 1;
-  stroke-dasharray: 3 2;
-}
 .sj-kunci {
   display: flex;
   flex-wrap: wrap;

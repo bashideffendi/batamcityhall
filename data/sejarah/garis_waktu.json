@@ -911,17 +911,18 @@
     "id": "gw-030",
     "tahun": "2025",
     "tanggal": null,
-    "judul": "Rekor wisman 1,61 juta",
-    "deskripsi": "1.613.202 kunjungan wisman (BPS Kota Batam).",
+    "judul": "Wisman naik ke 1,61 juta",
+    "deskripsi": "1.613.202 kunjungan wisman (BPS Kota Batam), terbanyak sejak pandemi.",
     "tokoh": [],
     "kategori": "pariwisata",
     "status_verifikasi": "terverifikasi",
     "sumber_url": [
-      "https://metropolis.batampos.co.id/kunjungan-wisman-ke-batam-tembus-16-juta-sumbang-79-wisman-kepri/"
+      "https://metropolis.batampos.co.id/kunjungan-wisman-ke-batam-tembus-16-juta-sumbang-79-wisman-kepri/",
+      "https://mediacenter.batam.go.id/2020/02/05/kunjungan-wisman-2019-naik-321-persen/"
     ],
     "tahun_tabel": "2025",
-    "peristiwa_tabel": "Rekor wisman",
-    "penjelasan": "1.613.202 kunjungan wisman (BPS Kota Batam), sekitar 79,58% dari total Kepri.",
+    "peristiwa_tabel": "Wisman naik ke 1,61 juta",
+    "penjelasan": "1.613.202 kunjungan wisman (BPS Kota Batam), sekitar 79,58% dari total Kepri. Terbanyak sejak pandemi, tetapi masih di bawah 1.947.943 kunjungan pada 2019.",
     "status_tabel": "Tercatat",
     "sumber_entri": "json+tabel",
     "catatan": null

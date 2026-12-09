@@ -1,5 +1,23 @@
 [
   {
+    "tahun": 2018,
+    "jumlah": 1887284,
+    "kunjungan_tabel": "1.887.284",
+    "sumber_url": [
+      "https://mediacenter.batam.go.id/2020/02/05/kunjungan-wisman-2019-naik-321-persen/"
+    ],
+    "sumber_entri": "tabel"
+  },
+  {
+    "tahun": 2019,
+    "jumlah": 1947943,
+    "kunjungan_tabel": "1.947.943",
+    "sumber_url": [
+      "https://mediacenter.batam.go.id/2020/02/05/kunjungan-wisman-2019-naik-321-persen/"
+    ],
+    "sumber_entri": "tabel"
+  },
+  {
     "tahun": 2021,
     "jumlah": 2651,
     "kunjungan_tabel": "2.651",
@@ -9,11 +27,21 @@
     "sumber_entri": "tabel"
   },
   {
-    "tahun": 2023,
-    "jumlah": null,
-    "kunjungan_tabel": "sekitar 1,1–1,19 juta (beda sumber)",
+    "tahun": 2022,
+    "jumlah": 565936,
+    "kunjungan_tabel": "565.936",
     "sumber_url": [
-      "https://sumatra.bisnis.com/read/20250210/534/1838085/sebanyak-13-juta-wisman-kunjungi-batam-pada-2024"
+      "https://satudata.kepriprov.go.id/katalogdata/rincian?id=perkembangan-kunjungan-wisatawan-mancanegara-berdasarkan-pintu-masuk-dinas-pariwisata-provinsi-kepulauan-riau-tahun-2023",
+      "https://satudata.batam.go.id/data/detail/statistikjumlahwisatawanmancanegara2c2022-202320250kotabatamzo7qdx"
+    ],
+    "sumber_entri": "tabel"
+  },
+  {
+    "tahun": 2023,
+    "jumlah": 1192931,
+    "kunjungan_tabel": "1.192.931",
+    "sumber_url": [
+      "https://satudata.kepriprov.go.id/katalogdata/rincian?id=perkembangan-kunjungan-wisatawan-mancanegara-berdasarkan-pintu-masuk-dinas-pariwisata-provinsi-kepulauan-riau-tahun-2023"
     ],
     "sumber_entri": "tabel"
   },

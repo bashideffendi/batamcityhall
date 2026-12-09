@@ -177,11 +177,18 @@ describe("penduduk dan wisman", () => {
     expect(PENDUDUK.some((p) => p.jumlah > 1_500_000)).toBe(false);
   });
 
-  it("wisman 2023 tampil sebagai rentang, bukan nol", () => {
-    expect(WISMAN).toHaveLength(4);
-    const w = WISMAN.find((x) => x.tahun === 2023)!;
-    expect(w.jumlah).toBeNull();
-    expect(w.rentang).toEqual([1_100_000, 1_190_000]);
+  it("wisman memakai angka pasti per tahun, dan 2019 masih di atas 2025", () => {
+    expect(WISMAN.map((w) => w.tahun)).toEqual([2018, 2019, 2021, 2022, 2023, 2024, 2025]);
+    for (const w of WISMAN) expect(w.jumlah).toBeGreaterThan(0);
+    const jumlah = (t: number) => WISMAN.find((x) => x.tahun === t)!.jumlah;
+    expect(jumlah(2022)).toBe(565_936);
+    expect(jumlah(2023)).toBe(1_192_931);
+    expect(jumlah(2019)).toBeGreaterThan(jumlah(2025));
+  });
+
+  it("garis waktu tidak menyebut wisman 2025 sebagai rekor", () => {
+    const e = GARIS_WAKTU.find((x) => x.id === "gw-030")!;
+    expect(`${e.judul} ${e.teks}`).not.toMatch(/rekor/i);
   });
 
   it("jalur batang tidak rusak pada lebar kecil", () => {

@@ -78,7 +78,7 @@ test.describe("sejarah", () => {
   test("grafik penduduk memakai SVG dan semua titik ada di tabel", async ({ page }) => {
     await page.goto("/cerita/sejarah");
     await expect(page.locator("[data-tabel-penduduk] tbody tr")).toHaveCount(11);
-    await expect(page.locator("[data-tabel-wisman] tbody tr")).toHaveCount(4);
+    await expect(page.locator("[data-tabel-wisman] tbody tr")).toHaveCount(7);
     await expect(page.locator(".sj-grafik:visible").first()).toBeVisible();
     expect(await page.locator("main").innerText()).not.toContain("1,79 juta");
   });

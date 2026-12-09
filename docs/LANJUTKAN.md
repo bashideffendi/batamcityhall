@@ -34,7 +34,7 @@ Folder `C:\proyek\batamcityhall` (salinan lama `Desktop\batam-city-hall` terting
 | Tes | `npm test`; `npm run build` lalu `npx playwright test --workers=3 --timeout=90000`. Matikan dulu `next start` lama di port 3100. Di Windows, menghentikan tugas latar tidak ikut mematikan proses `node` anaknya: cek port dan matikan prosesnya sebelum build, karena server lama yang masih hidup saat build bisa menyajikan halaman versi lama |
 | Gempa dan peringatan dini CAP | Jalan dengan data BMKG asli. `/api/gempa`, `/api/peringatan-cuaca`, `/cuaca/gempa`, `/cuaca/peringatan`, baris di kotak Hari Ini, poligon di radar |
 | Beranda | Sejak 9 Des 2026: sampul peta isometrik, lalu susunan bergaya media (`app/page.tsx`, `features/hari-ini/media.css`), lalu Cari Tempat. Rincian di PEDOMAN keputusan 6 dan 3.2 |
-| Menulis Jurnal | Pakai skill `.claude/skills/produksi-berita/`. Draf ke `konten/draf/` (tidak ikut git), diperiksa `node .claude/skills/produksi-berita/scripts/periksa-naskah.mjs <draf>`. Terbit hanya setelah pemilik setuju |
+| Menulis Jurnal | Pakai skill pengguna `produksi-berita` (`~/.claude/skills/produksi-berita/`, sengaja di luar repo situs). Draf ke `konten/draf/` (tidak ikut git), diperiksa `node ~/.claude/skills/produksi-berita/scripts/periksa-naskah.mjs <draf>` dari akar repo. Terbit hanya setelah pemilik setuju |
 | `docs/COVERAGE.md` | Tanpa `[ ]`. Butir `[-] ditunda` menyimpan syaratnya |
 | `scripts/dev/build-coverage.mjs` | Jangan dijalankan lagi: akan menimpa centang |
 

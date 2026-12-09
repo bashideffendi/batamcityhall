@@ -188,7 +188,7 @@ export default function Sejarah() {
           Wisatawan Mancanegara
         </h2>
         <p className="bch-measure mt-0">
-          BPS Kota Batam mencatat kunjungan berikut. Angka lain ada di{" "}
+          BPS Kota Batam dan Dinas Pariwisata Kepulauan Riau mencatat kunjungan berikut. Angka lain ada di{" "}
           <Link href="/cerita/angka" prefetch={false}>
             Batam dalam Angka
           </Link>

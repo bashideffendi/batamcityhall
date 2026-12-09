@@ -110,7 +110,7 @@ function BidangWisman({ data, lebar, kelas }: { data: TitikWisman[]; lebar: numb
   const baris = 58;
   const tinggi = baris * data.length + 8;
   const kiri = 48;
-  const fx = skalaLinear(0, 1_700_000, 0, lebar - kiri - 4);
+  const fx = skalaLinear(0, 2_000_000, 0, lebar - kiri - 4);
   return (
     <svg
       viewBox={`0 0 ${lebar} ${tinggi}`}
@@ -120,8 +120,6 @@ function BidangWisman({ data, lebar, kelas }: { data: TitikWisman[]; lebar: numb
     >
       {data.map((d, i) => {
         const y = i * baris;
-        const utama = d.jumlah ?? d.rentang?.[0] ?? 0;
-        const tepi = d.rentang?.[1];
         return (
           <g key={d.tahun} data-wisman={d.tahun}>
             <title>{`${d.tahun}: ${d.teks}`}</title>
@@ -129,18 +127,9 @@ function BidangWisman({ data, lebar, kelas }: { data: TitikWisman[]; lebar: numb
               {d.tahun}
             </text>
             <text x={kiri} y={y + 18} className="sj-g-teks">
-              {d.jumlah != null ? ribu(d.jumlah) : "sekitar 1,1—1,19 juta (berbeda sumber)"}
+              {ribu(d.jumlah)}
             </text>
-            <path d={jalurBatang(kiri, y + 26, Math.max(fx(utama), 2), 20)} className="sj-batang" />
-            {tepi && (
-              <rect
-                x={kiri + fx(utama) + 2}
-                y={y + 26}
-                width={fx(tepi) - fx(utama)}
-                height={20}
-                className="sj-batang-rentang"
-              />
-            )}
+            <path d={jalurBatang(kiri, y + 26, Math.max(fx(d.jumlah), 2), 20)} className="sj-batang" />
           </g>
         );
       })}
@@ -154,7 +143,7 @@ export function GrafikWisman({ data }: { data: TitikWisman[] }) {
       <BidangWisman data={data} lebar={720} kelas="sj-grafik-lebar" />
       <BidangWisman data={data} lebar={340} kelas="sj-grafik-hp" />
       <figcaption className="sj-kecil">
-        Tahun 2022 tidak ada di data. Batang 2023 berarsir di ujung: dua sumber berbeda, jadi ditulis sebagai rentang.
+        Angka setahun penuh 2020 belum kami temukan, jadi tahun itu tidak digambar.
       </figcaption>
     </figure>
   );
