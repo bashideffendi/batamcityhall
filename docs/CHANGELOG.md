@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-11 · Tempat untuk Dilihat di Jelajahi Peta
+
+- **Jelajahi Peta** mendapat deretan kartu Tempat untuk Dilihat (Jembatan Barelang, Masjid Agung Batam, Nagoya, Harbour Bay, Ocarina), dengan pola interaksi miniWorld tanpa meniru rupanya. Kartu atau label tempat itu menerbangkan kamera ke sana, menyorot penanda dan bentuk objeknya, membuka panel info, dan menulis `#tempat=<id>` di alamat; alamat itu bisa dibagikan. PEDOMAN purwarupa sampul butir 6.
+- **Panel info baru** (`components/site/PanelTempat.tsx`) menggantikan kartu tempat kecil untuk semua penanda: jenis, nama, ringkasan, asal teks tanpa tautan, koordinat, Street View, dan Buka di Google Maps (URL Google resmi, tab baru). Di ponsel panel menjadi lembar di atas deretan kartu. Esc menutup panel dulu, lalu Jelajahi. Hasil cari juga membuka panel ini dan kameranya menghindari panel.
+- **Posisi dari OSM, bukan diketik:** `tools/peta/tempat_pilihan.py` memproyeksikan objek OSM (ID tercatat di data) dengan kamera peta barelang-iso, diuji paritas terhadap `poi_wisata.json` (maks 0,705 px), lalu membuat `data/peta/tempat-pilihan.json` dan gambar kecil `public/grafis/tempat-pilihan/`. Ringkasan dicek ke Wikipedia dan OSM dan ditulis sendiri. Kolofon menyebut asal titik dan ringkasan.
+- Tes: `tests/unit/tempat-pilihan.test.ts`, delapan tes baru di `tests/e2e/sampul.spec.ts`. `scripts/cek-bahasa.mjs` ikut memeriksa data tempat.
+
 ## 2026-12-10 · Ralat data wisman dan skill berita dipindah
 
 - **Sejarah:** wisman 2025 (1.613.202) tidak lagi disebut rekor, karena BPS Kota Batam mencatat 1.947.943 kunjungan pada 2019. Grafik wisman memakai angka pasti 2022 (565.936) dan 2023 (1.192.931) dari Dinas Pariwisata Kepulauan Riau, ditambah 2018 dan 2019. Batang rentang 2023 dan gayanya dihapus.

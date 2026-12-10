@@ -111,6 +111,7 @@ Aturan:
     - [x] /cuaca/udara, /api/kualitas-udara, features/langit-laut/lib/udara.ts · Kualitas udara (AQI) dari Open-Meteo/CAMS, baris di Hari Ini (9 Nov 2026)
     - [x] data/tempat-google.json, tools/google/impor.py, features/direktori/terbuka.ts · Direktori dari data Google Maps pemilik: 11.447 tempat, 682 Rekomendasi, titik perkiraan, telepon dan ponsel usaha (11 Nov 2026; menggantikan 3.423 tempat Overture 9 Nov 2026)
     - [-] purwarupa, tayang 10 Nov 2026, desain menunggu pemilik: components/site/SampulBeranda.tsx, PetaSampul.tsx, MenuBagian.tsx, tools/grafis/sampul.mjs · Sampul beranda peta isometrik interaktif dengan menu di pita bawah, kepala normal nama situs di tengah (9 Nov 2026)
+    - [x] components/site/TempatPilihan.tsx, PanelTempat.tsx, lapisanTempat.ts, tools/peta/tempat_pilihan.py · Jelajahi Peta: Tempat untuk Dilihat (deretan kartu, kamera terbang, panel info dengan Street View dan Google Maps, label tempat bisa diklik, `#tempat=<id>`), pola miniWorld disetujui pemilik (11 Des 2026)
     - [-] ditunda: radar, prakiraan BMKG, peringatan dini maritim dan cuaca ada di /cuaca, gempa di /cuaca/gempa; indikator Bisa nyebrang belum dibangun; syarat: ambang gelombang yang disepakati beserta penafian syahbandar · Langit & Laut: radar, prakiraan BMKG, peringatan dini, "Bisa nyebrang ke pulau hari ini?" (+ pengingat bukan pengganti syahbandar), gempa {F2}
     - [x] /info, /info/direktori/layanan-publik, /info/darurat, /cerita/kalender; harga pangan di baris E · Loket Info Warga: harga pangan Batam, layanan publik (Samsat, Disdukcapil, PLN, air), nomor darurat, kalender event {F3}
   - [-] ditunda: sebagian fitur belum dibangun (harga pangan, panduan KTP pindahan, Barelang scrolly, Hujan Bingo); syaratnya di anak butir, fitur inti kelompok A sampai F lain sudah ada · 01 › Daftar fitur per kelompok
@@ -1703,6 +1704,7 @@ Aturan:
 - [x] /jalan/pompong · `data/panduan/09-rute_pompong.json`
 - [x] /info/bantuan-hukum (cara cek PPAT, notaris, advokat), /info/jasa-dokumen (penerjemah tersumpah, legalisasi, biro jasa) · `data/panduan/cara_verifikasi_profesi.md`
 - [x] /info/urusan-tanah (app/info/urusan-tanah/page.tsx) · `data/panduan/urusan_tanah.json`
+- [x] Jelajahi Peta (components/site/TempatPilihan.tsx), dibuat tools/peta/tempat_pilihan.py dari OSM, dijaga tests/unit/tempat-pilihan.test.ts · `data/peta/tempat-pilihan.json`
 - [-] dipakai sebagai referensi: bentuk md dari isi yang sama; /info/urusan-tanah membaca versi JSON · `data/panduan/urusan_tanah.md`
 - [x] features/direktori/data.ts, features/makan/lib/data.ts; /info/direktori, /info/tempat/[id], peta beranda · `data/places.json`
 - [x] features/jalan/feri-data.ts, features/mural/data.ts · `data/places_id_index.json`

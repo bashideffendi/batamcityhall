@@ -49,6 +49,10 @@ export default function Kolofon() {
           OpenSeadragon. Tempat di Jelajahi Peta dari Google Maps; data kota dari HANG JEBAT (Disperkimtan), BP Batam,
           dan Satu Data Batam.
         </p>
+        <p>
+          Titik dan bentuk Tempat untuk Dilihat di Jelajahi Peta dari OpenStreetMap. Ringkasannya ditulis sendiri dari
+          Wikipedia dan OpenStreetMap. Tombol Street View dan Google Maps membuka Google Maps.
+        </p>
 
         <h2>Data</h2>
         <ul>

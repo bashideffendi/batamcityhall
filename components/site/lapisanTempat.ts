@@ -143,6 +143,10 @@ const desimal = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 1, maxim
 export const formatRating = (t: Tempat) =>
   t.ulasan > 0 && t.rating > 0 ? `${desimal.format(t.rating)} · ${angka.format(t.ulasan)} ulasan` : "belum ada ulasan";
 
+/** Dua kotak label bertumpuk (dengan jarak napas 4 px mendatar dan 2 px tegak). */
+const tumpang = (r: DOMRect, q: DOMRect) =>
+  r.left < q.right + 4 && q.left < r.right + 4 && r.top < q.bottom + 2 && q.top < r.bottom + 2;
+
 export type Penanda = {
   hapus: () => void;
   /** hanyaRek: hanya tempat rekomendasi yang tampil (data kota tidak terpengaruh). */
@@ -165,6 +169,8 @@ export function pasangPenanda(
   v: OpenSeadragon.Viewer,
   data: DataTempat,
   pilih: (t: Tempat) => void,
+  /** Label yang lebih dulu mendapat tempat (Tempat untuk Dilihat); label biasa yang menimpanya disembunyikan. */
+  cadangan?: () => DOMRect[],
 ): Penanda {
   const pelacak: OpenSeadragon.MouseTracker[] = [];
   const elemen: HTMLElement[] = [];
@@ -238,11 +244,9 @@ export function pasangPenanda(
       tampil.push({ el, r: nama.getBoundingClientRect() });
     }
     tampil.sort((a, b) => (prioritas.get(a.el) ?? 0) - (prioritas.get(b.el) ?? 0));
-    const dipakai: DOMRect[] = [];
+    const dipakai: DOMRect[] = cadangan?.() ?? [];
     for (const { el, r } of tampil) {
-      const tabrak = dipakai.some(
-        (q) => r.left < q.right + 4 && q.left < r.right + 4 && r.top < q.bottom + 2 && q.top < r.bottom + 2,
-      );
+      const tabrak = dipakai.some((q) => tumpang(r, q));
       if (tabrak) el.classList.add("bch-poi-tabrak");
       else dipakai.push(r);
     }
@@ -518,7 +522,7 @@ export function aturZoomTempat(wadah: HTMLElement, zoomGambar: number) {
  * cabang lain); tanpa ID (data kota, lapangan golf dari OSM) dicari dengan namanya di sekitar titiknya. Dulu hanya
  * koordinat, yang membuka pin tanpa nama (keluhan pemilik situs 11 Nov 2026).
  */
-export const tautanGoogle = (t: Tempat) =>
+export const tautanGoogle = (t: Pick<Tempat, "nama" | "lat" | "lng" | "pid">) =>
   t.pid
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.nama)}&query_place_id=${encodeURIComponent(t.pid)}`
     : `https://www.google.com/maps/search/${encodeURIComponent(t.nama)}/@${t.lat},${t.lng},17z`;
@@ -544,3 +548,191 @@ export function cariTempat(data: DataTempat, teks: string, maks = 8): Tempat[] {
     .slice(0, maks)
     .map((x) => x.t);
 }
+
+/**
+ * Tempat untuk Dilihat (data/peta/tempat-pilihan.json). Posisi, kotak, dan bentuk dalam piksel gambar peta, dihitung
+ * tools/peta/tempat_pilihan.py dari objek OpenStreetMap lewat kamera peta isometrik; tidak ada yang diketik tangan.
+ */
+export type TempatPilihan = {
+  id: string;
+  nama: string;
+  jenis: string;
+  kelompok: string;
+  warna: string;
+  ringkasan: string;
+  sumber: string;
+  osm: string;
+  /** Nama objek OSM yang menjadi titiknya (mis. mal untuk kawasan Nagoya). */
+  nama_titik: string | null;
+  lat: number;
+  lng: number;
+  px: number[];
+  kotak: number[];
+  bentuk: number[][];
+  gambar: string;
+};
+
+export type Pilihan = {
+  /** Tandai satu tempat (penanda membesar dan berwarna biru, bentuknya digaris), atau lepas semua. */
+  tandai: (id: string | null) => void;
+  /** Rapikan label Tempat untuk Dilihat; mengembalikan kotak label yang tampil untuk dicadangkan dari label biasa. */
+  rapikan: () => DOMRect[];
+  hapus: () => void;
+};
+
+const SVG = "http://www.w3.org/2000/svg";
+
+/**
+ * Penanda Tempat untuk Dilihat: overlay yang selalu terpasang (hanya lima), labelnya selalu tampil dan bisa diklik.
+ * Sorotan diam tanpa denyut (PEDOMAN 4.8): penanda biru yang lebih besar, label terbalik, dan garis bentuk objek OSM-nya.
+ */
+export function pasangPilihan(
+  O: typeof OpenSeadragon,
+  v: OpenSeadragon.Viewer,
+  daftar: TempatPilihan[],
+  pilih: (t: TempatPilihan) => void,
+): Pilihan {
+  const pelacak: OpenSeadragon.MouseTracker[] = [];
+  const tombol = new Map<string, HTMLButtonElement>();
+  let bentuk: SVGSVGElement | null = null;
+  let dipilih: string | null = null;
+  for (const t of daftar) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "bch-pilihan";
+    el.dataset.id = t.id;
+    el.style.setProperty("--poi-warna", t.warna);
+    el.setAttribute("aria-label", `${t.nama}, ${t.jenis}`);
+    const titik = document.createElement("span");
+    titik.className = "bch-pilihan-titik";
+    titik.setAttribute("aria-hidden", "true");
+    const nama = document.createElement("span");
+    nama.className = "bch-pilihan-nama";
+    nama.setAttribute("aria-hidden", "true");
+    nama.textContent = t.nama;
+    el.append(titik, nama);
+    pelacak.push(new O.MouseTracker({ element: el, clickHandler: () => pilih(t) }));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pilih(t);
+      }
+    });
+    v.addOverlay({
+      element: el,
+      location: v.viewport.imageToViewportCoordinates(new O.Point(t.px[0], t.px[1])),
+      placement: O.Placement.CENTER,
+      checkResize: false,
+    });
+    tombol.set(t.id, el);
+  }
+  const lepasBentuk = () => {
+    if (bentuk) v.removeOverlay(bentuk as unknown as HTMLElement);
+    bentuk = null;
+  };
+  return {
+    tandai: (id) => {
+      dipilih = id;
+      for (const [k, el] of tombol) el.classList.toggle("bch-pilihan-dipilih", k === id);
+      lepasBentuk();
+      const t = daftar.find((x) => x.id === id);
+      if (!t || t.bentuk.length < 3) return;
+      const [x0, y0, x1, y1] = t.kotak;
+      const w = Math.max(1, x1 - x0);
+      const h = Math.max(1, y1 - y0);
+      const svg = document.createElementNS(SVG, "svg");
+      svg.setAttribute("class", "bch-pilihan-bentuk");
+      svg.setAttribute("viewBox", `${x0} ${y0} ${w} ${h}`);
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("aria-hidden", "true");
+      const poli = document.createElementNS(SVG, "polygon");
+      poli.setAttribute("points", t.bentuk.map((p) => p.join(",")).join(" "));
+      svg.append(poli);
+      v.addOverlay({ element: svg as unknown as HTMLElement, location: v.viewport.imageToViewportRectangle(x0, y0, w, h) });
+      bentuk = svg;
+    },
+    rapikan: () => {
+      // Yang dipilih dulu, lalu urutan data (urutan deretan kartu). Label yang tertimpa disembunyikan sampai disorot.
+      const urut = [...tombol.values()].sort(
+        (a, b) => Number(b.dataset.id === dipilih) - Number(a.dataset.id === dipilih),
+      );
+      const dipakai: DOMRect[] = [];
+      for (const el of urut) {
+        el.classList.remove("bch-poi-tabrak");
+        const nama = el.querySelector<HTMLElement>(".bch-pilihan-nama");
+        if (el.offsetParent === null || !nama) continue;
+        const r = nama.getBoundingClientRect();
+        if (dipakai.some((q) => tumpang(r, q))) el.classList.add("bch-poi-tabrak");
+        else dipakai.push(r, el.getBoundingClientRect());
+      }
+      return dipakai;
+    },
+    hapus: () => {
+      pelacak.forEach((p) => p.destroy());
+      lepasBentuk();
+      for (const el of tombol.values()) v.removeOverlay(el);
+    },
+  };
+}
+
+/** Area peta yang tidak tertutup panel, deretan kartu, dan bilah atas, dalam piksel elemen penampil. */
+export type Area = { x0: number; y0: number; x1: number; y1: number };
+
+let nomorTerbang = 0;
+
+/**
+ * Kamera terbang ke satu tempat dan meletakkan titiknya di tengah area bebas. Bila tujuan jauh, kamera mundur dulu
+ * sampai asal dan tujuan sama-sama tampak, lalu maju ke tujuan. zoom = zoom gambar tetap (1 = piksel penuh); tanpa
+ * zoom, lebar tampilan menyesuaikan kotak objeknya (paling sempit ±600 m). langsung = tanpa animasi.
+ */
+export function terbangKe(
+  O: typeof OpenSeadragon,
+  v: OpenSeadragon.Viewer,
+  titik: number[],
+  kotak: number[],
+  area: Area,
+  opsi: { zoom?: number; langsung?: boolean } = {},
+) {
+  const vp = v.viewport;
+  const W = v.container.clientWidth;
+  const H = v.container.clientHeight;
+  const fw = Math.max(120, area.x1 - area.x0);
+  const fh = Math.max(120, area.y1 - area.y0);
+  const [x0, y0, x1, y1] = kotak;
+  const zoomGambar = opsi.zoom ?? fw / Math.max((x1 - x0) * 2.2, ((y1 - y0) * 2.2 * fw) / fh, 2400);
+  // Pusat layar digeser sejauh selisih pusat layar dan pusat area bebas, supaya titiknya jatuh di tengah area bebas.
+  const dx = W / 2 - (area.x0 + fw / 2);
+  const dy = H / 2 - (area.y0 + fh / 2);
+  const tujuan = new O.Point(titik[0] + dx / zoomGambar, titik[1] + dy / zoomGambar);
+  const nomor = ++nomorTerbang;
+  const akhir = (langsung: boolean) => {
+    if (nomor !== nomorTerbang) return;
+    vp.zoomTo(vp.imageToViewportZoom(zoomGambar), undefined, langsung);
+    vp.panTo(vp.imageToViewportCoordinates(tujuan), langsung);
+  };
+  if (opsi.langsung) return akhir(true);
+  const kini = vp.viewportToImageCoordinates(vp.getCenter(true));
+  const lebarKini = W / vp.viewportToImageZoom(vp.getZoom(true));
+  const jarak = Math.hypot(tujuan.x - kini.x, tujuan.y - kini.y);
+  if (jarak <= lebarKini * 0.7) return akhir(false);
+  const tengah = new O.Point((kini.x + tujuan.x) / 2, (kini.y + tujuan.y) / 2);
+  vp.zoomTo(vp.imageToViewportZoom(W / Math.max(lebarKini, jarak * 1.5)));
+  vp.panTo(vp.imageToViewportCoordinates(tengah));
+  v.addOnceHandler("animation-finish", () => akhir(false));
+}
+
+/** Titik di dalam area bebas (dengan jarak tepi), dalam piksel elemen penampil. */
+export function titikTampak(O: typeof OpenSeadragon, v: OpenSeadragon.Viewer, titik: number[], area: Area, tepi = 24) {
+  const p = v.viewport.imageToViewerElementCoordinates(new O.Point(titik[0], titik[1]));
+  return p.x >= area.x0 + tepi && p.x <= area.x1 - tepi && p.y >= area.y0 + tepi && p.y <= area.y1 - tepi;
+}
+
+/** Street View Google di titik itu (URL Google Maps resmi, tanpa kunci API); Google memilih panorama terdekat. */
+export const tautanStreetView = (lat: number, lng: number) =>
+  `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`;
+
+const derajat = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+
+/** "1,12645° LU, 104,05349° BT" (koma desimal, PEDOMAN 2). */
+export const formatKoordinat = (lat: number, lng: number) =>
+  `${derajat.format(Math.abs(lat))}° ${lat >= 0 ? "LU" : "LS"}, ${derajat.format(Math.abs(lng))}° ${lng >= 0 ? "BT" : "BB"}`;

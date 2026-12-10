@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 // Purwarupa sampul beranda (9 Nov 2026): gambar selebar layar dan menu di pita bawah; menu yang diklik membuka
 // halaman dengan kepala normal. Semua /api/* ditiru supaya tes tidak memanggil MSS, BMKG, atau feed berita.
@@ -105,5 +105,130 @@ test.describe("sampul beranda", () => {
       const { violations } = await new AxeBuilder({ page }).include(".bch-sampul").analyze();
       expect(violations.map((v) => `${tema} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     }
+  });
+});
+
+// Tempat untuk Dilihat (pola miniWorld, 11 Des 2026): deretan kartu, panel info, dan label tempat di peta.
+test.describe("Jelajahi: Tempat untuk Dilihat", () => {
+  async function bukaJelajahi(page: Page) {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Jelajahi Peta" }).click();
+    const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
+    await expect(page.locator(".bch-peta-sampul .openseadragon-canvas").first()).toBeAttached({ timeout: 30_000 });
+    return dialog;
+  }
+
+  /** Penanda yang disorot ada di area peta yang tidak tertutup panel, deretan kartu, dan bilah atas. */
+  async function penandaDiAreaBebas(page: Page) {
+    return page.evaluate(() => {
+      const kotak = (s: string) => document.querySelector(s)?.getBoundingClientRect();
+      const p = kotak(".bch-pilihan-dipilih .bch-pilihan-titik");
+      const panel = kotak(".bch-tempat-panel");
+      const deret = kotak(".bch-tempat-deret");
+      if (!p || !panel || !deret) return false;
+      const x = p.left + p.width / 2;
+      const y = p.top + p.height / 2;
+      const samping = panel.width < innerWidth * 0.6;
+      const bebasPanel = samping ? x < panel.left : y < panel.top;
+      return bebasPanel && y < deret.top && x > 0 && y > 60;
+    });
+  }
+
+  test("kartu menerbangkan peta ke tempatnya, menyorot penanda, membuka panel, dan menulis alamat", async ({ page }) => {
+    const dialog = await bukaJelajahi(page);
+    const deret = dialog.getByRole("region", { name: "Tempat untuk Dilihat" });
+    await expect(deret.locator(".bch-tempat-kartu")).toHaveCount(5);
+    const kartu = deret.getByRole("button", { name: "Masjid Agung Batam" });
+    await kartu.click();
+    await expect(kartu).toHaveAttribute("aria-pressed", "true");
+    const panel = dialog.getByRole("region", { name: "Info tempat" });
+    await expect(panel.getByRole("heading", { name: "Masjid Agung Batam" })).toBeVisible();
+    await expect(panel).toContainText("Diringkas dari Wikipedia");
+    await expect(panel.getByRole("link", { name: "Street View" })).toHaveAttribute(
+      "href",
+      /^https:\/\/www\.google\.com\/maps\/@\?api=1&map_action=pano&viewpoint=1\.\d+,104\.\d+$/,
+    );
+    await expect(panel.getByRole("link", { name: "Buka di Google Maps" })).toHaveAttribute("target", "_blank");
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#tempat=masjid-agung-batam");
+    await expect(page.locator(".bch-pilihan-dipilih")).toHaveAttribute("data-id", "masjid-agung-batam");
+    await expect(page.locator(".bch-pilihan-bentuk")).toHaveCount(1);
+    await expect.poll(() => penandaDiAreaBebas(page), { timeout: 15_000 }).toBe(true);
+  });
+
+  test("label tempat di peta membuka panel yang sama", async ({ page }) => {
+    const dialog = await bukaJelajahi(page);
+    const penanda = page.locator('.bch-pilihan[data-id="jembatan-barelang"]');
+    await expect(penanda).toBeVisible({ timeout: 30_000 });
+    await penanda.click();
+    await expect(dialog.getByRole("region", { name: "Info tempat" }).getByRole("heading", { name: "Jembatan Barelang" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Jembatan Barelang", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe("#tempat=jembatan-barelang");
+  });
+
+  test("Esc menutup panel dulu, lalu Jelajahi", async ({ page }) => {
+    const dialog = await bukaJelajahi(page);
+    await dialog.getByRole("region", { name: "Tempat untuk Dilihat" }).getByRole("button", { name: "Nagoya" }).click();
+    const panel = dialog.getByRole("region", { name: "Info tempat" });
+    await expect(panel).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(page.locator(".bch-pilihan-dipilih")).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/^#\d+,\d+,\d*\.?\d+$/);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test("alamat #tempat= langsung membuka Jelajahi dan panel tempat itu", async ({ page }) => {
+    await page.goto("/#tempat=nagoya");
+    const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
+    await expect(dialog).toBeVisible({ timeout: 15_000 });
+    await expect(dialog.getByRole("heading", { name: "Nagoya", exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".bch-pilihan-dipilih")).toHaveAttribute("data-id", "nagoya");
+    await expect(dialog.getByRole("region", { name: "Info tempat" })).toContainText("Mall Nagoya Hill Shopping Centre");
+  });
+
+  test("deretan kartu bisa disembunyikan", async ({ page }) => {
+    const dialog = await bukaJelajahi(page);
+    const deret = dialog.getByRole("region", { name: "Tempat untuk Dilihat" });
+    await deret.getByRole("button", { name: "Sembunyikan" }).click();
+    await expect(deret.locator(".bch-tempat-kartu")).toHaveCount(5);
+    await expect(deret.locator(".bch-tempat-kartu").first()).toBeHidden();
+    await deret.getByRole("button", { name: "Tampilkan" }).click();
+    await expect(deret.locator(".bch-tempat-kartu").first()).toBeVisible();
+  });
+
+  test("ponsel: panel jadi lembar di atas deretan kartu dan tombol +/− disembunyikan", async ({ page }, info) => {
+    test.skip(info.project.name !== "hp", "tata letak layar sempit");
+    const dialog = await bukaJelajahi(page);
+    await dialog.getByRole("region", { name: "Tempat untuk Dilihat" }).getByRole("button", { name: "Ocarina" }).click();
+    const panel = dialog.getByRole("region", { name: "Info tempat" });
+    await expect(panel).toBeVisible();
+    const [p, d] = [await panel.boundingBox(), await dialog.locator(".bch-tempat-deret").boundingBox()];
+    expect((p?.y ?? 0) + (p?.height ?? 0)).toBeLessThanOrEqual(d?.y ?? 0);
+    await expect(dialog.getByRole("button", { name: "Perbesar peta isometrik" })).toBeHidden();
+    await expect.poll(() => penandaDiAreaBebas(page), { timeout: 15_000 }).toBe(true);
+  });
+
+  test("hasil cari tempat biasa membuka panel yang sama", async ({ page }) => {
+    const dialog = await bukaJelajahi(page);
+    const cari = dialog.getByRole("searchbox", { name: "Cari tempat di peta" });
+    await expect(cari).toBeVisible({ timeout: 30_000 });
+    await cari.fill("harbour");
+    const hasil = dialog.getByRole("list", { name: "Hasil pencarian" }).getByRole("button").first();
+    const nama = (await hasil.locator(".bch-poi-cari-nama").textContent()) ?? "";
+    await hasil.click();
+    const panel = dialog.getByRole("region", { name: "Info tempat" });
+    await expect(panel.getByRole("heading", { name: nama, exact: true })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Buka di Google Maps" })).toBeVisible();
+    await expect(dialog.locator(".bch-tempat-kartu[aria-pressed=true]")).toHaveCount(0);
+  });
+
+  test("Jelajahi dengan panel terbuka lolos axe", async ({ page }) => {
+    const dialog = await bukaJelajahi(page);
+    await dialog.getByRole("region", { name: "Tempat untuk Dilihat" }).getByRole("button", { name: "Harbour Bay" }).click();
+    await expect(dialog.getByRole("region", { name: "Info tempat" })).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include(".bch-peta-sampul").analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 });

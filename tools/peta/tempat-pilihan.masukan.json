@@ -1,0 +1,55 @@
+{
+  "catatan": "Masukan tools/peta/tempat_pilihan.py. Hanya teks dan rujukan objek OSM; posisi, kotak, dan bentuk dihitung skrip dari OSM lewat kamera peta. Ringkasan ditulis sendiri dari sumbernya (dicek 11 Des 2026: Wikipedia id/en untuk jembatan, masjid, Nagoya, Ocarina; objek OSM sekitar Harbour Bay Mall untuk Harbour Bay), tidak disalin. jenis = label tampil; kelompok = kunci kelompok_peta di tools/grafis/ikon.json (PEDOMAN 5.4), warnanya diambil skrip dari sana. inventaris = id di barelang-iso config/landmarks.csv. Ocarina memakai node 703857972 (tourism=picnic_site, bernama Ocarina) di tengah taman; node viewpoint 703856231 yang dirujuk inventaris L029 ada di tepi barat daya, ±250 m dari titik Mega Wisata Ocarina di direktori Google.",
+  "tempat": [
+    {
+      "id": "jembatan-barelang",
+      "nama": "Jembatan Barelang",
+      "jenis": "Cerita dan Sejarah",
+      "kelompok": "cerita",
+      "osm": "area_way/608905683",
+      "inventaris": "L001",
+      "ringkasan": "Rangkaian enam jembatan yang menyambung Pulau Batam, Rempang, dan Galang lewat pulau-pulau kecil di antaranya, dibangun 1992—1998. Jembatan pertama adalah jembatan kabel sepanjang 642 meter, yang terpanjang dari keenamnya.",
+      "sumber": "Wikipedia"
+    },
+    {
+      "id": "masjid-agung-batam",
+      "nama": "Masjid Agung Batam",
+      "jenis": "Ibadah",
+      "kelompok": "ibadah",
+      "osm": "area_way/72087322",
+      "inventaris": "L017",
+      "ringkasan": "Masjid besar di Jalan Engku Putri, Batam Centre, bersebelahan dengan alun-alun. Juga dikenal sebagai Masjid Raya Batam.",
+      "sumber": "Wikipedia"
+    },
+    {
+      "id": "nagoya",
+      "nama": "Nagoya",
+      "jenis": "Belanja",
+      "kelompok": "belanja",
+      "osm": "area_way/59398752",
+      "inventaris": "L034",
+      "ringkasan": "Pusat belanja dan hiburan utama Batam, resminya Kecamatan Lubuk Baja. Namanya diambil dari kota di Jepang oleh insinyur Jepang yang bekerja di Batam pada 1970-an.",
+      "sumber": "Wikipedia"
+    },
+    {
+      "id": "harbour-bay",
+      "nama": "Harbour Bay",
+      "jenis": "Belanja",
+      "kelompok": "belanja",
+      "osm": "area_way/253921747",
+      "inventaris": "L035",
+      "ringkasan": "Kawasan tepi laut di Batu Ampar dengan terminal feri internasional, mal, beberapa hotel, dan restoran makanan laut.",
+      "sumber": "OpenStreetMap"
+    },
+    {
+      "id": "ocarina",
+      "nama": "Ocarina",
+      "jenis": "Alam dan Ruang Publik",
+      "kelompok": "alam",
+      "osm": "node/703857972",
+      "inventaris": "L029",
+      "ringkasan": "Kawasan wisata pantai di Pulau Batam, dengan nama lengkap Mega Wisata Ocarina.",
+      "sumber": "Wikipedia"
+    }
+  ]
+}

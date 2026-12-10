@@ -1,0 +1,458 @@
+{
+ "catatan": "Dibuat tools/peta/tempat_pilihan.py dari tools/peta/tempat-pilihan.masukan.json. Jangan diubah tangan.",
+ "versi_peta": "barelang-v2-20261110",
+ "ukuran_gambar": [
+  253952,
+  180224
+ ],
+ "asal_piksel_kamera": [
+  -90112,
+  -122880
+ ],
+ "snapshot_osm": "data/raw/geofabrik/2026-11-07/sumatra-latest.osm.pbf",
+ "paritas_px": 0.705,
+ "tempat": [
+  {
+   "id": "jembatan-barelang",
+   "nama": "Jembatan Barelang",
+   "jenis": "Cerita dan Sejarah",
+   "kelompok": "cerita",
+   "warna": "#914E72",
+   "ringkasan": "Rangkaian enam jembatan yang menyambung Pulau Batam, Rempang, dan Galang lewat pulau-pulau kecil di antaranya, dibangun 1992—1998. Jembatan pertama adalah jembatan kabel sepanjang 642 meter, yang terpanjang dari keenamnya.",
+   "sumber": "Wikipedia",
+   "osm": "area_way/608905683",
+   "nama_titik": "Jembatan Raja Haji Fisabilillah",
+   "inventaris": "L001",
+   "lat": 0.981541,
+   "lng": 104.041596,
+   "px": [
+    89446,
+    75700
+   ],
+   "kotak": [
+    88388,
+    75030,
+    90504,
+    76370
+   ],
+   "bentuk": [
+    [
+     88388,
+     75073
+    ],
+    [
+     90449,
+     76370
+    ],
+    [
+     90504,
+     76328
+    ],
+    [
+     88443,
+     75030
+    ],
+    [
+     88388,
+     75073
+    ]
+   ],
+   "gambar": "/grafis/tempat-pilihan/jembatan-barelang.webp"
+  },
+  {
+   "id": "masjid-agung-batam",
+   "nama": "Masjid Agung Batam",
+   "jenis": "Ibadah",
+   "kelompok": "ibadah",
+   "warna": "#407060",
+   "ringkasan": "Masjid besar di Jalan Engku Putri, Batam Centre, bersebelahan dengan alun-alun. Juga dikenal sebagai Masjid Raya Batam.",
+   "sumber": "Wikipedia",
+   "osm": "area_way/72087322",
+   "nama_titik": "Masjid Raya",
+   "inventaris": "L017",
+   "lat": 1.126452,
+   "lng": 104.053489,
+   "px": [
+    80965,
+    30799
+   ],
+   "kotak": [
+    80691,
+    30672,
+    81272,
+    31001
+   ],
+   "bentuk": [
+    [
+     80693,
+     30951
+    ],
+    [
+     80742,
+     30957
+    ],
+    [
+     80733,
+     30992
+    ],
+    [
+     80807,
+     31001
+    ],
+    [
+     80818,
+     30957
+    ],
+    [
+     80848,
+     30961
+    ],
+    [
+     80854,
+     30936
+    ],
+    [
+     81172,
+     30975
+    ],
+    [
+     81188,
+     30913
+    ],
+    [
+     81246,
+     30920
+    ],
+    [
+     81272,
+     30818
+    ],
+    [
+     81215,
+     30811
+    ],
+    [
+     81239,
+     30721
+    ],
+    [
+     81168,
+     30712
+    ],
+    [
+     81176,
+     30682
+    ],
+    [
+     81098,
+     30672
+    ],
+    [
+     81090,
+     30705
+    ],
+    [
+     80864,
+     30677
+    ],
+    [
+     80849,
+     30734
+    ],
+    [
+     80731,
+     30719
+    ],
+    [
+     80691,
+     30877
+    ],
+    [
+     80711,
+     30879
+    ],
+    [
+     80693,
+     30951
+    ]
+   ],
+   "gambar": "/grafis/tempat-pilihan/masjid-agung-batam.webp"
+  },
+  {
+   "id": "nagoya",
+   "nama": "Nagoya",
+   "jenis": "Belanja",
+   "kelompok": "belanja",
+   "warna": "#FFB511",
+   "ringkasan": "Pusat belanja dan hiburan utama Batam, resminya Kecamatan Lubuk Baja. Namanya diambil dari kota di Jepang oleh insinyur Jepang yang bekerja di Batam pada 1970-an.",
+   "sumber": "Wikipedia",
+   "osm": "area_way/59398752",
+   "nama_titik": "Mall Nagoya Hill Shopping Centre",
+   "inventaris": "L034",
+   "lat": 1.14634,
+   "lng": 104.012633,
+   "px": [
+    61320,
+    27490
+   ],
+   "kotak": [
+    60810,
+    27183,
+    61785,
+    27831
+   ],
+   "bentuk": [
+    [
+     60810,
+     27352
+    ],
+    [
+     60859,
+     27375
+    ],
+    [
+     60900,
+     27395
+    ],
+    [
+     60877,
+     27419
+    ],
+    [
+     60883,
+     27421
+    ],
+    [
+     60863,
+     27441
+    ],
+    [
+     60910,
+     27463
+    ],
+    [
+     60874,
+     27501
+    ],
+    [
+     61110,
+     27613
+    ],
+    [
+     61093,
+     27630
+    ],
+    [
+     61137,
+     27650
+    ],
+    [
+     61200,
+     27680
+    ],
+    [
+     61206,
+     27674
+    ],
+    [
+     61452,
+     27790
+    ],
+    [
+     61457,
+     27786
+    ],
+    [
+     61553,
+     27831
+    ],
+    [
+     61674,
+     27706
+    ],
+    [
+     61785,
+     27592
+    ],
+    [
+     61732,
+     27567
+    ],
+    [
+     61763,
+     27534
+    ],
+    [
+     61728,
+     27517
+    ],
+    [
+     61766,
+     27478
+    ],
+    [
+     61508,
+     27356
+    ],
+    [
+     61455,
+     27331
+    ],
+    [
+     61391,
+     27301
+    ],
+    [
+     61143,
+     27183
+    ],
+    [
+     61119,
+     27208
+    ],
+    [
+     61099,
+     27229
+    ],
+    [
+     61098,
+     27229
+    ],
+    [
+     61094,
+     27228
+    ],
+    [
+     61080,
+     27221
+    ],
+    [
+     61016,
+     27287
+    ],
+    [
+     60940,
+     27365
+    ],
+    [
+     60843,
+     27319
+    ],
+    [
+     60838,
+     27323
+    ],
+    [
+     60810,
+     27352
+    ]
+   ],
+   "gambar": "/grafis/tempat-pilihan/nagoya.webp"
+  },
+  {
+   "id": "harbour-bay",
+   "nama": "Harbour Bay",
+   "jenis": "Belanja",
+   "kelompok": "belanja",
+   "warna": "#FFB511",
+   "ringkasan": "Kawasan tepi laut di Batu Ampar dengan terminal feri internasional, mal, beberapa hotel, dan restoran makanan laut.",
+   "sumber": "OpenStreetMap",
+   "osm": "area_way/253921747",
+   "nama_titik": "Harbour Bay Mall",
+   "inventaris": "L035",
+   "lat": 1.154275,
+   "lng": 104.001216,
+   "px": [
+    55606,
+    25844
+   ],
+   "kotak": [
+    55244,
+    25644,
+    55905,
+    26065
+   ],
+   "bentuk": [
+    [
+     55244,
+     25973
+    ],
+    [
+     55366,
+     26065
+    ],
+    [
+     55676,
+     25864
+    ],
+    [
+     55704,
+     25885
+    ],
+    [
+     55880,
+     25771
+    ],
+    [
+     55854,
+     25751
+    ],
+    [
+     55884,
+     25731
+    ],
+    [
+     55905,
+     25718
+    ],
+    [
+     55807,
+     25644
+    ],
+    [
+     55788,
+     25656
+    ],
+    [
+     55758,
+     25675
+    ],
+    [
+     55734,
+     25657
+    ],
+    [
+     55244,
+     25973
+    ]
+   ],
+   "gambar": "/grafis/tempat-pilihan/harbour-bay.webp"
+  },
+  {
+   "id": "ocarina",
+   "nama": "Ocarina",
+   "jenis": "Alam dan Ruang Publik",
+   "kelompok": "alam",
+   "warna": "#00995A",
+   "ringkasan": "Kawasan wisata pantai di Pulau Batam, dengan nama lengkap Mega Wisata Ocarina.",
+   "sumber": "Wikipedia",
+   "osm": "node/703857972",
+   "nama_titik": "Ocarina",
+   "inventaris": "L029",
+   "lat": 1.15299,
+   "lng": 104.05664,
+   "px": [
+    79835,
+    22523
+   ],
+   "kotak": [
+    79835,
+    22523,
+    79835,
+    22523
+   ],
+   "bentuk": [],
+   "gambar": "/grafis/tempat-pilihan/ocarina.webp"
+  }
+ ]
+}

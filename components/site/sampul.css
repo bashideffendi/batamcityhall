@@ -509,74 +509,6 @@ main .bch-peta-atribusi {
   outline: 2px solid var(--bch-link);
   outline-offset: 2px;
 }
-.bch-poi-kartu {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  z-index: 2;
-  transform: translateX(-50%);
-  width: max-content;
-  min-width: 240px;
-  max-width: min(360px, calc(100% - 2 * var(--bch-gutter)));
-  display: grid;
-  gap: 4px;
-  padding: 12px 42px 12px 14px;
-  background: var(--bch-paper);
-  color: var(--bch-ink);
-}
-main .bch-poi-kartu p {
-  margin: 0;
-  text-align: start;
-  hyphens: manual;
-}
-.bch-poi-kartu-jenis {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 600 12px / 1.2 var(--bch-font-sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.bch-poi-kartu-jenis::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--poi-warna);
-}
-.bch-poi-kartu-nama {
-  font: 700 17px / 1.25 var(--bch-font-sans);
-}
-.bch-poi-kartu-rating {
-  font: 500 14px / 1.3 var(--bch-font-sans);
-}
-.bch-poi-kartu-tautan {
-  justify-self: start;
-  color: var(--bch-link);
-  font: 600 14px / 1.3 var(--bch-font-sans);
-}
-.bch-poi-kartu-tutup {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  background: none;
-  color: var(--bch-ink);
-  font: 500 24px / 1 var(--bch-font-sans);
-  cursor: pointer;
-}
-@media (max-width: 640px) {
-  .bch-poi-kartu {
-    left: var(--bch-gutter);
-    right: var(--bch-gutter);
-    bottom: 128px;
-    transform: none;
-    width: auto;
-    max-width: none;
-  }
-}
 @media (max-width: 640px) {
   /* 13 kategori: di layar sempit satu baris yang digeser ke samping, supaya tidak menutupi peta. */
   .bch-poi-saring {
@@ -611,10 +543,6 @@ main .bch-poi-kartu p {
 }
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-kanvas {
   display: none;
-}
-.bch-poi-kartu-sumber {
-  font: 500 12px / 1.3 var(--bch-font-sans);
-  opacity: 0.75;
 }
 .bch-poi[data-k="kecamatan"] .bch-poi-nama {
   /* nama kecamatan selalu tampil bila lapisannya menyala (gunanya justru saat peta diperkecil) */
@@ -799,12 +727,6 @@ main .bch-poi-kartu p {
 .bch-poi-hapus:hover {
   border-color: var(--bch-ink);
 }
-.bch-poi-kartu-rek {
-  margin: 2px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: #b45309;
-}
 
 /* Tombol Lapisan dan panel saringannya (pemilik 11 Nov 2026: "bisa ngerapiin"): deretan tombol kategori tidak lagi
    menutupi peta; pengunjung membuka panel bila ingin memilih lapisan. */
@@ -867,4 +789,373 @@ main .bch-poi-panel-judul {
 .bch-poi-panel .bch-poi-grup {
   flex-basis: 100%;
   padding-top: 4px;
+}
+
+/* Tempat untuk Dilihat (pola miniWorld, 11 Des 2026): deretan kartu di bawah peta, panel info, dan penanda yang
+   labelnya selalu tampil. Kotak putih persegi tanpa garis dan bayangan seperti kendali lain; sorotan biru Riso, diam. */
+.bch-tempat-deret {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2;
+  transform: translateX(-50%);
+  width: max-content;
+  /* di antara peta kecil (kiri, 16% lebar) dan tombol +/− (kanan) */
+  max-width: min(760px, calc(100% - 2 * (16vw + var(--bch-gutter) + 12px)));
+  padding: 10px 12px 12px;
+  background: var(--bch-paper);
+  color: var(--bch-ink);
+}
+.bch-tempat-deret-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 2px 8px;
+}
+.bch-tempat-deret[data-lipat] .bch-tempat-deret-kepala {
+  margin-bottom: 0;
+}
+main .bch-tempat-deret-judul {
+  margin: 0;
+  font: 800 11px / 1 var(--bch-font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: start;
+}
+.bch-tempat-deret-lipat {
+  min-height: 28px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--bch-ink-muted);
+  font: 600 13px / 1 var(--bch-font-sans);
+  cursor: pointer;
+}
+.bch-tempat-deret-lipat:hover {
+  color: var(--bch-link);
+}
+.bch-tempat-baris {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.bch-tempat-baris[hidden] {
+  display: none;
+}
+.bch-tempat-kartu {
+  display: block;
+  width: 124px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--bch-ink);
+  text-align: start;
+  cursor: pointer;
+}
+/* .bch-sampul img (gambar sampul, absolut selayar) jangan ikut berlaku di gambar kecil kartu. */
+.bch-sampul .bch-tempat-kartu img {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  width: 124px;
+  height: 80px;
+  object-fit: cover;
+  background: var(--bch-peta-laut, #cfdce4);
+  outline: 1px solid var(--bch-rule);
+  outline-offset: -1px;
+}
+.bch-tempat-kartu-nama {
+  display: block;
+  margin-top: 7px;
+  font: 600 13px / 1.25 var(--bch-font-sans);
+}
+.bch-tempat-kartu:hover .bch-tempat-kartu-nama {
+  color: var(--bch-link);
+}
+.bch-tempat-kartu[aria-pressed="true"] {
+  border-bottom-color: var(--bch-riso-blue);
+}
+.bch-sampul .bch-tempat-kartu[aria-pressed="true"] img {
+  outline: 2px solid var(--bch-ink);
+  outline-offset: 0;
+}
+.bch-tempat-kartu:focus-visible,
+.bch-tempat-deret-lipat:focus-visible,
+.bch-tempat-panel-tutup:focus-visible,
+.bch-tempat-tombol:focus-visible {
+  outline: 2px solid var(--bch-link);
+  outline-offset: 3px;
+}
+
+/* Panel info: satu panel untuk Tempat untuk Dilihat, penanda tempat, dan batas data kota. */
+.bch-tempat-panel {
+  position: absolute;
+  top: 76px;
+  right: var(--bch-gutter);
+  z-index: 3;
+  width: 344px;
+  /* berhenti di atas deretan kartu dan tombol +/− */
+  max-height: calc(100% - 76px - max(var(--bch-tinggi-deret, 150px) + 40px, 166px));
+  overflow-y: auto;
+  padding: 16px 18px 18px;
+  background: var(--bch-paper);
+  color: var(--bch-ink);
+}
+/* Margin nol dengan spesifisitas rendah supaya margin per kelas di bawah tetap berlaku. */
+.bch-tempat-panel :where(p, h2, dl, dd) {
+  margin: 0;
+}
+main .bch-tempat-panel :is(p, h2, dd) {
+  text-align: start;
+  hyphens: manual;
+}
+main .bch-tempat-panel-jenis {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 32px 6px 0;
+  font: 600 12px / 1.2 var(--bch-font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bch-tempat-panel-jenis::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--poi-warna);
+}
+/* Paragraf sesudah judul sudah diberi margin-top oleh aturan global (main h2 + p). */
+main .bch-tempat-panel-nama {
+  margin: 0 32px 0 0;
+  font: 500 27px / 1.12 var(--bch-font-display);
+  letter-spacing: -0.01em;
+}
+main .bch-tempat-panel-ringkas {
+  margin-bottom: 8px;
+  font: 400 15px / 1.55 var(--bch-font-sans);
+}
+main .bch-tempat-panel-rek {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  color: #b45309;
+  font: 600 13px / 1.3 var(--bch-font-sans);
+}
+main .bch-tempat-panel-ulasan {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  font: 500 14px / 1.35 var(--bch-font-sans);
+}
+main .bch-tempat-panel-asal {
+  margin: 4px 0 12px;
+  color: var(--bch-ink-muted);
+  font: 500 12.5px / 1.3 var(--bch-font-sans);
+}
+.bch-tempat-panel-data {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--bch-rule);
+}
+.bch-tempat-panel-data dt {
+  color: var(--bch-ink-muted);
+  font: 500 13px / 1.4 var(--bch-font-sans);
+}
+.bch-tempat-panel-data dd {
+  font: 400 13px / 1.4 var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.bch-tempat-panel-data dd.bch-tempat-panel-titik {
+  font-family: var(--bch-font-sans);
+}
+.bch-tempat-panel-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bch-tempat-tombol {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--bch-ink);
+  border-radius: 999px;
+  color: var(--bch-ink);
+  font: 600 14px / 1 var(--bch-font-sans);
+  text-decoration: none;
+}
+.bch-tempat-tombol-utama {
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+}
+.bch-tempat-tombol:hover {
+  color: var(--bch-link);
+  border-color: var(--bch-link);
+}
+.bch-tempat-tombol-utama:hover {
+  background: var(--bch-link);
+  color: var(--bch-paper);
+}
+.bch-tempat-panel-tutup {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bch-ink);
+  font: 500 24px / 1 var(--bch-font-sans);
+  cursor: pointer;
+}
+
+/* Penanda Tempat untuk Dilihat: lingkaran tinta dengan isi warna kelompok, label putih selalu tampil, di atas penanda
+   biasa. Dipilih: biru Riso dan label terbalik. Hanya di Jelajahi. */
+.bch-pilihan {
+  z-index: 100000;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.bch-pilihan-titik {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #161616;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
+}
+.bch-pilihan-titik::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--poi-warna);
+}
+.bch-pilihan-nama {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px 5px;
+  background: #fff;
+  color: #161616;
+  font: 700 13px / 1.2 var(--bch-font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bch-pilihan:hover .bch-pilihan-nama {
+  color: #0067a5;
+}
+.bch-pilihan.bch-pilihan-dipilih {
+  z-index: 100001;
+  width: 28px;
+  height: 28px;
+}
+.bch-pilihan-dipilih .bch-pilihan-titik {
+  background: var(--bch-riso-blue, #0078bf);
+}
+.bch-pilihan-dipilih .bch-pilihan-titik::after {
+  inset: 6px;
+  background: #fff;
+}
+.bch-pilihan-dipilih .bch-pilihan-nama,
+.bch-pilihan-dipilih:hover .bch-pilihan-nama {
+  background: #161616;
+  color: #fff;
+}
+.bch-pilihan:focus-visible {
+  outline: none;
+}
+.bch-pilihan:focus-visible .bch-pilihan-titik {
+  outline: 3px solid var(--bch-link, #1d4ed8);
+  outline-offset: 2px;
+}
+.bch-pilihan.bch-poi-tabrak:not(:hover):not(:focus-visible) .bch-pilihan-nama {
+  display: none;
+}
+.bch-pilihan-bentuk {
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.bch-pilihan-bentuk polygon {
+  fill: rgb(0 120 191 / 0.16);
+  stroke: var(--bch-riso-blue, #0078bf);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bch-peta-sampul:not([data-jelajah]) :is(.bch-pilihan, .bch-pilihan-bentuk) {
+  /* OpenSeadragon menulis style.display = "block" di tiap overlay, jadi butuh !important. */
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .bch-tempat-deret {
+    left: var(--bch-gutter);
+    right: var(--bch-gutter);
+    bottom: 22px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    padding: 9px 10px 10px;
+  }
+  .bch-tempat-kartu,
+  .bch-sampul .bch-tempat-kartu img {
+    width: 96px;
+  }
+  .bch-sampul .bch-tempat-kartu img {
+    height: 62px;
+  }
+  .bch-tempat-kartu-nama {
+    font-size: 12.5px;
+  }
+  /* Lembar di atas deretan kartu. */
+  .bch-tempat-panel {
+    top: auto;
+    left: var(--bch-gutter);
+    right: var(--bch-gutter);
+    bottom: calc(var(--bch-tinggi-deret, 130px) + 30px);
+    width: auto;
+    max-height: 46vh;
+    padding: 14px 16px 16px;
+  }
+  main .bch-tempat-panel-nama {
+    font-size: 22px;
+  }
+  main .bch-tempat-panel-ringkas {
+    font-size: 14.5px;
+  }
+  /* +/− naik ke atas deretan kartu; disembunyikan selama panel terbuka (peta tetap bisa dicubit). Peta kecil
+     disembunyikan di layar sempit karena tempatnya dipakai deretan kartu. */
+  .bch-peta-sampul[data-jelajah] .bch-peta-kendali {
+    bottom: calc(var(--bch-tinggi-deret, 130px) + 32px);
+  }
+  .bch-peta-sampul[data-panel] .bch-peta-kendali {
+    display: none;
+  }
+  .bch-peta-sampul[data-jelajah] .navigator {
+    display: none !important;
+  }
 }

@@ -3,6 +3,7 @@
 import type OpenSeadragon from "openseadragon";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import {
+  type Area,
   aturZoomTempat,
   cariTempat,
   type DataTempat,
@@ -12,12 +13,19 @@ import {
   type Kategori,
   muatTempat,
   type Penanda,
+  type Pilihan,
   pasangKanvas,
   pasangPenanda,
+  pasangPilihan,
   type Tempat,
+  type TempatPilihan,
   tautanGoogle,
+  terbangKe,
+  titikTampak,
   warnaKategori,
 } from "@/components/site/lapisanTempat";
+import PanelTempat, { Bintang, type IsiPanel } from "@/components/site/PanelTempat";
+import DeretTempat, { TEMPAT_PILIHAN } from "@/components/site/TempatPilihan";
 import { PETA_SAMPUL } from "@/lib/peta-sampul";
 
 // Peta isometrik interaktif di sampul beranda (purwarupa 9 Nov 2026, contoh dari pemilik: yadongxie.com/lab/san-francisco).
@@ -25,6 +33,8 @@ import { PETA_SAMPUL } from "@/lib/peta-sampul";
 //   memperbesar (mode kooperatif OpenSeadragon 6, seperti peta Google di dalam halaman).
 // - Layar sentuh: sampul tetap gambar biasa supaya hemat kuota; peta baru dimuat saat Jelajahi Peta ditekan.
 // - Jelajahi Peta: layar penuh dengan peta kecil di pojok; posisi disimpan di alamat (#x,y,zoom) supaya bisa dibagikan.
+// - Tempat untuk Dilihat (pola miniWorld, 11 Des 2026): deretan kartu di bawah peta; kartu atau label tempat itu
+//   menerbangkan kamera ke sana dan membuka panel info (#tempat=<id> di alamat). Semua penanda membuka panel yang sama.
 // Gambar sampul (<img> di SampulBeranda) tetap tampil sampai ubin peta selesai digambar.
 
 // Peta Barelang dari Cloudflare Pages (lib/peta-sampul.ts). Env NEXT_PUBLIC_SAMPUL_* menimpa tiap nilai untuk uji lokal,
@@ -51,15 +61,10 @@ const KOTA = process.env.NEXT_PUBLIC_SAMPUL_KOTA || PETA_SAMPUL.kota;
 const POSISI_X = 0.5;
 const POSISI_Y = 0.5;
 const POLA_HASH = /^#(\d+),(\d+),(\d*\.?\d+)$/;
+const POLA_TEMPAT = /^#tempat=([a-z0-9-]+)$/;
 
 type Keadaan = "diam" | "muat" | "siap" | "gagal";
 
-/** Bintang rekomendasi sebagai SVG, bukan karakter bintang (cek bahasa melarang emoji di teks). */
-const Bintang = () => (
-  <svg className="bch-bintang" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" />
-  </svg>
-);
 type OSD = typeof OpenSeadragon;
 
 /** minZoomLevel ada di Viewport OpenSeadragon tetapi belum ada di tipenya. */
@@ -91,6 +96,18 @@ export default function PetaSampul() {
   const penanda = useRef<Penanda | null>(null);
   const kanvas = useRef<Kanvas | null>(null);
   const sembunyiRef = useRef<Kategori[]>([]);
+  const akar = useRef<HTMLDivElement>(null);
+  /** Tempat untuk Dilihat yang sedang dibuka di panel (terpisah dari tempatPilih, penanda tempat biasa). */
+  const [pilihan, setPilihan] = useState<TempatPilihan | null>(null);
+  const pilihanRef = useRef<TempatPilihan | null>(null);
+  const lapisPilihan = useRef<Pilihan | null>(null);
+  const tempatAwalPilihan = useRef<TempatPilihan | null>(null);
+  /** Gerak kamera yang menunggu panel dirender (ukuran panel menentukan area peta yang bebas). */
+  const antre = useRef<{ titik: number[]; kotak: number[]; zoom?: number; bilaTertutup?: boolean } | null>(null);
+  const [giliran, setGiliran] = useState(0);
+  /** Elemen yang membuka panel; fokus kembali ke sana saat panel ditutup. */
+  const pemicu = useRef<HTMLElement | null>(null);
+  const adaPanel = useRef(false);
 
   /**
    * Bingkai seperti object-fit: contain di tengah (atas seluruh gambar, atau BINGKAI bila diisi): Batam, Rempang, dan
@@ -123,9 +140,80 @@ export default function PetaSampul() {
     const O = osdRef.current;
     // Sebelum gambar terbuka koordinatnya belum ada (dulu menulis "#1,1,516" yang membuka peta kosong bila dimuat ulang).
     if (!v || !O || !jelajahRef.current || !v.world.getItemCount()) return;
+    // Selama satu Tempat untuk Dilihat terbuka, alamatnya menunjuk tempat itu (bisa dibagikan), bukan posisi kamera.
+    if (pilihanRef.current) {
+      history.replaceState(null, "", `#tempat=${pilihanRef.current.id}`);
+      return;
+    }
     const pusat = v.viewport.viewportToImageCoordinates(v.viewport.getCenter(true));
     const zoom = v.viewport.viewportToImageZoom(v.viewport.getZoom(true));
     history.replaceState(null, "", `#${Math.round(pusat.x)},${Math.round(pusat.y)},${zoom.toFixed(4)}`);
+  }, []);
+
+  const ambilPemicu = () => {
+    const el = document.activeElement;
+    pemicu.current = el instanceof HTMLElement && el !== document.body ? el : null;
+  };
+
+  /** Kartu atau label Tempat untuk Dilihat: tandai, buka panel, lalu kamera terbang setelah panel dirender. */
+  const pilihPilihan = useCallback(
+    (t: TempatPilihan) => {
+      ambilPemicu();
+      pilihanRef.current = t;
+      lapisPilihan.current?.tandai(t.id);
+      setTempatPilih(null);
+      setPilihan(t);
+      antre.current = { titik: t.px, kotak: t.kotak };
+      setGiliran((g) => g + 1);
+      tulisHash();
+    },
+    [tulisHash],
+  );
+
+  /** Penanda tempat biasa atau batas data kota: panel yang sama; kamera hanya bergeser bila titiknya tertutup panel. */
+  const pilihPoi = useCallback(
+    (t: Tempat) => {
+      ambilPemicu();
+      pilihanRef.current = null;
+      lapisPilihan.current?.tandai(null);
+      setPilihan(null);
+      setTempatPilih(t);
+      antre.current = { titik: [t.x, t.y], kotak: [t.x, t.y, t.x, t.y], bilaTertutup: true };
+      setGiliran((g) => g + 1);
+      tulisHash();
+    },
+    [tulisHash],
+  );
+
+  const tutupPanel = useCallback(() => {
+    pilihanRef.current = null;
+    lapisPilihan.current?.tandai(null);
+    setPilihan(null);
+    setTempatPilih(null);
+    tulisHash();
+    const el = pemicu.current;
+    pemicu.current = null;
+    if (el?.isConnected && el.offsetParent !== null) el.focus();
+  }, [tulisHash]);
+
+  /** Area peta yang tidak tertutup nama peta, panel info, dan deretan kartu (piksel elemen penampil). */
+  const areaBebas = useCallback((): Area | null => {
+    const el = wadah.current;
+    const induk = akar.current;
+    if (!el || !induk) return null;
+    const r = el.getBoundingClientRect();
+    const a = { x0: 0, y0: 0, x1: r.width, y1: r.height };
+    const judul = induk.querySelector(".bch-peta-jelajah-judul")?.getBoundingClientRect();
+    if (judul) a.y0 = judul.bottom - r.top + 8;
+    const deret = induk.querySelector(".bch-tempat-deret")?.getBoundingClientRect();
+    if (deret) a.y1 = Math.min(a.y1, deret.top - r.top - 8);
+    const panel = induk.querySelector(".bch-tempat-panel")?.getBoundingClientRect();
+    if (panel) {
+      // Panel samping di layar lebar; lembar bawah di ponsel.
+      if (panel.width < r.width * 0.6) a.x1 = Math.min(a.x1, panel.left - r.left - 12);
+      else a.y1 = Math.min(a.y1, panel.top - r.top - 8);
+    }
+    return a;
   }, []);
 
   const buatPenampil = useCallback(async () => {
@@ -182,6 +270,14 @@ export default function PetaSampul() {
         v.world.getItemAt(0)?.addOnceHandler("fully-loaded-change", () => setKeadaan("siap"));
         if (wadah.current) aturZoomTempat(wadah.current, v.viewport.viewportToImageZoom(v.viewport.getZoom(true)));
         if (jelajahRef.current) tulisHash();
+        lapisPilihan.current ??= pasangPilihan(O, v, TEMPAT_PILIHAN, pilihPilihan);
+        // Kartu bisa diklik sebelum gambar peta terbuka: tandai pilihannya sekarang dan jalankan kamera yang tertunda.
+        lapisPilihan.current.tandai(pilihanRef.current?.id ?? null);
+        // Alamat #tempat=<id>: peta dibuka utuh, lalu terbang ke tempat itu.
+        const awalPilihan = tempatAwalPilihan.current;
+        tempatAwalPilihan.current = null;
+        if (awalPilihan) pilihPilihan(awalPilihan);
+        else if (antre.current) setGiliran((g) => g + 1);
         const sumber = [POI, KOTA].filter((u): u is string => Boolean(u));
         if (sumber.length && !penanda.current) {
           void Promise.all(sumber.map((u) => muatTempat(u).catch(() => null))).then((hasil) => {
@@ -189,8 +285,8 @@ export default function PetaSampul() {
             if (!d || viewerRef.current !== v) return;
             // Yang mati saat dibuka (bawaan_sembunyi di data): rumah sakit, spa, darurat, dan semua data kota.
             sembunyiRef.current = d.bawaanSembunyi;
-            penanda.current = pasangPenanda(O, v, d, setTempatPilih);
-            kanvas.current = pasangKanvas(O, v, d, () => sembunyiRef.current, setTempatPilih);
+            penanda.current = pasangPenanda(O, v, d, pilihPoi, () => lapisPilihan.current?.rapikan() ?? []);
+            kanvas.current = pasangKanvas(O, v, d, () => sembunyiRef.current, pilihPoi);
             setSembunyi(d.bawaanSembunyi);
             setDataTempat(d);
           });
@@ -209,11 +305,13 @@ export default function PetaSampul() {
       });
       v.addHandler("animation-finish", tulisHash);
       // label yang bertumpuk disembunyikan setelah peta berhenti bergerak (bukan tiap bingkai)
-      v.addHandler("animation-finish", () => penanda.current?.rapikanLabel());
+      v.addHandler("animation-finish", () =>
+        penanda.current ? penanda.current.rapikanLabel() : lapisPilihan.current?.rapikan(),
+      );
     } catch {
       setKeadaan("gagal");
     }
-  }, [bingkaiSampul, tulisHash]);
+  }, [bingkaiSampul, tulisHash, pilihPilihan, pilihPoi]);
 
   const janjiMuat = useRef<Promise<void> | null>(null);
   const muat = useCallback(() => {
@@ -238,6 +336,10 @@ export default function PetaSampul() {
     jelajahRef.current = false;
     setJelajah(false);
     setTempatPilih(null);
+    setPilihan(null);
+    pilihanRef.current = null;
+    pemicu.current = null;
+    lapisPilihan.current?.tandai(null);
     history.replaceState(null, "", location.pathname + location.search);
     const v = viewerRef.current as (OpenSeadragon.Viewer & { setCooperativeGestures?: (b: boolean) => void }) | null;
     if (!v) return;
@@ -260,8 +362,14 @@ export default function PetaSampul() {
   // Dimuat setelah halaman tenang, hanya di layar bertetikus; alamat berposisi langsung membuka Jelajahi.
   useEffect(() => {
     const m = location.hash.match(POLA_HASH);
-    if (m) {
-      tujuanAwal.current = { x: Number(m[1]), y: Number(m[2]), z: Number(m[3]) };
+    const mt = location.hash.match(POLA_TEMPAT);
+    const awal = mt ? TEMPAT_PILIHAN.find((t) => t.id === mt[1]) : undefined;
+    if (m || awal) {
+      if (m) tujuanAwal.current = { x: Number(m[1]), y: Number(m[2]), z: Number(m[3]) };
+      if (awal) {
+        tempatAwalPilihan.current = awal;
+        pilihanRef.current = awal;
+      }
       // Dibuka setelah gambar pertama, bukan di tengah effect.
       const f = requestAnimationFrame(() => void buka());
       return () => cancelAnimationFrame(f);
@@ -279,6 +387,8 @@ export default function PetaSampul() {
     () => () => {
       penanda.current?.hapus();
       penanda.current = null;
+      lapisPilihan.current?.hapus();
+      lapisPilihan.current = null;
       kanvas.current?.hapus();
       kanvas.current = null;
       viewerRef.current?.destroy();
@@ -287,22 +397,42 @@ export default function PetaSampul() {
     [],
   );
 
-  // Selama Jelajahi: halaman di belakang tidak tergulir, Esc menutup, fokus ke tombol Tutup.
+  // Selama Jelajahi: halaman di belakang tidak tergulir, fokus ke tombol Tutup. Esc menutup panel info dulu, lalu
+  // Jelajahi.
   useEffect(() => {
     if (!jelajah) return;
-    const akar = document.documentElement;
-    const lama = akar.style.overflow;
-    akar.style.overflow = "hidden";
+    const html = document.documentElement;
+    const lama = html.style.overflow;
+    html.style.overflow = "hidden";
     tombolTutup.current?.focus();
     const tekan = (e: KeyboardEvent) => {
-      if (e.key === "Escape") tutup();
+      if (e.key !== "Escape") return;
+      if (adaPanel.current) tutupPanel();
+      else tutup();
     };
     window.addEventListener("keydown", tekan);
     return () => {
-      akar.style.overflow = lama;
+      html.style.overflow = lama;
       window.removeEventListener("keydown", tekan);
     };
-  }, [jelajah, tutup]);
+  }, [jelajah, tutup, tutupPanel]);
+
+  // Kamera bergerak setelah panel dirender, karena ukurannya menentukan area peta yang tidak tertutup.
+  useEffect(() => {
+    const tugas = antre.current;
+    const v = viewerRef.current;
+    const O = osdRef.current;
+    if (!tugas || !v || !O || !jelajah || !v.world.getItemCount()) return;
+    antre.current = null;
+    const f = requestAnimationFrame(() => {
+      const area = areaBebas();
+      if (!area) return;
+      if (tugas.bilaTertutup && titikTampak(O, v, tugas.titik, area)) return;
+      const zoom = tugas.zoom ?? (tugas.bilaTertutup ? v.viewport.viewportToImageZoom(v.viewport.getZoom(true)) : undefined);
+      terbangKe(O, v, tugas.titik, tugas.kotak, area, { zoom, langsung: tenang() });
+    });
+    return () => cancelAnimationFrame(f);
+  }, [giliran, jelajah, areaBebas]);
 
   // Saringan kategori: kelas di penanda yang sudah ada, tanpa membuat ulang overlay.
   useEffect(() => {
@@ -312,16 +442,12 @@ export default function PetaSampul() {
     requestAnimationFrame(() => penanda.current?.rapikanLabel());
   }, [sembunyi, hanyaRek, dataTempat]);
 
-  /** Hasil cari dipilih: kategorinya dinyalakan, peta terbang ke tempat itu, kartu info dibuka. */
+  /** Hasil cari dipilih: kategorinya dinyalakan, panel info dibuka, peta terbang ke tempat itu. */
   const pilihHasil = (t: Tempat) => {
-    const v = viewerRef.current;
-    const O = osdRef.current;
     setSembunyi((s) => s.filter((k) => k !== t.kategori));
-    setTempatPilih(t);
     setCari("");
-    if (!v || !O) return;
-    v.viewport.panTo(v.viewport.imageToViewportCoordinates(new O.Point(t.x, t.y)), tenang());
-    v.viewport.zoomTo(v.viewport.imageToViewportZoom(0.45), undefined, tenang());
+    pilihPoi(t);
+    antre.current = { titik: [t.x, t.y], kotak: [t.x, t.y, t.x, t.y], zoom: 0.45 };
   };
   const hasilCari = dataTempat ? cariTempat(dataTempat, cari) : [];
 
@@ -349,6 +475,41 @@ export default function PetaSampul() {
     setHanyaRek(false);
   };
 
+  const isiPanel: IsiPanel | null = pilihan
+    ? {
+        jenis: pilihan.jenis,
+        warna: pilihan.warna,
+        nama: pilihan.nama,
+        ringkasan: pilihan.ringkasan,
+        asal: `Diringkas dari ${pilihan.sumber}`,
+        lat: pilihan.lat,
+        lng: pilihan.lng,
+        titik: pilihan.nama_titik,
+        streetView: true,
+        google: tautanGoogle(pilihan),
+      }
+    : tempatPilih && dataTempat
+      ? {
+          jenis: dataTempat.kategori[tempatPilih.kategori] ?? tempatPilih.kategori,
+          warna: warnaKategori(tempatPilih.kategori),
+          nama: tempatPilih.nama,
+          rekomendasi: tempatPilih.rekomendasi,
+          ...(tempatPilih.info
+            ? { info: tempatPilih.info.split("\n") }
+            : { ulasan: tempatPilih.ulasan > 0 ? formatRating(tempatPilih) : null }),
+          asal: tempatPilih.sumber ? `Data dari ${tempatPilih.sumber}` : undefined,
+          lat: tempatPilih.lat,
+          lng: tempatPilih.lng,
+          // Street View untuk tempat; batas wilayah data kota (kecamatan, perumahan) cukup Google Maps.
+          streetView: dataTempat.grup[tempatPilih.kategori] !== "kota",
+          google: tautanGoogle(tempatPilih),
+        }
+      : null;
+
+  useEffect(() => {
+    adaPanel.current = isiPanel !== null;
+  });
+
   const zoom = (faktor: number) => {
     const v = viewerRef.current;
     if (!v) return;
@@ -358,10 +519,12 @@ export default function PetaSampul() {
 
   return (
     <div
+      ref={akar}
       className="bch-peta-sampul"
       style={LATAR ? ({ "--bch-peta-laut": LATAR } as CSSProperties) : undefined}
       data-keadaan={keadaan}
       data-jelajah={jelajah ? "" : undefined}
+      data-panel={jelajah && isiPanel ? "" : undefined}
       role={jelajah ? "dialog" : undefined}
       aria-modal={jelajah ? true : undefined}
       aria-label={jelajah ? "Jelajahi Peta" : undefined}
@@ -534,58 +697,8 @@ export default function PetaSampul() {
           </button>
         )}
       </div>
-      {jelajah && tempatPilih && dataTempat && (
-        <div className="bch-poi-kartu" role="status">
-          <p
-            className="bch-poi-kartu-jenis"
-            style={{ "--poi-warna": warnaKategori(tempatPilih.kategori) } as CSSProperties}
-          >
-            {dataTempat.kategori[tempatPilih.kategori]}
-          </p>
-          <p className="bch-poi-kartu-nama">{tempatPilih.nama}</p>
-          {tempatPilih.rekomendasi && (
-            <p className="bch-poi-kartu-rek">
-              <Bintang />
-              Rekomendasi
-            </p>
-          )}
-          {tempatPilih.info ? (
-            tempatPilih.info.split("\n").map((baris) => (
-              <p key={baris} className="bch-poi-kartu-rating">
-                {baris}
-              </p>
-            ))
-          ) : (
-            <p className="bch-poi-kartu-rating">
-              {tempatPilih.ulasan > 0 ? (
-                <>
-                  <Bintang />
-                  {formatRating(tempatPilih)} di Google
-                </>
-              ) : (
-                "Belum ada ulasan di Google"
-              )}
-            </p>
-          )}
-          {tempatPilih.sumber && <p className="bch-poi-kartu-sumber">Data dari {tempatPilih.sumber}</p>}
-          <a
-            className="bch-poi-kartu-tautan"
-            href={tautanGoogle(tempatPilih)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Buka di Google Maps
-          </a>
-          <button
-            type="button"
-            className="bch-poi-kartu-tutup"
-            aria-label="Tutup info tempat"
-            onClick={() => setTempatPilih(null)}
-          >
-            ×
-          </button>
-        </div>
-      )}
+      {jelajah && isiPanel && <PanelTempat isi={isiPanel} onTutup={tutupPanel} />}
+      {jelajah && <DeretTempat pilihId={pilihan?.id ?? null} onPilih={pilihPilihan} />}
       {/* Hanya atribusi OpenStreetMap (wajib, ODbL) di pojok kanan bawah seperti peta lain (pemilik 11 Nov 2026:
           "openstreetmap aja"). Keterangan AI dan sumber lapisan ada di Kolofon. */}
       {jelajah && <p className="bch-peta-atribusi">© OpenStreetMap</p>}
