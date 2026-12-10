@@ -1,0 +1,4834 @@
+{
+ "K1_pergi": [
+  {
+   "nama": "Transferpoint Sekupang",
+   "kelompok": "tp-sekupang",
+   "osm": [
+    {
+     "osm": "node/6770166285",
+     "nama": "Transferpoint Sekupang (Pelabuhan Sekupang)",
+     "xy": [
+      103.928415,
+      1.12624
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Palapa",
+   "kelompok": "taman-palapa",
+   "osm": [
+    {
+     "osm": "node/10594193809",
+     "nama": "Taman Palapa",
+     "xy": [
+      103.937884,
+      1.118405
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Telkom Sekupang",
+   "kelompok": "telkom-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193810",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940378,
+      1.116031
+     ]
+    },
+    {
+     "osm": "node/12408548881",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940541,
+      1.11631
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Shangrila",
+   "kelompok": "shangrila",
+   "osm": [
+    {
+     "osm": "node/10594193811",
+     "nama": "Shangrila A",
+     "xy": [
+      103.943917,
+      1.114078
+     ]
+    },
+    {
+     "osm": "node/10594193812",
+     "nama": "Shangrila B",
+     "xy": [
+      103.943828,
+      1.113796
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Lampu Merah Patam Lestari",
+   "kelompok": "lampu-merah-patam-lestari",
+   "osm": []
+  },
+  {
+   "nama": "PCI",
+   "kelompok": "pci",
+   "osm": [
+    {
+     "osm": "node/10594193814",
+     "nama": "PCI",
+     "xy": [
+      103.948116,
+      1.110572
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kartini",
+   "kelompok": "kartini",
+   "osm": [
+    {
+     "osm": "node/10594193815",
+     "nama": "Kartini A",
+     "xy": [
+      103.951021,
+      1.108683
+     ]
+    },
+    {
+     "osm": "node/10594193852",
+     "nama": "Kartini B",
+     "xy": [
+      103.951744,
+      1.107672
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Sei Harapan",
+   "kelompok": "sei-harapan",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193818",
+     "nama": "Sei Harapan A",
+     "xy": [
+      103.958239,
+      1.108886
+     ]
+    },
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "STC",
+   "kelompok": "stc",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193817",
+     "nama": "STC A",
+     "xy": [
+      103.953311,
+      1.106876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "GOR Sekupang",
+   "kelompok": "gor-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mutiara View",
+   "kelompok": "mutiara-view",
+   "osm": []
+  },
+  {
+   "nama": "Tiban III",
+   "kelompok": "tiban-iii",
+   "osm": [
+    {
+     "osm": "node/10594193820",
+     "nama": "Tiban III A",
+     "xy": [
+      103.964733,
+      1.109198
+     ]
+    },
+    {
+     "osm": "node/10594193821",
+     "nama": "Tiban III B (Cipta Puri)",
+     "xy": [
+      103.964739,
+      1.108821
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Raya",
+   "kelompok": "tiban-raya",
+   "osm": [
+    {
+     "osm": "node/10594193822",
+     "nama": "Tiban Raya",
+     "xy": [
+      103.96797,
+      1.108022
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Sari",
+   "kelompok": "taman-sari",
+   "osm": [
+    {
+     "osm": "node/5978916627",
+     "nama": "Taman Sari B",
+     "xy": [
+      103.971009,
+      1.108927
+     ]
+    },
+    {
+     "osm": "node/10594193823",
+     "nama": "Taman Sari A",
+     "xy": [
+      103.971137,
+      1.109598
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Center",
+   "kelompok": "tiban-center",
+   "osm": [
+    {
+     "osm": "node/6132890878",
+     "nama": "Tiban Centre",
+     "xy": [
+      103.978689,
+      1.112221
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Ayu",
+   "kelompok": "tiban-ayu",
+   "osm": [
+    {
+     "osm": "node/10594193824",
+     "nama": "Tiban Ayu",
+     "xy": [
+      103.981337,
+      1.112029
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Kampung",
+   "kelompok": "tiban-kampung",
+   "osm": [
+    {
+     "osm": "node/6132890877",
+     "nama": "Tiban Kampung A (Tiban Indah)",
+     "xy": [
+      103.985271,
+      1.112657
+     ]
+    },
+    {
+     "osm": "node/10594193825",
+     "nama": "Tiban Kampung B",
+     "xy": [
+      103.984843,
+      1.112066
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "UIB",
+   "kelompok": "uib",
+   "osm": [
+    {
+     "osm": "node/10594193826",
+     "nama": "UIB A",
+     "xy": [
+      104.003865,
+      1.118135
+     ]
+    },
+    {
+     "osm": "node/10594193827",
+     "nama": "UIB B",
+     "xy": [
+      104.004235,
+      1.118876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Baloi View",
+   "kelompok": "baloi-view",
+   "osm": [
+    {
+     "osm": "node/10594193828",
+     "nama": "Baloi View",
+     "xy": [
+      104.006935,
+      1.121862
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Casablanca",
+   "kelompok": "casablanca",
+   "osm": []
+  },
+  {
+   "nama": "RS Awal Bros",
+   "kelompok": "rs-awal-bros",
+   "osm": []
+  },
+  {
+   "nama": "Orchid",
+   "kelompok": "orchid",
+   "osm": [
+    {
+     "osm": "node/10594193831",
+     "nama": "Orchid A",
+     "xy": [
+      104.025439,
+      1.125082
+     ]
+    },
+    {
+     "osm": "node/10594193832",
+     "nama": "Orchid B",
+     "xy": [
+      104.025438,
+      1.124693
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Gelael",
+   "kelompok": "gelael",
+   "osm": [
+    {
+     "osm": "node/10594193833",
+     "nama": "Gelael B",
+     "xy": [
+      104.029544,
+      1.125278
+     ]
+    },
+    {
+     "osm": "node/10594193834",
+     "nama": "Gelael A",
+     "xy": [
+      104.029394,
+      1.125648
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Rafflesia",
+   "kelompok": "raflesia",
+   "osm": [
+    {
+     "osm": "node/10594193835",
+     "nama": "BNI (Raflesia A)",
+     "xy": [
+      104.033547,
+      1.12723
+     ]
+    },
+    {
+     "osm": "node/10594193849",
+     "nama": "Raflesia B",
+     "xy": [
+      104.033869,
+      1.127098
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kawasaki",
+   "kelompok": "kawasaki",
+   "osm": [
+    {
+     "osm": "node/10594193836",
+     "nama": "Kawasaki A",
+     "xy": [
+      104.037245,
+      1.128958
+     ]
+    },
+    {
+     "osm": "node/10594193848",
+     "nama": "Kawasaki B",
+     "xy": [
+      104.037002,
+      1.128481
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Royal Grande",
+   "kelompok": "royal-grande",
+   "osm": [
+    {
+     "osm": "node/10594193837",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039262,
+      1.130782
+     ]
+    },
+    {
+     "osm": "node/12408548894",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039438,
+      1.130552
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Bundaran Madani",
+   "kelompok": "bundaran-madani",
+   "osm": [
+    {
+     "osm": "node/10594193838",
+     "nama": "Bundaran Madani",
+     "xy": [
+      104.042511,
+      1.133783
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kadin",
+   "kelompok": "kadin",
+   "osm": [
+    {
+     "osm": "node/10594193839",
+     "nama": "Kadin",
+     "xy": [
+      104.045475,
+      1.131911
+     ]
+    },
+    {
+     "osm": "node/12408548893",
+     "nama": "Kadin",
+     "xy": [
+      104.045346,
+      1.131865
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Ikan Daun",
+   "kelompok": "ikan-daun",
+   "osm": [
+    {
+     "osm": "node/10594193840",
+     "nama": "Ikan Daun",
+     "xy": [
+      104.047987,
+      1.129437
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "INKO",
+   "kelompok": "inko",
+   "osm": [
+    {
+     "osm": "node/10594193841",
+     "nama": "Inko",
+     "xy": [
+      104.049702,
+      1.128412
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Engku Putri",
+   "kelompok": "engku-putri",
+   "osm": [
+    {
+     "osm": "node/10594193842",
+     "nama": "Engku Putri",
+     "xy": [
+      104.054085,
+      1.127334
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Imigrasi",
+   "kelompok": "imigrasi",
+   "osm": [
+    {
+     "osm": "node/10594193843",
+     "nama": "Imigrasi",
+     "xy": [
+      104.056672,
+      1.127493
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mega Mall",
+   "kelompok": "mega-mall",
+   "osm": [
+    {
+     "osm": "node/10594193844",
+     "nama": "Mega Mall",
+     "xy": [
+      104.056683,
+      1.129979
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  }
+ ],
+ "K1_balik": [
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kantor Pos",
+   "kelompok": "kantor-pos",
+   "osm": [
+    {
+     "osm": "node/10594193845",
+     "nama": "Kantor Pos",
+     "xy": [
+      104.051262,
+      1.130453
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Harmoni One",
+   "kelompok": "harmoni-one",
+   "osm": [
+    {
+     "osm": "node/10594193846",
+     "nama": "Harmoni One",
+     "xy": [
+      104.047936,
+      1.130727
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Green Land",
+   "kelompok": "green-land",
+   "osm": [
+    {
+     "osm": "node/10594193847",
+     "nama": "Green Land",
+     "xy": [
+      104.045377,
+      1.127592
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Yos Sudarso",
+   "kelompok": "yos-sudarso",
+   "osm": [
+    {
+     "osm": "node/6132890882",
+     "nama": "Yos Sudarso",
+     "xy": [
+      104.043263,
+      1.125558
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kawasaki",
+   "kelompok": "kawasaki",
+   "osm": [
+    {
+     "osm": "node/10594193836",
+     "nama": "Kawasaki A",
+     "xy": [
+      104.037245,
+      1.128958
+     ]
+    },
+    {
+     "osm": "node/10594193848",
+     "nama": "Kawasaki B",
+     "xy": [
+      104.037002,
+      1.128481
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Rafflesia",
+   "kelompok": "raflesia",
+   "osm": [
+    {
+     "osm": "node/10594193835",
+     "nama": "BNI (Raflesia A)",
+     "xy": [
+      104.033547,
+      1.12723
+     ]
+    },
+    {
+     "osm": "node/10594193849",
+     "nama": "Raflesia B",
+     "xy": [
+      104.033869,
+      1.127098
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Gelael",
+   "kelompok": "gelael",
+   "osm": [
+    {
+     "osm": "node/10594193833",
+     "nama": "Gelael B",
+     "xy": [
+      104.029544,
+      1.125278
+     ]
+    },
+    {
+     "osm": "node/10594193834",
+     "nama": "Gelael A",
+     "xy": [
+      104.029394,
+      1.125648
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Orchid",
+   "kelompok": "orchid",
+   "osm": [
+    {
+     "osm": "node/10594193831",
+     "nama": "Orchid A",
+     "xy": [
+      104.025439,
+      1.125082
+     ]
+    },
+    {
+     "osm": "node/10594193832",
+     "nama": "Orchid B",
+     "xy": [
+      104.025438,
+      1.124693
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "RS Awal Bros",
+   "kelompok": "rs-awal-bros",
+   "osm": []
+  },
+  {
+   "nama": "Casablanca",
+   "kelompok": "casablanca",
+   "osm": []
+  },
+  {
+   "nama": "Baloi View",
+   "kelompok": "baloi-view",
+   "osm": [
+    {
+     "osm": "node/10594193828",
+     "nama": "Baloi View",
+     "xy": [
+      104.006935,
+      1.121862
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "UIB",
+   "kelompok": "uib",
+   "osm": [
+    {
+     "osm": "node/10594193826",
+     "nama": "UIB A",
+     "xy": [
+      104.003865,
+      1.118135
+     ]
+    },
+    {
+     "osm": "node/10594193827",
+     "nama": "UIB B",
+     "xy": [
+      104.004235,
+      1.118876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Kampung",
+   "kelompok": "tiban-kampung",
+   "osm": [
+    {
+     "osm": "node/6132890877",
+     "nama": "Tiban Kampung A (Tiban Indah)",
+     "xy": [
+      103.985271,
+      1.112657
+     ]
+    },
+    {
+     "osm": "node/10594193825",
+     "nama": "Tiban Kampung B",
+     "xy": [
+      103.984843,
+      1.112066
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mekar Sari",
+   "kelompok": "mekar-sari",
+   "osm": []
+  },
+  {
+   "nama": "Taman Sari",
+   "kelompok": "taman-sari",
+   "osm": [
+    {
+     "osm": "node/5978916627",
+     "nama": "Taman Sari B",
+     "xy": [
+      103.971009,
+      1.108927
+     ]
+    },
+    {
+     "osm": "node/10594193823",
+     "nama": "Taman Sari A",
+     "xy": [
+      103.971137,
+      1.109598
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Raya",
+   "kelompok": "tiban-raya",
+   "osm": [
+    {
+     "osm": "node/10594193822",
+     "nama": "Tiban Raya",
+     "xy": [
+      103.96797,
+      1.108022
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Cipta Puri",
+   "kelompok": "cipta-puri",
+   "osm": [
+    {
+     "osm": "node/10594193821",
+     "nama": "Tiban III B (Cipta Puri)",
+     "xy": [
+      103.964739,
+      1.108821
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mutiara View",
+   "kelompok": "mutiara-view",
+   "osm": []
+  },
+  {
+   "nama": "GOR Sekupang",
+   "kelompok": "gor-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "STC",
+   "kelompok": "stc",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193817",
+     "nama": "STC A",
+     "xy": [
+      103.953311,
+      1.106876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Sei Harapan",
+   "kelompok": "sei-harapan",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193818",
+     "nama": "Sei Harapan A",
+     "xy": [
+      103.958239,
+      1.108886
+     ]
+    },
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kartini",
+   "kelompok": "kartini",
+   "osm": [
+    {
+     "osm": "node/10594193815",
+     "nama": "Kartini A",
+     "xy": [
+      103.951021,
+      1.108683
+     ]
+    },
+    {
+     "osm": "node/10594193852",
+     "nama": "Kartini B",
+     "xy": [
+      103.951744,
+      1.107672
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "PCI",
+   "kelompok": "pci",
+   "osm": [
+    {
+     "osm": "node/10594193814",
+     "nama": "PCI",
+     "xy": [
+      103.948116,
+      1.110572
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Lampu Merah Patam Lestari",
+   "kelompok": "lampu-merah-patam-lestari",
+   "osm": []
+  },
+  {
+   "nama": "Shangrila",
+   "kelompok": "shangrila",
+   "osm": [
+    {
+     "osm": "node/10594193811",
+     "nama": "Shangrila A",
+     "xy": [
+      103.943917,
+      1.114078
+     ]
+    },
+    {
+     "osm": "node/10594193812",
+     "nama": "Shangrila B",
+     "xy": [
+      103.943828,
+      1.113796
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Telkom Sekupang",
+   "kelompok": "telkom-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193810",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940378,
+      1.116031
+     ]
+    },
+    {
+     "osm": "node/12408548881",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940541,
+      1.11631
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Palapa",
+   "kelompok": "taman-palapa",
+   "osm": [
+    {
+     "osm": "node/10594193809",
+     "nama": "Taman Palapa",
+     "xy": [
+      103.937884,
+      1.118405
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Sekupang",
+   "kelompok": "tp-sekupang",
+   "osm": [
+    {
+     "osm": "node/6770166285",
+     "nama": "Transferpoint Sekupang (Pelabuhan Sekupang)",
+     "xy": [
+      103.928415,
+      1.12624
+     ]
+    }
+   ]
+  }
+ ],
+ "K2_ke_tanjung_uncang": [
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kantor Pos",
+   "kelompok": "kantor-pos",
+   "osm": [
+    {
+     "osm": "node/10594193845",
+     "nama": "Kantor Pos",
+     "xy": [
+      104.051262,
+      1.130453
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Harmoni One",
+   "kelompok": "harmoni-one",
+   "osm": [
+    {
+     "osm": "node/10594193846",
+     "nama": "Harmoni One",
+     "xy": [
+      104.047936,
+      1.130727
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Ikan Daun",
+   "kelompok": "ikan-daun",
+   "osm": [
+    {
+     "osm": "node/10594193840",
+     "nama": "Ikan Daun",
+     "xy": [
+      104.047987,
+      1.129437
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "INKO",
+   "kelompok": "inko",
+   "osm": [
+    {
+     "osm": "node/10594193841",
+     "nama": "Inko",
+     "xy": [
+      104.049702,
+      1.128412
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Masjid Agung",
+   "kelompok": "masjid-agung",
+   "osm": [
+    {
+     "osm": "node/10595266513",
+     "nama": "Masjid Agung",
+     "xy": [
+      104.052438,
+      1.125664
+     ]
+    },
+    {
+     "osm": "node/12408548892",
+     "nama": "Masjid Agung A",
+     "xy": [
+      104.052193,
+      1.125818
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Centro Coffee",
+   "kelompok": "centro-coffee",
+   "osm": [
+    {
+     "osm": "node/10595266515",
+     "nama": "Centro Coffee",
+     "xy": [
+      104.051485,
+      1.121578
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Politeknik",
+   "kelompok": "politeknik",
+   "osm": [
+    {
+     "osm": "node/6132890881",
+     "nama": "Politeknik A",
+     "xy": [
+      104.048797,
+      1.120437
+     ]
+    },
+    {
+     "osm": "node/10595266516",
+     "nama": "Politeknik B",
+     "xy": [
+      104.047882,
+      1.11975
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Simpang Frangky",
+   "kelompok": "simpang-frangky",
+   "osm": []
+  },
+  {
+   "nama": "Anggrek Sari",
+   "kelompok": "anggrek-sari",
+   "osm": [
+    {
+     "osm": "node/10595266518",
+     "nama": "Amtek B (Anggrek Sari))",
+     "xy": [
+      104.04385,
+      1.114235
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Simpang Kara",
+   "kelompok": "simpang-kara",
+   "osm": [
+    {
+     "osm": "node/10595266520",
+     "nama": "Duta Mas B (Simpang Kara B)",
+     "xy": [
+      104.041879,
+      1.110212
+     ]
+    },
+    {
+     "osm": "node/10595266521",
+     "nama": "Duta Mas A (Simpang Kara A)",
+     "xy": [
+      104.042296,
+      1.112258
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Plamo",
+   "kelompok": "plamo",
+   "osm": [
+    {
+     "osm": "node/10595266522",
+     "nama": "Plamo",
+     "xy": [
+      104.040196,
+      1.105506
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kepri Mall",
+   "kelompok": "kepri-mall",
+   "osm": [
+    {
+     "osm": "node/10595266523",
+     "nama": "Kepri Mall A",
+     "xy": [
+      104.037704,
+      1.099461
+     ]
+    },
+    {
+     "osm": "node/10595266524",
+     "nama": "Kepri Mall B",
+     "xy": [
+      104.038548,
+      1.100988
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Niaga",
+   "kelompok": "taman-niaga",
+   "osm": [
+    {
+     "osm": "node/10595266525",
+     "nama": "Taman Niaga B",
+     "xy": [
+      104.035181,
+      1.091443
+     ]
+    },
+    {
+     "osm": "node/10595266526",
+     "nama": "Taman Niaga A",
+     "xy": [
+      104.035098,
+      1.092076
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Damkar",
+   "kelompok": "damkar-temenggung",
+   "osm": [
+    {
+     "osm": "node/12408548890",
+     "nama": "Damkar A",
+     "xy": [
+      104.033958,
+      1.088879
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Stadion Temenggung",
+   "kelompok": "stadion-temenggung",
+   "osm": [
+    {
+     "osm": "node/10595266527",
+     "nama": "Stadion Temenggung B",
+     "xy": [
+      104.033783,
+      1.08759
+     ]
+    },
+    {
+     "osm": "node/10595266528",
+     "nama": "Stadion Temenggung A",
+     "xy": [
+      104.033588,
+      1.087769
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Best Western Panbil",
+   "kelompok": "best-western-panbil",
+   "osm": [
+    {
+     "osm": "node/12408548888",
+     "nama": "Best Western Panbil A",
+     "xy": [
+      104.030667,
+      1.082336
+     ]
+    },
+    {
+     "osm": "node/12408548889",
+     "nama": "Best Western Panbil B",
+     "xy": [
+      104.03015,
+      1.080894
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+   "kelompok": "panbil",
+   "osm": []
+  },
+  {
+   "nama": "Batamindo",
+   "kelompok": "batamindo",
+   "osm": [
+    {
+     "osm": "node/10595266531",
+     "nama": "Batamindo B",
+     "xy": [
+      104.02399,
+      1.069611
+     ]
+    },
+    {
+     "osm": "node/10595266532",
+     "nama": "Batamindo A",
+     "xy": [
+      104.022923,
+      1.068313
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Rusun Muka Kuning",
+   "kelompok": "rusun-muka-kuning",
+   "osm": []
+  },
+  {
+   "nama": "Cipta Buana",
+   "kelompok": "cipta-buana",
+   "osm": [
+    {
+     "osm": "node/10595266536",
+     "nama": "Cipta Buana",
+     "xy": [
+      104.006732,
+      1.048239
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tembesi Sayur",
+   "kelompok": "tembesi-sayur",
+   "osm": [
+    {
+     "osm": "node/10595266537",
+     "nama": "Tembesi Sayur B (Sei Kasam)",
+     "xy": [
+      104.004845,
+      1.043423
+     ]
+    },
+    {
+     "osm": "node/10595266538",
+     "nama": "Tembesi Sayur A",
+     "xy": [
+      104.005508,
+      1.044811
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Top 100 Batuaji",
+   "kelompok": "top-100-batuaji",
+   "osm": []
+  },
+  {
+   "nama": "Sei Kasam",
+   "kelompok": "sei-kasam",
+   "osm": [
+    {
+     "osm": "node/10595266537",
+     "nama": "Tembesi Sayur B (Sei Kasam)",
+     "xy": [
+      104.004845,
+      1.043423
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Simpang Tembesi",
+   "kelompok": "simpang-tembesi",
+   "osm": [
+    {
+     "osm": "node/10595266543",
+     "nama": "Simpang Barelang B (Simpang Tembesi B)",
+     "xy": [
+      103.998679,
+      1.039096
+     ]
+    },
+    {
+     "osm": "node/10595266544",
+     "nama": "Simpang Barelang A (Simpang Tembesi A)",
+     "xy": [
+      103.99805,
+      1.039191
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Villa Mukakuning",
+   "kelompok": "villa-mukakuning",
+   "osm": [
+    {
+     "osm": "node/10595266545",
+     "nama": "Villa Mukakuning A",
+     "xy": [
+      103.991468,
+      1.041564
+     ]
+    },
+    {
+     "osm": "node/10595266548",
+     "nama": "Villa Mukakuning B",
+     "xy": [
+      103.99136,
+      1.041269
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Putri Tujuh",
+   "kelompok": "putri-tujuh",
+   "osm": [
+    {
+     "osm": "node/10595266546",
+     "nama": "Putri Tujuh A",
+     "xy": [
+      103.987388,
+      1.041001
+     ]
+    },
+    {
+     "osm": "node/10595266547",
+     "nama": "Putri Tujuh B",
+     "xy": [
+      103.987495,
+      1.040744
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "JPO Plaza SP",
+   "kelompok": "jpo-plaza-sp",
+   "osm": [
+    {
+     "osm": "node/10595266549",
+     "nama": "JPO Plaza SP B",
+     "xy": [
+      103.982673,
+      1.042066
+     ]
+    },
+    {
+     "osm": "node/10595266550",
+     "nama": "JPO Plaza SP A",
+     "xy": [
+      103.982872,
+      1.042239
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Putri Hijau",
+   "kelompok": "putri-hijau",
+   "osm": [
+    {
+     "osm": "node/702350237",
+     "nama": "Putri Hijau A",
+     "xy": [
+      103.977998,
+      1.044447
+     ]
+    },
+    {
+     "osm": "node/702350238",
+     "nama": "Putri Hijau B",
+     "xy": [
+      103.977996,
+      1.044117
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Pandawa",
+   "kelompok": "pandawa",
+   "osm": [
+    {
+     "osm": "node/10595266551",
+     "nama": "Pandawa A",
+     "xy": [
+      103.971752,
+      1.045113
+     ]
+    },
+    {
+     "osm": "node/12408548886",
+     "nama": "Pandawa",
+     "xy": [
+      103.971715,
+      1.044824
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kavling Baru",
+   "kelompok": "kavling-baru",
+   "osm": [
+    {
+     "osm": "node/10595266552",
+     "nama": "Kavling Baru A",
+     "xy": [
+      103.969518,
+      1.045348
+     ]
+    },
+    {
+     "osm": "node/10595266553",
+     "nama": "Kavling Baru",
+     "xy": [
+      103.969247,
+      1.045074
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Buana Raya",
+   "kelompok": "buana-raya",
+   "osm": [
+    {
+     "osm": "node/10595266554",
+     "nama": "Buana Raya",
+     "xy": [
+      103.966224,
+      1.045399
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Puskopkar",
+   "kelompok": "puskopkar",
+   "osm": [
+    {
+     "osm": "node/10595266555",
+     "nama": "Puskopkar B",
+     "xy": [
+      103.963574,
+      1.045683
+     ]
+    },
+    {
+     "osm": "node/10595266556",
+     "nama": "Puskopkar A",
+     "xy": [
+      103.963681,
+      1.045968
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Classic",
+   "kelompok": "classic",
+   "osm": []
+  },
+  {
+   "nama": "Kavling Lama",
+   "kelompok": "kavling-lama",
+   "osm": [
+    {
+     "osm": "node/10595266559",
+     "nama": "Kavling Lama B",
+     "xy": [
+      103.955939,
+      1.046356
+     ]
+    },
+    {
+     "osm": "node/10595266560",
+     "nama": "Kavling Lama A",
+     "xy": [
+      103.954587,
+      1.047113
+     ]
+    },
+    {
+     "osm": "node/12408548884",
+     "nama": "Kavling Lama B",
+     "xy": [
+      103.954332,
+      1.046888
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "GOR Batuaji",
+   "kelompok": "gor-batuaji",
+   "osm": []
+  },
+  {
+   "nama": "Base Camp",
+   "kelompok": "basecamp",
+   "osm": [
+    {
+     "osm": "node/10595266564",
+     "nama": "Basecamp B",
+     "xy": [
+      103.950893,
+      1.051926
+     ]
+    },
+    {
+     "osm": "node/12408548858",
+     "nama": "Basecamp A",
+     "xy": [
+      103.950035,
+      1.051718
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "SMPN 9 Batam",
+   "kelompok": "smpn-9-batam",
+   "osm": []
+  },
+  {
+   "nama": "Taman Carina",
+   "kelompok": "taman-carina",
+   "osm": [
+    {
+     "osm": "node/10595266566",
+     "nama": "Taman Carina A",
+     "xy": [
+      103.943683,
+      1.04865
+     ]
+    },
+    {
+     "osm": "node/12408548856",
+     "nama": "Taman Carina B",
+     "xy": [
+      103.943793,
+      1.048447
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "JPO PJB",
+   "kelompok": "jpo-pjb",
+   "osm": [
+    {
+     "osm": "node/10595266567",
+     "nama": "JPO PJB A",
+     "xy": [
+      103.941272,
+      1.047453
+     ]
+    },
+    {
+     "osm": "node/10595266568",
+     "nama": "JPO PJB B",
+     "xy": [
+      103.941489,
+      1.047288
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "MTs",
+   "kelompok": "mts",
+   "osm": [
+    {
+     "osm": "node/10595266569",
+     "nama": "MTS",
+     "xy": [
+      103.939316,
+      1.046359
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Top 100 Regency",
+   "kelompok": "top-100-regency",
+   "osm": [
+    {
+     "osm": "node/12408548854",
+     "nama": "TOP 100 Regency",
+     "xy": [
+      103.937205,
+      1.047147
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tunas",
+   "kelompok": "tunas-b",
+   "osm": [
+    {
+     "osm": "node/10595266571",
+     "nama": "Tunas B",
+     "xy": [
+      103.936152,
+      1.047729
+     ]
+    },
+    {
+     "osm": "node/12408548850",
+     "nama": "Tunas",
+     "xy": [
+      103.934858,
+      1.048787
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tunas",
+   "kelompok": "tunas",
+   "osm": [
+    {
+     "osm": "node/10595266571",
+     "nama": "Tunas B",
+     "xy": [
+      103.936152,
+      1.047729
+     ]
+    },
+    {
+     "osm": "node/12408548850",
+     "nama": "Tunas",
+     "xy": [
+      103.934858,
+      1.048787
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Hidayatullah",
+   "kelompok": "hidayatullah",
+   "osm": [
+    {
+     "osm": "node/10595266572",
+     "nama": "Hidayatullah A",
+     "xy": [
+      103.932179,
+      1.051159
+     ]
+    },
+    {
+     "osm": "node/12408548848",
+     "nama": "Hidayatullah B",
+     "xy": [
+      103.932061,
+      1.050938
+     ]
+    }
+   ]
+  }
+ ],
+ "K3_pergi": [
+  {
+   "nama": "Transferpoint Sekupang",
+   "kelompok": "tp-sekupang",
+   "osm": [
+    {
+     "osm": "node/6770166285",
+     "nama": "Transferpoint Sekupang (Pelabuhan Sekupang)",
+     "xy": [
+      103.928415,
+      1.12624
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Palapa",
+   "kelompok": "taman-palapa",
+   "osm": [
+    {
+     "osm": "node/10594193809",
+     "nama": "Taman Palapa",
+     "xy": [
+      103.937884,
+      1.118405
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Telkom Sekupang",
+   "kelompok": "telkom-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193810",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940378,
+      1.116031
+     ]
+    },
+    {
+     "osm": "node/12408548881",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940541,
+      1.11631
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Shangrila",
+   "kelompok": "shangrila",
+   "osm": [
+    {
+     "osm": "node/10594193811",
+     "nama": "Shangrila A",
+     "xy": [
+      103.943917,
+      1.114078
+     ]
+    },
+    {
+     "osm": "node/10594193812",
+     "nama": "Shangrila B",
+     "xy": [
+      103.943828,
+      1.113796
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Lampu Merah Patam Lestari",
+   "kelompok": "lampu-merah-patam-lestari",
+   "osm": []
+  },
+  {
+   "nama": "PCI",
+   "kelompok": "pci",
+   "osm": [
+    {
+     "osm": "node/10594193814",
+     "nama": "PCI",
+     "xy": [
+      103.948116,
+      1.110572
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kartini",
+   "kelompok": "kartini",
+   "osm": [
+    {
+     "osm": "node/10594193815",
+     "nama": "Kartini A",
+     "xy": [
+      103.951021,
+      1.108683
+     ]
+    },
+    {
+     "osm": "node/10594193852",
+     "nama": "Kartini B",
+     "xy": [
+      103.951744,
+      1.107672
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Sei Harapan",
+   "kelompok": "sei-harapan",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193818",
+     "nama": "Sei Harapan A",
+     "xy": [
+      103.958239,
+      1.108886
+     ]
+    },
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "STC",
+   "kelompok": "stc",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193817",
+     "nama": "STC A",
+     "xy": [
+      103.953311,
+      1.106876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "GOR Sekupang",
+   "kelompok": "gor-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mutiara View",
+   "kelompok": "mutiara-view",
+   "osm": []
+  },
+  {
+   "nama": "Tiban III",
+   "kelompok": "tiban-iii",
+   "osm": [
+    {
+     "osm": "node/10594193820",
+     "nama": "Tiban III A",
+     "xy": [
+      103.964733,
+      1.109198
+     ]
+    },
+    {
+     "osm": "node/10594193821",
+     "nama": "Tiban III B (Cipta Puri)",
+     "xy": [
+      103.964739,
+      1.108821
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Raya",
+   "kelompok": "tiban-raya",
+   "osm": [
+    {
+     "osm": "node/10594193822",
+     "nama": "Tiban Raya",
+     "xy": [
+      103.96797,
+      1.108022
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Sari",
+   "kelompok": "taman-sari",
+   "osm": [
+    {
+     "osm": "node/5978916627",
+     "nama": "Taman Sari B",
+     "xy": [
+      103.971009,
+      1.108927
+     ]
+    },
+    {
+     "osm": "node/10594193823",
+     "nama": "Taman Sari A",
+     "xy": [
+      103.971137,
+      1.109598
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Center",
+   "kelompok": "tiban-center",
+   "osm": [
+    {
+     "osm": "node/6132890878",
+     "nama": "Tiban Centre",
+     "xy": [
+      103.978689,
+      1.112221
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Ayu",
+   "kelompok": "tiban-ayu",
+   "osm": [
+    {
+     "osm": "node/10594193824",
+     "nama": "Tiban Ayu",
+     "xy": [
+      103.981337,
+      1.112029
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Kampung",
+   "kelompok": "tiban-kampung",
+   "osm": [
+    {
+     "osm": "node/6132890877",
+     "nama": "Tiban Kampung A (Tiban Indah)",
+     "xy": [
+      103.985271,
+      1.112657
+     ]
+    },
+    {
+     "osm": "node/10594193825",
+     "nama": "Tiban Kampung B",
+     "xy": [
+      103.984843,
+      1.112066
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "UIB",
+   "kelompok": "uib",
+   "osm": [
+    {
+     "osm": "node/10594193826",
+     "nama": "UIB A",
+     "xy": [
+      104.003865,
+      1.118135
+     ]
+    },
+    {
+     "osm": "node/10594193827",
+     "nama": "UIB B",
+     "xy": [
+      104.004235,
+      1.118876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Kota",
+   "kelompok": "taman-kota",
+   "osm": []
+  },
+  {
+   "nama": "Pantai Permata",
+   "kelompok": "pantai-permata",
+   "osm": []
+  },
+  {
+   "nama": "Baloi Mas",
+   "kelompok": "baloi-mas",
+   "osm": []
+  },
+  {
+   "nama": "Grand Mall",
+   "kelompok": "grand-mall",
+   "osm": []
+  },
+  {
+   "nama": "Pantai Harapan",
+   "kelompok": "pantai-harapan",
+   "osm": []
+  },
+  {
+   "nama": "Harmoni Suites",
+   "kelompok": "harmoni-suites",
+   "osm": []
+  },
+  {
+   "nama": "Nagoya Hill",
+   "kelompok": "nagoya-hill",
+   "osm": []
+  },
+  {
+   "nama": "BRI Nagoya",
+   "kelompok": "bri-nagoya",
+   "osm": []
+  },
+  {
+   "nama": "Bank Mandiri",
+   "kelompok": "bank-mandiri",
+   "osm": []
+  },
+  {
+   "nama": "Dana Graha",
+   "kelompok": "dana-graha",
+   "osm": []
+  },
+  {
+   "nama": "BPJS Ketenagakerjaan",
+   "kelompok": "bpjs-ketenagakerjaan",
+   "osm": []
+  },
+  {
+   "nama": "Hotel Harmoni",
+   "kelompok": "hotel-harmoni",
+   "osm": []
+  },
+  {
+   "nama": "BCA Jodoh",
+   "kelompok": "bca-jodoh",
+   "osm": []
+  },
+  {
+   "nama": "Transferpoint Terminal Jodoh",
+   "kelompok": "tp-jodoh",
+   "osm": [
+    {
+     "osm": "node/6770166385",
+     "nama": "Jodoh Bus Terminal",
+     "xy": [
+      104.004654,
+      1.14989
+     ]
+    }
+   ]
+  }
+ ],
+ "K3_balik": [
+  {
+   "nama": "Transferpoint Terminal Jodoh",
+   "kelompok": "tp-jodoh",
+   "osm": [
+    {
+     "osm": "node/6770166385",
+     "nama": "Jodoh Bus Terminal",
+     "xy": [
+      104.004654,
+      1.14989
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Top 100 Jodoh",
+   "kelompok": "top-100-jodoh",
+   "osm": []
+  },
+  {
+   "nama": "DC Mall SW",
+   "kelompok": "dc-mall-sw",
+   "osm": []
+  },
+  {
+   "nama": "Tanjunguma",
+   "kelompok": "tanjunguma",
+   "osm": []
+  },
+  {
+   "nama": "DC Mall",
+   "kelompok": "dc-mall",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Angkasa",
+   "kelompok": "pasar-angkasa",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Induk",
+   "kelompok": "pasar-induk",
+   "osm": []
+  },
+  {
+   "nama": "Pacific Hotel",
+   "kelompok": "pacific-hotel",
+   "osm": []
+  },
+  {
+   "nama": "BRI Jodoh",
+   "kelompok": "bri-jodoh",
+   "osm": []
+  },
+  {
+   "nama": "BCA Jodoh",
+   "kelompok": "bca-jodoh",
+   "osm": []
+  },
+  {
+   "nama": "Hotel Harmoni",
+   "kelompok": "hotel-harmoni",
+   "osm": []
+  },
+  {
+   "nama": "BPJS Ketenagakerjaan",
+   "kelompok": "bpjs-ketenagakerjaan",
+   "osm": []
+  },
+  {
+   "nama": "Dana Graha",
+   "kelompok": "dana-graha",
+   "osm": []
+  },
+  {
+   "nama": "Bank Mandiri",
+   "kelompok": "bank-mandiri",
+   "osm": []
+  },
+  {
+   "nama": "BRI Nagoya",
+   "kelompok": "bri-nagoya",
+   "osm": []
+  },
+  {
+   "nama": "Nagoya Hill",
+   "kelompok": "nagoya-hill",
+   "osm": []
+  },
+  {
+   "nama": "Windsor",
+   "kelompok": "windsor",
+   "osm": []
+  },
+  {
+   "nama": "Vihara",
+   "kelompok": "vihara",
+   "osm": []
+  },
+  {
+   "nama": "Penuin",
+   "kelompok": "penuin",
+   "osm": []
+  },
+  {
+   "nama": "Baloi Mas",
+   "kelompok": "baloi-mas",
+   "osm": []
+  },
+  {
+   "nama": "Pantai Permata",
+   "kelompok": "pantai-permata",
+   "osm": []
+  },
+  {
+   "nama": "Taman Kota",
+   "kelompok": "taman-kota",
+   "osm": []
+  },
+  {
+   "nama": "UIB",
+   "kelompok": "uib",
+   "osm": [
+    {
+     "osm": "node/10594193826",
+     "nama": "UIB A",
+     "xy": [
+      104.003865,
+      1.118135
+     ]
+    },
+    {
+     "osm": "node/10594193827",
+     "nama": "UIB B",
+     "xy": [
+      104.004235,
+      1.118876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Kampung",
+   "kelompok": "tiban-kampung",
+   "osm": [
+    {
+     "osm": "node/6132890877",
+     "nama": "Tiban Kampung A (Tiban Indah)",
+     "xy": [
+      103.985271,
+      1.112657
+     ]
+    },
+    {
+     "osm": "node/10594193825",
+     "nama": "Tiban Kampung B",
+     "xy": [
+      103.984843,
+      1.112066
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mekar Sari",
+   "kelompok": "mekar-sari",
+   "osm": []
+  },
+  {
+   "nama": "Tiban Mas",
+   "kelompok": "tiban-mas",
+   "osm": [
+    {
+     "osm": "node/10594193850",
+     "nama": "Tiban Mas",
+     "xy": [
+      103.97303,
+      1.110941
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tiban Raya",
+   "kelompok": "tiban-raya",
+   "osm": [
+    {
+     "osm": "node/10594193822",
+     "nama": "Tiban Raya",
+     "xy": [
+      103.96797,
+      1.108022
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Cipta Puri",
+   "kelompok": "cipta-puri",
+   "osm": [
+    {
+     "osm": "node/10594193821",
+     "nama": "Tiban III B (Cipta Puri)",
+     "xy": [
+      103.964739,
+      1.108821
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "GOR Sekupang",
+   "kelompok": "gor-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "STC",
+   "kelompok": "stc",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193817",
+     "nama": "STC A",
+     "xy": [
+      103.953311,
+      1.106876
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Sei Harapan",
+   "kelompok": "sei-harapan",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193818",
+     "nama": "Sei Harapan A",
+     "xy": [
+      103.958239,
+      1.108886
+     ]
+    },
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kartini",
+   "kelompok": "kartini",
+   "osm": [
+    {
+     "osm": "node/10594193815",
+     "nama": "Kartini A",
+     "xy": [
+      103.951021,
+      1.108683
+     ]
+    },
+    {
+     "osm": "node/10594193852",
+     "nama": "Kartini B",
+     "xy": [
+      103.951744,
+      1.107672
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "PCI",
+   "kelompok": "pci",
+   "osm": [
+    {
+     "osm": "node/10594193814",
+     "nama": "PCI",
+     "xy": [
+      103.948116,
+      1.110572
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Lampu Merah Patam Lestari",
+   "kelompok": "lampu-merah-patam-lestari",
+   "osm": []
+  },
+  {
+   "nama": "Shangrila",
+   "kelompok": "shangrila",
+   "osm": [
+    {
+     "osm": "node/10594193811",
+     "nama": "Shangrila A",
+     "xy": [
+      103.943917,
+      1.114078
+     ]
+    },
+    {
+     "osm": "node/10594193812",
+     "nama": "Shangrila B",
+     "xy": [
+      103.943828,
+      1.113796
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Telkom Sekupang",
+   "kelompok": "telkom-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193810",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940378,
+      1.116031
+     ]
+    },
+    {
+     "osm": "node/12408548881",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940541,
+      1.11631
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Palapa",
+   "kelompok": "taman-palapa",
+   "osm": [
+    {
+     "osm": "node/10594193809",
+     "nama": "Taman Palapa",
+     "xy": [
+      103.937884,
+      1.118405
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Sekupang",
+   "kelompok": "tp-sekupang",
+   "osm": [
+    {
+     "osm": "node/6770166285",
+     "nama": "Transferpoint Sekupang (Pelabuhan Sekupang)",
+     "xy": [
+      103.928415,
+      1.12624
+     ]
+    }
+   ]
+  }
+ ],
+ "K4_ke_sekupang": [
+  {
+   "nama": "Pelabuhan Sagulung",
+   "kelompok": "pelabuhan-sagulung",
+   "osm": [
+    {
+     "osm": "node/12408548853",
+     "nama": "Pelabuhan Sagulung",
+     "xy": [
+      103.926596,
+      1.027511
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Latrade",
+   "kelompok": "latrade",
+   "osm": [
+    {
+     "osm": "node/12408548851",
+     "nama": "Latrade",
+     "xy": [
+      103.926873,
+      1.045853
+     ]
+    },
+    {
+     "osm": "node/12408548852",
+     "nama": "Latrade A",
+     "xy": [
+      103.926763,
+      1.045857
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Hidayatullah",
+   "kelompok": "hidayatullah",
+   "osm": [
+    {
+     "osm": "node/10595266572",
+     "nama": "Hidayatullah A",
+     "xy": [
+      103.932179,
+      1.051159
+     ]
+    },
+    {
+     "osm": "node/12408548848",
+     "nama": "Hidayatullah B",
+     "xy": [
+      103.932061,
+      1.050938
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Masjid Agung Sultan Riayat Syah",
+   "kelompok": "masjid-agung-sultan-riayat-syah",
+   "osm": []
+  },
+  {
+   "nama": "TP Tanjung Uncang",
+   "kelompok": "tanjung-uncang-tp",
+   "osm": [
+    {
+     "osm": "node/10595266570",
+     "nama": "TP TG Uncang",
+     "xy": [
+      103.936299,
+      1.047941
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Fanindo",
+   "kelompok": "fanindo",
+   "osm": [
+    {
+     "osm": "node/12408548855",
+     "nama": "Fanindo",
+     "xy": [
+      103.937295,
+      1.047372
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "MTs",
+   "kelompok": "mts",
+   "osm": [
+    {
+     "osm": "node/10595266569",
+     "nama": "MTS",
+     "xy": [
+      103.939316,
+      1.046359
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "JPO PJB",
+   "kelompok": "jpo-pjb",
+   "osm": [
+    {
+     "osm": "node/10595266567",
+     "nama": "JPO PJB A",
+     "xy": [
+      103.941272,
+      1.047453
+     ]
+    },
+    {
+     "osm": "node/10595266568",
+     "nama": "JPO PJB B",
+     "xy": [
+      103.941489,
+      1.047288
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Carina",
+   "kelompok": "taman-carina",
+   "osm": [
+    {
+     "osm": "node/10595266566",
+     "nama": "Taman Carina A",
+     "xy": [
+      103.943683,
+      1.04865
+     ]
+    },
+    {
+     "osm": "node/12408548856",
+     "nama": "Taman Carina B",
+     "xy": [
+      103.943793,
+      1.048447
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "SMPN 9 Batam",
+   "kelompok": "smpn-9-batam",
+   "osm": []
+  },
+  {
+   "nama": "Base Camp",
+   "kelompok": "basecamp",
+   "osm": [
+    {
+     "osm": "node/10595266564",
+     "nama": "Basecamp B",
+     "xy": [
+      103.950893,
+      1.051926
+     ]
+    },
+    {
+     "osm": "node/12408548858",
+     "nama": "Basecamp A",
+     "xy": [
+      103.950035,
+      1.051718
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "SMPN 47",
+   "kelompok": "smpn-47",
+   "osm": [
+    {
+     "osm": "node/12408548860",
+     "nama": "SMPN 47 A",
+     "xy": [
+      103.951372,
+      1.054371
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "D Merlion Hotel",
+   "kelompok": "d-merlion-hotel",
+   "osm": [
+    {
+     "osm": "node/12408548861",
+     "nama": "D Merlion Hotel",
+     "xy": [
+      103.948622,
+      1.056323
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Prima Garden",
+   "kelompok": "prima-garden",
+   "osm": []
+  },
+  {
+   "nama": "Permata Laguna",
+   "kelompok": "permata-laguna",
+   "osm": [
+    {
+     "osm": "node/7063854185",
+     "nama": "Permata Laguna",
+     "xy": [
+      103.943696,
+      1.0572
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Jupiter",
+   "kelompok": "jupiter",
+   "osm": []
+  },
+  {
+   "nama": "Mitra Marina Mas",
+   "kelompok": "mitra-marina-mas",
+   "osm": [
+    {
+     "osm": "node/12408548864",
+     "nama": "Mitra Marina Mas",
+     "xy": [
+      103.933219,
+      1.058736
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Pratama Residence",
+   "kelompok": "pratama-residence",
+   "osm": []
+  },
+  {
+   "nama": "Balai Pelatihan Kesehatan",
+   "kelompok": "balai-pelatihan-kesehatan",
+   "osm": [
+    {
+     "osm": "node/12408548866",
+     "nama": "Balai Pelatihan Kesehatan",
+     "xy": [
+      103.92972,
+      1.06891
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Marina Waterfront",
+   "kelompok": "marina-waterfront",
+   "osm": [
+    {
+     "osm": "node/12408548867",
+     "nama": "Marina Waterfront B",
+     "xy": [
+      103.933558,
+      1.078032
+     ]
+    },
+    {
+     "osm": "node/12408548868",
+     "nama": "Marina Waterfront A",
+     "xy": [
+      103.933763,
+      1.077985
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Harris Resort",
+   "kelompok": "harris-resort",
+   "osm": [
+    {
+     "osm": "node/12408548869",
+     "nama": "Harris Resort A",
+     "xy": [
+      103.937471,
+      1.0818
+     ]
+    },
+    {
+     "osm": "node/12408548870",
+     "nama": "Harris Resort B",
+     "xy": [
+      103.937569,
+      1.081692
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Jambu Marina",
+   "kelompok": "jambu-marina",
+   "osm": [
+    {
+     "osm": "node/12408548871",
+     "nama": "Jambu Marina A",
+     "xy": [
+      103.942235,
+      1.086226
+     ]
+    },
+    {
+     "osm": "node/12408548872",
+     "nama": "Jambu Marina B",
+     "xy": [
+      103.942445,
+      1.086049
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Subdit Agribisnis",
+   "kelompok": "subdit-agribisnis",
+   "osm": [
+    {
+     "osm": "node/12408548873",
+     "nama": "Subdit Agribisnis A",
+     "xy": [
+      103.9343,
+      1.095317
+     ]
+    },
+    {
+     "osm": "node/12408548874",
+     "nama": "Subdit Agribisnis B",
+     "xy": [
+      103.934436,
+      1.095088
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Tanjung Riau",
+   "kelompok": "tanjung-riau",
+   "osm": [
+    {
+     "osm": "node/12408548875",
+     "nama": "Tanjung Riau",
+     "xy": [
+      103.933068,
+      1.098098
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Baitul Hikmah",
+   "kelompok": "baitul-hikmah",
+   "osm": []
+  },
+  {
+   "nama": "SMAN 24",
+   "kelompok": "sman-24",
+   "osm": [
+    {
+     "osm": "node/12408548877",
+     "nama": "SMAN 24",
+     "xy": [
+      103.940657,
+      1.100441
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "SDN 008",
+   "kelompok": "sdn-008",
+   "osm": []
+  },
+  {
+   "nama": "Sunbread",
+   "kelompok": "sunbread",
+   "osm": []
+  },
+  {
+   "nama": "Sei Harapan",
+   "kelompok": "sei-harapan",
+   "osm": [
+    {
+     "osm": "node/10594193816",
+     "nama": "STC B (Sei Harapan)",
+     "xy": [
+      103.953529,
+      1.106302
+     ]
+    },
+    {
+     "osm": "node/10594193818",
+     "nama": "Sei Harapan A",
+     "xy": [
+      103.958239,
+      1.108886
+     ]
+    },
+    {
+     "osm": "node/10594193819",
+     "nama": "Sei Harapan B (GOR Sekupang B)",
+     "xy": [
+      103.958523,
+      1.108657
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kartini",
+   "kelompok": "kartini",
+   "osm": [
+    {
+     "osm": "node/10594193815",
+     "nama": "Kartini A",
+     "xy": [
+      103.951021,
+      1.108683
+     ]
+    },
+    {
+     "osm": "node/10594193852",
+     "nama": "Kartini B",
+     "xy": [
+      103.951744,
+      1.107672
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "PCI",
+   "kelompok": "pci",
+   "osm": [
+    {
+     "osm": "node/10594193814",
+     "nama": "PCI",
+     "xy": [
+      103.948116,
+      1.110572
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Lampu Merah Patam Lestari",
+   "kelompok": "lampu-merah-patam-lestari",
+   "osm": []
+  },
+  {
+   "nama": "Shangrila",
+   "kelompok": "shangrila",
+   "osm": [
+    {
+     "osm": "node/10594193811",
+     "nama": "Shangrila A",
+     "xy": [
+      103.943917,
+      1.114078
+     ]
+    },
+    {
+     "osm": "node/10594193812",
+     "nama": "Shangrila B",
+     "xy": [
+      103.943828,
+      1.113796
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Telkom Sekupang",
+   "kelompok": "telkom-sekupang",
+   "osm": [
+    {
+     "osm": "node/10594193810",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940378,
+      1.116031
+     ]
+    },
+    {
+     "osm": "node/12408548881",
+     "nama": "Telkom Sekupang",
+     "xy": [
+      103.940541,
+      1.11631
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Palapa",
+   "kelompok": "taman-palapa",
+   "osm": [
+    {
+     "osm": "node/10594193809",
+     "nama": "Taman Palapa",
+     "xy": [
+      103.937884,
+      1.118405
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Sekupang",
+   "kelompok": "tp-sekupang",
+   "osm": [
+    {
+     "osm": "node/6770166285",
+     "nama": "Transferpoint Sekupang (Pelabuhan Sekupang)",
+     "xy": [
+      103.928415,
+      1.12624
+     ]
+    }
+   ]
+  }
+ ],
+ "K5_ke_batam_center": [
+  {
+   "nama": "Transferpoint Terminal Jodoh",
+   "kelompok": "tp-jodoh",
+   "osm": [
+    {
+     "osm": "node/6770166385",
+     "nama": "Jodoh Bus Terminal",
+     "xy": [
+      104.004654,
+      1.14989
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Top 100 Jodoh",
+   "kelompok": "top-100-jodoh",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Angkasa",
+   "kelompok": "pasar-angkasa",
+   "osm": []
+  },
+  {
+   "nama": "DC Mall SW",
+   "kelompok": "dc-mall-sw",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Induk",
+   "kelompok": "pasar-induk",
+   "osm": []
+  },
+  {
+   "nama": "Pacific Hotel",
+   "kelompok": "pacific-hotel",
+   "osm": []
+  },
+  {
+   "nama": "Rusun Lancang Kuning",
+   "kelompok": "rusun-lancang-kuning",
+   "osm": []
+  },
+  {
+   "nama": "Harbourbay",
+   "kelompok": "harbourbay",
+   "osm": []
+  },
+  {
+   "nama": "Polsek Batu Ampar",
+   "kelompok": "polsek-batu-ampar",
+   "osm": []
+  },
+  {
+   "nama": "Monte Siena",
+   "kelompok": "monte-siena",
+   "osm": []
+  },
+  {
+   "nama": "Bengkong Garama",
+   "kelompok": "bengkong-garama",
+   "osm": []
+  },
+  {
+   "nama": "Damkar Sei Panas",
+   "kelompok": "damkar-sei-panas",
+   "osm": []
+  },
+  {
+   "nama": "Bank Riau Kepri",
+   "kelompok": "bank-riau",
+   "osm": []
+  },
+  {
+   "nama": "Rafflesia",
+   "kelompok": "raflesia",
+   "osm": [
+    {
+     "osm": "node/10594193835",
+     "nama": "BNI (Raflesia A)",
+     "xy": [
+      104.033547,
+      1.12723
+     ]
+    },
+    {
+     "osm": "node/10594193849",
+     "nama": "Raflesia B",
+     "xy": [
+      104.033869,
+      1.127098
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kawasaki",
+   "kelompok": "kawasaki",
+   "osm": [
+    {
+     "osm": "node/10594193836",
+     "nama": "Kawasaki A",
+     "xy": [
+      104.037245,
+      1.128958
+     ]
+    },
+    {
+     "osm": "node/10594193848",
+     "nama": "Kawasaki B",
+     "xy": [
+      104.037002,
+      1.128481
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Royal Grande",
+   "kelompok": "royal-grande",
+   "osm": [
+    {
+     "osm": "node/10594193837",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039262,
+      1.130782
+     ]
+    },
+    {
+     "osm": "node/12408548894",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039438,
+      1.130552
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Bundaran Madani",
+   "kelompok": "bundaran-madani",
+   "osm": [
+    {
+     "osm": "node/10594193838",
+     "nama": "Bundaran Madani",
+     "xy": [
+      104.042511,
+      1.133783
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kadin",
+   "kelompok": "kadin",
+   "osm": [
+    {
+     "osm": "node/10594193839",
+     "nama": "Kadin",
+     "xy": [
+      104.045475,
+      1.131911
+     ]
+    },
+    {
+     "osm": "node/12408548893",
+     "nama": "Kadin",
+     "xy": [
+      104.045346,
+      1.131865
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Ikan Daun",
+   "kelompok": "ikan-daun",
+   "osm": [
+    {
+     "osm": "node/10594193840",
+     "nama": "Ikan Daun",
+     "xy": [
+      104.047987,
+      1.129437
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "INKO",
+   "kelompok": "inko",
+   "osm": [
+    {
+     "osm": "node/10594193841",
+     "nama": "Inko",
+     "xy": [
+      104.049702,
+      1.128412
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Engku Putri",
+   "kelompok": "engku-putri",
+   "osm": [
+    {
+     "osm": "node/10594193842",
+     "nama": "Engku Putri",
+     "xy": [
+      104.054085,
+      1.127334
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Imigrasi",
+   "kelompok": "imigrasi",
+   "osm": [
+    {
+     "osm": "node/10594193843",
+     "nama": "Imigrasi",
+     "xy": [
+      104.056672,
+      1.127493
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mega Mall",
+   "kelompok": "mega-mall",
+   "osm": [
+    {
+     "osm": "node/10594193844",
+     "nama": "Mega Mall",
+     "xy": [
+      104.056683,
+      1.129979
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  }
+ ],
+ "K5_ke_jodoh_moovit": [
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kantor Pos",
+   "kelompok": "kantor-pos",
+   "osm": [
+    {
+     "osm": "node/10594193845",
+     "nama": "Kantor Pos",
+     "xy": [
+      104.051262,
+      1.130453
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Harmoni One",
+   "kelompok": "harmoni-one",
+   "osm": [
+    {
+     "osm": "node/10594193846",
+     "nama": "Harmoni One",
+     "xy": [
+      104.047936,
+      1.130727
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kadin",
+   "kelompok": "kadin",
+   "osm": [
+    {
+     "osm": "node/10594193839",
+     "nama": "Kadin",
+     "xy": [
+      104.045475,
+      1.131911
+     ]
+    },
+    {
+     "osm": "node/12408548893",
+     "nama": "Kadin",
+     "xy": [
+      104.045346,
+      1.131865
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Bundaran Madani",
+   "kelompok": "bundaran-madani",
+   "osm": [
+    {
+     "osm": "node/10594193838",
+     "nama": "Bundaran Madani",
+     "xy": [
+      104.042511,
+      1.133783
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Royal Grande",
+   "kelompok": "royal-grande",
+   "osm": [
+    {
+     "osm": "node/10594193837",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039262,
+      1.130782
+     ]
+    },
+    {
+     "osm": "node/12408548894",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039438,
+      1.130552
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kawasaki",
+   "kelompok": "kawasaki",
+   "osm": [
+    {
+     "osm": "node/10594193836",
+     "nama": "Kawasaki A",
+     "xy": [
+      104.037245,
+      1.128958
+     ]
+    },
+    {
+     "osm": "node/10594193848",
+     "nama": "Kawasaki B",
+     "xy": [
+      104.037002,
+      1.128481
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Rafflesia",
+   "kelompok": "raflesia",
+   "osm": [
+    {
+     "osm": "node/10594193835",
+     "nama": "BNI (Raflesia A)",
+     "xy": [
+      104.033547,
+      1.12723
+     ]
+    },
+    {
+     "osm": "node/10594193849",
+     "nama": "Raflesia B",
+     "xy": [
+      104.033869,
+      1.127098
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Bank Riau Kepri",
+   "kelompok": "bank-riau",
+   "osm": []
+  },
+  {
+   "nama": "Damkar Sei Panas",
+   "kelompok": "damkar-sei-panas",
+   "osm": []
+  },
+  {
+   "nama": "Bengkong Garama",
+   "kelompok": "bengkong-garama",
+   "osm": []
+  },
+  {
+   "nama": "Melchem 2",
+   "kelompok": "melchem-2",
+   "osm": []
+  },
+  {
+   "nama": "Tg Sengkuang",
+   "kelompok": "tg-sengkuang",
+   "osm": []
+  },
+  {
+   "nama": "Lurah Sengkuang",
+   "kelompok": "lurah-sengkuang",
+   "osm": []
+  },
+  {
+   "nama": "TVS 2",
+   "kelompok": "tvs-2",
+   "osm": []
+  },
+  {
+   "nama": "Sindo 2",
+   "kelompok": "sindo-2",
+   "osm": []
+  },
+  {
+   "nama": "Monte Siena",
+   "kelompok": "monte-siena",
+   "osm": []
+  },
+  {
+   "nama": "Batu Ampar",
+   "kelompok": "batu-ampar",
+   "osm": []
+  },
+  {
+   "nama": "Harbourbay",
+   "kelompok": "harbourbay",
+   "osm": []
+  },
+  {
+   "celah": true
+  },
+  {
+   "nama": "Transferpoint Terminal Jodoh",
+   "kelompok": "tp-jodoh",
+   "osm": [
+    {
+     "osm": "node/6770166385",
+     "nama": "Jodoh Bus Terminal",
+     "xy": [
+      104.004654,
+      1.14989
+     ]
+    }
+   ]
+  }
+ ],
+ "K5_ke_batam_center_moovit_ujung": [
+  {
+   "celah": true
+  },
+  {
+   "nama": "Damkar Sei Panas",
+   "kelompok": "damkar-sei-panas",
+   "osm": []
+  },
+  {
+   "nama": "Bank Riau Kepri",
+   "kelompok": "bank-riau",
+   "osm": []
+  },
+  {
+   "nama": "Rafflesia",
+   "kelompok": "raflesia",
+   "osm": [
+    {
+     "osm": "node/10594193835",
+     "nama": "BNI (Raflesia A)",
+     "xy": [
+      104.033547,
+      1.12723
+     ]
+    },
+    {
+     "osm": "node/10594193849",
+     "nama": "Raflesia B",
+     "xy": [
+      104.033869,
+      1.127098
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kawasaki",
+   "kelompok": "kawasaki",
+   "osm": [
+    {
+     "osm": "node/10594193836",
+     "nama": "Kawasaki A",
+     "xy": [
+      104.037245,
+      1.128958
+     ]
+    },
+    {
+     "osm": "node/10594193848",
+     "nama": "Kawasaki B",
+     "xy": [
+      104.037002,
+      1.128481
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Royal Grande",
+   "kelompok": "royal-grande",
+   "osm": [
+    {
+     "osm": "node/10594193837",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039262,
+      1.130782
+     ]
+    },
+    {
+     "osm": "node/12408548894",
+     "nama": "Royal Grande",
+     "xy": [
+      104.039438,
+      1.130552
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Bundaran Madani",
+   "kelompok": "bundaran-madani",
+   "osm": [
+    {
+     "osm": "node/10594193838",
+     "nama": "Bundaran Madani",
+     "xy": [
+      104.042511,
+      1.133783
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kadin",
+   "kelompok": "kadin",
+   "osm": [
+    {
+     "osm": "node/10594193839",
+     "nama": "Kadin",
+     "xy": [
+      104.045475,
+      1.131911
+     ]
+    },
+    {
+     "osm": "node/12408548893",
+     "nama": "Kadin",
+     "xy": [
+      104.045346,
+      1.131865
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Ikan Daun",
+   "kelompok": "ikan-daun",
+   "osm": [
+    {
+     "osm": "node/10594193840",
+     "nama": "Ikan Daun",
+     "xy": [
+      104.047987,
+      1.129437
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "INKO",
+   "kelompok": "inko",
+   "osm": [
+    {
+     "osm": "node/10594193841",
+     "nama": "Inko",
+     "xy": [
+      104.049702,
+      1.128412
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Engku Putri",
+   "kelompok": "engku-putri",
+   "osm": [
+    {
+     "osm": "node/10594193842",
+     "nama": "Engku Putri",
+     "xy": [
+      104.054085,
+      1.127334
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Imigrasi",
+   "kelompok": "imigrasi",
+   "osm": [
+    {
+     "osm": "node/10594193843",
+     "nama": "Imigrasi",
+     "xy": [
+      104.056672,
+      1.127493
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mega Mall",
+   "kelompok": "mega-mall",
+   "osm": [
+    {
+     "osm": "node/10594193844",
+     "nama": "Mega Mall",
+     "xy": [
+      104.056683,
+      1.129979
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  }
+ ],
+ "K6_pergi": [
+  {
+   "nama": "Tanjung Piayu Laut",
+   "kelompok": "tanjung-piayu-laut",
+   "osm": []
+  },
+  {
+   "nama": "Kampung Jawa",
+   "kelompok": "kampung-jawa",
+   "osm": []
+  },
+  {
+   "nama": "Laguna",
+   "kelompok": "laguna",
+   "osm": []
+  },
+  {
+   "nama": "Oleana",
+   "kelompok": "oleana",
+   "osm": []
+  },
+  {
+   "nama": "Bukit Barelang",
+   "kelompok": "bukit-barelang",
+   "osm": []
+  },
+  {
+   "nama": "Rhabayu Asri",
+   "kelompok": "rhabayu-asri",
+   "osm": []
+  },
+  {
+   "nama": "Masjid Jami",
+   "kelompok": "masjid-jami",
+   "osm": []
+  },
+  {
+   "nama": "SMPN 40",
+   "kelompok": "smpn-40",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Pancur",
+   "kelompok": "simpang-pancur",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Pancur",
+   "kelompok": "pasar-pancur",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Bagan",
+   "kelompok": "simpang-bagan",
+   "osm": []
+  },
+  {
+   "nama": "Simpang ATB",
+   "kelompok": "simpang-atb",
+   "osm": []
+  },
+  {
+   "nama": "Bidaayu Pintu 3",
+   "kelompok": "bidaayu-pintu-3",
+   "osm": []
+  },
+  {
+   "nama": "Bidaayu Pintu",
+   "kelompok": "bidaayu-pintu",
+   "osm": []
+  },
+  {
+   "nama": "SMPN 16",
+   "kelompok": "smpn-16",
+   "osm": []
+  },
+  {
+   "nama": "Bidadari",
+   "kelompok": "bidadari",
+   "osm": []
+  },
+  {
+   "nama": "Nusa Indah",
+   "kelompok": "nusa-indah",
+   "osm": []
+  },
+  {
+   "nama": "Bukit Sentosa",
+   "kelompok": "bukit-sentosa",
+   "osm": []
+  },
+  {
+   "nama": "Pintu 4 Mukakuning",
+   "kelompok": "pintu-4-mukakuning",
+   "osm": []
+  },
+  {
+   "nama": "Pintu 3 Mukakuning",
+   "kelompok": "pintu-3-mukakuning",
+   "osm": []
+  },
+  {
+   "nama": "Pintu 2 Mukakuning",
+   "kelompok": "pintu-2-mukakuning",
+   "osm": []
+  },
+  {
+   "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+   "kelompok": "panbil",
+   "osm": []
+  },
+  {
+   "nama": "Best Western Panbil",
+   "kelompok": "best-western-panbil",
+   "osm": [
+    {
+     "osm": "node/12408548888",
+     "nama": "Best Western Panbil A",
+     "xy": [
+      104.030667,
+      1.082336
+     ]
+    },
+    {
+     "osm": "node/12408548889",
+     "nama": "Best Western Panbil B",
+     "xy": [
+      104.03015,
+      1.080894
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Stadion Temenggung",
+   "kelompok": "stadion-temenggung",
+   "osm": [
+    {
+     "osm": "node/10595266527",
+     "nama": "Stadion Temenggung B",
+     "xy": [
+      104.033783,
+      1.08759
+     ]
+    },
+    {
+     "osm": "node/10595266528",
+     "nama": "Stadion Temenggung A",
+     "xy": [
+      104.033588,
+      1.087769
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Damkar",
+   "kelompok": "damkar-temenggung",
+   "osm": [
+    {
+     "osm": "node/12408548890",
+     "nama": "Damkar A",
+     "xy": [
+      104.033958,
+      1.088879
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Taman Niaga",
+   "kelompok": "taman-niaga",
+   "osm": [
+    {
+     "osm": "node/10595266525",
+     "nama": "Taman Niaga B",
+     "xy": [
+      104.035181,
+      1.091443
+     ]
+    },
+    {
+     "osm": "node/10595266526",
+     "nama": "Taman Niaga A",
+     "xy": [
+      104.035098,
+      1.092076
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kepri Mall",
+   "kelompok": "kepri-mall",
+   "osm": [
+    {
+     "osm": "node/10595266523",
+     "nama": "Kepri Mall A",
+     "xy": [
+      104.037704,
+      1.099461
+     ]
+    },
+    {
+     "osm": "node/10595266524",
+     "nama": "Kepri Mall B",
+     "xy": [
+      104.038548,
+      1.100988
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Plamo",
+   "kelompok": "plamo",
+   "osm": [
+    {
+     "osm": "node/10595266522",
+     "nama": "Plamo",
+     "xy": [
+      104.040196,
+      1.105506
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Simpang Kara",
+   "kelompok": "simpang-kara",
+   "osm": [
+    {
+     "osm": "node/10595266520",
+     "nama": "Duta Mas B (Simpang Kara B)",
+     "xy": [
+      104.041879,
+      1.110212
+     ]
+    },
+    {
+     "osm": "node/10595266521",
+     "nama": "Duta Mas A (Simpang Kara A)",
+     "xy": [
+      104.042296,
+      1.112258
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Anggrek Sari",
+   "kelompok": "anggrek-sari",
+   "osm": [
+    {
+     "osm": "node/10595266518",
+     "nama": "Amtek B (Anggrek Sari))",
+     "xy": [
+      104.04385,
+      1.114235
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Amtek",
+   "kelompok": "amtek",
+   "osm": [
+    {
+     "osm": "node/10595266518",
+     "nama": "Amtek B (Anggrek Sari))",
+     "xy": [
+      104.04385,
+      1.114235
+     ]
+    },
+    {
+     "osm": "node/10595266519",
+     "nama": "Amtek A",
+     "xy": [
+      104.043657,
+      1.114635
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Politeknik",
+   "kelompok": "politeknik",
+   "osm": [
+    {
+     "osm": "node/6132890881",
+     "nama": "Politeknik A",
+     "xy": [
+      104.048797,
+      1.120437
+     ]
+    },
+    {
+     "osm": "node/10595266516",
+     "nama": "Politeknik B",
+     "xy": [
+      104.047882,
+      1.11975
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Sekolah Global",
+   "kelompok": "sekolah-global",
+   "osm": [
+    {
+     "osm": "node/10595266574",
+     "nama": "Sekolah Global",
+     "xy": [
+      104.051175,
+      1.121813
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Masjid Agung",
+   "kelompok": "masjid-agung",
+   "osm": [
+    {
+     "osm": "node/10595266513",
+     "nama": "Masjid Agung",
+     "xy": [
+      104.052438,
+      1.125664
+     ]
+    },
+    {
+     "osm": "node/12408548892",
+     "nama": "Masjid Agung A",
+     "xy": [
+      104.052193,
+      1.125818
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Engku Putri",
+   "kelompok": "engku-putri",
+   "osm": [
+    {
+     "osm": "node/10594193842",
+     "nama": "Engku Putri",
+     "xy": [
+      104.054085,
+      1.127334
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Imigrasi",
+   "kelompok": "imigrasi",
+   "osm": [
+    {
+     "osm": "node/10594193843",
+     "nama": "Imigrasi",
+     "xy": [
+      104.056672,
+      1.127493
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Mega Mall",
+   "kelompok": "mega-mall",
+   "osm": [
+    {
+     "osm": "node/10594193844",
+     "nama": "Mega Mall",
+     "xy": [
+      104.056683,
+      1.129979
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  }
+ ],
+ "K7_pergi": [
+  {
+   "nama": "Teluk Mata Ikan",
+   "kelompok": "teluk-mata-ikan",
+   "osm": []
+  },
+  {
+   "nama": "Pelabuhan Nongsa",
+   "kelompok": "pelabuhan-nongsa",
+   "osm": []
+  },
+  {
+   "nama": "Turi Beach",
+   "kelompok": "turi-beach",
+   "osm": []
+  },
+  {
+   "nama": "Polda Kepri",
+   "kelompok": "polda-kepri",
+   "osm": []
+  },
+  {
+   "nama": "Bandoeng Resto",
+   "kelompok": "bandoeng-resto",
+   "osm": []
+  },
+  {
+   "nama": "Citra Mas",
+   "kelompok": "citra-mas",
+   "osm": []
+  },
+  {
+   "nama": "Kampung Mangga",
+   "kelompok": "kampung-mangga",
+   "osm": []
+  },
+  {
+   "nama": "Kampung Tengah",
+   "kelompok": "kampung-tengah",
+   "osm": []
+  },
+  {
+   "nama": "BRI Batu Besar",
+   "kelompok": "bri-batu-besar",
+   "osm": []
+  },
+  {
+   "nama": "Al Munawaroh",
+   "kelompok": "al-munawaroh",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Ojek",
+   "kelompok": "simpang-ojek",
+   "osm": []
+  },
+  {
+   "nama": "Darul Falah",
+   "kelompok": "darul-falah",
+   "osm": []
+  },
+  {
+   "nama": "Pura Asri",
+   "kelompok": "pura-asri",
+   "osm": []
+  },
+  {
+   "nama": "Family Garden",
+   "kelompok": "family-garden",
+   "osm": []
+  },
+  {
+   "nama": "Permata Bandara",
+   "kelompok": "permata-bandara",
+   "osm": []
+  },
+  {
+   "nama": "Pasar MTC",
+   "kelompok": "pasar-mtc",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Bandara",
+   "kelompok": "simpang-bandara",
+   "osm": []
+  },
+  {
+   "nama": "Bandara Hang Nadim (pintu kedatangan)",
+   "kelompok": "bandara-hang-nadim",
+   "osm": []
+  },
+  {
+   "nama": "Dotamana",
+   "kelompok": "dotamana",
+   "osm": []
+  },
+  {
+   "nama": "Hawai Garden",
+   "kelompok": "hawai-garden",
+   "osm": []
+  },
+  {
+   "nama": "Bida Asri 2",
+   "kelompok": "bida-asri-2",
+   "osm": []
+  },
+  {
+   "nama": "Kapita Plaza",
+   "kelompok": "kapita-plaza",
+   "osm": []
+  },
+  {
+   "nama": "Botania 2",
+   "kelompok": "botania-2",
+   "osm": []
+  },
+  {
+   "nama": "Uniba",
+   "kelompok": "uniba",
+   "osm": []
+  },
+  {
+   "nama": "Mustafa Plaza",
+   "kelompok": "mustafa-plaza",
+   "osm": []
+  },
+  {
+   "nama": "Kantor Camat Batam Kota",
+   "kelompok": "kantor-camat-batam-kota",
+   "osm": []
+  },
+  {
+   "nama": "KDA",
+   "kelompok": "kda",
+   "osm": []
+  },
+  {
+   "nama": "Tunas",
+   "kelompok": "tunas-kda",
+   "osm": [
+    {
+     "osm": "node/10595266571",
+     "nama": "Tunas B",
+     "xy": [
+      103.936152,
+      1.047729
+     ]
+    },
+    {
+     "osm": "node/12408548850",
+     "nama": "Tunas",
+     "xy": [
+      103.934858,
+      1.048787
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Puri Legenda",
+   "kelompok": "puri-legenda",
+   "osm": []
+  },
+  {
+   "nama": "Grand Mas",
+   "kelompok": "grand-mas",
+   "osm": []
+  },
+  {
+   "nama": "Purimas",
+   "kelompok": "purimas",
+   "osm": []
+  },
+  {
+   "nama": "Gedung LAM",
+   "kelompok": "gedung-lam",
+   "osm": []
+  },
+  {
+   "nama": "BPK/PGN",
+   "kelompok": "bpk-pgn",
+   "osm": []
+  },
+  {
+   "nama": "Mega Mall",
+   "kelompok": "mega-mall",
+   "osm": [
+    {
+     "osm": "node/10594193844",
+     "nama": "Mega Mall",
+     "xy": [
+      104.056683,
+      1.129979
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Transferpoint Batam Center",
+   "kelompok": "tp-batam-center",
+   "osm": [
+    {
+     "osm": "node/6132890883",
+     "nama": "Tranferpoint Batam Centre",
+     "xy": [
+      104.054165,
+      1.129862
+     ]
+    }
+   ]
+  }
+ ],
+ "K8_ke_jodoh": [
+  {
+   "nama": "Transferpoint Punggur",
+   "kelompok": "tp-punggur",
+   "osm": []
+  },
+  {
+   "nama": "Teluk Nipah",
+   "kelompok": "teluk-nipah",
+   "osm": []
+  },
+  {
+   "nama": "Labroy",
+   "kelompok": "labroy",
+   "osm": []
+  },
+  {
+   "nama": "SMPN 17",
+   "kelompok": "smpn-17",
+   "osm": []
+  },
+  {
+   "nama": "PLTU Tanjung Kasam",
+   "kelompok": "pltu-tanjung-kasam",
+   "osm": []
+  },
+  {
+   "nama": "TPA",
+   "kelompok": "tpa",
+   "osm": []
+  },
+  {
+   "nama": "Tunas Kabil",
+   "kelompok": "tunas-kabil",
+   "osm": []
+  },
+  {
+   "nama": "Polsek Nongsa",
+   "kelompok": "polsek-nongsa",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Top One",
+   "kelompok": "pasar-top-one",
+   "osm": []
+  },
+  {
+   "nama": "Bumi Perkemahan",
+   "kelompok": "bumi-perkemahan",
+   "osm": []
+  },
+  {
+   "nama": "Kaliban",
+   "kelompok": "kaliban",
+   "osm": []
+  },
+  {
+   "nama": "Simpang PTK",
+   "kelompok": "simpang-ptk",
+   "osm": []
+  },
+  {
+   "nama": "Purna Yudha Indah",
+   "kelompok": "purna-yudha-indah",
+   "osm": []
+  },
+  {
+   "nama": "Kabil Raya",
+   "kelompok": "kabil-raya",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Raya",
+   "kelompok": "simpang-raya",
+   "osm": []
+  },
+  {
+   "nama": "Cendana",
+   "kelompok": "cendana",
+   "osm": []
+  },
+  {
+   "nama": "Simpang KDA",
+   "kelompok": "simpang-kda",
+   "osm": []
+  },
+  {
+   "nama": "Mediterania Lama",
+   "kelompok": "mediterania-lama",
+   "osm": []
+  },
+  {
+   "nama": "Mediterania Baru",
+   "kelompok": "mediterania-baru",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Legenda",
+   "kelompok": "pasar-legenda",
+   "osm": []
+  },
+  {
+   "nama": "Mega Legenda",
+   "kelompok": "mega-legenda",
+   "osm": []
+  },
+  {
+   "nama": "Legenda Bali",
+   "kelompok": "legenda-bali",
+   "osm": []
+  },
+  {
+   "nama": "Legenda Malaka",
+   "kelompok": "legenda-malaka",
+   "osm": []
+  },
+  {
+   "nama": "Dutamas",
+   "kelompok": "dutamas",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Kepri",
+   "kelompok": "simpang-kepri",
+   "osm": []
+  },
+  {
+   "nama": "Kepri Mall",
+   "kelompok": "kepri-mall",
+   "osm": [
+    {
+     "osm": "node/10595266523",
+     "nama": "Kepri Mall A",
+     "xy": [
+      104.037704,
+      1.099461
+     ]
+    },
+    {
+     "osm": "node/10595266524",
+     "nama": "Kepri Mall B",
+     "xy": [
+      104.038548,
+      1.100988
+     ]
+    }
+   ]
+  },
+  {
+   "nama": "Kepri Mall Pintu 2",
+   "kelompok": "kepri-mall-pintu-2",
+   "osm": []
+  },
+  {
+   "nama": "Anggrek Mas",
+   "kelompok": "anggrek-mas",
+   "osm": []
+  },
+  {
+   "nama": "Sukajadi",
+   "kelompok": "sukajadi",
+   "osm": []
+  },
+  {
+   "nama": "Imperium",
+   "kelompok": "imperium",
+   "osm": []
+  },
+  {
+   "nama": "Osella",
+   "kelompok": "osella",
+   "osm": []
+  },
+  {
+   "nama": "Lapas Perempuan",
+   "kelompok": "lapas-perempuan",
+   "osm": []
+  },
+  {
+   "nama": "Casablanca",
+   "kelompok": "casablanca",
+   "osm": []
+  },
+  {
+   "nama": "Indomobil",
+   "kelompok": "indomobil",
+   "osm": []
+  },
+  {
+   "nama": "Polsek Lubuk Baja",
+   "kelompok": "polsek-lubuk-baja",
+   "osm": []
+  },
+  {
+   "nama": "Baloi Persero",
+   "kelompok": "baloi-persero",
+   "osm": []
+  },
+  {
+   "nama": "BCS SDN 007",
+   "kelompok": "bcs-sdn-007",
+   "osm": []
+  },
+  {
+   "nama": "Baloi Centre",
+   "kelompok": "baloi-centre",
+   "osm": []
+  },
+  {
+   "nama": "Oto Medika",
+   "kelompok": "oto-medika",
+   "osm": []
+  },
+  {
+   "nama": "Tanjunguma",
+   "kelompok": "tanjunguma",
+   "osm": []
+  },
+  {
+   "nama": "DC Mall SW",
+   "kelompok": "dc-mall-sw",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Angkasa",
+   "kelompok": "pasar-angkasa",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Induk",
+   "kelompok": "pasar-induk",
+   "osm": []
+  },
+  {
+   "nama": "Pacific Hotel",
+   "kelompok": "pacific-hotel",
+   "osm": []
+  },
+  {
+   "nama": "Transferpoint Terminal Jodoh",
+   "kelompok": "tp-jodoh",
+   "osm": [
+    {
+     "osm": "node/6770166385",
+     "nama": "Jodoh Bus Terminal",
+     "xy": [
+      104.004654,
+      1.14989
+     ]
+    }
+   ]
+  }
+ ],
+ "K9_pergi": [
+  {
+   "nama": "Transferpoint Punggur",
+   "kelompok": "tp-punggur",
+   "osm": []
+  },
+  {
+   "nama": "Teluk Nipah",
+   "kelompok": "teluk-nipah",
+   "osm": []
+  },
+  {
+   "nama": "Labroy",
+   "kelompok": "labroy",
+   "osm": []
+  },
+  {
+   "nama": "SMPN 17",
+   "kelompok": "smpn-17",
+   "osm": []
+  },
+  {
+   "nama": "PLTU Tanjung Kasam",
+   "kelompok": "pltu-tanjung-kasam",
+   "osm": []
+  },
+  {
+   "nama": "TPA",
+   "kelompok": "tpa",
+   "osm": []
+  },
+  {
+   "nama": "Tunas Kabil",
+   "kelompok": "tunas-kabil",
+   "osm": []
+  },
+  {
+   "nama": "Polsek Nongsa",
+   "kelompok": "polsek-nongsa",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Top One",
+   "kelompok": "pasar-top-one",
+   "osm": []
+  },
+  {
+   "nama": "Bumi Perkemahan",
+   "kelompok": "bumi-perkemahan",
+   "osm": []
+  },
+  {
+   "nama": "Kaliban",
+   "kelompok": "kaliban",
+   "osm": []
+  },
+  {
+   "nama": "Simpang PTK",
+   "kelompok": "simpang-ptk",
+   "osm": []
+  },
+  {
+   "nama": "Purna Yudha Indah",
+   "kelompok": "purna-yudha-indah",
+   "osm": []
+  },
+  {
+   "nama": "Kabil Raya",
+   "kelompok": "kabil-raya",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Taiwan",
+   "kelompok": "simpang-taiwan",
+   "osm": []
+  },
+  {
+   "nama": "Rusun Kabil",
+   "kelompok": "rusun-kabil",
+   "osm": []
+  },
+  {
+   "nama": "Kawasan Kabil",
+   "kelompok": "kawasan-kabil",
+   "osm": []
+  },
+  {
+   "nama": "RS Soedarsono",
+   "kelompok": "rs-soedarsono",
+   "osm": []
+  },
+  {
+   "nama": "SDN 010 Nongsa",
+   "kelompok": "sdn-010-nongsa",
+   "osm": []
+  },
+  {
+   "nama": "KUA Nongsa",
+   "kelompok": "kua-nongsa",
+   "osm": []
+  },
+  {
+   "nama": "Miftahul Hasanah",
+   "kelompok": "miftahul-hasanah",
+   "osm": []
+  },
+  {
+   "nama": "Pasar Tuah",
+   "kelompok": "pasar-tuah",
+   "osm": []
+  },
+  {
+   "nama": "Simpang Besar",
+   "kelompok": "simpang-besar",
+   "osm": []
+  },
+  {
+   "nama": "Al Munawaroh",
+   "kelompok": "al-munawaroh",
+   "osm": []
+  },
+  {
+   "nama": "BRI Batu Besar",
+   "kelompok": "bri-batu-besar",
+   "osm": []
+  },
+  {
+   "nama": "Kampung Tengah",
+   "kelompok": "kampung-tengah",
+   "osm": []
+  },
+  {
+   "nama": "Kampung Mangga",
+   "kelompok": "kampung-mangga",
+   "osm": []
+  },
+  {
+   "nama": "Citra Mas",
+   "kelompok": "citra-mas",
+   "osm": []
+  },
+  {
+   "nama": "Bandoeng Resto",
+   "kelompok": "bandoeng-resto",
+   "osm": []
+  },
+  {
+   "nama": "Polda Kepri",
+   "kelompok": "polda-kepri",
+   "osm": []
+  },
+  {
+   "nama": "Kampung Sambau",
+   "kelompok": "kampung-sambau",
+   "osm": []
+  }
+ ]
+}

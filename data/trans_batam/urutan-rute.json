@@ -1,0 +1,3400 @@
+{
+  "ditarik": "2026-12-11",
+  "keterangan": "Urutan halte per koridor dan arah, sama dengan halaman Trans Batam. `garis: false` berarti belum ada garis rute yang bisa dibuktikan. `draf: true` berarti ada garis draf yang belum dicek pemilik (status draf di lapisan-rute). `jeda` null berarti belum diketahui. Menit antarhalte dan posisi bus tidak tersedia.",
+  "koridor": [
+    {
+      "id": "K1",
+      "nomor": "1",
+      "nama": "Sekupang—Batam Centre",
+      "status": "aktif",
+      "warna": "#2F4C7E",
+      "warna_malam": "#4e6791",
+      "jam": "05:45-19:00",
+      "jeda": "sekitar 20—35 menit",
+      "garis": true,
+      "draf": false,
+      "arah": [
+        {
+          "id": "K1_pergi",
+          "label": "Sekupang → Batam Centre",
+          "catatan": null,
+          "tercatat": "34 dari 56 halte tercatat.",
+          "garis": true,
+          "draf": false,
+          "osm": "relation/15418654",
+          "halte": [
+            {
+              "nama": "Transferpoint Sekupang",
+              "kelompok": "tp-sekupang",
+              "ujung": true,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Taman Palapa",
+              "kelompok": "taman-palapa",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Telkom Sekupang",
+              "kelompok": "telkom-sekupang",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Shangrila",
+              "kelompok": "shangrila",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Lampu Merah Patam Lestari",
+              "kelompok": "lampu-merah-patam-lestari",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "PCI",
+              "kelompok": "pci",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Kartini",
+              "kelompok": "kartini",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Sei Harapan",
+              "kelompok": "sei-harapan",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "STC",
+              "kelompok": "stc",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "GOR Sekupang",
+              "kelompok": "gor-sekupang",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Mutiara View",
+              "kelompok": "mutiara-view",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban III",
+              "kelompok": "tiban-iii",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban Raya",
+              "kelompok": "tiban-raya",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Taman Sari",
+              "kelompok": "taman-sari",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban Center",
+              "kelompok": "tiban-center",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban Ayu",
+              "kelompok": "tiban-ayu",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban Kampung",
+              "kelompok": "tiban-kampung",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "UIB",
+              "kelompok": "uib",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Baloi View",
+              "kelompok": "baloi-view",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Casablanca",
+              "kelompok": "casablanca",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "RS Awal Bros",
+              "kelompok": "rs-awal-bros",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Orchid",
+              "kelompok": "orchid",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Gelael",
+              "kelompok": "gelael",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Rafflesia",
+              "kelompok": "raflesia",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Kawasaki",
+              "kelompok": "kawasaki",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Royal Grande",
+              "kelompok": "royal-grande",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Bundaran Madani",
+              "kelompok": "bundaran-madani",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Kadin",
+              "kelompok": "kadin",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Ikan Daun",
+              "kelompok": "ikan-daun",
+              "ujung": false,
+              "transit": [
+                "K2",
+                "K5"
+              ]
+            },
+            {
+              "nama": "INKO",
+              "kelompok": "inko",
+              "ujung": false,
+              "transit": [
+                "K2",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Engku Putri",
+              "kelompok": "engku-putri",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Imigrasi",
+              "kelompok": "imigrasi",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Mega Mall",
+              "kelompok": "mega-mall",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K6",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K2",
+                "K5",
+                "K6",
+                "K7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K1_balik",
+          "label": "Batam Centre → Sekupang",
+          "catatan": "Arah balik lewat jalan berbeda: Green Land, Yos Sudarso, Cipta Puri, Sei Harapan.",
+          "tercatat": "29 halte tercatat.",
+          "garis": true,
+          "draf": false,
+          "osm": "relation/15418810",
+          "halte": [
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K2",
+                "K5",
+                "K6",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Kantor Pos",
+              "kelompok": "kantor-pos",
+              "ujung": false,
+              "transit": [
+                "K2",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Harmoni One",
+              "kelompok": "harmoni-one",
+              "ujung": false,
+              "transit": [
+                "K2",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Green Land",
+              "kelompok": "green-land",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Yos Sudarso",
+              "kelompok": "yos-sudarso",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kawasaki",
+              "kelompok": "kawasaki",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Rafflesia",
+              "kelompok": "raflesia",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "Gelael",
+              "kelompok": "gelael",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Orchid",
+              "kelompok": "orchid",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "RS Awal Bros",
+              "kelompok": "rs-awal-bros",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Casablanca",
+              "kelompok": "casablanca",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Baloi View",
+              "kelompok": "baloi-view",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "UIB",
+              "kelompok": "uib",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban Kampung",
+              "kelompok": "tiban-kampung",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Mekar Sari",
+              "kelompok": "mekar-sari",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Taman Sari",
+              "kelompok": "taman-sari",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Tiban Raya",
+              "kelompok": "tiban-raya",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Cipta Puri",
+              "kelompok": "cipta-puri",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Mutiara View",
+              "kelompok": "mutiara-view",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "GOR Sekupang",
+              "kelompok": "gor-sekupang",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "STC",
+              "kelompok": "stc",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Sei Harapan",
+              "kelompok": "sei-harapan",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Kartini",
+              "kelompok": "kartini",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "PCI",
+              "kelompok": "pci",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Lampu Merah Patam Lestari",
+              "kelompok": "lampu-merah-patam-lestari",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Shangrila",
+              "kelompok": "shangrila",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Telkom Sekupang",
+              "kelompok": "telkom-sekupang",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Taman Palapa",
+              "kelompok": "taman-palapa",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Transferpoint Sekupang",
+              "kelompok": "tp-sekupang",
+              "ujung": true,
+              "transit": [
+                "K3",
+                "K4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "nomor": "2",
+      "nama": "Tanjung Uncang—Batam Centre",
+      "status": "aktif",
+      "warna": "#B5532F",
+      "warna_malam": "#B5532F",
+      "jam": "05:45-19:00",
+      "jeda": null,
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K2_ke_tanjung_uncang",
+          "label": "Batam Centre → Tanjung Uncang",
+          "catatan": "Arah sebaliknya diawali Hidayatullah A.",
+          "tercatat": "45 dari 78 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K5",
+                "K6",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Kantor Pos",
+              "kelompok": "kantor-pos",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Harmoni One",
+              "kelompok": "harmoni-one",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Ikan Daun",
+              "kelompok": "ikan-daun",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5"
+              ]
+            },
+            {
+              "nama": "INKO",
+              "kelompok": "inko",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Masjid Agung",
+              "kelompok": "masjid-agung",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Centro Coffee",
+              "kelompok": "centro-coffee",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Politeknik",
+              "kelompok": "politeknik",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Simpang Frangky",
+              "kelompok": "simpang-frangky",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Anggrek Sari",
+              "kelompok": "anggrek-sari",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Simpang Kara",
+              "kelompok": "simpang-kara",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Plamo",
+              "kelompok": "plamo",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Kepri Mall",
+              "kelompok": "kepri-mall",
+              "ujung": false,
+              "transit": [
+                "K6",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Taman Niaga",
+              "kelompok": "taman-niaga",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Damkar",
+              "kelompok": "damkar-temenggung",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Stadion Temenggung",
+              "kelompok": "stadion-temenggung",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Best Western Panbil",
+              "kelompok": "best-western-panbil",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+              "kelompok": "panbil",
+              "ujung": false,
+              "transit": [
+                "K6"
+              ]
+            },
+            {
+              "nama": "Batamindo",
+              "kelompok": "batamindo",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Rusun Muka Kuning",
+              "kelompok": "rusun-muka-kuning",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Cipta Buana",
+              "kelompok": "cipta-buana",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tembesi Sayur",
+              "kelompok": "tembesi-sayur",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Top 100 Batuaji",
+              "kelompok": "top-100-batuaji",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Sei Kasam",
+              "kelompok": "sei-kasam",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang Tembesi",
+              "kelompok": "simpang-tembesi",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Villa Mukakuning",
+              "kelompok": "villa-mukakuning",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Putri Tujuh",
+              "kelompok": "putri-tujuh",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "JPO Plaza SP",
+              "kelompok": "jpo-plaza-sp",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Putri Hijau",
+              "kelompok": "putri-hijau",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pandawa",
+              "kelompok": "pandawa",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kavling Baru",
+              "kelompok": "kavling-baru",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Buana Raya",
+              "kelompok": "buana-raya",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Puskopkar",
+              "kelompok": "puskopkar",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Classic",
+              "kelompok": "classic",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kavling Lama",
+              "kelompok": "kavling-lama",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "GOR Batuaji",
+              "kelompok": "gor-batuaji",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Base Camp",
+              "kelompok": "basecamp",
+              "ujung": false,
+              "transit": [
+                "K4"
+              ]
+            },
+            {
+              "nama": "SMPN 9 Batam",
+              "kelompok": "smpn-9-batam",
+              "ujung": false,
+              "transit": [
+                "K4"
+              ]
+            },
+            {
+              "nama": "Taman Carina",
+              "kelompok": "taman-carina",
+              "ujung": false,
+              "transit": [
+                "K4"
+              ]
+            },
+            {
+              "nama": "JPO PJB",
+              "kelompok": "jpo-pjb",
+              "ujung": false,
+              "transit": [
+                "K4"
+              ]
+            },
+            {
+              "nama": "MTs",
+              "kelompok": "mts",
+              "ujung": false,
+              "transit": [
+                "K4"
+              ]
+            },
+            {
+              "nama": "Top 100 Regency",
+              "kelompok": "top-100-regency",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tunas",
+              "kelompok": "tunas-b",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tunas",
+              "kelompok": "tunas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Hidayatullah",
+              "kelompok": "hidayatullah",
+              "ujung": true,
+              "transit": [
+                "K4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "nomor": "3",
+      "nama": "Sekupang—Jodoh",
+      "status": "aktif",
+      "warna": "#1F7A74",
+      "warna_malam": "#1F7A74",
+      "jam": "06:00-19:00",
+      "jeda": "sekitar 20—35 menit",
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K3_pergi",
+          "label": "Sekupang → Jodoh",
+          "catatan": null,
+          "tercatat": "32 dari 65 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Sekupang",
+              "kelompok": "tp-sekupang",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Taman Palapa",
+              "kelompok": "taman-palapa",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Telkom Sekupang",
+              "kelompok": "telkom-sekupang",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Shangrila",
+              "kelompok": "shangrila",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Lampu Merah Patam Lestari",
+              "kelompok": "lampu-merah-patam-lestari",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "PCI",
+              "kelompok": "pci",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Kartini",
+              "kelompok": "kartini",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Sei Harapan",
+              "kelompok": "sei-harapan",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "STC",
+              "kelompok": "stc",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "GOR Sekupang",
+              "kelompok": "gor-sekupang",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Mutiara View",
+              "kelompok": "mutiara-view",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban III",
+              "kelompok": "tiban-iii",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban Raya",
+              "kelompok": "tiban-raya",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Taman Sari",
+              "kelompok": "taman-sari",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban Center",
+              "kelompok": "tiban-center",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban Ayu",
+              "kelompok": "tiban-ayu",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban Kampung",
+              "kelompok": "tiban-kampung",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "UIB",
+              "kelompok": "uib",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Taman Kota",
+              "kelompok": "taman-kota",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pantai Permata",
+              "kelompok": "pantai-permata",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Baloi Mas",
+              "kelompok": "baloi-mas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Grand Mall",
+              "kelompok": "grand-mall",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pantai Harapan",
+              "kelompok": "pantai-harapan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Harmoni Suites",
+              "kelompok": "harmoni-suites",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Nagoya Hill",
+              "kelompok": "nagoya-hill",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BRI Nagoya",
+              "kelompok": "bri-nagoya",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bank Mandiri",
+              "kelompok": "bank-mandiri",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Dana Graha",
+              "kelompok": "dana-graha",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BPJS Ketenagakerjaan",
+              "kelompok": "bpjs-ketenagakerjaan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Hotel Harmoni",
+              "kelompok": "hotel-harmoni",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BCA Jodoh",
+              "kelompok": "bca-jodoh",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Transferpoint Terminal Jodoh",
+              "kelompok": "tp-jodoh",
+              "ujung": true,
+              "transit": [
+                "K5",
+                "K8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K3_balik",
+          "label": "Jodoh → Sekupang",
+          "catatan": "Arah balik lewat jalan berbeda: Top 100 Jodoh, DC Mall SW, Pasar Induk, Windsor, Vihara, Penuin.",
+          "tercatat": "38 dari 65 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Terminal Jodoh",
+              "kelompok": "tp-jodoh",
+              "ujung": true,
+              "transit": [
+                "K5",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Top 100 Jodoh",
+              "kelompok": "top-100-jodoh",
+              "ujung": false,
+              "transit": [
+                "K5"
+              ]
+            },
+            {
+              "nama": "DC Mall SW",
+              "kelompok": "dc-mall-sw",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Tanjunguma",
+              "kelompok": "tanjunguma",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "DC Mall",
+              "kelompok": "dc-mall",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pasar Angkasa",
+              "kelompok": "pasar-angkasa",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Pasar Induk",
+              "kelompok": "pasar-induk",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Pacific Hotel",
+              "kelompok": "pacific-hotel",
+              "ujung": false,
+              "transit": [
+                "K5",
+                "K8"
+              ]
+            },
+            {
+              "nama": "BRI Jodoh",
+              "kelompok": "bri-jodoh",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BCA Jodoh",
+              "kelompok": "bca-jodoh",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Hotel Harmoni",
+              "kelompok": "hotel-harmoni",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BPJS Ketenagakerjaan",
+              "kelompok": "bpjs-ketenagakerjaan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Dana Graha",
+              "kelompok": "dana-graha",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bank Mandiri",
+              "kelompok": "bank-mandiri",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BRI Nagoya",
+              "kelompok": "bri-nagoya",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Nagoya Hill",
+              "kelompok": "nagoya-hill",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Windsor",
+              "kelompok": "windsor",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Vihara",
+              "kelompok": "vihara",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Penuin",
+              "kelompok": "penuin",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Baloi Mas",
+              "kelompok": "baloi-mas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pantai Permata",
+              "kelompok": "pantai-permata",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Taman Kota",
+              "kelompok": "taman-kota",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "UIB",
+              "kelompok": "uib",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban Kampung",
+              "kelompok": "tiban-kampung",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Mekar Sari",
+              "kelompok": "mekar-sari",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Tiban Mas",
+              "kelompok": "tiban-mas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tiban Raya",
+              "kelompok": "tiban-raya",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Cipta Puri",
+              "kelompok": "cipta-puri",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "GOR Sekupang",
+              "kelompok": "gor-sekupang",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "STC",
+              "kelompok": "stc",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Sei Harapan",
+              "kelompok": "sei-harapan",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Kartini",
+              "kelompok": "kartini",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "PCI",
+              "kelompok": "pci",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Lampu Merah Patam Lestari",
+              "kelompok": "lampu-merah-patam-lestari",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Shangrila",
+              "kelompok": "shangrila",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Telkom Sekupang",
+              "kelompok": "telkom-sekupang",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Taman Palapa",
+              "kelompok": "taman-palapa",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            },
+            {
+              "nama": "Transferpoint Sekupang",
+              "kelompok": "tp-sekupang",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "nomor": "4",
+      "nama": "Sagulung—Sekupang",
+      "status": "aktif",
+      "warna": "#9A7533",
+      "warna_malam": "#9A7533",
+      "jam": "06:00-18:00",
+      "jeda": null,
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K4_ke_sekupang",
+          "label": "Sagulung → Sekupang",
+          "catatan": "Versi 2022 juga menyebut RSBP sebelum Sekupang.",
+          "tercatat": "36 dari 69 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Pelabuhan Sagulung",
+              "kelompok": "pelabuhan-sagulung",
+              "ujung": true,
+              "transit": []
+            },
+            {
+              "nama": "Latrade",
+              "kelompok": "latrade",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Hidayatullah",
+              "kelompok": "hidayatullah",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Masjid Agung Sultan Riayat Syah",
+              "kelompok": "masjid-agung-sultan-riayat-syah",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "TP Tanjung Uncang",
+              "kelompok": "tanjung-uncang-tp",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Fanindo",
+              "kelompok": "fanindo",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "MTs",
+              "kelompok": "mts",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "JPO PJB",
+              "kelompok": "jpo-pjb",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Taman Carina",
+              "kelompok": "taman-carina",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "SMPN 9 Batam",
+              "kelompok": "smpn-9-batam",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Base Camp",
+              "kelompok": "basecamp",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "SMPN 47",
+              "kelompok": "smpn-47",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "D Merlion Hotel",
+              "kelompok": "d-merlion-hotel",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Prima Garden",
+              "kelompok": "prima-garden",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Permata Laguna",
+              "kelompok": "permata-laguna",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Jupiter",
+              "kelompok": "jupiter",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Mitra Marina Mas",
+              "kelompok": "mitra-marina-mas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pratama Residence",
+              "kelompok": "pratama-residence",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Balai Pelatihan Kesehatan",
+              "kelompok": "balai-pelatihan-kesehatan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Marina Waterfront",
+              "kelompok": "marina-waterfront",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Harris Resort",
+              "kelompok": "harris-resort",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Jambu Marina",
+              "kelompok": "jambu-marina",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Subdit Agribisnis",
+              "kelompok": "subdit-agribisnis",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tanjung Riau",
+              "kelompok": "tanjung-riau",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Baitul Hikmah",
+              "kelompok": "baitul-hikmah",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SMAN 24",
+              "kelompok": "sman-24",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SDN 008",
+              "kelompok": "sdn-008",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Sunbread",
+              "kelompok": "sunbread",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Sei Harapan",
+              "kelompok": "sei-harapan",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "Kartini",
+              "kelompok": "kartini",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "PCI",
+              "kelompok": "pci",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "Lampu Merah Patam Lestari",
+              "kelompok": "lampu-merah-patam-lestari",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "Shangrila",
+              "kelompok": "shangrila",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "Telkom Sekupang",
+              "kelompok": "telkom-sekupang",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "Taman Palapa",
+              "kelompok": "taman-palapa",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            },
+            {
+              "nama": "Transferpoint Sekupang",
+              "kelompok": "tp-sekupang",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "nomor": "5",
+      "nama": "Jodoh—Batam Centre",
+      "status": "aktif",
+      "warna": "#C0444F",
+      "warna_malam": "#C0444F",
+      "jam": "06:00-18:00",
+      "jeda": "sekitar 60 menit",
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K5_ke_batam_center",
+          "label": "Jodoh → Batam Centre",
+          "catatan": null,
+          "tercatat": "24 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Terminal Jodoh",
+              "kelompok": "tp-jodoh",
+              "ujung": true,
+              "transit": [
+                "K3",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Top 100 Jodoh",
+              "kelompok": "top-100-jodoh",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "Pasar Angkasa",
+              "kelompok": "pasar-angkasa",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K8"
+              ]
+            },
+            {
+              "nama": "DC Mall SW",
+              "kelompok": "dc-mall-sw",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Pasar Induk",
+              "kelompok": "pasar-induk",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Pacific Hotel",
+              "kelompok": "pacific-hotel",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Rusun Lancang Kuning",
+              "kelompok": "rusun-lancang-kuning",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Harbourbay",
+              "kelompok": "harbourbay",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Polsek Batu Ampar",
+              "kelompok": "polsek-batu-ampar",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Monte Siena",
+              "kelompok": "monte-siena",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bengkong Garama",
+              "kelompok": "bengkong-garama",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Damkar Sei Panas",
+              "kelompok": "damkar-sei-panas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bank Riau Kepri",
+              "kelompok": "bank-riau",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Rafflesia",
+              "kelompok": "raflesia",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Kawasaki",
+              "kelompok": "kawasaki",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Royal Grande",
+              "kelompok": "royal-grande",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Bundaran Madani",
+              "kelompok": "bundaran-madani",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Kadin",
+              "kelompok": "kadin",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Ikan Daun",
+              "kelompok": "ikan-daun",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K2"
+              ]
+            },
+            {
+              "nama": "INKO",
+              "kelompok": "inko",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K2"
+              ]
+            },
+            {
+              "nama": "Engku Putri",
+              "kelompok": "engku-putri",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Imigrasi",
+              "kelompok": "imigrasi",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Mega Mall",
+              "kelompok": "mega-mall",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K6",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K2",
+                "K6",
+                "K7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K5_ke_jodoh_moovit",
+          "label": "Batam Centre → Jodoh (Jadwal Lama)",
+          "catatan": "Daftar dari jadwal lama, mungkin sudah berubah.",
+          "tercatat": "20 dari 22 halte tercatat.",
+          "garis": false,
+          "draf": false,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K2",
+                "K6",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Kantor Pos",
+              "kelompok": "kantor-pos",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K2"
+              ]
+            },
+            {
+              "nama": "Harmoni One",
+              "kelompok": "harmoni-one",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K2"
+              ]
+            },
+            {
+              "nama": "Kadin",
+              "kelompok": "kadin",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Bundaran Madani",
+              "kelompok": "bundaran-madani",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Royal Grande",
+              "kelompok": "royal-grande",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Kawasaki",
+              "kelompok": "kawasaki",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Rafflesia",
+              "kelompok": "raflesia",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Bank Riau Kepri",
+              "kelompok": "bank-riau",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Damkar Sei Panas",
+              "kelompok": "damkar-sei-panas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bengkong Garama",
+              "kelompok": "bengkong-garama",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Melchem 2",
+              "kelompok": "melchem-2",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tg Sengkuang",
+              "kelompok": "tg-sengkuang",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Lurah Sengkuang",
+              "kelompok": "lurah-sengkuang",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "TVS 2",
+              "kelompok": "tvs-2",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Sindo 2",
+              "kelompok": "sindo-2",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Monte Siena",
+              "kelompok": "monte-siena",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Batu Ampar",
+              "kelompok": "batu-ampar",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Harbourbay",
+              "kelompok": "harbourbay",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "celah": true,
+              "label": "Beberapa halte di antaranya belum tercatat."
+            },
+            {
+              "nama": "Transferpoint Terminal Jodoh",
+              "kelompok": "tp-jodoh",
+              "ujung": true,
+              "transit": [
+                "K3",
+                "K8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K5_ke_batam_center_moovit_ujung",
+          "label": "Ujung Arah Batam Centre (Jadwal Lama)",
+          "catatan": "Daftar dari jadwal lama, hanya ujung rute.",
+          "tercatat": "13 halte tercatat.",
+          "garis": false,
+          "draf": false,
+          "osm": null,
+          "halte": [
+            {
+              "celah": true,
+              "label": "Beberapa halte di antaranya belum tercatat."
+            },
+            {
+              "nama": "Damkar Sei Panas",
+              "kelompok": "damkar-sei-panas",
+              "ujung": true,
+              "transit": []
+            },
+            {
+              "nama": "Bank Riau Kepri",
+              "kelompok": "bank-riau",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Rafflesia",
+              "kelompok": "raflesia",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Kawasaki",
+              "kelompok": "kawasaki",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Royal Grande",
+              "kelompok": "royal-grande",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Bundaran Madani",
+              "kelompok": "bundaran-madani",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Kadin",
+              "kelompok": "kadin",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Ikan Daun",
+              "kelompok": "ikan-daun",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K2"
+              ]
+            },
+            {
+              "nama": "INKO",
+              "kelompok": "inko",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K2"
+              ]
+            },
+            {
+              "nama": "Engku Putri",
+              "kelompok": "engku-putri",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Imigrasi",
+              "kelompok": "imigrasi",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Mega Mall",
+              "kelompok": "mega-mall",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K6",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K2",
+                "K6",
+                "K7"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K6",
+      "nomor": "6",
+      "nama": "Tanjung Piayu—Batam Centre",
+      "status": "aktif",
+      "warna": "#7A4466",
+      "warna_malam": "#875775",
+      "jam": "06:00-18:00",
+      "jeda": null,
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K6_pergi",
+          "label": "Tanjung Piayu → Batam Centre",
+          "catatan": null,
+          "tercatat": "38 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Tanjung Piayu Laut",
+              "kelompok": "tanjung-piayu-laut",
+              "ujung": true,
+              "transit": []
+            },
+            {
+              "nama": "Kampung Jawa",
+              "kelompok": "kampung-jawa",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Laguna",
+              "kelompok": "laguna",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Oleana",
+              "kelompok": "oleana",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bukit Barelang",
+              "kelompok": "bukit-barelang",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Rhabayu Asri",
+              "kelompok": "rhabayu-asri",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Masjid Jami",
+              "kelompok": "masjid-jami",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SMPN 40",
+              "kelompok": "smpn-40",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang Pancur",
+              "kelompok": "simpang-pancur",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pasar Pancur",
+              "kelompok": "pasar-pancur",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang Bagan",
+              "kelompok": "simpang-bagan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang ATB",
+              "kelompok": "simpang-atb",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bidaayu Pintu 3",
+              "kelompok": "bidaayu-pintu-3",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bidaayu Pintu",
+              "kelompok": "bidaayu-pintu",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SMPN 16",
+              "kelompok": "smpn-16",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bidadari",
+              "kelompok": "bidadari",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Nusa Indah",
+              "kelompok": "nusa-indah",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bukit Sentosa",
+              "kelompok": "bukit-sentosa",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pintu 4 Mukakuning",
+              "kelompok": "pintu-4-mukakuning",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pintu 3 Mukakuning",
+              "kelompok": "pintu-3-mukakuning",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pintu 2 Mukakuning",
+              "kelompok": "pintu-2-mukakuning",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+              "kelompok": "panbil",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Best Western Panbil",
+              "kelompok": "best-western-panbil",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Stadion Temenggung",
+              "kelompok": "stadion-temenggung",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Damkar",
+              "kelompok": "damkar-temenggung",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Taman Niaga",
+              "kelompok": "taman-niaga",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Kepri Mall",
+              "kelompok": "kepri-mall",
+              "ujung": false,
+              "transit": [
+                "K2",
+                "K8"
+              ]
+            },
+            {
+              "nama": "Plamo",
+              "kelompok": "plamo",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Simpang Kara",
+              "kelompok": "simpang-kara",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Anggrek Sari",
+              "kelompok": "anggrek-sari",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Amtek",
+              "kelompok": "amtek",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Politeknik",
+              "kelompok": "politeknik",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Sekolah Global",
+              "kelompok": "sekolah-global",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Masjid Agung",
+              "kelompok": "masjid-agung",
+              "ujung": false,
+              "transit": [
+                "K2"
+              ]
+            },
+            {
+              "nama": "Engku Putri",
+              "kelompok": "engku-putri",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Imigrasi",
+              "kelompok": "imigrasi",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Mega Mall",
+              "kelompok": "mega-mall",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5",
+                "K7"
+              ]
+            },
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K2",
+                "K5",
+                "K7"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K7",
+      "nomor": "7",
+      "nama": "Nongsa—Bandara Hang Nadim—Batam Centre",
+      "status": "aktif",
+      "warna": "#2E86A8",
+      "warna_malam": "#2E86A8",
+      "jam": "06:00-19:00",
+      "jeda": "pagi sibuk 20 menit, siang sampai sore 30 menit",
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K7_pergi",
+          "label": "Nongsa → Bandara Hang Nadim → Batam Centre",
+          "catatan": "Polda Kepri, Bandoeng Resto, Citra Mas, dan Kampung Mangga juga dilayani K9.",
+          "tercatat": "35 dari 76 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Teluk Mata Ikan",
+              "kelompok": "teluk-mata-ikan",
+              "ujung": true,
+              "transit": []
+            },
+            {
+              "nama": "Pelabuhan Nongsa",
+              "kelompok": "pelabuhan-nongsa",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Turi Beach",
+              "kelompok": "turi-beach",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Polda Kepri",
+              "kelompok": "polda-kepri",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Bandoeng Resto",
+              "kelompok": "bandoeng-resto",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Citra Mas",
+              "kelompok": "citra-mas",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Kampung Mangga",
+              "kelompok": "kampung-mangga",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Kampung Tengah",
+              "kelompok": "kampung-tengah",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "BRI Batu Besar",
+              "kelompok": "bri-batu-besar",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Al Munawaroh",
+              "kelompok": "al-munawaroh",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Simpang Ojek",
+              "kelompok": "simpang-ojek",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Darul Falah",
+              "kelompok": "darul-falah",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pura Asri",
+              "kelompok": "pura-asri",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Family Garden",
+              "kelompok": "family-garden",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Permata Bandara",
+              "kelompok": "permata-bandara",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pasar MTC",
+              "kelompok": "pasar-mtc",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang Bandara",
+              "kelompok": "simpang-bandara",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bandara Hang Nadim (pintu kedatangan)",
+              "kelompok": "bandara-hang-nadim",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Dotamana",
+              "kelompok": "dotamana",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Hawai Garden",
+              "kelompok": "hawai-garden",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Bida Asri 2",
+              "kelompok": "bida-asri-2",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kapita Plaza",
+              "kelompok": "kapita-plaza",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Botania 2",
+              "kelompok": "botania-2",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Uniba",
+              "kelompok": "uniba",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Mustafa Plaza",
+              "kelompok": "mustafa-plaza",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kantor Camat Batam Kota",
+              "kelompok": "kantor-camat-batam-kota",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "KDA",
+              "kelompok": "kda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tunas",
+              "kelompok": "tunas-kda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Puri Legenda",
+              "kelompok": "puri-legenda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Grand Mas",
+              "kelompok": "grand-mas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Purimas",
+              "kelompok": "purimas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Gedung LAM",
+              "kelompok": "gedung-lam",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BPK/PGN",
+              "kelompok": "bpk-pgn",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Mega Mall",
+              "kelompok": "mega-mall",
+              "ujung": false,
+              "transit": [
+                "K1",
+                "K5",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Transferpoint Batam Center",
+              "kelompok": "tp-batam-center",
+              "ujung": true,
+              "transit": [
+                "K1",
+                "K2",
+                "K5",
+                "K6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K8",
+      "nomor": "8",
+      "nama": "Punggur—Jodoh",
+      "status": "aktif",
+      "warna": "#5E7D3A",
+      "warna_malam": "#5E7D3A",
+      "jam": "06:00-18:00",
+      "jeda": null,
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K8_ke_jodoh",
+          "label": "Punggur → Jodoh",
+          "catatan": null,
+          "tercatat": "45 dari 78 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Punggur",
+              "kelompok": "tp-punggur",
+              "ujung": true,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Teluk Nipah",
+              "kelompok": "teluk-nipah",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Labroy",
+              "kelompok": "labroy",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "SMPN 17",
+              "kelompok": "smpn-17",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "PLTU Tanjung Kasam",
+              "kelompok": "pltu-tanjung-kasam",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "TPA",
+              "kelompok": "tpa",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Tunas Kabil",
+              "kelompok": "tunas-kabil",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Polsek Nongsa",
+              "kelompok": "polsek-nongsa",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Pasar Top One",
+              "kelompok": "pasar-top-one",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Bumi Perkemahan",
+              "kelompok": "bumi-perkemahan",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Kaliban",
+              "kelompok": "kaliban",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Simpang PTK",
+              "kelompok": "simpang-ptk",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Purna Yudha Indah",
+              "kelompok": "purna-yudha-indah",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Kabil Raya",
+              "kelompok": "kabil-raya",
+              "ujung": false,
+              "transit": [
+                "K9"
+              ]
+            },
+            {
+              "nama": "Simpang Raya",
+              "kelompok": "simpang-raya",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Cendana",
+              "kelompok": "cendana",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang KDA",
+              "kelompok": "simpang-kda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Mediterania Lama",
+              "kelompok": "mediterania-lama",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Mediterania Baru",
+              "kelompok": "mediterania-baru",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pasar Legenda",
+              "kelompok": "pasar-legenda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Mega Legenda",
+              "kelompok": "mega-legenda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Legenda Bali",
+              "kelompok": "legenda-bali",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Legenda Malaka",
+              "kelompok": "legenda-malaka",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Dutamas",
+              "kelompok": "dutamas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang Kepri",
+              "kelompok": "simpang-kepri",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kepri Mall",
+              "kelompok": "kepri-mall",
+              "ujung": false,
+              "transit": [
+                "K2",
+                "K6"
+              ]
+            },
+            {
+              "nama": "Kepri Mall Pintu 2",
+              "kelompok": "kepri-mall-pintu-2",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Anggrek Mas",
+              "kelompok": "anggrek-mas",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Sukajadi",
+              "kelompok": "sukajadi",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Imperium",
+              "kelompok": "imperium",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Osella",
+              "kelompok": "osella",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Lapas Perempuan",
+              "kelompok": "lapas-perempuan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Casablanca",
+              "kelompok": "casablanca",
+              "ujung": false,
+              "transit": [
+                "K1"
+              ]
+            },
+            {
+              "nama": "Indomobil",
+              "kelompok": "indomobil",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Polsek Lubuk Baja",
+              "kelompok": "polsek-lubuk-baja",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Baloi Persero",
+              "kelompok": "baloi-persero",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "BCS SDN 007",
+              "kelompok": "bcs-sdn-007",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Baloi Centre",
+              "kelompok": "baloi-centre",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Oto Medika",
+              "kelompok": "oto-medika",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Tanjunguma",
+              "kelompok": "tanjunguma",
+              "ujung": false,
+              "transit": [
+                "K3"
+              ]
+            },
+            {
+              "nama": "DC Mall SW",
+              "kelompok": "dc-mall-sw",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Pasar Angkasa",
+              "kelompok": "pasar-angkasa",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Pasar Induk",
+              "kelompok": "pasar-induk",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Pacific Hotel",
+              "kelompok": "pacific-hotel",
+              "ujung": false,
+              "transit": [
+                "K3",
+                "K5"
+              ]
+            },
+            {
+              "nama": "Transferpoint Terminal Jodoh",
+              "kelompok": "tp-jodoh",
+              "ujung": true,
+              "transit": [
+                "K3",
+                "K5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K9",
+      "nomor": "9",
+      "nama": "Punggur—Nongsa",
+      "status": "aktif",
+      "warna": "#6B7F8E",
+      "warna_malam": "#6B7F8E",
+      "jam": "06:00-18:00",
+      "jeda": "jarang, 1 sampai 3 bus",
+      "garis": false,
+      "draf": true,
+      "arah": [
+        {
+          "id": "K9_pergi",
+          "label": "Punggur → Nongsa",
+          "catatan": "Halte dari Punggur sampai Kabil Raya sama dengan K8. Berakhir di Kampung Sambau.",
+          "tercatat": "31 dari 54 halte tercatat.",
+          "garis": false,
+          "draf": true,
+          "osm": null,
+          "halte": [
+            {
+              "nama": "Transferpoint Punggur",
+              "kelompok": "tp-punggur",
+              "ujung": true,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Teluk Nipah",
+              "kelompok": "teluk-nipah",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Labroy",
+              "kelompok": "labroy",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "SMPN 17",
+              "kelompok": "smpn-17",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "PLTU Tanjung Kasam",
+              "kelompok": "pltu-tanjung-kasam",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "TPA",
+              "kelompok": "tpa",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Tunas Kabil",
+              "kelompok": "tunas-kabil",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Polsek Nongsa",
+              "kelompok": "polsek-nongsa",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Pasar Top One",
+              "kelompok": "pasar-top-one",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Bumi Perkemahan",
+              "kelompok": "bumi-perkemahan",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Kaliban",
+              "kelompok": "kaliban",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Simpang PTK",
+              "kelompok": "simpang-ptk",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Purna Yudha Indah",
+              "kelompok": "purna-yudha-indah",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Kabil Raya",
+              "kelompok": "kabil-raya",
+              "ujung": false,
+              "transit": [
+                "K8"
+              ]
+            },
+            {
+              "nama": "Simpang Taiwan",
+              "kelompok": "simpang-taiwan",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Rusun Kabil",
+              "kelompok": "rusun-kabil",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kawasan Kabil",
+              "kelompok": "kawasan-kabil",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "RS Soedarsono",
+              "kelompok": "rs-soedarsono",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SDN 010 Nongsa",
+              "kelompok": "sdn-010-nongsa",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "KUA Nongsa",
+              "kelompok": "kua-nongsa",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Miftahul Hasanah",
+              "kelompok": "miftahul-hasanah",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Pasar Tuah",
+              "kelompok": "pasar-tuah",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Simpang Besar",
+              "kelompok": "simpang-besar",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Al Munawaroh",
+              "kelompok": "al-munawaroh",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "BRI Batu Besar",
+              "kelompok": "bri-batu-besar",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "Kampung Tengah",
+              "kelompok": "kampung-tengah",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "Kampung Mangga",
+              "kelompok": "kampung-mangga",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "Citra Mas",
+              "kelompok": "citra-mas",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "Bandoeng Resto",
+              "kelompok": "bandoeng-resto",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "Polda Kepri",
+              "kelompok": "polda-kepri",
+              "ujung": false,
+              "transit": [
+                "K7"
+              ]
+            },
+            {
+              "nama": "Kampung Sambau",
+              "kelompok": "kampung-sambau",
+              "ujung": true,
+              "transit": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K10",
+      "nomor": "10",
+      "nama": "Tembesi—Barelang/Galang",
+      "status": "rencana",
+      "warna": "#1C1B19",
+      "warna_malam": "#6b6b6a",
+      "jam": null,
+      "jeda": null,
+      "garis": false,
+      "draf": false,
+      "arah": []
+    }
+  ]
+}

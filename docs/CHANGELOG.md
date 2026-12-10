@@ -7,6 +7,14 @@
 - **Posisi dari OSM, bukan diketik:** `tools/peta/tempat_pilihan.py` memproyeksikan objek OSM (ID tercatat di data) dengan kamera peta barelang-iso, diuji paritas terhadap `poi_wisata.json` (maks 0,705 px), lalu membuat `data/peta/tempat-pilihan.json` dan gambar kecil `public/grafis/tempat-pilihan/`. Ringkasan dicek ke Wikipedia dan OSM dan ditulis sendiri. Kolofon menyebut asal titik dan ringkasan.
 - Tes: `tests/unit/tempat-pilihan.test.ts`, delapan tes baru di `tests/e2e/sampul.spec.ts`. `scripts/cek-bahasa.mjs` ikut memeriksa data tempat.
 
+## 2026-12-11 · Data lapisan rute Trans Batam untuk peta isometrik
+
+- **Data baru untuk Jelajahi Peta:** `scripts/lapisan-trans-batam.ts` membuat `data/trans_batam/lapisan-rute.geojson.json` (garis rute dan titik halte, WGS84) dan `data/trans_batam/urutan-rute.json` (urutan halte per koridor dan arah, warna, jam, jeda). Sesi peta isometrik memproyeksikan dan menggambarnya. Halaman situs belum berubah.
+- Garis hanya dari relasi OSM, jadi baru Koridor 1 (relasi 15418654 v26 dan 15418810 v23, ditarik dari API OSM 11 Des 2026 ke `data/osm/2026-12-11/`). Titik halte Koridor 1 diambil dari anggota relasi itu: 27 halte arah ke Batam Centre dan 25 halte arah ke Sekupang, masing-masing dengan nama OSM. Celah 100—470 m di relasi OSM dibiarkan, tidak disambung.
+- Koridor 2—10 memakai `garis: false`, karena belum ada garis yang bisa dibuktikan. Menit antarhalte dan posisi bus tidak tersedia.
+- **Garis draf Koridor 2—9** atas keputusan pemilik ("pakai perkiraanmu dulu"): `tools/trans_batam/` mencocokkan urutan halte dengan halte OSM, mencari letak sisanya lewat Nominatim, lalu menarik garis tiap arah dari titik berangkat sampai titik akhir di jaringan jalan OSM (OSRM). Hasilnya `data/trans_batam/draf/draf-rute.geojson.json`. Di lapisan rute garis ini berstatus `draf` dengan tanda `pasti` per potong, titiknya menyebut asal letak (OSM, pemilik, atau perkiraan), dan `urutan-rute.json` memberi `draf: true`. Letak perkiraan tidak ditulis ke `halte.json`.
+- Lima ujung masih perkiraan: Tanjung Piayu Laut (K6), Teluk Mata Ikan (K7), Bandara Hang Nadim (K7), Transferpoint Punggur (K8, K9), dan Kampung Sambau (K9). Daftar titik yang perlu dicek pemilik ada di `data/trans_batam/draf/daftar-titik.md`. Koridor 10 belum punya urutan halte.
+
 ## 2026-12-10 · Ralat data wisman dan skill berita dipindah
 
 - **Sejarah:** wisman 2025 (1.613.202) tidak lagi disebut rekor, karena BPS Kota Batam mencatat 1.947.943 kunjungan pada 2019. Grafik wisman memakai angka pasti 2022 (565.936) dan 2023 (1.192.931) dari Dinas Pariwisata Kepulauan Riau, ditambah 2018 dan 2019. Batang rentang 2023 dan gayanya dihapus.

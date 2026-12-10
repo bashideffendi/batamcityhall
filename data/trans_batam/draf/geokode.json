@@ -1,0 +1,1571 @@
+{
+ "Simpang Frangky": [
+  {
+   "osm": "way/1381240448",
+   "jenis": "junction/yes",
+   "xy": [
+    104.0460251,
+    1.1178229
+   ],
+   "nama": "Simpang Frangky, Jalan Laksamana Bintan, Walakaka Pratama Industrial Estate, Baloi Permai, Batam Kota, Batam, Kepulauan "
+  }
+ ],
+ "Panbil Mukakuning / Kawasan Industri Panbil": [
+  {
+   "osm": "node/7953228307",
+   "jenis": "amenity/bank",
+   "xy": [
+    104.0243812,
+    1.0722574
+   ],
+   "nama": "BPR Dana Makmur, Panbil Plaza Lt.1, Jl. Jend. Achmad Yani, Mukakuning, Batam, Panbil Industrial Estate, Kawasan Industri"
+  }
+ ],
+ "Rusun Muka Kuning": [
+  {
+   "osm": "node/718925098",
+   "jenis": "man_made/tower",
+   "xy": [
+    104.01941,
+    1.0617
+   ],
+   "nama": "Tower Batam Bintan Telecomunication, Jalan Rusun Mukakuning Samping Batamindo, Muka Kuning, Sei Beduk, Batam, Kepulauan "
+  }
+ ],
+ "Top 100 Batuaji": [],
+ "Classic": [],
+ "GOR Batuaji": [],
+ "SMPN 9 Batam": [],
+ "Lampu Merah Patam Lestari": [],
+ "Mutiara View": [
+  {
+   "osm": "node/13082257448",
+   "jenis": "place/neighbourhood",
+   "xy": [
+    103.9600437,
+    1.1083461
+   ],
+   "nama": "Tiban Mutiara View, Tiban Baru, Sekupang, Batam, Kepulauan Riau, 29426, Indonesia"
+  },
+  {
+   "osm": "way/56188179",
+   "jenis": "highway/residential",
+   "xy": [
+    103.9604246,
+    1.1092283
+   ],
+   "nama": "Tiban Mutiara View, Tiban Baru, Sekupang, Batam, Kepulauan Riau, 29426, Indonesia"
+  }
+ ],
+ "Taman Kota": [
+  {
+   "osm": "way/1018943537",
+   "jenis": "shop/car",
+   "xy": [
+    104.005615,
+    1.1216936
+   ],
+   "nama": "Honda Taman Kota, Taman Kota, Fuel Uib, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, 29432, Indonesia"
+  }
+ ],
+ "Pantai Permata": [],
+ "Baloi Mas": [
+  {
+   "osm": "way/1532291668",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.013111,
+    1.1269943
+   ],
+   "nama": "Taman Baloi Mas, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1532291661",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0063943,
+    1.1279691
+   ],
+   "nama": "Baloi Mas Indah, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1532291665",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0039212,
+    1.1293005
+   ],
+   "nama": "Baloi Mas Asri, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Grand Mall": [
+  {
+   "osm": "way/904040574",
+   "jenis": "shop/mall",
+   "xy": [
+    104.006115,
+    1.1359604
+   ],
+   "nama": "Mall Grand Batam Shopping Centre, Jalan Pembangunan, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  },
+  {
+   "osm": "node/9355230187",
+   "jenis": "shop/mall",
+   "xy": [
+    104.0077975,
+    1.1353388
+   ],
+   "nama": "Grand Batam Mall, Jalan Pembangunan, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  },
+  {
+   "osm": "node/13683668445",
+   "jenis": "amenity/cinema",
+   "xy": [
+    104.0059287,
+    1.1361514
+   ],
+   "nama": "CGV Grand Batam Mall, Jalan Pembangunan, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  }
+ ],
+ "Pantai Harapan": [],
+ "Harmoni Suites": [
+  {
+   "osm": "node/736609664",
+   "jenis": "tourism/motel",
+   "xy": [
+    104.01242,
+    1.14329
+   ],
+   "nama": "Harmoni Suites, Jalan Pembangunan, Lubuk Baja Kota, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  }
+ ],
+ "Nagoya Hill": [
+  {
+   "osm": "way/807947802",
+   "jenis": "landuse/commercial",
+   "xy": [
+    104.0124026,
+    1.146297
+   ],
+   "nama": "Kawasan Bukit Nagoya, Lubuk Baja Kota, Lubuk Baja, Batam, Kepulauan Riau, 29400, Indonesia"
+  }
+ ],
+ "BRI Nagoya": [
+  {
+   "osm": "node/736622237",
+   "jenis": "amenity/bank",
+   "xy": [
+    104.01,
+    1.14681
+   ],
+   "nama": "BRI, Jalan Imam Bonjol, Lubuk Baja Kota, Lubuk Baja, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Bank Mandiri": [
+  {
+   "osm": "way/253921727",
+   "jenis": "amenity/bank",
+   "xy": [
+    104.0074512,
+    1.1512258
+   ],
+   "nama": "Bank Mandiri, Jalan Raja Ali Haji, Perumahan Elnusa, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  },
+  {
+   "osm": "way/733141334",
+   "jenis": "amenity/bank",
+   "xy": [
+    103.9754157,
+    1.0369471
+   ],
+   "nama": "Bank Mandiri, Jalan Batu Aji Baru, Sungai Langkai, Sagulung, Batam, Kepulauan Riau, 29438, Indonesia"
+  },
+  {
+   "osm": "node/1010423863",
+   "jenis": "amenity/bank",
+   "xy": [
+    104.0072123,
+    1.1506095
+   ],
+   "nama": "Bank Mandiri, Jalan Sungai Jodoh, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Dana Graha": [],
+ "BPJS Ketenagakerjaan": [],
+ "Hotel Harmoni": [
+  {
+   "osm": "way/252242280",
+   "jenis": "tourism/hotel",
+   "xy": [
+    104.0077103,
+    1.1497655
+   ],
+   "nama": "Harmoni, Jalan Imam Bonjol, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  },
+  {
+   "osm": "node/736619901",
+   "jenis": "tourism/hotel",
+   "xy": [
+    104.0074705,
+    1.1500549
+   ],
+   "nama": "Harmoni Hotel, Jalan Imam Bonjol, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "BCA Jodoh": [
+  {
+   "osm": "node/736621162",
+   "jenis": "amenity/fuel",
+   "xy": [
+    104.0056799,
+    1.1532001
+   ],
+   "nama": "PERTAMINA Belakang BCA Jodoh, Jalan Raja Ali Haji, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Top 100 Jodoh": [],
+ "DC Mall SW": [],
+ "Tanjunguma": [],
+ "DC Mall": [
+  {
+   "osm": "way/47435450",
+   "jenis": "shop/mall",
+   "xy": [
+    104.0028541,
+    1.1410569
+   ],
+   "nama": "Diamond City Mall, Jalan Duyung, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Pasar Angkasa": [],
+ "Pasar Induk": [
+  {
+   "osm": "way/254319214",
+   "jenis": "amenity/marketplace",
+   "xy": [
+    104.0025028,
+    1.1473783
+   ],
+   "nama": "Pasar Induk Jodoh, Jalan Duyung, Tanjung Uma, Lubuk Baja, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Pacific Hotel": [
+  {
+   "osm": "way/92420397",
+   "jenis": "tourism/hotel",
+   "xy": [
+    104.0018711,
+    1.1514411
+   ],
+   "nama": "Pacific Hotel, Jalan Duyung, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "BRI Jodoh": [
+  {
+   "osm": "node/736622248",
+   "jenis": "amenity/bank",
+   "xy": [
+    104.00523,
+    1.15251
+   ],
+   "nama": "Bri Bank, Jalan Raja Ali Haji, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Windsor": [
+  {
+   "osm": "way/1055253992",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.0393672,
+    1.1068781
+   ],
+   "nama": "GBI Windsor Square House Of Glory Eden Park, Gang 4, Taman Baloi, Batam Kota, Batam, Kepulauan Riau, 29461, Indonesia"
+  },
+  {
+   "osm": "node/8592526137",
+   "jenis": "amenity/cafe",
+   "xy": [
+    104.0124794,
+    1.1406379
+   ],
+   "nama": "La Vida Coffee, Kios Windsor Park Blk. A No. 14, Jalan Semangka II, Lubuk Baja Kota, Lubuk Baja, Batam, Kepulauan Riau, "
+  },
+  {
+   "osm": "node/1456159971",
+   "jenis": "amenity/police",
+   "xy": [
+    104.0082997,
+    1.1384396
+   ],
+   "nama": "Pos Babinsa, Windsor, Jalan Pembangunan, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  }
+ ],
+ "Vihara": [
+  {
+   "osm": "way/1469666094",
+   "jenis": "landuse/religious",
+   "xy": [
+    103.9711078,
+    1.1301157
+   ],
+   "nama": "Vihara Samudra Dharma, Kampung Patam, Patam Lestari, Sekupang, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/543026513",
+   "jenis": "leisure/park",
+   "xy": [
+    104.010778,
+    1.139444
+   ],
+   "nama": "Vihara Dharma Bakti, Lubuk Baja Kota, Lubuk Baja, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/60759864",
+   "jenis": "highway/service",
+   "xy": [
+    104.1062879,
+    1.1531606
+   ],
+   "nama": "Vihara Purnama Mahayana, Sambau, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  }
+ ],
+ "Penuin": [
+  {
+   "osm": "way/656657131",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0124131,
+    1.1349636
+   ],
+   "nama": "Komplek Perumahan Penuin Permai, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1054568737",
+   "jenis": "office/company",
+   "xy": [
+    104.0085793,
+    1.1348683
+   ],
+   "nama": "Office Master Penuin, Jalan Pembangunan, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  },
+  {
+   "osm": "way/1058424087",
+   "jenis": "tourism/hotel",
+   "xy": [
+    104.0098663,
+    1.1347745
+   ],
+   "nama": "Lovina Inn Penuin, Jalan Merpati, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29432, Indonesia"
+  }
+ ],
+ "Mekar Sari": [
+  {
+   "osm": "way/56190766",
+   "jenis": "natural/water",
+   "xy": [
+    103.9773821,
+    1.109115
+   ],
+   "nama": "Danau Mekar Sari, Tiban Lama, Sekupang, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "node/700645190",
+   "jenis": "place/locality",
+   "xy": [
+    103.97731,
+    1.111314
+   ],
+   "nama": "Complex Mekar Sari, Tiban Lama, Sekupang, Batam, Kepulauan Riau, 29426, Indonesia"
+  },
+  {
+   "osm": "node/705090630",
+   "jenis": "shop/supermarket",
+   "xy": [
+    103.9771,
+    1.11041
+   ],
+   "nama": "Pasar Mekar Sari, Complex Mekarsari, Tiban Lama, Sekupang, Batam, Kepulauan Riau, 29426, Indonesia"
+  }
+ ],
+ "Masjid Agung Sultan Riayat Syah": [],
+ "Prima Garden": [
+  {
+   "osm": "way/1499209770",
+   "jenis": "landuse/residential",
+   "xy": [
+    103.9440195,
+    1.0561378
+   ],
+   "nama": "Prima Garden, Tanjung Uncang, Batu Aji, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Jupiter": [
+  {
+   "osm": "node/1628257971",
+   "jenis": "place/locality",
+   "xy": [
+    103.936796,
+    1.060135
+   ],
+   "nama": "Perumahan Jupiter Residence, Tanjung Riau, Sekupang, Batam, Kepulauan Riau, 29424, Indonesia"
+  }
+ ],
+ "Pratama Residence": [],
+ "Baitul Hikmah": [],
+ "SDN 008": [
+  {
+   "osm": "node/702328173",
+   "jenis": "amenity/school",
+   "xy": [
+    103.9468,
+    1.0396
+   ],
+   "nama": "Sdn 008, Gang Pepaya, Sungai Lekop, Sagulung, Batam, Kepulauan Riau, 29434, Indonesia"
+  }
+ ],
+ "Sunbread": [],
+ "Rusun Lancang Kuning": [
+  {
+   "osm": "node/703813617",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.00167,
+    1.15597
+   ],
+   "nama": "Masjid Rusun Lancang Kuning, Jalan Duyung, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Harbourbay": [],
+ "Polsek Batu Ampar": [
+  {
+   "osm": "way/56072874",
+   "jenis": "amenity/police",
+   "xy": [
+    104.0027704,
+    1.1622313
+   ],
+   "nama": "Polsek Batu Ampar, Jalan Duyung, Sungai Jodoh, Batu Ampar, Batam, Kepulauan Riau, 29844, Indonesia"
+  }
+ ],
+ "Monte Siena": [],
+ "Bengkong Garama": [],
+ "Damkar Sei Panas": [],
+ "Bank Riau Kepri": [
+  {
+   "osm": "node/902900022",
+   "jenis": "amenity/bank",
+   "xy": [
+    104.0301,
+    1.13112
+   ],
+   "nama": "Bank Riau Kepri, Jalan Laksamana Bintan, Sungai Panas, Batam Kota, Batam, Kepulauan Riau, 29412, Indonesia"
+  }
+ ],
+ "Tanjung Piayu Laut": [
+  {
+   "osm": "way/634062330",
+   "jenis": "office/educational_institution",
+   "xy": [
+    104.0665894,
+    1.0220277
+   ],
+   "nama": "SMPN 40 Batam, Jalan S. Parman, perumahan rabayu, Kampung Tanjung Piayu Laut, Duriangkang, Sei Beduk, Batam, Kepulauan R"
+  }
+ ],
+ "Kampung Jawa": [
+  {
+   "osm": "node/13842482127",
+   "jenis": "place/neighbourhood",
+   "xy": [
+    103.8907678,
+    1.1490055
+   ],
+   "nama": "Kampung Jawa, Sekanak Raya, Belakang Padang, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Laguna": [
+  {
+   "osm": "way/1551048045",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.009227,
+    1.030828
+   ],
+   "nama": "Citra Laguna 3, Tembesi, Sagulung, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1551048043",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0070262,
+    1.0326046
+   ],
+   "nama": "Citra Laguna 2, Tembesi, Sagulung, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1551048080",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0107484,
+    1.0145073
+   ],
+   "nama": "Pondok Indah Laguna, Tembesi, Sagulung, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Oleana": [],
+ "Bukit Barelang": [],
+ "Rhabayu Asri": [],
+ "Masjid Jami": [
+  {
+   "osm": "way/1055239507",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.0048634,
+    1.1317514
+   ],
+   "nama": "Masjid Jami' Baloi Centre, Jalan Teratai 2, Baloi Centre, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, 29432, Indones"
+  },
+  {
+   "osm": "way/632108663",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    103.9552742,
+    1.0318732
+   ],
+   "nama": "Masjid Jami Al-Amin, Jalan SMA 17, Sungai Pelunggut, Sagulung, Batam, Kepulauan Riau, 29434, Indonesia"
+  },
+  {
+   "osm": "node/760485247",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.08656,
+    1.10265
+   ],
+   "nama": "Masjid Jami'Atul Huda, Cendana Residence, Perumahan Cendana, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  }
+ ],
+ "SMPN 40": [
+  {
+   "osm": "way/634062330",
+   "jenis": "office/educational_institution",
+   "xy": [
+    104.0665894,
+    1.0220277
+   ],
+   "nama": "SMPN 40 Batam, Jalan S. Parman, perumahan rabayu, Kampung Tanjung Piayu Laut, Duriangkang, Sei Beduk, Batam, Kepulauan R"
+  }
+ ],
+ "Simpang Pancur": [],
+ "Pasar Pancur": [
+  {
+   "osm": "node/1517623488",
+   "jenis": "amenity/marketplace",
+   "xy": [
+    104.0638092,
+    1.0281988
+   ],
+   "nama": "Pasar Pancur, Jalan Pasar Baru, Tanjung Piayu, Sei Beduk, Batam, Kepulauan Riau, 29437, Indonesia"
+  }
+ ],
+ "Simpang Bagan": [],
+ "Simpang ATB": [],
+ "Bidaayu Pintu 3": [],
+ "Bidaayu Pintu": [],
+ "SMPN 16": [
+  {
+   "osm": "node/6875103895",
+   "jenis": "amenity/school",
+   "xy": [
+    104.0545629,
+    1.0431901
+   ],
+   "nama": "SMPN 16 Batam, Jalan S.Parman, KAWASAN TANJUNG PIAYU, Mangsang, Sei Beduk, Batam, Kepulauan Riau, 29437, Indonesia"
+  }
+ ],
+ "Bidadari": [
+  {
+   "osm": "way/76613147",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0345531,
+    1.1519126
+   ],
+   "nama": "Gang Bidadari, Sadai, Bengkong, Batam, Kepulauan Riau, 29458, Indonesia"
+  },
+  {
+   "osm": "way/566609023",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0528705,
+    1.0429854
+   ],
+   "nama": "Perumahan Bidadari, Mangsang, Sei Beduk, Batam, Kepulauan Riau, 29437, Indonesia"
+  }
+ ],
+ "Nusa Indah": [
+  {
+   "osm": "way/1517947092",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0293832,
+    1.1721103
+   ],
+   "nama": "Nusa Indah, Tanjung Buntung, Bengkong, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Bukit Sentosa": [
+  {
+   "osm": "way/599498406",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0436672,
+    1.0489878
+   ],
+   "nama": "Bukit Sentosa Estate, Mangsang, Sei Beduk, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "node/903271618",
+   "jenis": "place/locality",
+   "xy": [
+    104.0435583,
+    1.0495805
+   ],
+   "nama": "Bukit Sentosa Estate, Mangsang, Sei Beduk, Batam, Kepulauan Riau, 29437, Indonesia"
+  }
+ ],
+ "Pintu 4 Mukakuning": [],
+ "Pintu 3 Mukakuning": [],
+ "Pintu 2 Mukakuning": [],
+ "Teluk Mata Ikan": [
+  {
+   "osm": "way/60758997",
+   "jenis": "highway/secondary",
+   "xy": [
+    104.1072143,
+    1.1883695
+   ],
+   "nama": "Jalan Teluk Mata Ikan, Kampung Teluk Mata Ikan, Sambau, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  },
+  {
+   "osm": "node/760529017",
+   "jenis": "junction/yes",
+   "xy": [
+    104.1040837,
+    1.1839822
+   ],
+   "nama": "Simpang Teluk Mata Ikan, Jalan Hang Lekiu, Kampung Teluk Mata Ikan, Sambau, Nongsa, Batam, Kepulauan Riau, 29465, Indone"
+  }
+ ],
+ "Pelabuhan Nongsa": [
+  {
+   "osm": "way/1472133343",
+   "jenis": "landuse/construction",
+   "xy": [
+    104.1680815,
+    1.0574604
+   ],
+   "nama": "Pelabuhan Tanjung Sauh, Ngenang, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1590391955",
+   "jenis": "landuse/industrial",
+   "xy": [
+    104.1326688,
+    1.0354761
+   ],
+   "nama": "Pelabuhan Telaga Punggur, Kampung Telaga Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "relation/22785697",
+   "jenis": "landuse/industrial",
+   "xy": [
+    104.1314608,
+    1.0337967
+   ],
+   "nama": "Pelabuhan Penyeberangan Telaga Punggur, Kampung Telaga Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Turi Beach": [
+  {
+   "osm": "way/314064448",
+   "jenis": "tourism/hotel",
+   "xy": [
+    104.1015809,
+    1.1964917
+   ],
+   "nama": "Turi Beach, Jalan Hang Jebat, Kampung Teluk Mata Ikan, Sambau, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Polda Kepri": [
+  {
+   "osm": "way/1505805783",
+   "jenis": "amenity/police",
+   "xy": [
+    104.1222308,
+    1.1628589
+   ],
+   "nama": "Kepolisian Daerah Kepulauan Riau, Taman Yose Indah, Sambau, Nongsa, Batam, Kepulauan Riau, 29467, Indonesia"
+  }
+ ],
+ "Bandoeng Resto": [],
+ "Citra Mas": [
+  {
+   "osm": "node/760493907",
+   "jenis": "place/locality",
+   "xy": [
+    104.13835,
+    1.11749
+   ],
+   "nama": "Citra Mas, Kabil Integrated Industrial Estate, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  }
+ ],
+ "Kampung Mangga": [
+  {
+   "osm": "way/585142073",
+   "jenis": "highway/unclassified",
+   "xy": [
+    104.130733,
+    1.157524
+   ],
+   "nama": "Jalan Kampung Mangga, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  }
+ ],
+ "Kampung Tengah": [
+  {
+   "osm": "way/60758544",
+   "jenis": "highway/residential",
+   "xy": [
+    104.1311641,
+    1.1550071
+   ],
+   "nama": "Jalan Kampung Tengah, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  },
+  {
+   "osm": "way/814467428",
+   "jenis": "highway/living_street",
+   "xy": [
+    104.1315101,
+    1.1522647
+   ],
+   "nama": "Jalan Kampung Tengah, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  }
+ ],
+ "BRI Batu Besar": [],
+ "Al Munawaroh": [
+  {
+   "osm": "node/902966811",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.0296592,
+    1.1527822
+   ],
+   "nama": "Masjid Al Munawaroh, Gang Glatik, Bengkong Indah, Bengkong, Batam, Kepulauan Riau, 29458, Indonesia"
+  },
+  {
+   "osm": "node/760497766",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.13127,
+    1.15526
+   ],
+   "nama": "Masjid Al Munawaroh, Jalan Kampung Tengah, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29467, Indonesia"
+  }
+ ],
+ "Simpang Ojek": [],
+ "Darul Falah": [
+  {
+   "osm": "way/1336472774",
+   "jenis": "highway/residential",
+   "xy": [
+    104.1271762,
+    1.1464768
+   ],
+   "nama": "Masjid Darul Falah-Nongsa, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  },
+  {
+   "osm": "way/1559832769",
+   "jenis": "highway/living_street",
+   "xy": [
+    104.1260403,
+    1.1479604
+   ],
+   "nama": "Masjid Darul Falah-Nongsa, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29467, Indonesia"
+  },
+  {
+   "osm": "way/639901522",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.1264862,
+    1.1476262
+   ],
+   "nama": "Masjid Darul Falah, Masjid Darul Falah-Nongsa, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  }
+ ],
+ "Pura Asri": [],
+ "Family Garden": [],
+ "Permata Bandara": [
+  {
+   "osm": "way/1550738001",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.1173399,
+    1.1397867
+   ],
+   "nama": "Permata Bandara, Batu Besar, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/60757430",
+   "jenis": "highway/residential",
+   "xy": [
+    104.1173209,
+    1.1393199
+   ],
+   "nama": "Permata Bandara, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29467, Indonesia"
+  }
+ ],
+ "Pasar MTC": [],
+ "Simpang Bandara": [],
+ "Bandara Hang Nadim (pintu kedatangan)": [],
+ "Dotamana": [
+  {
+   "osm": "way/1549251285",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0916889,
+    1.1131433
+   ],
+   "nama": "Taman Dotamana, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Hawai Garden": [],
+ "Bida Asri 2": [
+  {
+   "osm": "way/1549251294",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0944245,
+    1.1081714
+   ],
+   "nama": "Bida Asri 2, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Kapita Plaza": [],
+ "Botania 2": [
+  {
+   "osm": "way/1470429560",
+   "jenis": "landuse/commercial",
+   "xy": [
+    104.0882472,
+    1.1081889
+   ],
+   "nama": "Ruko Botania 2, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/733194743",
+   "jenis": "shop/mall",
+   "xy": [
+    104.086049,
+    1.1081821
+   ],
+   "nama": "Mall Botania 2, Cendana Residence, Perumahan Cendana, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  },
+  {
+   "osm": "way/1550737981",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0947712,
+    1.1286546
+   ],
+   "nama": "Botania Garden, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Uniba": [
+  {
+   "osm": "way/1470429564",
+   "jenis": "amenity/university",
+   "xy": [
+    104.0836474,
+    1.108809
+   ],
+   "nama": "Universitas Batam, Jalan Garuda Raya, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  }
+ ],
+ "Mustafa Plaza": [
+  {
+   "osm": "way/1472527010",
+   "jenis": "amenity/marketplace",
+   "xy": [
+    104.0819098,
+    1.106831
+   ],
+   "nama": "Mustafa Plaza, Jalan Gelatik Raya, Taman Kurnia Djaja Alam, Belian, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  },
+  {
+   "osm": "node/1294415611",
+   "jenis": "shop/supermarket",
+   "xy": [
+    104.0819747,
+    1.106796
+   ],
+   "nama": "Mustafa Plaza, Jalan Gelatik Raya, Taman Kurnia Djaja Alam, Belian, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  }
+ ],
+ "Kantor Camat Batam Kota": [
+  {
+   "osm": "way/733151805",
+   "jenis": "office/government",
+   "xy": [
+    104.0386034,
+    1.1569033
+   ],
+   "nama": "Kantor Camat Bengkong, Jalan Sumatera, Tanjung Buntung, Bengkong, Batam, Kepulauan Riau, 29458, Indonesia"
+  },
+  {
+   "osm": "way/733141831",
+   "jenis": "office/yes",
+   "xy": [
+    103.9770338,
+    1.0367429
+   ],
+   "nama": "Kantor Camat Sagulung, Jalan Putri Hijau, Sungai Langkai, Sagulung, Batam, Kepulauan Riau, 29438, Indonesia"
+  },
+  {
+   "osm": "node/4476877290",
+   "jenis": "office/government",
+   "xy": [
+    104.1202847,
+    1.0825519
+   ],
+   "nama": "Kantor camat nogsa, Jalan Patimura, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  }
+ ],
+ "KDA": [
+  {
+   "osm": "way/1257114557",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0801118,
+    1.1039048
+   ],
+   "nama": "Taman Kurnia Djaja Alam, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Puri Legenda": [
+  {
+   "osm": "way/47246350",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0641216,
+    1.1061515
+   ],
+   "nama": "Cluster Puri Legenda, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1072619373",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0633694,
+    1.1030543
+   ],
+   "nama": "Cluster Puri Legenda, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  }
+ ],
+ "Grand Mas": [
+  {
+   "osm": "way/1014083754",
+   "jenis": "landuse/commercial",
+   "xy": [
+    104.0608625,
+    1.1155546
+   ],
+   "nama": "Grand Niaga Mas, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Purimas": [
+  {
+   "osm": "node/9357287717",
+   "jenis": "place/locality",
+   "xy": [
+    104.0542092,
+    1.1177882
+   ],
+   "nama": "Purimas Residence 2, Teluk Tering, Batam Kota, Batam, Kepulauan Riau, 24961, Indonesia"
+  },
+  {
+   "osm": "relation/12347983",
+   "jenis": "leisure/swimming_pool",
+   "xy": [
+    104.0561606,
+    1.1191438
+   ],
+   "nama": "Kolam Renang Purimas Residence, Puri Mas Residence, Teluk Tering, Batam Kota, Batam, Kepulauan Riau, 24961, Indonesia"
+  }
+ ],
+ "Gedung LAM": [
+  {
+   "osm": "node/856983201",
+   "jenis": "amenity/community_centre",
+   "xy": [
+    104.05776,
+    1.12275
+   ],
+   "nama": "Gedung Lam, Jalan Raja Isa, Belian, Batam Kota, Batam, Kepulauan Riau, 24961, Indonesia"
+  }
+ ],
+ "BPK/PGN": [],
+ "Transferpoint Punggur": [
+  {
+   "osm": "node/13439325764",
+   "jenis": "place/quarter",
+   "xy": [
+    104.1287501,
+    1.0327343
+   ],
+   "nama": "Kampung Telaga Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/1590391955",
+   "jenis": "landuse/industrial",
+   "xy": [
+    104.1326688,
+    1.0354761
+   ],
+   "nama": "Pelabuhan Telaga Punggur, Kampung Telaga Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "relation/22785697",
+   "jenis": "landuse/industrial",
+   "xy": [
+    104.1314608,
+    1.0337967
+   ],
+   "nama": "Pelabuhan Penyeberangan Telaga Punggur, Kampung Telaga Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Teluk Nipah": [],
+ "Labroy": [],
+ "SMPN 17": [
+  {
+   "osm": "node/760584397",
+   "jenis": "amenity/school",
+   "xy": [
+    104.1262244,
+    1.0394446
+   ],
+   "nama": "SMPN 17, Jalan Patimura, Kampung Telaga Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  }
+ ],
+ "PLTU Tanjung Kasam": [
+  {
+   "osm": "way/614805877",
+   "jenis": "landuse/industrial",
+   "xy": [
+    104.1352741,
+    1.0443747
+   ],
+   "nama": "PLTU Tanjung Kasam, Kabil, Nongsa, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "TPA": [
+  {
+   "osm": "way/56080979",
+   "jenis": "highway/service",
+   "xy": [
+    104.1242239,
+    1.0525492
+   ],
+   "nama": "Tpa Tg.Punggur, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  },
+  {
+   "osm": "way/733639459",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.0552432,
+    1.1079787
+   ],
+   "nama": "TPA nurul yakin, Jalan Legenda Malaka, Graha Legenda Malaka, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29461, Ind"
+  },
+  {
+   "osm": "way/629391688",
+   "jenis": "amenity/school",
+   "xy": [
+    104.1308144,
+    1.1572482
+   ],
+   "nama": "TPA BAITUL JANNAH, Jalan Kampung Mangga, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29467, Indonesia"
+  }
+ ],
+ "Tunas Kabil": [],
+ "Polsek Nongsa": [],
+ "Pasar Top One": [],
+ "Bumi Perkemahan": [
+  {
+   "osm": "way/56080986",
+   "jenis": "highway/tertiary",
+   "xy": [
+    104.1117837,
+    1.0630972
+   ],
+   "nama": "Jalan Bumi Perkemahan, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  },
+  {
+   "osm": "way/1565153668",
+   "jenis": "tourism/camp_site",
+   "xy": [
+    104.1085754,
+    1.045738
+   ],
+   "nama": "Bumi Perkemahan Raja Ali Haji, Jalan Bumi Perkemahan, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  }
+ ],
+ "Kaliban": [
+  {
+   "osm": "way/1376995535",
+   "jenis": "junction/yes",
+   "xy": [
+    104.0584011,
+    1.11553
+   ],
+   "nama": "Simpang Kaliban, Jalan Raja Isa, Belian, Batam Kota, Batam, Kepulauan Riau, 24961, Indonesia"
+  },
+  {
+   "osm": "way/1501090309",
+   "jenis": "amenity/school",
+   "xy": [
+    104.0834092,
+    1.1103463
+   ],
+   "nama": "Sekolah Kaliban, Jalan Abulyatama, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  }
+ ],
+ "Simpang PTK": [],
+ "Purna Yudha Indah": [],
+ "Kabil Raya": [
+  {
+   "osm": "node/760491374",
+   "jenis": "place/locality",
+   "xy": [
+    104.1152646,
+    1.0845429
+   ],
+   "nama": "Kabil Raya, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  },
+  {
+   "osm": "way/60757520",
+   "jenis": "highway/residential",
+   "xy": [
+    104.1149019,
+    1.0831078
+   ],
+   "nama": "Kabil Raya, Kabil, Nongsa, Batam, Kepulauan Riau, 29466, Indonesia"
+  }
+ ],
+ "Simpang Raya": [
+  {
+   "osm": "way/1549251312",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0902876,
+    1.1018064
+   ],
+   "nama": "Simpang Raya Indah, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "node/760485194",
+   "jenis": "place/locality",
+   "xy": [
+    104.09027,
+    1.10037
+   ],
+   "nama": "Simpang Raya Indah, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  },
+  {
+   "osm": "way/60754768",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0903472,
+    1.100034
+   ],
+   "nama": "Simpang Raya Indah, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  }
+ ],
+ "Cendana": [
+  {
+   "osm": "way/1549251293",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.086896,
+    1.1037321
+   ],
+   "nama": "Perumahan Cendana, Belian, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/56453782",
+   "jenis": "highway/residential",
+   "xy": [
+    103.9652207,
+    1.1111349
+   ],
+   "nama": "Jalan Cendana Tiban III, Tiban III, Patam Lestari, Sekupang, Batam, Kepulauan Riau, 29426, Indonesia"
+  },
+  {
+   "osm": "way/654399260",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0876778,
+    1.1017733
+   ],
+   "nama": "Cendana Residence, Perumahan Cendana, Belian, Batam Kota, Batam, Kepulauan Riau, 29464, Indonesia"
+  }
+ ],
+ "Simpang KDA": [],
+ "Mediterania Lama": [],
+ "Mediterania Baru": [],
+ "Pasar Legenda": [
+  {
+   "osm": "node/851233132",
+   "jenis": "amenity/marketplace",
+   "xy": [
+    104.0594465,
+    1.1014727
+   ],
+   "nama": "Pasar Mega Legenda, Mega Legenda, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  }
+ ],
+ "Mega Legenda": [
+  {
+   "osm": "way/739471225",
+   "jenis": "landuse/commercial",
+   "xy": [
+    104.0606661,
+    1.1013063
+   ],
+   "nama": "Mega Legenda, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/579297403",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0582878,
+    1.1011573
+   ],
+   "nama": "Mega Legenda, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  }
+ ],
+ "Legenda Bali": [
+  {
+   "osm": "way/735213166",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.050271,
+    1.1014063
+   ],
+   "nama": "Legenda Bali, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  },
+  {
+   "osm": "way/71561756",
+   "jenis": "highway/residential",
+   "xy": [
+    104.0498005,
+    1.1001728
+   ],
+   "nama": "Legenda Bali, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29461, Indonesia"
+  }
+ ],
+ "Legenda Malaka": [
+  {
+   "osm": "way/71561719",
+   "jenis": "highway/residential",
+   "xy": [
+    104.053274,
+    1.1017914
+   ],
+   "nama": "Legenda Malaka, Graha Legenda Malaka, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  },
+  {
+   "osm": "way/1570425654",
+   "jenis": "highway/residential",
+   "xy": [
+    104.053532,
+    1.0990708
+   ],
+   "nama": "Legenda Malaka, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29463, Indonesia"
+  }
+ ],
+ "Dutamas": [
+  {
+   "osm": "node/6866167984",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.0506303,
+    1.1038586
+   ],
+   "nama": "GKI Dutamas Batam, Boulevard IV Kavling, Taman Duta Mas, Baloi Permai, Batam Kota, Batam, Kepulauan Riau, 29461, Indones"
+  }
+ ],
+ "Simpang Kepri": [
+  {
+   "osm": "way/1381240450",
+   "jenis": "junction/yes",
+   "xy": [
+    104.0391871,
+    1.1019971
+   ],
+   "nama": "Simpang Kepri, Jalan Jenderal Ahmad Yani, Sukajadi, Batam Kota, Batam, Kepulauan Riau, 29461, Indonesia"
+  }
+ ],
+ "Kepri Mall Pintu 2": [],
+ "Anggrek Mas": [
+  {
+   "osm": "node/9354689320",
+   "jenis": "place/locality",
+   "xy": [
+    104.0306998,
+    1.114803
+   ],
+   "nama": "Anggrek Mas 3, Taman Baloi, Batam Kota, Batam, Kepulauan Riau, 29462, Indonesia"
+  },
+  {
+   "osm": "node/901205318",
+   "jenis": "place/locality",
+   "xy": [
+    104.0318443,
+    1.1097721
+   ],
+   "nama": "Anggrek Mas 2, Taman Baloi, Batam Kota, Batam, Kepulauan Riau, 29462, Indonesia"
+  },
+  {
+   "osm": "node/901205835",
+   "jenis": "place/locality",
+   "xy": [
+    104.0288103,
+    1.1117139
+   ],
+   "nama": "Anggrek Mas 1, Taman Baloi, Batam Kota, Batam, Kepulauan Riau, 29462, Indonesia"
+  }
+ ],
+ "Sukajadi": [
+  {
+   "osm": "relation/19912848",
+   "jenis": "boundary/administrative",
+   "xy": [
+    104.0261255,
+    1.1045593
+   ],
+   "nama": "Sukajadi, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Imperium": [
+  {
+   "osm": "node/901207353",
+   "jenis": "place/locality",
+   "xy": [
+    104.02433,
+    1.11782
+   ],
+   "nama": "Super Blok Imperium, Taman Baloi, Batam Kota, Batam, Kepulauan Riau, 29462, Indonesia"
+  }
+ ],
+ "Osella": [
+  {
+   "osm": "node/9354961481",
+   "jenis": "place/locality",
+   "xy": [
+    104.0194006,
+    1.1153043
+   ],
+   "nama": "Osella Residence, Sukajadi, Batam Kota, Batam, Kepulauan Riau, 29462, Indonesia"
+  }
+ ],
+ "Lapas Perempuan": [],
+ "Casablanca": [
+  {
+   "osm": "way/739468968",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0157173,
+    1.1210892
+   ],
+   "nama": "Puri Casablanca, Sukajadi, Batam Kota, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Indomobil": [
+  {
+   "osm": "node/719058583",
+   "jenis": "shop/car",
+   "xy": [
+    104.01663,
+    1.13052
+   ],
+   "nama": "Indomobil Auto Dealer, Jalan Yos Sudarso, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, 29432, Indonesia"
+  }
+ ],
+ "Polsek Lubuk Baja": [
+  {
+   "osm": "node/702672444",
+   "jenis": "amenity/police",
+   "xy": [
+    104.0167665,
+    1.1320069
+   ],
+   "nama": "Polsek Lubuk Baja, Jalan Bunga Raya, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, 29432, Indonesia"
+  }
+ ],
+ "Baloi Persero": [],
+ "BCS SDN 007": [],
+ "Baloi Centre": [
+  {
+   "osm": "way/1532291664",
+   "jenis": "landuse/residential",
+   "xy": [
+    104.0035783,
+    1.1316818
+   ],
+   "nama": "Baloi Centre, Baloi Indah, Lubuk Baja, Batam, Kepulauan Riau, Indonesia"
+  }
+ ],
+ "Oto Medika": [
+  {
+   "osm": "way/1055233447",
+   "jenis": "amenity/clinic",
+   "xy": [
+    104.0026641,
+    1.1357313
+   ],
+   "nama": "Klinik Oto Medika, Jalan Duyung, Batu Selicin, Lubuk Baja, Batam, Kepulauan Riau, 29444, Indonesia"
+  }
+ ],
+ "Simpang Taiwan": [],
+ "Rusun Kabil": [
+  {
+   "osm": "way/635344753",
+   "jenis": "building/residential",
+   "xy": [
+    104.1266468,
+    1.1046226
+   ],
+   "nama": "Rusun BP Batam 5, Jalan Rusun BP 2, Taiwan International Industrial Estate, Kabil, Nongsa, Batam, Kepulauan Riau, 29466,"
+  },
+  {
+   "osm": "way/635343052",
+   "jenis": "building/residential",
+   "xy": [
+    104.127424,
+    1.1046643
+   ],
+   "nama": "Rusun BP Batam 3, Jalan Rusun BP 3, Taiwan International Industrial Estate, Kabil, Nongsa, Batam, Kepulauan Riau, 29466,"
+  },
+  {
+   "osm": "way/635344754",
+   "jenis": "building/residential",
+   "xy": [
+    104.1271373,
+    1.1041652
+   ],
+   "nama": "Rusun BP Batam 4, Jalan Rusun BP 2, Taiwan International Industrial Estate, Kabil, Nongsa, Batam, Kepulauan Riau, 29466,"
+  }
+ ],
+ "Kawasan Kabil": [
+  {
+   "osm": "node/760493879",
+   "jenis": "place/locality",
+   "xy": [
+    104.13739,
+    1.11737
+   ],
+   "nama": "Kawasan Industri Terpadu Kabil, Kabil Integrated Industrial Estate, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29466, In"
+  }
+ ],
+ "RS Soedarsono": [
+  {
+   "osm": "way/1471512153",
+   "jenis": "amenity/hospital",
+   "xy": [
+    104.1410094,
+    1.1211428
+   ],
+   "nama": "RS Soedarsono Darmosoewito, Jalan Hang Kesturi, Kabil Integrated Industrial Estate, Kampung Jabi, Batu Besar, Nongsa, Ba"
+  }
+ ],
+ "SDN 010 Nongsa": [
+  {
+   "osm": "way/629390832",
+   "jenis": "amenity/school",
+   "xy": [
+    104.1400613,
+    1.1485849
+   ],
+   "nama": "SDN 002 BATU BESAR, Seafood Cahaya Baru, Kampung Melayu Batu Besar, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, In"
+  },
+  {
+   "osm": "way/629390833",
+   "jenis": "amenity/school",
+   "xy": [
+    104.1393498,
+    1.1484326
+   ],
+   "nama": "SDN 008 BATU BESAR, Seafood Cahaya Baru, Kampung Melayu Batu Besar, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29465, In"
+  },
+  {
+   "osm": "node/760493857",
+   "jenis": "amenity/school",
+   "xy": [
+    104.1409808,
+    1.1267513
+   ],
+   "nama": "SDN 10 Nongsa, Jalan Hang Kesturi, Kampung Jabi, Batu Besar, Nongsa, Batam, Kepulauan Riau, 29467, Indonesia"
+  }
+ ],
+ "KUA Nongsa": [],
+ "Miftahul Hasanah": [
+  {
+   "osm": "way/1061596758",
+   "jenis": "building/school",
+   "xy": [
+    104.1389557,
+    1.1415993
+   ],
+   "nama": "SDS Miftahul Hasanah, RT 004/ RW 008, Jalan Hang Kesturi, Kampung Melayu Batu Besar, Batu Besar, Nongsa, Batam, Kepulaua"
+  },
+  {
+   "osm": "node/9753642731",
+   "jenis": "amenity/place_of_worship",
+   "xy": [
+    104.1388733,
+    1.1418765
+   ],
+   "nama": "Musholla Miftahul Hasanah, RT 004/ RW 008, Jalan Hang Kesturi, Kampung Melayu Batu Besar, Batu Besar, Nongsa, Batam, Kep"
+  }
+ ],
+ "Pasar Tuah": [],
+ "Simpang Besar": [],
+ "Kampung Sambau": [
+  {
+   "osm": "way/60760162",
+   "jenis": "highway/residential",
+   "xy": [
+    104.074113,
+    1.181895
+   ],
+   "nama": "Batam View Resort, Kampung Bakau Serip, Sambau, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  },
+  {
+   "osm": "way/92412833",
+   "jenis": "leisure/golf_course",
+   "xy": [
+    104.0746234,
+    1.1661735
+   ],
+   "nama": "Batam Island Country Club, Tering Bay Golf, Kampung Terih, Sambau, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  },
+  {
+   "osm": "way/1455774606",
+   "jenis": "amenity/school",
+   "xy": [
+    104.0789717,
+    1.1780718
+   ],
+   "nama": "MAN Insan Cendekia Kota Batam, Jalan Hang Lekiu, Kampung Terih, Sambau, Nongsa, Batam, Kepulauan Riau, 29465, Indonesia"
+  }
+ ]
+}

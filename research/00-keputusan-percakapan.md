@@ -59,6 +59,7 @@ Pasar, mal, supermarket/minimarket, toko bahan bangunan, toko ATK, taman, perpus
 - User akan **mengisi sendiri** koordinat yang belum pasti. Daftarnya ada di `data/koordinat_perlu_diisi.csv`.
 - Claude Code **dilarang menebak koordinat**. Entri dengan `lat/lng = null` tidak dirender di peta, cukup tampil di daftar dengan badge "lokasi belum diisi".
 - Claude Code wajib membuat skrip impor balik CSV yang sudah diisi user (lihat prompt).
+- **11 Des 2026, rute Trans Batam:** pemilik mengizinkan garis draf Koridor 2—9 memakai letak perkiraan dulu ("pakai perkiraanmu dulu, besok aku cek"), lalu minta di-push untuk dinilai di barelang.co. Perkiraan hanya ada di `data/trans_batam/draf/` dan di lapisan rute bertanda `status: "draf"`, tidak ditulis ke `halte.json`. Koordinat dari pemilik masuk ke `halte.json` dengan `status_koordinat: "terverifikasi"`, lalu draf ditarik ulang.
 
 ## 8. Hal yang ditunda / belum diriset
 - **Aspek hukum & etika data** (UU PDP, PSE, UU ITE, lisensi data, hak cipta foto/AI, CCTV): ditunda atas permintaan user. Riset sempat dimulai lalu dihentikan; **tidak ada laporannya**. Sementara itu, terapkan default yang konservatif (lihat prompt bagian Privasi).
