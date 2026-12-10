@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-11 · Garis rute Trans Batam di Jelajahi Peta
+
+- **Jelajahi Peta** menggambar garis rute Trans Batam di atas peta isometrik (pemilik: "garis rute ini kau gambar pada peta isometric ya bukan peta baru"). Menu Lapisan punya kelompok baru Trans Batam dengan satu tombol per koridor (Koridor 1—9, warna dari `urutan-rute.json`), semuanya menyala saat Jelajahi dibuka, dengan catatan "Koridor 2–9 masih draf dan belum dicek. Ruas putus-putus belum pasti." Koridor 10 belum punya garis.
+- Garis bertepi putih supaya terbaca di atas peta; Koridor 1 (OSM) digambar paling atas, ruas draf yang belum pasti putus-putus. Setelah peta cukup diperbesar, halte tampil sebagai lingkaran putih bercincin warna koridor; ujung rute bercincin tinta, letak perkiraan bercincin putus-putus. Kursor di atas garis atau halte menyebut koridor, ruas "dari → ke", atau nama halte, dan menebalkan ruasnya.
+- **Posisi tidak diketik:** `tools/peta/trans_batam_rute.py` memproyeksikan `data/trans_batam/lapisan-rute.geojson.json` dengan kamera peta yang sama dengan Tempat untuk Dilihat (kamera kini di `tools/peta/kamera_peta.py`, dipakai bersama `tempat_pilihan.py`; keluarannya tidak berubah) ke `data/peta/trans-batam-rute.json` (99 KB, dimuat terpisah saat Jelajahi dibuka). Tes unit mencocokkan sidik SHA-256 sumbernya, jadi data harus dibuat ulang setiap kali lapisan rute berubah.
+- Kolofon menyebut asal garis: relasi OSM untuk Koridor 1, OSRM di atas jalan OSM dan Nominatim untuk draf. Tes: `tests/unit/trans-batam-rute.test.ts`, dua tes baru di `tests/e2e/sampul.spec.ts`. `scripts/cek-bahasa.mjs` ikut memeriksa data rute.
+
 ## 2026-12-11 · Tempat untuk Dilihat di Jelajahi Peta
 
 - **Jelajahi Peta** mendapat deretan kartu Tempat untuk Dilihat (Jembatan Barelang, Masjid Agung Batam, Nagoya, Harbour Bay, Ocarina), dengan pola interaksi miniWorld tanpa meniru rupanya. Kartu atau label tempat itu menerbangkan kamera ke sana, menyorot penanda dan bentuk objeknya, membuka panel info, dan menulis `#tempat=<id>` di alamat; alamat itu bisa dibagikan. PEDOMAN purwarupa sampul butir 6.

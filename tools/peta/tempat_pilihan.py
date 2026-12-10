@@ -3,7 +3,7 @@
 Tidak ada koordinat yang diketik. Masukan (tools/peta/tempat-pilihan.masukan.json) hanya berisi teks dan rujukan objek
 OSM; skrip ini mengambil geometrinya dari snapshot OSM barelang-iso (data/derived/fase6/osm_bernama.json) dan
 memproyeksikannya dengan kamera yang sama dengan inventaris.kamera() dan poi_wisata.py di barelang-iso
-(Camera + GroundModel + asal_piksel_kamera dari gcps.json versi peta). barelang-iso hanya dibaca.
+(tools/peta/kamera_peta.py, diuji paritas terhadap poi_wisata.json). barelang-iso hanya dibaca.
 
 Pakai Python barelang-iso (numpy, shapely, Pillow sudah ada):
   "<barelang-iso>/.venv/Scripts/python.exe" -I tools/peta/tempat_pilihan.py "<barelang-iso>" [versi]
@@ -19,19 +19,19 @@ from __future__ import annotations
 import json
 import math
 import os
-import re
 import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-AKAR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I tidak menambahkan folder skrip ke sys.path
+from kamera_peta import AKAR, siapkan, versi_bawaan  # noqa: E402
+
 MASUKAN = AKAR / "tools" / "peta" / "tempat-pilihan.masukan.json"
 KELUAR = AKAR / "data" / "peta" / "tempat-pilihan.json"
 GAMBAR = AKAR / "public" / "grafis" / "tempat-pilihan"
 LEBAR_KECIL, TINGGI_KECIL = 248, 160   # dua kali ukuran tampil 124 x 80
-BATAS_PARITAS = 0.75                   # poi_wisata.json membulatkan x,y ke piksel dan lat,lng ke 6 desimal
 
 
 def tulis_atomik(path: Path, isi: bytes) -> None:
@@ -41,53 +41,14 @@ def tulis_atomik(path: Path, isi: bytes) -> None:
     os.replace(tmp, path)
 
 
-def baca_dzi(f: Path) -> tuple[int, int, int, int, str]:
-    s = f.read_text(encoding="utf-8")
-    ambil = lambda pola: re.search(pola, s).group(1)  # noqa: E731
-    return (int(ambil(r'TileSize="(\d+)"')), int(ambil(r'Overlap="(\d+)"')), int(ambil(r'Width="(\d+)"')),
-            int(ambil(r'Height="(\d+)"')), ambil(r'Format="(\w+)"'))
-
-
 def main() -> None:
     iso = Path(sys.argv[1]).resolve()
-    versi = sys.argv[2] if len(sys.argv) > 2 else re.search(
-        r'const VERSI = "([^"]+)"', (AKAR / "lib" / "peta-sampul.ts").read_text(encoding="utf-8")).group(1)
-    sys.path.insert(0, str(iso))
+    k = siapkan(iso, sys.argv[2] if len(sys.argv) > 2 else versi_bawaan())
     from shapely.geometry import LineString, MultiPolygon, shape
 
-    from pipeline.geo.ground import GroundModel
-    from pipeline.geo.projection import Camera
-
-    ubin = iso / "data" / "derived" / "fase5" / "ubin"
-    cam = Camera.from_json(iso / "config" / "camera.json")
-    g = json.loads((ubin / versi / "gcps.json").read_text(encoding="utf-8"))
-    b = g["bingkai"]
-    ground = GroundModel(cam, [b["selatan"] - 0.05, b["barat"] - 0.05, b["utara"] + 0.05, b["timur"] + 0.05], n=15)
-    px0, py0 = g["asal_piksel_kamera"]
-
-    def ke_px(lon, lat):
-        lon, lat = np.asarray(lon, float), np.asarray(lat, float)
-        e, n, _ = cam.geo_to_enu(lat, lon, 0.0)
-        px, py, _ = cam.enu_to_px(e, n, ground.u(e, n))
-        return px - px0, py - py0
-
-    ts, ov, W, H, fmt = baca_dzi(ubin / versi / "barelang.dzi")
-    assert [W, H] == [g["lebar"], g["tinggi"]], "ukuran DZI tidak sama dengan gcps.json"
-
-    # Paritas dengan kamera() asli: poi_wisata.json dibuat inventaris.kamera() di ruang piksel yang sama.
-    paritas = None
-    f_poi = ubin / "poi_wisata.json"
-    if f_poi.exists():
-        poi = json.loads(f_poi.read_text(encoding="utf-8"))
-        if poi.get("ukuran_gambar") == [W, H]:
-            p = poi["poi"]
-            xs, ys = ke_px([q[8] for q in p], [q[7] for q in p])
-            paritas = float(np.hypot(xs - np.array([q[0] for q in p]), ys - np.array([q[1] for q in p])).max())
-            print(f"paritas terhadap poi_wisata.json ({len(p)} titik): maks {paritas:.3f} px")
-            if paritas > BATAS_PARITAS:
-                sys.exit(f"paritas {paritas:.3f} px melebihi {BATAS_PARITAS} px: kamera berbeda, berhenti")
-    if paritas is None:
-        print("peringatan: poi_wisata.json tidak ada atau ukurannya lain, paritas tidak diuji")
+    versi, ke_px, W, H, paritas = k.versi, k.ke_px, k.lebar, k.tinggi, k.paritas
+    px0, py0 = k.asal
+    ts, ov, fmt = k.ukuran_ubin, k.tumpang_ubin, k.format_ubin
 
     osm = json.loads((iso / "data" / "derived" / "fase6" / "osm_bernama.json").read_text(encoding="utf-8"))
     per = {f"{o['tipe']}/{o['id']}": o for o in osm["objek"]}
@@ -95,7 +56,7 @@ def main() -> None:
     kelompok = json.loads((AKAR / "tools" / "grafis" / "ikon.json").read_text(encoding="utf-8"))["kelompok_peta"]
 
     maks_lv = math.ceil(math.log2(max(W, H)))
-    folder_ubin = ubin / versi / "barelang_files"
+    folder_ubin = k.folder / "barelang_files"
 
     def potong(cx: float, cy: float, lv: int) -> Image.Image:
         """Potongan LEBAR_KECIL x TINGGI_KECIL berpusat di (cx, cy) piksel gambar penuh, dari ubin level lv."""

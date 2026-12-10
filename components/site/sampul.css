@@ -534,6 +534,15 @@ main .bch-peta-atribusi {
   letter-spacing: var(--bch-tracking-kicker);
   text-transform: uppercase;
 }
+/* Catatan draf di kelompok Trans Batam (pemilik 11 Des 2026: garis rute dinilai langsung di barelang.co). */
+.bch-poi-catatan {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  color: var(--bch-ink-muted);
+  font: 500 12px / 1.4 var(--bch-font-sans);
+  text-align: start;
+  hyphens: manual;
+}
 .bch-peta-kanvas {
   position: absolute;
   inset: 0;

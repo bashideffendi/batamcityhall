@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import rute from "../../data/peta/trans-batam-rute.json" with { type: "json" };
 
 // Purwarupa sampul beranda (9 Nov 2026): gambar selebar layar dan menu di pita bawah; menu yang diklik membuka
 // halaman dengan kepala normal. Semua /api/* ditiru supaya tes tidak memanggil MSS, BMKG, atau feed berita.
@@ -230,5 +231,47 @@ test.describe("Jelajahi: Tempat untuk Dilihat", () => {
     await expect(dialog.getByRole("region", { name: "Info tempat" })).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).include(".bch-peta-sampul").analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
+// Garis rute Trans Batam (pemilik 11 Des 2026: digambar di peta isometrik, dinilai di barelang.co).
+test.describe("Jelajahi: rute Trans Batam", () => {
+  test("menu Lapisan punya kelompok Trans Batam: satu tombol per koridor, catatan draf, bisa dimatikan", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Jelajahi Peta" }).click();
+    const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
+    const lapisan = dialog.getByRole("button", { name: /^Lapisan/ });
+    await expect(lapisan).toBeVisible({ timeout: 30_000 });
+    await lapisan.click();
+    const grup = dialog.getByRole("group", { name: "Trans Batam di peta" });
+    const koridor = rute.koridor.map((k) => `Koridor ${k.nomor}`);
+    await expect(grup.getByRole("button")).toHaveText(koridor);
+    for (const nama of koridor) await expect(grup.getByRole("button", { name: nama, exact: true })).toHaveAttribute("aria-pressed", "true");
+    const draf = rute.koridor.filter((k) => k.draf).map((k) => Number(k.nomor));
+    await expect(grup).toContainText(`Koridor ${draf[0]}–${draf[draf.length - 1]} masih draf dan belum dicek`);
+    const k1 = grup.getByRole("button", { name: "Koridor 1", exact: true });
+    await k1.click();
+    await expect(k1).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("kursor di atas garis rute menampilkan nama koridornya", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "label garis hanya untuk tetikus");
+    // Titik tengah garis Koridor 1 (OSM) terpanjang, di zoom yang belum menampilkan halte.
+    const osm = (rute.garis as [string, number, number[], number[]][]).filter((g) => g[1] === 0);
+    const t = osm.reduce((a, b) => (b[3].length > a[3].length ? b : a))[3];
+    const i = Math.floor(t.length / 4) * 2;
+    await page.goto(`/#${t[i]},${t[i + 1]},0.02`);
+    const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
+    await expect(dialog.getByRole("button", { name: /^Lapisan/ })).toBeVisible({ timeout: 30_000 });
+    const kotak = await page.locator(".bch-peta-sampul-osd").boundingBox();
+    const [cx, cy] = [(kotak?.x ?? 0) + (kotak?.width ?? 0) / 2, (kotak?.y ?? 0) + (kotak?.height ?? 0) / 2];
+    const tip = page.locator(".bch-peta-tip");
+    await expect
+      .poll(async () => {
+        await page.mouse.move(cx + 1, cy);
+        await page.mouse.move(cx, cy);
+        return (await tip.isVisible()) ? await tip.getAttribute("data-k") : null;
+      }, { timeout: 15_000 })
+      .toMatch(/^Koridor \d+( · draf)?$/);
   });
 });

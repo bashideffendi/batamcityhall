@@ -9,8 +9,11 @@ import {
   type DataTempat,
   formatRating,
   gabungData,
+  gabungNomor,
+  type Grup,
   type Kanvas,
   type Kategori,
+  muatRute,
   muatTempat,
   type Penanda,
   type Pilihan,
@@ -22,6 +25,7 @@ import {
   tautanGoogle,
   terbangKe,
   titikTampak,
+  warnaDari,
   warnaKategori,
 } from "@/components/site/lapisanTempat";
 import PanelTempat, { Bintang, type IsiPanel } from "@/components/site/PanelTempat";
@@ -61,6 +65,8 @@ const KOTA = process.env.NEXT_PUBLIC_SAMPUL_KOTA || PETA_SAMPUL.kota;
 const POSISI_X = 0.5;
 const POSISI_Y = 0.5;
 const POLA_HASH = /^#(\d+),(\d+),(\d*\.?\d+)$/;
+const JUDUL_GRUP: Record<Grup, string> = { tempat: "Tempat", kota: "Data Kota", bus: "Trans Batam" };
+
 const POLA_TEMPAT = /^#tempat=([a-z0-9-]+)$/;
 
 type Keadaan = "diam" | "muat" | "siap" | "gagal";
@@ -279,8 +285,10 @@ export default function PetaSampul() {
         if (awalPilihan) pilihPilihan(awalPilihan);
         else if (antre.current) setGiliran((g) => g + 1);
         const sumber = [POI, KOTA].filter((u): u is string => Boolean(u));
-        if (sumber.length && !penanda.current) {
-          void Promise.all(sumber.map((u) => muatTempat(u).catch(() => null))).then((hasil) => {
+        if (!penanda.current) {
+          // Tempat, data kota, dan garis rute Trans Batam; yang gagal dimuat dilewati.
+          const janji = [...sumber.map((u) => muatTempat(u)), muatRute()].map((j) => j.catch(() => null));
+          void Promise.all(janji).then((hasil) => {
             const d = gabungData(hasil.filter((x): x is DataTempat => x !== null));
             if (!d || viewerRef.current !== v) return;
             // Yang mati saat dibuka (bawaan_sembunyi di data): rumah sakit, spa, darurat, dan semua data kota.
@@ -604,7 +612,7 @@ export default function PetaSampul() {
                     type="button"
                     className="bch-poi-hapus"
                     onClick={adaYangMenyala ? hapusSemua : aturUlang}
-                    title={adaYangMenyala ? "Matikan semua lapisan tempat dan data kota" : "Kembalikan pilihan awal"}
+                    title={adaYangMenyala ? "Matikan semua lapisan" : "Kembalikan pilihan awal"}
                   >
                     {adaYangMenyala ? (
                       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -618,12 +626,13 @@ export default function PetaSampul() {
                     {adaYangMenyala ? "Hapus Semua" : "Atur Ulang"}
                   </button>
                 </div>
-                {(["tempat", "kota"] as const).map((grup) => {
+                {(["tempat", "kota", "bus"] as const).map((grup) => {
                   const ks = (Object.keys(dataTempat.kategori) as Kategori[]).filter(
                     (k) => dataTempat.grup[k] === grup,
                   );
                   if (!ks.length) return null;
-                  const judul = grup === "tempat" ? "Tempat" : "Data Kota";
+                  const judul = JUDUL_GRUP[grup];
+                  const draf = ks.filter((k) => dataTempat.draf.includes(k)).map((k) => dataTempat.kategori[k]);
                   return (
                     <div key={grup} className="bch-poi-saring" role="group" aria-label={`${judul} di peta`}>
                       <span className="bch-poi-grup">{judul}</span>
@@ -649,12 +658,18 @@ export default function PetaSampul() {
                           data-k={k}
                           aria-pressed={!sembunyi.includes(k)}
                           onClick={() => alihKategori(k)}
-                          style={{ "--poi-warna": warnaKategori(k) } as CSSProperties}
+                          title={dataTempat.keterangan[k]}
+                          style={{ "--poi-warna": warnaDari(dataTempat, k) } as CSSProperties}
                         >
                           <span className="bch-poi-titik" aria-hidden="true" />
                           {dataTempat.kategori[k]}
                         </button>
                       ))}
+                      {draf.length > 0 && (
+                        <p className="bch-poi-catatan">
+                          {gabungNomor(draf)} masih draf dan belum dicek. Ruas putus-putus belum pasti.
+                        </p>
+                      )}
                     </div>
                   );
                 })}

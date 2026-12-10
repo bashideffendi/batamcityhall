@@ -121,3 +121,4 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Sampul beranda peta isometrik interaktif dengan menu di pita bawah (9 Nov 2026): tambahan, purwarupa — e2e, tayang 10 Nov 2026
 - Beranda bergaya media di bawah sampul (9 Des 2026): susunan baru, bukan fitur baru; feri terakhir tetap di kotak Hari Ini, jadwal lengkap di /jalan/feri — e2e
 - Tempat untuk Dilihat di Jelajahi Peta (11 Des 2026): tambahan, tidak ada di situs lama; kartu tempat kecil diganti panel info yang sama untuk semua penanda — unit dan e2e
+- Garis rute Trans Batam di Jelajahi Peta (11 Des 2026): tambahan di peta isometrik; Peta Bus di /jalan tidak berubah; Koridor 2—9 masih draf — unit dan e2e

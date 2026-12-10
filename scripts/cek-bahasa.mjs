@@ -231,6 +231,7 @@ const DATA_TAMPIL = [
   "data/panduan/09-rute_pompong.json",
   "data/panduan/urusan_tanah.json",
   "data/peta/tempat-pilihan.json",
+  "data/peta/trans-batam-rute.json",
   "data/sejarah/garis_waktu.json",
   "data/sejarah/perubahan_fisik.json",
   "data/statistik/angka_resmi.json",

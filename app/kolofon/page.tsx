@@ -53,6 +53,11 @@ export default function Kolofon() {
           Titik dan bentuk Tempat untuk Dilihat di Jelajahi Peta dari OpenStreetMap. Ringkasannya ditulis sendiri dari
           Wikipedia dan OpenStreetMap. Tombol Street View dan Google Maps membuka Google Maps.
         </p>
+        <p>
+          Garis rute Trans Batam di Jelajahi Peta: Koridor 1 dari relasi rute OpenStreetMap. Koridor lain masih draf,
+          ditarik di antara halte dengan OSRM di atas jalan OpenStreetMap; letak sebagian halte diperkirakan lewat
+          Nominatim.
+        </p>
 
         <h2>Data</h2>
         <ul>

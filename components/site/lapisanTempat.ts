@@ -6,6 +6,8 @@ import { kaidahJudul } from "@/lib/judul";
 //   golf, kampung tua, rumah sakit, spa & pijat, darurat (direktori Google milik pemilik).
 // - Data kota (NEXT_PUBLIC_SAMPUL_KOTA): kecamatan, perumahan, rusunawa, taman, zona Kebun Raya, waduk, puncak bukit,
 //   kawasan industri, mode malam (lampu jalan) dari HANG JEBAT, BP Batam, Satu Data Batam, dan OSM.
+// - Trans Batam (data/peta/trans-batam-rute.json, tools/peta/trans_batam_rute.py): garis rute per koridor dan halte;
+//   Koridor 1 dari relasi OSM, koridor lain draf (11 Des 2026).
 // JSON dibuat proyek barelang-iso (pipeline/tiles/poi_wisata.py, lapisan_kota.py) dan disajikan server ubin lokal;
 // tidak ada di repo ini. Penanda = overlay OpenSeadragon yang dibuat sekali; garis batas dan cahaya lampu digambar di
 // satu kanvas yang mengikuti viewport. Tidak ada render ulang React per bingkai.
@@ -34,14 +36,28 @@ export type Tempat = {
 /** [kotak batas, titik, nama] dalam piksel gambar; nama dipakai label saat kursor di dalam batas. */
 type Poligon = [[number, number, number, number], [number, number][], string?];
 
+export type Grup = "tempat" | "kota" | "bus";
+
+/** Garis rute di piksel gambar (titik datar x,y,...); putus = ruas draf yang belum pasti. */
+type Garis = { k: Kategori; kotak: [number, number, number, number]; titik: number[]; putus: boolean; teks: string };
+type Halte = { k: Kategori; x: number; y: number; nama: string; ujung: boolean; perkiraan: boolean };
+
 export type DataTempat = {
   sumber: string[];
   kategori: Record<Kategori, string>;
-  grup: Record<Kategori, "tempat" | "kota">;
+  grup: Record<Kategori, Grup>;
   bawaanSembunyi: Kategori[];
   tempat: Tempat[];
   poligon: Record<Kategori, Poligon[]>;
   pju: [number, number][];
+  /** Warna kategori dari datanya sendiri (koridor Trans Batam); kategori lain memakai warnaKategori. */
+  warna: Record<Kategori, string>;
+  /** Keterangan tombol saringan (nama rute koridor). */
+  keterangan: Record<Kategori, string>;
+  /** Kategori yang datanya masih draf. */
+  draf: Kategori[];
+  garis: Record<Kategori, Garis[]>;
+  halte: Halte[];
 };
 
 type Mentah = {
@@ -120,10 +136,58 @@ export async function muatTempat(url: string): Promise<DataTempat> {
     })),
     poligon: d.poligon ?? {},
     pju: d.pju ?? [],
+    warna: {},
+    keterangan: {},
+    draf: [],
+    garis: {},
+    halte: [],
   };
 }
 
-/** Gabungan beberapa berkas data (tempat + data kota). */
+/** data/peta/trans-batam-rute.json, dibuat tools/peta/trans_batam_rute.py. */
+type RuteMentah = {
+  koridor: { id: string; nomor: string; rute: string; warna: string; draf: boolean }[];
+  garis: [string, number, [number, number, number, number], number[]][];
+  ruas: string[];
+  halte: [string, number, number, string, number, number][];
+};
+
+/**
+ * Garis rute Trans Batam (pemilik 11 Des 2026: digambar di peta isometrik, dinilai di barelang.co). Koridor 1 dari
+ * relasi OSM; koridor lain masih draf. Dimuat terpisah (import dinamis) supaya tidak ikut bundel beranda.
+ */
+export async function muatRute(): Promise<DataTempat> {
+  const d = (await import("@/data/peta/trans-batam-rute.json")).default as unknown as RuteMentah;
+  const kunci = (id: string) => `bus-${id.toLowerCase()}`;
+  const nama = Object.fromEntries(d.koridor.map((c) => [c.id, c.rute]));
+  const garis: Record<Kategori, Garis[]> = {};
+  d.garis.forEach(([id, jenis, kotak, titik], i) => {
+    (garis[kunci(id)] ??= []).push({ k: kunci(id), kotak, titik, putus: jenis === 2, teks: d.ruas[i] || nama[id] });
+  });
+  return {
+    sumber: ["OpenStreetMap"],
+    kategori: Object.fromEntries(d.koridor.map((c) => [kunci(c.id), `Koridor ${c.nomor}`])),
+    grup: Object.fromEntries(d.koridor.map((c) => [kunci(c.id), "bus" as const])),
+    bawaanSembunyi: [],
+    tempat: [],
+    poligon: {},
+    pju: [],
+    warna: Object.fromEntries(d.koridor.map((c) => [kunci(c.id), c.warna])),
+    keterangan: Object.fromEntries(d.koridor.map((c) => [kunci(c.id), c.rute])),
+    draf: d.koridor.filter((c) => c.draf).map((c) => kunci(c.id)),
+    garis,
+    halte: d.halte.map(([id, x, y, n, ujung, perkiraan]) => ({
+      k: kunci(id),
+      x,
+      y,
+      nama: n,
+      ujung: ujung > 0,
+      perkiraan: perkiraan === 1,
+    })),
+  };
+}
+
+/** Gabungan beberapa berkas data (tempat + data kota + rute). */
 export function gabungData(daftar: DataTempat[]): DataTempat | null {
   if (!daftar.length) return null;
   return daftar.reduce((a, b) => ({
@@ -134,8 +198,24 @@ export function gabungData(daftar: DataTempat[]): DataTempat | null {
     tempat: [...a.tempat, ...b.tempat],
     poligon: { ...a.poligon, ...b.poligon },
     pju: [...a.pju, ...b.pju],
+    warna: { ...a.warna, ...b.warna },
+    keterangan: { ...a.keterangan, ...b.keterangan },
+    draf: [...a.draf, ...b.draf],
+    garis: { ...a.garis, ...b.garis },
+    halte: [...a.halte, ...b.halte],
   }));
 }
+
+/** "Koridor 2", …, "Koridor 9" berurutan jadi "Koridor 2–9"; selain itu dipisah koma. */
+export function gabungNomor(label: string[]) {
+  const n = label.map((l) => Number(l.match(/(\d+)$/)?.[1]));
+  const urut = n.every(Number.isFinite) && n.every((x, i) => !i || x === n[i - 1] + 1);
+  if (label.length > 2 && urut) return `${label[0]}–${n[n.length - 1]}`;
+  return label.join(", ");
+}
+
+/** Warna tombol dan garis: warna data sendiri (koridor) atau warna kategori situs. */
+export const warnaDari = (data: DataTempat, k: Kategori) => data.warna[k] ?? warnaKategori(k);
 
 const angka = new Intl.NumberFormat("id-ID");
 const desimal = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -303,6 +383,20 @@ export type Kanvas = { gambar: () => void; hapus: () => void };
 /** Urutan cek saat kursor di atas peta: yang lebih kecil/rinci dulu. */
 const URUT_SOROT = ["perumahan", "taman", "kebunraya", "industri", "kecamatan"];
 
+/** Halte tampil bila satu piksel peta >= 0,03 piksel layar (±12 km selebar layar laptop). */
+const HALTE_MIN = 0.03;
+
+/** Kuadrat jarak titik (x, y) ke ruas (ax, ay)-(bx, by). */
+function jarakRuas(x: number, y: number, ax: number, ay: number, bx: number, by: number) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const p = dx * dx + dy * dy;
+  const t = p ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / p)) : 0;
+  const ex = ax + t * dx - x;
+  const ey = ay + t * dy - y;
+  return ex * ex + ey * ey;
+}
+
 function dalamPoligon(x: number, y: number, titik: [number, number][]) {
   let dalam = false;
   for (let i = 0, j = titik.length - 1; i < titik.length; j = i++) {
@@ -339,12 +433,121 @@ export function pasangKanvas(
   induk.append(tip);
   let trans = { skala: 1, ox: 0, oy: 0, dpr: 1 };
   let sorot: { k: Kategori; p: Poligon } | null = null;
+  let sorotGaris: Garis | null = null;
   const GAYA: Record<string, { isi: number; lebar: number; putus?: number[] }> = {
     kecamatan: { isi: 0, lebar: 2.2, putus: [8, 5] },
     perumahan: { isi: 0.1, lebar: 1.2 },
     taman: { isi: 0.14, lebar: 1.2 },
     kebunraya: { isi: 0.16, lebar: 1 },
     industri: { isi: 0.07, lebar: 1.4, putus: [4, 3] },
+  };
+  /** Garis rute yang menyala, sesuai urutan data: draf dulu, Koridor 1 (OSM) paling atas. */
+  const ruteTampak = (s: Set<Kategori>) => Object.values(data.garis).flat().filter((g) => !s.has(g.k));
+  const jalur = (c: CanvasRenderingContext2D, t: number[]) => {
+    c.beginPath();
+    c.moveTo(t[0], t[1]);
+    for (let i = 2; i < t.length; i += 2) c.lineTo(t[i], t[i + 1]);
+  };
+  /**
+   * Rute Trans Batam: tepi putih di bawah semua garis supaya terbaca di atas gambar peta yang ramai, lalu garis warna
+   * koridor; ruas draf yang belum pasti putus-putus. Halte (lingkaran putih bercincin warna koridor; ujung rute bercincin
+   * tinta, letak perkiraan bercincin putus-putus) baru tampil setelah peta cukup diperbesar.
+   */
+  const gambarRute = (
+    c: CanvasRenderingContext2D,
+    s: Set<Kategori>,
+    { skala, ox, oy, dpr }: typeof trans,
+    [bx0, by0, bx1, by1]: number[],
+  ) => {
+    const daftar = ruteTampak(s).filter(
+      ({ kotak: [x0, y0, x1, y1] }) => !(x1 < bx0 || x0 > bx1 || y1 < by0 || y0 > by1),
+    );
+    if (daftar.length) {
+      c.setTransform(skala, 0, 0, skala, ox, oy);
+      c.lineJoin = "round";
+      const garis = (g: Garis, lebar: number, warna: string, putus: boolean) => {
+        c.lineCap = putus ? "butt" : "round";
+        c.setLineDash(putus ? [7, 5].map((d) => (d * dpr) / skala) : []);
+        c.lineWidth = (lebar * dpr) / skala;
+        c.strokeStyle = warna;
+        jalur(c, g.titik);
+        c.stroke();
+      };
+      c.globalAlpha = 0.85;
+      for (const g of daftar) garis(g, 6.5, "#fff", false);
+      c.globalAlpha = 1;
+      for (const g of daftar) garis(g, 3.2, warnaDari(data, g.k), g.putus);
+      if (sorotGaris && daftar.includes(sorotGaris)) {
+        garis(sorotGaris, 9, "#fff", false);
+        garis(sorotGaris, 5.5, warnaDari(data, sorotGaris.k), sorotGaris.putus);
+      }
+      c.setLineDash([]);
+      c.lineCap = "butt";
+      c.lineJoin = "miter";
+    }
+    if (skala / dpr < HALTE_MIN) return;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    for (const h of data.halte) {
+      if (s.has(h.k)) continue;
+      const sx = h.x * skala + ox;
+      const sy = h.y * skala + oy;
+      const r = (h.ujung ? 5.5 : 3.6) * dpr;
+      if (sx < -r || sy < -r || sx > c.canvas.width + r || sy > c.canvas.height + r) continue;
+      c.beginPath();
+      c.arc(sx, sy, r, 0, Math.PI * 2);
+      c.fillStyle = "#fff";
+      c.fill();
+      c.lineWidth = (h.ujung ? 2.5 : 2) * dpr;
+      c.strokeStyle = h.ujung ? "#161616" : warnaDari(data, h.k);
+      c.setLineDash(h.perkiraan ? [2 * dpr, 2 * dpr] : []);
+      c.stroke();
+    }
+    c.setLineDash([]);
+  };
+  /** Halte atau garis rute di bawah kursor (piksel elemen), untuk label dan sorot. */
+  const cariRute = (sx: number, sy: number): { g?: Garis; label: string; teks: string } | null => {
+    const s = new Set(sembunyiSekarang());
+    const { skala, ox, oy, dpr } = trans;
+    const px = sx * dpr;
+    const py = sy * dpr;
+    if (skala / dpr >= HALTE_MIN) {
+      for (let i = data.halte.length - 1; i >= 0; i--) {
+        const h = data.halte[i];
+        if (s.has(h.k)) continue;
+        const r = ((h.ujung ? 5.5 : 3.6) + 3) * dpr;
+        const dx = h.x * skala + ox - px;
+        const dy = h.y * skala + oy - py;
+        if (dx * dx + dy * dy <= r * r)
+          return {
+            label: `Halte ${data.kategori[h.k]}`,
+            teks: h.perkiraan ? `${h.nama} (letak perkiraan)` : h.nama,
+          };
+      }
+    }
+    const x = (px - ox) / skala;
+    const y = (py - oy) / skala;
+    const tol = (6 * dpr) / skala;
+    let terbaik: Garis | null = null;
+    let jarak = tol * tol;
+    for (const g of ruteTampak(s)) {
+      const [x0, y0, x1, y1] = g.kotak;
+      if (x < x0 - tol || x > x1 + tol || y < y0 - tol || y > y1 + tol) continue;
+      const t = g.titik;
+      for (let i = 2; i < t.length; i += 2) {
+        const d = jarakRuas(x, y, t[i - 2], t[i - 1], t[i], t[i + 1]);
+        // <=: garis yang tergambar belakangan (di atas) menang bila sama dekat
+        if (d <= jarak) {
+          jarak = d;
+          terbaik = g;
+        }
+      }
+    }
+    if (!terbaik) return null;
+    return {
+      g: terbaik,
+      label: `${data.kategori[terbaik.k]}${data.draf.includes(terbaik.k) ? " · draf" : ""}`,
+      teks: terbaik.putus ? `${terbaik.teks} (belum pasti)` : terbaik.teks,
+    };
   };
   const gambar = () => {
     if (!ctx) return;
@@ -397,6 +600,8 @@ export function pasangKanvas(
       }
       ctx.globalAlpha = 1;
     }
+    if (sorotGaris && s.has(sorotGaris.k)) sorotGaris = null;
+    gambarRute(ctx, s, { skala, ox, oy, dpr }, [bx0, by0, bx1, by1]);
     if (sorot) {
       const warna = warnaKategori(sorot.k);
       ctx.setTransform(skala, 0, 0, skala, ox, oy);
@@ -452,10 +657,22 @@ export function pasangKanvas(
     const diPenanda = (e.target as HTMLElement | null)?.closest?.(".bch-poi");
     cancelAnimationFrame(tunda);
     tunda = requestAnimationFrame(() => {
-      const baru = diPenanda ? null : cari(sx, sy);
-      if (baru?.p !== sorot?.p) {
+      // Garis dan halte rute di atas batas wilayah: dicek dulu.
+      const rute = diPenanda ? null : cariRute(sx, sy);
+      const baru = diPenanda || rute ? null : cari(sx, sy);
+      const garisBaru = rute?.g ?? null;
+      if (baru?.p !== sorot?.p || garisBaru !== sorotGaris) {
         sorot = baru;
+        sorotGaris = garisBaru;
         gambar();
+      }
+      if (rute) {
+        tip.textContent = rute.teks;
+        tip.dataset.k = rute.label;
+        tip.style.left = `${Math.round(sx + 14)}px`;
+        tip.style.top = `${Math.round(sy + 16)}px`;
+        tip.hidden = false;
+        return;
       }
       if (!sorot) {
         tip.hidden = true;
@@ -471,8 +688,9 @@ export function pasangKanvas(
   const keluar = () => {
     cancelAnimationFrame(tunda);
     tip.hidden = true;
-    if (sorot) {
+    if (sorot || sorotGaris) {
       sorot = null;
+      sorotGaris = null;
       gambar();
     }
   };
