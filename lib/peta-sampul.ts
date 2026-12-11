@@ -3,7 +3,9 @@
 // (gratis, tanpa kartu), disiapkan tools/peta/ubin_publik.py. Peta masih sementara: versi baru tinggal ganti VERSI
 // setelah folder versinya diunggah. Semua nilai bisa ditimpa env NEXT_PUBLIC_SAMPUL_* untuk uji lokal.
 const ASAL = "https://barelang-peta.pages.dev";
-const VERSI = "barelang-v2-20261110";
+// 11 Des 2026: versi v3, sekitar separuh daratan sudah dilukis ulang Codex, laut gaya Marcelo (pemilik: "bisa dipasang
+// dulu ... supaya bisa aku nilai juga").
+const VERSI = "barelang-v3-codex-pl-8-8-laut-marcelo-20261211-2";
 
 export const PETA_SAMPUL = {
   dzi: `${ASAL}/${VERSI}/barelang.dzi`,
@@ -17,6 +19,6 @@ export const PETA_SAMPUL = {
    * tapi juga rempang dan galang"), dalam piksel peta penuh x0,y0,x1,y1. Ditampilkan seperti object-fit: contain.
    */
   bingkai: "0,4096,253952,174080",
-  /** Warna laut ubin, untuk latar di luar tepi gambar saat diperkecil penuh. */
-  latar: "#668793",
+  /** Warna laut lepas ubin (rata-rata saat diperkecil), untuk latar di luar tepi gambar saat diperkecil penuh. */
+  latar: "#275964",
 };
