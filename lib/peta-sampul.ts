@@ -4,8 +4,8 @@
 // setelah folder versinya diunggah. Semua nilai bisa ditimpa env NEXT_PUBLIC_SAMPUL_* untuk uji lokal.
 const ASAL = "https://barelang-peta.pages.dev";
 // 11 Des 2026: versi v3, sekitar separuh daratan sudah dilukis ulang Codex, laut gaya Marcelo (pemilik: "bisa dipasang
-// dulu ... supaya bisa aku nilai juga").
-const VERSI = "barelang-v3-codex-pl-8-8-laut-marcelo-20261211-2";
+// dulu ... supaya bisa aku nilai juga"). 19 Des 2026: -5, bentuk toska kecil di laut sudah dihapus ("Ya, pasang -5").
+const VERSI = "barelang-v3-codex-pl-8-8-laut-marcelo-20261211-5";
 
 export const PETA_SAMPUL = {
   dzi: `${ASAL}/${VERSI}/barelang.dzi`,
