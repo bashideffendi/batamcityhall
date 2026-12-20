@@ -1,6 +1,8 @@
 // Gambar sampul beranda dari peta isometrik pemilik. Jalankan: node tools/grafis/sampul.mjs "<berkas peta>"
 // Purwarupa 9 Nov 2026 memakai dummy Harbour Bay (harbourbay_4096x2048.jpg). Peta final Barelang menyusul, jadi
-// ukuran sumber tidak dikunci: hasilnya selalu lebar layar 1280/1920/2560 dan potongan tegak 2:3 untuk ponsel.
+// ukuran sumber tidak dikunci: hasilnya selalu lebar layar 800/1280/1920/2560 (800 untuk HP, 20 Des 2026).
+// Sumber peta Barelang: bingkai lib/peta-sampul.ts dari ubin 1/64 versi yang tayang, laut tepinya = latar sampul.
+// Contoh: node tools/grafis/sampul.mjs sampul_sumber.png barelang
 import sharp from "sharp";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -16,10 +18,12 @@ mkdirSync(KE, { recursive: true });
 
 const meta = await sharp(SUMBER).metadata();
 console.log("sumber", meta.width, "x", meta.height);
-for (const w of [1280, 1920, 2560]) {
+for (const w of [800, 1280, 1920, 2560]) {
   const info = await sharp(SUMBER).resize({ width: w }).webp({ quality: 78, effort: 6 }).toFile(join(KE, `${NAMA}-${w}.webp`));
   console.log(`${NAMA}-${w}.webp`, Math.round(info.size / 1024), "KB");
 }
+// Potongan tegak 2:3 hanya untuk dummy Harbour Bay. Peta Barelang tampil utuh (contain) di HP juga.
+if (NAMA !== "harbourbay") process.exit(0);
 // Ponsel: potongan tegak 2:3 di sekitar pusat kota, skala asli supaya bangunannya tetap terbaca.
 const tinggi = meta.height;
 const lebar = Math.round((tinggi * 2) / 3);

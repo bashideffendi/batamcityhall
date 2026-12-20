@@ -11,7 +11,9 @@ export type SampulTulisan = { href: string; label: string; judul: string };
 
 // Gambar sampul = Batam, Rempang, dan Galang dari peta isometrik Barelang (sama dengan bingkai di lib/peta-sampul.ts),
 // dibuat tools/grafis/sampul.mjs dari ubin level 12. Tampil utuh (object-fit: contain) di laptop dan HP; sisanya laut.
-const LEBAR = [1280, 1920, 2560];
+// Gambar harus dibuat ulang tiap VERSI peta berganti, supaya lautnya sama dengan latar dan isinya sama dengan peta.
+// HP tidak memuat peta interaktif sampai Jelajahi Peta ditekan; lebar 800 untuk HP biasa (20 Des 2026).
+const LEBAR = [800, 1280, 1920, 2560];
 const srcset = (nama: string, lebar: number[]) => lebar.map((w) => `/grafis/sampul/${nama}-${w}.webp ${w}w`).join(", ");
 
 /**
