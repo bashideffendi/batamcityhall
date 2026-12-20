@@ -5,7 +5,8 @@
 const ASAL = "https://barelang-peta.pages.dev";
 // 11 Des 2026: versi v3, sekitar separuh daratan sudah dilukis ulang Codex, laut gaya Marcelo (pemilik: "bisa dipasang
 // dulu ... supaya bisa aku nilai juga"). 19 Des 2026: -5, bentuk toska kecil di laut sudah dihapus ("Ya, pasang -5").
-const VERSI = "barelang-v3-codex-pl-8-8-laut-marcelo-20261211-5";
+// 20 Des 2026: pl-13-12, 68% daratan sudah dilukis Codex ("Ya, pasang").
+const VERSI = "barelang-v3-codex-pl-13-12-20261220";
 
 export const PETA_SAMPUL = {
   dzi: `${ASAL}/${VERSI}/barelang.dzi`,
