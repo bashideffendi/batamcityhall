@@ -91,6 +91,20 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 7. **Petunjuk pasang di iPhone** di peta cuaca menjadi pita selebar peta bergaris tinta, bukan kotak sempit di tengah yang membuat teksnya patah per dua kata.
 > 8. **Baris darurat di ponsel memuat nama tiap nomor** (pemilik: "org gatau itu nomer apa"): nomor di atas, namanya kecil di bawah (Darurat, Polisi, Damkar, SAR, Ambulans), lima nomor dibagi rata selebar baris, tiap nomor setinggi 44 px. Di bawah 360 px tanda Darurat cukup ikonnya.
 
+> **Rancang ulang "Editorial Clean", 28 Des 2026 (brief dari pemilik; di cabang `redesign/editorial-clean`, belum tayang). Selama cabang ini belum disetujui, keputusan lama yang diubah di bawah masih berlaku di situs yang tayang.**
+>
+> 1. **Token satu tempat:** `styles/tokens.css` memuat sembilan ukuran huruf, jarak, warna terang dan gelap, tinggi menu, dan tinggi peta sampul. `--bch-*` tinggal nama lama yang menunjuk ke sana. Ukuran huruf baru tidak ditulis langsung di CSS halaman. Tidak ada teks di bawah 12 px, dan beranda memakai paling banyak sembilan ukuran (dijaga tes). Ini menggantikan tabel ukuran di 4.3.
+> 2. **Dua huruf:** Newsreader dan Plus Jakarta Sans. IBM Plex Mono dihapus; angka memakai `tabular-nums`.
+> 3. **Semua teks rata kiri.** Menggantikan koreksi rombak butir 9 dan 15 (rata kanan-kiri). Isi tulisan paling lebar 66 karakter.
+> 4. **Menu enam kelompok** (`MENU` di `lib/site.ts`): Hari Ini · Makan · Jelajah · Layanan · Baca · Data, dengan ikon Beranda dan Cari. Tidak ada Lainnya. Di layar lebar panah di samping nama membuka isi kelompok; di ponsel menunya satu baris yang bisa digeser. Menu tetap di puncak layar saat digulir. Submenu memuat butir utama kelompok dan isi bagian yang sedang dibuka saja, supaya muat satu baris. Alamat halaman tidak berubah.
+> 5. **Nama bagian:** Things to Do menjadi Tempat dan Kegiatan, Berita menjadi Dari Media Lain.
+> 6. **Peta sampul setinggi separuh layar** (ponsel 52%, layar lebar 56%), tanpa judul tulisan di atasnya, dan menu tepat di bawahnya. Hari Ini di Batam terlihat di layar pertama ponsel dan laptop (dijaga tes).
+> 7. **Nomor darurat:** di beranda satu tombol merah Darurat di atas peta; baris 112, 110, 113, 115, 119 tetap di puncak semua halaman lain.
+> 8. **Urutan beranda:** Hari Ini di Batam, Pilihan Redaksi, Jelajahi Batam, Makan Sekarang, Dari Media Lain (lima judul), Infografik (dua cuplikan), Seri Sejarah Batam, Kata Hari Ini, Cari Tempat di Batam. Di layar lebar Pilihan Redaksi di kiri dan Hari Ini di kanan. Ini menggantikan susunan 3.2.
+> 9. **Makan Sekarang** hanya memuat tempat yang sedang buka menurut jam WIB, berganti tiap hari. Tempat tanpa jam buka tidak ikut.
+> 10. **Peta Cari Tempat baru diunduh setelah tombolnya ditekan**, kecuali alamatnya menyebut satu tempat (`?tempat=`). Peta Hari Ini tidak dimuat di ponsel.
+> 11. **Data yang gagal ditulis "Belum ada"** dengan keterangan "Data belum dapat dimuat", bukan "Memuat" terus.
+
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
 ## Cara Memakai Pedoman Ini

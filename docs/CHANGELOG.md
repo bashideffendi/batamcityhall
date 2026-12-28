@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-29 · Rancang ulang "Editorial Clean" (cabang, belum tayang)
+
+- Fase F0 sampai F5 dari brief pemilik (28 Des 2026), di cabang `redesign/editorial-clean`. Aturannya di PEDOMAN, blok Rancang ulang; angka sebelum dan sesudah di `docs/AUDIT-RANCANG-ULANG.md`.
+- Beranda disusun ulang: peta separuh layar, menu enam kelompok yang tetap di puncak layar, Hari Ini di Batam di layar pertama, Makan Sekarang (baru), lalu bacaan. Halaman ponsel lebih pendek dan unduhan awalnya di bawah 1 MB.
+- Ukuran huruf, jarak, dan warna dipusatkan di `styles/tokens.css`. Teks tidak lagi rata kanan-kiri. IBM Plex Mono dihapus.
+- Submenu hanya memuat isi bagian yang sedang dibuka. Tinggi peta cuaca disesuaikan dengan kepala halaman yang baru.
+- Data gelombang yang gagal dimuat dicoba lagi tiap 20 detik; sebelumnya menunggu 10 menit.
+- Kartu Seri Sejarah menuju babnya masing-masing, bukan ke puncak halaman yang sama.
+- Ikon Jelajahi dan gambar tulisan utama di beranda memakai versi kecil (`public/grafis/kecil/`, dibuat `tools/grafis/kecil.py`).
+- Belum dikerjakan: F6 (Dari Media Lain per topik), F7 (templat tulisan), F8 (detail infografik), F9 dan F10.
+
 ## 2026-12-29 · Pilihan lapisan di Jelajahi gampang ditutup
 
 - Pemilik mengira tombol Tutup di pojok kanan atas menutup pilihan lapisan, ternyata menutup peta. Tombol itu kini bertulisan Keluar Peta, dan panel lapisan punya ✕ dan tombol Selesai sendiri. Esc atau klik di peta juga menutup pilihannya dulu.
