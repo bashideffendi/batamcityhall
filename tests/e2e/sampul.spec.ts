@@ -272,7 +272,7 @@ test.describe("Jelajahi: pilihan lapisan", () => {
 
   test("klik di peta menutup pilihan tanpa membuka info apa pun", async ({ page }) => {
     const { dialog, pilihan } = await bukaLapisan(page);
-    await pilihan.getByRole("button", { name: "Hapus Semua Lapisan" }).click();
+    await pilihan.getByRole("button", { name: "Hapus Semua" }).click();
     await pilihan.getByRole("button", { name: "Kecamatan", exact: true }).click();
     const lebar = page.viewportSize()!.width;
     await page.locator(".bch-peta-sampul-osd").click({ position: { x: lebar * 0.75, y: 190 } });
@@ -285,13 +285,35 @@ test.describe("Jelajahi: pilihan lapisan", () => {
     const { lapisan, pilihan } = await bukaLapisan(page);
     const bus = pilihan.getByRole("group", { name: "Trans Batam di peta" });
     const menyala = bus.locator('.bch-poi-chip[aria-pressed="true"]');
-    await bus.getByRole("button", { name: "Hapus Semua Trans Batam" }).click();
+    await bus.getByRole("button", { name: "Sembunyikan Trans Batam" }).click();
     await expect(menyala).toHaveCount(0);
-    await bus.getByRole("button", { name: "Pilih Semua Trans Batam" }).click();
+    await bus.getByRole("button", { name: "Tampilkan Trans Batam" }).click();
     await expect(menyala).toHaveCount(rute.koridor.length);
-    await pilihan.getByRole("button", { name: "Hapus Semua Tempat" }).click();
+    await pilihan.getByRole("button", { name: "Sembunyikan Tempat" }).click();
     await pilihan.getByRole("button", { name: "Selesai" }).click();
     await expect(lapisan).toHaveText(`Lapisan${rute.koridor.length}`);
+  });
+
+  test("Hapus Semua hanya ada satu dan menghapus semuanya, garis koridor juga", async ({ page }) => {
+    const { lapisan, pilihan } = await bukaLapisan(page);
+    // Piksel berwarna di kanvas garis (batas wilayah dan rute bus).
+    const garis = () =>
+      page.evaluate(() => {
+        const c = document.querySelector<HTMLCanvasElement>(".bch-peta-kanvas");
+        const d = c?.getContext("2d")?.getImageData(0, 0, c.width, c.height).data ?? [];
+        let n = 0;
+        for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
+        return n;
+      });
+    await expect.poll(garis, { timeout: 15_000 }).toBeGreaterThan(0);
+    const hapus = pilihan.getByRole("button", { name: "Hapus Semua" });
+    await expect(hapus).toHaveCount(1);
+    await hapus.click();
+    await expect(pilihan.locator('.bch-poi-chip[aria-pressed="true"]')).toHaveCount(0);
+    await expect.poll(garis).toBe(0);
+    await expect(lapisan).toHaveText("Lapisan0");
+    await pilihan.getByRole("button", { name: "Atur Ulang" }).click();
+    await expect.poll(garis).toBeGreaterThan(0);
   });
 
   test("tombol Selesai selalu terlihat dan tidak tertimpa kendali lain", async ({ page }) => {

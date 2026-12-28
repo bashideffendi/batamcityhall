@@ -651,6 +651,15 @@ export default function PetaSampul() {
               <section id="bch-poi-panel" className="bch-poi-panel" aria-label="Pilihan lapisan peta" hidden={!panel}>
                 <div className="bch-poi-panel-atas">
                   <p className="bch-poi-panel-judul">Tampilkan di Peta</p>
+                  {/* Satu-satunya "Hapus Semua": mematikan tempat, data kota, dan koridor sekaligus. */}
+                  <button
+                    type="button"
+                    className="bch-poi-teks"
+                    onClick={adaYangMenyala ? hapusSemua : aturUlang}
+                    title={adaYangMenyala ? "Matikan semua lapisan" : "Kembalikan pilihan awal"}
+                  >
+                    {adaYangMenyala ? "Hapus Semua" : "Atur Ulang"}
+                  </button>
                   <button
                     type="button"
                     className="bch-poi-panel-tutup"
@@ -678,11 +687,11 @@ export default function PetaSampul() {
                           <button
                             type="button"
                             className="bch-poi-teks"
-                            // Mode Malam mengubah seluruh peta, jadi tidak ikut "Pilih Semua".
+                            // Mode Malam mengubah seluruh peta, jadi tidak ikut "Tampilkan".
                             onClick={() => alihGrup(menyala ? ks : ks.filter((k) => k !== "malam"), !menyala)}
-                            aria-label={`${menyala ? "Hapus Semua" : "Pilih Semua"} ${judul}`}
+                            aria-label={`${menyala ? "Sembunyikan" : "Tampilkan"} ${judul}`}
                           >
-                            {menyala ? "Hapus Semua" : "Pilih Semua"}
+                            {menyala ? "Sembunyikan" : "Tampilkan"}
                           </button>
                         </div>
                         {grup === "tempat" && dataTempat.tempat.some((x) => x.rekomendasi) && (
@@ -725,14 +734,9 @@ export default function PetaSampul() {
                   })}
                 </div>
                 <div className="bch-poi-panel-bawah">
-                  <button
-                    type="button"
-                    className="bch-poi-teks"
-                    onClick={adaYangMenyala ? hapusSemua : aturUlang}
-                    title={adaYangMenyala ? "Matikan semua lapisan" : "Kembalikan pilihan awal"}
-                  >
-                    {adaYangMenyala ? "Hapus Semua Lapisan" : "Atur Ulang"}
-                  </button>
+                  <span className="bch-poi-ringkas">
+                    {jumlahMenyala ? `${jumlahMenyala} lapisan tampil` : "Belum ada yang dipilih"}
+                  </span>
                   <button type="button" className="bch-poi-selesai" onClick={tutupLapisan}>
                     Selesai
                   </button>

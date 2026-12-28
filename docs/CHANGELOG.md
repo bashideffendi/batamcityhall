@@ -15,6 +15,7 @@
 
 - Pemilik mengira tombol Tutup di pojok kanan atas menutup pilihan lapisan, ternyata menutup peta. Tombol itu kini bertulisan Keluar Peta, dan panel lapisan punya ✕ dan tombol Selesai sendiri. Esc atau klik di peta juga menutup pilihannya dulu.
 - Tiap kelompok (Tempat, Data Kota, Trans Batam) bisa dimatikan atau dinyalakan sekaligus. "Hapus Semua" tidak lagi memakai tanda ✕ yang mirip tombol tutup.
+- "Hapus Semua" sempat ada di tiap kelompok, jadi yang teratas disangka menghapus koridor juga. Kini hanya satu, di kepala panel, dan menghapus semuanya; tombol per kelompok menjadi Sembunyikan/Tampilkan.
 - Panel lebih ramping di laptop dan menjadi lembar dari bawah di ponsel. Kartu tempat dan tombol +/− tidak lagi menimpanya.
 - Di layar selebar tablet, panel info tempat tidak lagi menutupi tombol Lapisan.
 

@@ -759,8 +759,18 @@ main .bch-peta-atribusi {
   font: 600 13px / 1 var(--bch-font-sans);
   cursor: pointer;
 }
-.bch-poi-panel-bawah .bch-poi-teks {
-  min-height: 40px;
+/* Hapus Semua di kepala: warna tinta dan berjarak dari ✕, beda dari Sembunyikan milik tiap kelompok. */
+.bch-poi-panel-atas .bch-poi-teks {
+  min-height: 44px;
+  margin-inline: auto 8px;
+  color: var(--bch-ink);
+}
+.bch-poi-panel-atas .bch-poi-teks:hover {
+  color: var(--bch-link);
+}
+.bch-poi-ringkas {
+  color: var(--bch-ink-muted);
+  font: 500 13px / 1.3 var(--bch-font-sans);
 }
 .bch-poi-panel-tutup:hover,
 .bch-poi-teks:hover {
