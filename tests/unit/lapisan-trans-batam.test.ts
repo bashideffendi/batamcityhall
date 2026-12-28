@@ -1,6 +1,7 @@
 // Data lapisan rute Trans Batam untuk peta isometrik (scripts/lapisan-trans-batam.ts).
 import { describe, expect, it } from "vitest";
 import lapisan from "@/data/trans_batam/lapisan-rute.geojson.json";
+import koreksi from "@/data/trans_batam/draf/koreksi-pemilik.json";
 import urutan from "@/data/trans_batam/urutan-rute.json";
 import { arahStrip, HALTE, KORIDOR, POLA } from "@/features/jalan/trans-data";
 
@@ -12,8 +13,9 @@ const fitur = (lapisan as unknown as { features: Fitur[] }).features;
 const rute = fitur.filter((f) => f.properties.jenis === "rute");
 const halte = fitur.filter((f) => f.properties.jenis === "halte");
 const dalamBatam = ([lng, lat]: number[]) => lng > 103.55 && lng < 104.75 && lat > 0.45 && lat < 1.5;
-const koridorDengan = (status: string) =>
-  [...new Set(rute.filter((f) => f.properties.status === status).map((f) => f.properties.koridor))];
+const koridorDengan = (status: string) => [
+  ...new Set(rute.filter((f) => f.properties.status === status).map((f) => f.properties.koridor)),
+];
 
 describe("lapisan rute Trans Batam", () => {
   it("setiap garis berstatus osm atau draf dan berada di Batam", () => {
@@ -45,10 +47,14 @@ describe("lapisan rute Trans Batam", () => {
         expect(f.properties.osm).toMatch(/^node\/\d+$/);
       } else {
         expect(f.properties.status).toBe("draf");
-        expect(["osm", "pemilik", "perkiraan"]).toContain(f.properties.sumber);
+        expect(["osm", "google", "pemilik", "perkiraan"]).toContain(f.properties.sumber);
         expect(f.properties.asal).toBeTruthy();
-        // Koordinat "pemilik" hanya boleh datang dari halte.json yang sudah terverifikasi.
-        if (f.properties.sumber === "pemilik") expect(terverifikasi.has(f.properties.kelompok as string)).toBe(true);
+        // Koordinat "pemilik" hanya boleh datang dari halte.json yang sudah terverifikasi atau catatan koreksi pemilik.
+        if (f.properties.sumber === "pemilik")
+          expect(
+            terverifikasi.has(f.properties.kelompok as string) ||
+              koreksi.titik.some((t) => (f.properties.nama as string).includes(t.nama)),
+          ).toBe(true);
       }
     }
   });

@@ -1,7 +1,7 @@
 """Garis rute dan halte Trans Batam di peta isometrik Jelajahi Peta, dalam piksel gambar peta.
 
 Tidak ada koordinat yang diketik. Masukan: data/trans_batam/lapisan-rute.geojson.json (WGS84; Koridor 1 dari relasi
-OSM, koridor lain draf dari tools/trans_batam/tarik_draf.py) dan data/trans_batam/urutan-rute.json (nama dan warna
+OSM, koridor lain draf dari tools/trans_batam/tarik_draf_jalan_besar.py) dan data/trans_batam/urutan-rute.json (nama dan warna
 koridor). Proyeksi lewat kamera barelang-iso yang sama dengan Tempat untuk Dilihat (tools/peta/kamera_peta.py, diuji
 paritas). barelang-iso hanya dibaca.
 

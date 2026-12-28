@@ -1,0 +1,13 @@
+{
+  "catatan": "Koordinat halte dari pemilik lewat chat (lat, lon). Belum diterapkan ke rute.",
+  "titik": [
+    {"nomor": 1, "nama": "Teluk Mata Ikan", "koridor": ["K7"], "lat": 1.1870569134651927, "lon": 104.10856704805694, "tanggal": "2026-12-28"},
+    {"nomor": 2, "nama": "Pelabuhan Nongsa", "koridor": ["K7"], "lat": 1.1870636034550646, "lon": 104.09381729347955, "tanggal": "2026-12-28"},
+    {"nomor": 3, "nama": "Kampung Mangga", "koridor": ["K7", "K9"], "lat": 1.1561473710095227, "lon": 104.12752695301526, "tanggal": "2026-12-28", "ket": "penanda Google: Kampung Mangga A, Jl. Hang Jebat; ikon halte lain di seberang jalan"},
+    {"nomor": 4, "nama": "Kampung Tengah", "koridor": ["K7", "K9"], "lat": 1.152366, "lon": 104.130503, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Kampung Tengah A"},
+    {"nomor": 5, "nama": "Permata Bandara", "koridor": ["K7"], "lat": 1.138536, "lon": 104.118568, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Permata Bandara A"},
+    {"nomor": 6, "nama": "Bandara Hang Nadim (pintu kedatangan)", "koridor": ["K7"], "lat": 1.122594, "lon": 104.114369, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Bandara Hadim"},
+    {"nomor": 7, "nama": "Botania 2", "koridor": ["K7"], "lat": 1.106407, "lon": 104.087552, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Botania II A"},
+    {"nomor": 8, "nama": "Mustafa Plaza", "koridor": ["K7"], "lat": 1.10628, "lon": 104.082229, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Mustafa Plaza A"}
+  ]
+}

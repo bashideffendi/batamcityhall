@@ -40,8 +40,8 @@ export default function Kolofon() {
 
         <h2>Grafis</h2>
         <p>
-          Ilustrasi kartu situs, hidangan, dan koleksi Kartu Pos dibuat dengan AI dalam gaya sketsa tinta dan cat air. Bentuk Pulau Batam
-          pada kartu cuaca mengikuti data peta. Kartu Radar Hujan memakai contoh citra dari
+          Ilustrasi kartu situs, hidangan, dan koleksi Kartu Pos dibuat dengan AI dalam gaya sketsa tinta dan cat air.
+          Bentuk Pulau Batam pada kartu cuaca mengikuti data peta. Kartu Radar Hujan memakai contoh citra dari
           Meteorological Service Singapore.
         </p>
         <p>
@@ -55,8 +55,8 @@ export default function Kolofon() {
         </p>
         <p>
           Garis rute Trans Batam di Jelajahi Peta: Koridor 1 dari relasi rute OpenStreetMap. Koridor lain masih draf,
-          ditarik di antara halte dengan OSRM di atas jalan OpenStreetMap; letak sebagian halte diperkirakan lewat
-          Nominatim.
+          ditarik mengikuti jalan besar di OpenStreetMap; letak haltenya dari OpenStreetMap, penanda halte di Google
+          Maps, dan pengecekan sendiri.
         </p>
 
         <h2>Data</h2>

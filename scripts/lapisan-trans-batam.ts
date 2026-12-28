@@ -9,8 +9,9 @@
 // lurus antar titik atau lewat jalan terpendek, karena itu menebak jalan yang dilewati bus (rute-geo.ts, brief 10).
 //
 // Pengecualian atas keputusan pemilik 11 Des 2026 ("pakai perkiraanmu dulu"): garis draf koridor lain dari
-// data/trans_batam/draf/draf-rute.geojson.json (tools/trans_batam/tarik_draf.py) ikut masuk dengan `status: "draf"`,
-// per potong antartitik dengan `pasti` dan `sumber_geometri`, dan titiknya dengan `sumber` osm/pemilik/perkiraan.
+// data/trans_batam/draf/draf-rute*.geojson.json (tools/trans_batam/tarik_draf_jalan_besar.py; berkas `-balik` berisi arah
+// pulang dengan urutan halte dibalik, keputusan pemilik 28 Des 2026, pola berakhiran `__balik`) ikut masuk dengan `status: "draf"`,
+// per potong antartitik dengan `pasti` dan `sumber_geometri`, dan titiknya dengan `sumber` osm/google/pemilik/perkiraan.
 // Draf belum dicek pemilik: jangan ditampilkan sebagai rute pasti. Garis dari relasi OSM bertanda `status: "osm"`.
 //
 // Pemakaian: tsx --tsconfig tsconfig.skrip.json scripts/lapisan-trans-batam.ts data/osm/2026-12-11
@@ -151,19 +152,24 @@ for (const berkas of readdirSync(folder).filter((f) => /^relasi-\d+\.json$/.test
 // Garis draf koridor lain (lihat kepala berkas). Arah yang sudah punya relasi OSM tidak ikut drafnya.
 type FiturDraf = { geometry: GeoJSON.Geometry; properties: Record<string, unknown> & { jenis: string; pola: string } };
 const BERKAS_DRAF = "data/trans_batam/draf/draf-rute.geojson.json";
-const draf = existsSync(BERKAS_DRAF)
-  ? (JSON.parse(readFileSync(BERKAS_DRAF, "utf8")) as { ditarik: string; keterangan: string; features: FiturDraf[] })
-  : null;
+const BERKAS_BALIK = "data/trans_batam/draf/draf-rute-balik.geojson.json";
+type Draf = { ditarik: string; keterangan: string; features: FiturDraf[] };
+const bacaDraf = (f: string) => (existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Draf) : null);
+const draf = bacaDraf(BERKAS_DRAF);
+const fiturDraf = [...(draf?.features ?? []), ...(bacaDraf(BERKAS_BALIK)?.features ?? [])];
 const polaDraf = new Set<string>();
-for (const f of draf?.features ?? []) {
+for (const f of fiturDraf) {
   const { jenis, pola: polaId, ...p } = f.properties;
-  if (polaBergaris.has(polaId)) continue;
-  const pola = POLA.find((x) => x.id === polaId);
+  const polaDasar = polaId.replace(/__balik$/, "");
+  if (polaBergaris.has(polaDasar)) continue;
+  const pola = POLA.find((x) => x.id === polaDasar);
   if (!pola) throw new Error(`${BERKAS_DRAF}: ${polaId} tidak ada di data/trans_batam/halte.json`);
   const koridor = KORIDOR.find((k) => k.id === pola.koridor)!;
-  const koordinat = (f.geometry.type === "LineString" ? f.geometry.coordinates : [(f.geometry as GeoJSON.Point).coordinates]) as Titik[];
+  const koordinat = (
+    f.geometry.type === "LineString" ? f.geometry.coordinates : [(f.geometry as GeoJSON.Point).coordinates]
+  ) as Titik[];
   if (!koordinat.every(dalam)) throw new Error(`${BERKAS_DRAF}: ${polaId} keluar dari area Batam`);
-  polaDraf.add(polaId);
+  polaDraf.add(polaDasar);
   if (jenis === "potong") {
     fitur.push({
       type: "Feature",

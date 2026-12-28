@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 · Jalur Trans Batam mengikuti jalan besar, dua arah
+
+- Garis draf Koridor 2—9 dihitung ulang. Garis lama masuk ke perumahan, kompleks, dan parkiran karena titik haltenya perkiraan (pemilik: "biasanya cuma jalan jalan besar", "cuma masuk bandara"). `tools/trans_batam/tarik_draf_jalan_besar.py` mencocokkan urutan halte ke jaringan jalan OSM: gang, parkiran, dan putar balik dibuat mahal; bus masuk hanya ke terminal, bandara, dan pelabuhan.
+- Titik halte dari penanda halte di Google Maps dan titik kiriman pemilik (`draf/halte-google.json`, `draf/koreksi-pemilik.json`), biasanya dua titik per halte, satu per arah.
+- Arah pulang Koridor 2 dan 4—9 kini digambar (urutan halte dibalik, `draf/draf-rute-balik.geojson.json`). Semuanya masih draf; Koridor 5 di Jodoh dan Harbour Bay paling meragukan.
+
 ## 2026-12-11 · Garis rute Trans Batam di Jelajahi Peta
 
 - **Jelajahi Peta** menggambar garis rute Trans Batam di atas peta isometrik (pemilik: "garis rute ini kau gambar pada peta isometric ya bukan peta baru"). Menu Lapisan punya kelompok baru Trans Batam dengan satu tombol per koridor (Koridor 1—9, warna dari `urutan-rute.json`), semuanya menyala saat Jelajahi dibuka, dengan catatan "Koridor 2–9 masih draf dan belum dicek. Ruas putus-putus belum pasti." Koridor 10 belum punya garis.

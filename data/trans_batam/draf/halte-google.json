@@ -1,0 +1,1847 @@
+{
+ "catatan": "Penanda halte di Google Maps (dicari 2026-12-28 atas permintaan pemilik) dan titik dari pemilik; dua titik per halte = dua arah.",
+ "halte": {
+  "politeknik": [
+   {
+    "nama": "Halte Politeknik",
+    "xy": [
+     104.0487859,
+     1.1204889
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-frangky": [
+   {
+    "nama": "Simpang Franky A",
+    "xy": [
+     104.04498,
+     1.116676
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Franky B",
+    "xy": [
+     104.045466,
+     1.116615
+    ],
+    "sumber": "google"
+   }
+  ],
+  "panbil": [
+   {
+    "nama": "Panbil A",
+    "xy": [
+     104.025207,
+     1.07246
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Panbil B",
+    "xy": [
+     104.025872,
+     1.072971
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rusun-muka-kuning": [
+   {
+    "nama": "Rusun Muka Kuning B",
+    "xy": [
+     104.017353,
+     1.06351
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Rusun Muka Kuning B",
+    "xy": [
+     104.017303,
+     1.063864
+    ],
+    "sumber": "google"
+   }
+  ],
+  "top-100-batuaji": [
+   {
+    "nama": "Top 100 Batu Aji B",
+    "xy": [
+     104.002057,
+     1.04118
+    ],
+    "sumber": "google"
+   }
+  ],
+  "gor-batuaji": [
+   {
+    "nama": "Gor Batu Aji A",
+    "xy": [
+     103.953039,
+     1.050693
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Gor Batu Aji B",
+    "xy": [
+     103.95267,
+     1.050637
+    ],
+    "sumber": "google"
+   }
+  ],
+  "lampu-merah-patam-lestari": [
+   {
+    "nama": "Lampu Merah Patam",
+    "xy": [
+     103.946793,
+     1.111988
+    ],
+    "sumber": "google"
+   }
+  ],
+  "taman-sari": [
+   {
+    "nama": "Halte Taman Sari",
+    "xy": [
+     103.9712156,
+     1.1096533
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tiban-kampung": [
+   {
+    "nama": "Bus stop Tiban Kampung",
+    "xy": [
+     103.9848611,
+     1.112089
+    ],
+    "sumber": "google"
+   }
+  ],
+  "taman-kota": [
+   {
+    "nama": "Taman Kota B",
+    "xy": [
+     104.005312,
+     1.123505
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Taman Kota",
+    "xy": [
+     104.005133,
+     1.124138
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pantai-permata": [
+   {
+    "nama": "Halte Pantai Permata",
+    "xy": [
+     104.005366,
+     1.126547
+    ],
+    "sumber": "google"
+   }
+  ],
+  "baloi-mas": [
+   {
+    "nama": "Baloi Mas B",
+    "xy": [
+     104.004607,
+     1.129073
+    ],
+    "sumber": "google"
+   }
+  ],
+  "grand-mall": [
+   {
+    "nama": "Halte Grand Mall",
+    "xy": [
+     104.0080086,
+     1.1352031
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Grand Mall B",
+    "xy": [
+     104.008019,
+     1.134586
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pantai-harapan": [
+   {
+    "nama": "Pantai Harapan",
+    "xy": [
+     104.010204,
+     1.139989
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bri-nagoya": [
+   {
+    "nama": "Bri Nagoya",
+    "xy": [
+     104.010161,
+     1.146754
+    ],
+    "sumber": "google"
+   }
+  ],
+  "dana-graha": [
+   {
+    "nama": "Dana Graha",
+    "xy": [
+     104.009453,
+     1.148663
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Dana Graha",
+    "xy": [
+     104.009707,
+     1.149046
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bpjs-ketenagakerjaan": [
+   {
+    "nama": "BPJS Ketenagakerjaan",
+    "xy": [
+     104.008062,
+     1.150483
+    ],
+    "sumber": "google"
+   }
+  ],
+  "hotel-harmoni": [
+   {
+    "nama": "Hotel Harmoni",
+    "xy": [
+     104.007742,
+     1.150174
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bca-jodoh": [
+   {
+    "nama": "Bca Jodoh A",
+    "xy": [
+     104.006411,
+     1.151608
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "BCA Jodoh B",
+    "xy": [
+     104.005886,
+     1.152135
+    ],
+    "sumber": "google"
+   }
+  ],
+  "top-100-jodoh": [
+   {
+    "nama": "Top 100 Jodoh",
+    "xy": [
+     104.003485,
+     1.146799
+    ],
+    "sumber": "google"
+   }
+  ],
+  "dc-mall-sw": [
+   {
+    "nama": "Dc Mall SW",
+    "xy": [
+     104.001714,
+     1.14066
+    ],
+    "sumber": "google"
+   }
+  ],
+  "dc-mall": [
+   {
+    "nama": "Dc Mall",
+    "xy": [
+     104.002368,
+     1.141769
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pasar-angkasa": [
+   {
+    "nama": "Pasar Angkasa",
+    "xy": [
+     104.00341,
+     1.144407
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Angkasa B",
+    "xy": [
+     104.003127,
+     1.143457
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Angkasa A",
+    "xy": [
+     104.003413,
+     1.143055
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pasar-induk": [
+   {
+    "nama": "Pasar Induk",
+    "xy": [
+     104.003137,
+     1.147029
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bri-jodoh": [
+   {
+    "nama": "BRI Jodoh B",
+    "xy": [
+     104.004874,
+     1.152263
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bri Jodoh A",
+    "xy": [
+     104.004781,
+     1.152001
+    ],
+    "sumber": "google"
+   }
+  ],
+  "vihara": [
+   {
+    "nama": "Halte Vihara Budhi Bhakti",
+    "xy": [
+     104.010667,
+     1.140161
+    ],
+    "sumber": "google"
+   }
+  ],
+  "mekar-sari": [
+   {
+    "nama": "Mekar Sari",
+    "xy": [
+     103.977066,
+     1.11176
+    ],
+    "sumber": "google"
+   }
+  ],
+  "cipta-puri": [
+   {
+    "nama": "Halte Trans Batam Cipta Puri",
+    "xy": [
+     103.9647466,
+     1.1087651
+    ],
+    "sumber": "google"
+   }
+  ],
+  "prima-garden": [
+   {
+    "nama": "Prima Garden B",
+    "xy": [
+     103.946366,
+     1.056724
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Prima Garden A",
+    "xy": [
+     103.946441,
+     1.056967
+    ],
+    "sumber": "google"
+   }
+  ],
+  "permata-laguna": [
+   {
+    "nama": "Permata Laguna B",
+    "xy": [
+     103.943673,
+     1.0573
+    ],
+    "sumber": "google"
+   }
+  ],
+  "jupiter": [
+   {
+    "nama": "Jupiter B",
+    "xy": [
+     103.937123,
+     1.057575
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Jupiter A",
+    "xy": [
+     103.937129,
+     1.057314
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pratama-residence": [
+   {
+    "nama": "Pratama Residence B",
+    "xy": [
+     103.931351,
+     1.060989
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pratama Residence",
+    "xy": [
+     103.9313,
+     1.060612
+    ],
+    "sumber": "google"
+   }
+  ],
+  "baitul-hikmah": [
+   {
+    "nama": "Baitul Hikmah B",
+    "xy": [
+     103.933554,
+     1.099853
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Baitul Hikmah A",
+    "xy": [
+     103.933393,
+     1.099964
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sunbread": [
+   {
+    "nama": "Sun Bread A",
+    "xy": [
+     103.952326,
+     1.102846
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Sun Bread B",
+    "xy": [
+     103.952454,
+     1.102663
+    ],
+    "sumber": "google"
+   }
+  ],
+  "polsek-batu-ampar": [
+   {
+    "nama": "Polsek Batu Ampar A",
+    "xy": [
+     104.002308,
+     1.162268
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Polsek Batu Ampar B",
+    "xy": [
+     104.002522,
+     1.162175
+    ],
+    "sumber": "google"
+   }
+  ],
+  "damkar-sei-panas": [
+   {
+    "nama": "Damkar Sei Panas B",
+    "xy": [
+     104.027438,
+     1.135466
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Damkar Sei Panas A",
+    "xy": [
+     104.027717,
+     1.135573
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kampung-jawa": [
+   {
+    "nama": "Kampung Jawa B",
+    "xy": [
+     104.085342,
+     1.00103
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Kampung Jawa A",
+    "xy": [
+     104.085292,
+     1.000881
+    ],
+    "sumber": "google"
+   }
+  ],
+  "laguna": [
+   {
+    "nama": "Laguna A",
+    "xy": [
+     104.078942,
+     1.009077
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Laguna B",
+    "xy": [
+     104.079119,
+     1.009011
+    ],
+    "sumber": "google"
+   }
+  ],
+  "oleana": [
+   {
+    "nama": "Oleana A",
+    "xy": [
+     104.07683,
+     1.01372
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Oleana B",
+    "xy": [
+     104.077038,
+     1.013677
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bukit-barelang": [
+   {
+    "nama": "Bukit Barelang A",
+    "xy": [
+     104.074515,
+     1.01651
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bukit Barelang B",
+    "xy": [
+     104.074667,
+     1.0166
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rhabayu-asri": [
+   {
+    "nama": "Rhabayu Asri A",
+    "xy": [
+     104.072328,
+     1.018147
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Rhabayu Asri B",
+    "xy": [
+     104.072514,
+     1.018163
+    ],
+    "sumber": "google"
+   }
+  ],
+  "masjid-jami": [
+   {
+    "nama": "Masjid Jami B",
+    "xy": [
+     104.068701,
+     1.021723
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Masjid Jami A",
+    "xy": [
+     104.068635,
+     1.021582
+    ],
+    "sumber": "google"
+   }
+  ],
+  "smpn-40": [
+   {
+    "nama": "SMPN 40 A",
+    "xy": [
+     104.067005,
+     1.022545
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "SMPN 40 B",
+    "xy": [
+     104.067161,
+     1.022582
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-pancur": [
+   {
+    "nama": "Simpang Pancur B",
+    "xy": [
+     104.063569,
+     1.025761
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Pancur A",
+    "xy": [
+     104.06346,
+     1.025757
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Pancur B",
+    "xy": [
+     104.061159,
+     1.031168
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pasar-pancur": [
+   {
+    "nama": "Pasar Pancur B",
+    "xy": [
+     104.062827,
+     1.027488
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Pancur A",
+    "xy": [
+     104.062461,
+     1.027784
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-bagan": [
+   {
+    "nama": "Halte Simpang Bagan",
+    "xy": [
+     104.061218,
+     1.030344
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Bagan B",
+    "xy": [
+     104.062017,
+     1.029334
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Bagan A",
+    "xy": [
+     104.061504,
+     1.0291
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-atb": [
+   {
+    "nama": "Simpang ATB A",
+    "xy": [
+     104.058691,
+     1.035405
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bidaayu-pintu-3": [
+   {
+    "nama": "Bida Ayu pintu 3 B",
+    "xy": [
+     104.057972,
+     1.038044
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bida Ayu pintu 3 A",
+    "xy": [
+     104.057582,
+     1.037816
+    ],
+    "sumber": "google"
+   }
+  ],
+  "smpn-16": [
+   {
+    "nama": "SMPN 16 A",
+    "xy": [
+     104.05464,
+     1.043744
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "SMPN 16 B",
+    "xy": [
+     104.055183,
+     1.043719
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bidadari": [
+   {
+    "nama": "Bidadari A",
+    "xy": [
+     104.052033,
+     1.045096
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bidadari B",
+    "xy": [
+     104.052962,
+     1.045022
+    ],
+    "sumber": "google"
+   }
+  ],
+  "nusa-indah": [
+   {
+    "nama": "Nusa Indah A",
+    "xy": [
+     104.047093,
+     1.047304
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Nusa Indah B",
+    "xy": [
+     104.047599,
+     1.047396
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bukit-sentosa": [
+   {
+    "nama": "Halte Bukit Sentosa",
+    "xy": [
+     104.0431904,
+     1.0511581
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bukit Sentosa A",
+    "xy": [
+     104.043266,
+     1.050987
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bukit Sentosa B",
+    "xy": [
+     104.043612,
+     1.051072
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pintu-4-mukakuning": [
+   {
+    "nama": "Pintu 4 Mukakuning B",
+    "xy": [
+     104.037802,
+     1.061225
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pintu 4 Mukakuning A",
+    "xy": [
+     104.037168,
+     1.061805
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pintu-3-mukakuning": [
+   {
+    "nama": "Pintu 3 muka kuning B",
+    "xy": [
+     104.033318,
+     1.066621
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pintu 3 Mukakuning A",
+    "xy": [
+     104.03211,
+     1.066773
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pintu-2-mukakuning": [
+   {
+    "nama": "Pintu 2 Mukakuning A",
+    "xy": [
+     104.027771,
+     1.069581
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pintu 2 Mukakuning A",
+    "xy": [
+     104.026954,
+     1.069551
+    ],
+    "sumber": "google"
+   }
+  ],
+  "teluk-mata-ikan": [
+   {
+    "nama": "Teluk Mata Ikan",
+    "xy": [
+     104.10856704805694,
+     1.1870569134651927
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "pelabuhan-nongsa": [
+   {
+    "nama": "Pelabuhan Nongsa",
+    "xy": [
+     104.09381729347955,
+     1.1870636034550646
+    ],
+    "sumber": "pemilik"
+   },
+   {
+    "nama": "Pelabuhan Nongsa",
+    "xy": [
+     104.093696,
+     1.18703
+    ],
+    "sumber": "google"
+   }
+  ],
+  "polda-kepri": [
+   {
+    "nama": "Polda Kepri A",
+    "xy": [
+     104.118311,
+     1.161715
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Polda Kepri B",
+    "xy": [
+     104.117861,
+     1.16147
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bandoeng-resto": [
+   {
+    "nama": "Bandoeng Resto A",
+    "xy": [
+     104.120779,
+     1.159368
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bandoeng Resto B",
+    "xy": [
+     104.120715,
+     1.158894
+    ],
+    "sumber": "google"
+   }
+  ],
+  "citra-mas": [
+   {
+    "nama": "Citra Mas B",
+    "xy": [
+     104.123204,
+     1.157747
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Citra Mas A",
+    "xy": [
+     104.122946,
+     1.157405
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kampung-mangga": [
+   {
+    "nama": "Kampung Mangga A, Jl. Hang Jebat; ikon halte lain di seberang jalan",
+    "xy": [
+     104.12752695301526,
+     1.1561473710095227
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "kampung-tengah": [
+   {
+    "nama": "Kampung Tengah A",
+    "xy": [
+     104.130503,
+     1.152366
+    ],
+    "sumber": "pemilik"
+   },
+   {
+    "nama": "Kampung Tengah B",
+    "xy": [
+     104.130034,
+     1.152355
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-ojek": [
+   {
+    "nama": "Simpang Ojek B",
+    "xy": [
+     104.1321,
+     1.149734
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Ojek A",
+    "xy": [
+     104.132427,
+     1.149986
+    ],
+    "sumber": "google"
+   }
+  ],
+  "darul-falah": [
+   {
+    "nama": "Darul Falah A",
+    "xy": [
+     104.128536,
+     1.146171
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Darul Falah B",
+    "xy": [
+     104.128456,
+     1.145812
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pura-asri": [
+   {
+    "nama": "Pura Asri A",
+    "xy": [
+     104.12609,
+     1.143983
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pura Asri B",
+    "xy": [
+     104.125146,
+     1.143532
+    ],
+    "sumber": "google"
+   }
+  ],
+  "family-garden": [
+   {
+    "nama": "Family Garden A",
+    "xy": [
+     104.121448,
+     1.140411
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Family Garden B",
+    "xy": [
+     104.120715,
+     1.140228
+    ],
+    "sumber": "google"
+   }
+  ],
+  "permata-bandara": [
+   {
+    "nama": "Permata Bandara A",
+    "xy": [
+     104.118568,
+     1.138536
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "pasar-mtc": [
+   {
+    "nama": "Bus stop Pasar MTC A",
+    "xy": [
+     104.1155835,
+     1.1356905
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Mtc B",
+    "xy": [
+     104.115286,
+     1.136045
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Mtc A",
+    "xy": [
+     104.116412,
+     1.136528
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bandara-hang-nadim": [
+   {
+    "nama": "Bandara Hadim",
+    "xy": [
+     104.114369,
+     1.122594
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "dotamana": [
+   {
+    "nama": "Halte dotamana",
+    "xy": [
+     104.0907272,
+     1.1139619
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Dotamana A",
+    "xy": [
+     104.090826,
+     1.113805
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Dotamana B",
+    "xy": [
+     104.090417,
+     1.114347
+    ],
+    "sumber": "google"
+   }
+  ],
+  "hawai-garden": [
+   {
+    "nama": "Hawai Garden B",
+    "xy": [
+     104.090932,
+     1.111472
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bida-asri-2": [
+   {
+    "nama": "Bida Asri II B",
+    "xy": [
+     104.090975,
+     1.108264
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kapita-plaza": [
+   {
+    "nama": "Kapita Plaza A",
+    "xy": [
+     104.090042,
+     1.106773
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Kapita Plaza B",
+    "xy": [
+     104.090245,
+     1.106375
+    ],
+    "sumber": "google"
+   }
+  ],
+  "botania-2": [
+   {
+    "nama": "Botania II A",
+    "xy": [
+     104.087552,
+     1.106407
+    ],
+    "sumber": "pemilik"
+   },
+   {
+    "nama": "Botania ll B",
+    "xy": [
+     104.087563,
+     1.106698
+    ],
+    "sumber": "google"
+   }
+  ],
+  "uniba": [
+   {
+    "nama": "Uniba B",
+    "xy": [
+     104.084559,
+     1.106806
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Uniba A",
+    "xy": [
+     104.084729,
+     1.106569
+    ],
+    "sumber": "google"
+   }
+  ],
+  "mustafa-plaza": [
+   {
+    "nama": "Mustafa Plaza A",
+    "xy": [
+     104.082229,
+     1.10628
+    ],
+    "sumber": "pemilik"
+   },
+   {
+    "nama": "Mustafa Plaza B",
+    "xy": [
+     104.082467,
+     1.106623
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kda": [
+   {
+    "nama": "KDA A",
+    "xy": [
+     104.077369,
+     1.105989
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "KDA B",
+    "xy": [
+     104.07834,
+     1.106261
+    ],
+    "sumber": "google"
+   }
+  ],
+  "puri-legenda": [
+   {
+    "nama": "Puri Legenda B",
+    "xy": [
+     104.065107,
+     1.107018
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Puri Legenda A",
+    "xy": [
+     104.065686,
+     1.105999
+    ],
+    "sumber": "google"
+   }
+  ],
+  "purimas": [
+   {
+    "nama": "Purimas A",
+    "xy": [
+     104.057903,
+     1.119574
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Purimas B",
+    "xy": [
+     104.058182,
+     1.119633
+    ],
+    "sumber": "google"
+   }
+  ],
+  "gedung-lam": [
+   {
+    "nama": "Lam A",
+    "xy": [
+     104.057425,
+     1.122127
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Lam B",
+    "xy": [
+     104.05771,
+     1.122127
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tp-punggur": [
+   {
+    "nama": "Transferpoint Punggur",
+    "xy": [
+     104.13154,
+     1.034858
+    ],
+    "sumber": "google"
+   }
+  ],
+  "teluk-nipah": [
+   {
+    "nama": "Teluk Nipah",
+    "xy": [
+     104.135531,
+     1.040161
+    ],
+    "sumber": "google"
+   }
+  ],
+  "smpn-17": [
+   {
+    "nama": "SMPN 17",
+    "xy": [
+     104.127045,
+     1.039653
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte SMP Negeri 17",
+    "xy": [
+     104.1269449,
+     1.03973
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tpa": [
+   {
+    "nama": "TPA A",
+    "xy": [
+     104.126068,
+     1.052336
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "TPA B",
+    "xy": [
+     104.125644,
+     1.051953
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tunas-kabil": [
+   {
+    "nama": "Tunas Kabil",
+    "xy": [
+     104.125757,
+     1.054845
+    ],
+    "sumber": "google"
+   }
+  ],
+  "polsek-nongsa": [
+   {
+    "nama": "Polsek Nongsa B",
+    "xy": [
+     104.124408,
+     1.059798
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pasar-top-one": [
+   {
+    "nama": "Pasar Top One B",
+    "xy": [
+     104.124191,
+     1.062934
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Top One A",
+    "xy": [
+     104.12374,
+     1.064154
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bumi-perkemahan": [
+   {
+    "nama": "Bumi Perkemahan",
+    "xy": [
+     104.123443,
+     1.070197
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte bumi perkemahan",
+    "xy": [
+     104.1237191,
+     1.0698814
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kaliban": [
+   {
+    "nama": "Kaliban B",
+    "xy": [
+     104.122918,
+     1.07343
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-ptk": [
+   {
+    "nama": "Simpang PTK",
+    "xy": [
+     104.122445,
+     1.078358
+    ],
+    "sumber": "google"
+   }
+  ],
+  "purna-yudha-indah": [
+   {
+    "nama": "Purna Yudha Indah",
+    "xy": [
+     104.120374,
+     1.081941
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kabil-raya": [
+   {
+    "nama": "Kabil Raya B",
+    "xy": [
+     104.116101,
+     1.086575
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-raya": [
+   {
+    "nama": "Simpang Raya A",
+    "xy": [
+     104.09084,
+     1.099494
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Raya B",
+    "xy": [
+     104.090561,
+     1.099874
+    ],
+    "sumber": "google"
+   }
+  ],
+  "cendana": [
+   {
+    "nama": "Cendana A",
+    "xy": [
+     104.08796,
+     1.099456
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Cendana B",
+    "xy": [
+     104.088389,
+     1.099788
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-kda": [
+   {
+    "nama": "Simpang KDA B",
+    "xy": [
+     104.077075,
+     1.100577
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang KDA A",
+    "xy": [
+     104.077435,
+     1.100175
+    ],
+    "sumber": "google"
+   }
+  ],
+  "mediterania-lama": [
+   {
+    "nama": "Mediterania Lama B",
+    "xy": [
+     104.070096,
+     1.09967
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Mediterania Lama A",
+    "xy": [
+     104.069603,
+     1.099208
+    ],
+    "sumber": "google"
+   }
+  ],
+  "mediterania-baru": [
+   {
+    "nama": "Mediterania Baru B",
+    "xy": [
+     104.064195,
+     1.099102
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Mediterania Baru A",
+    "xy": [
+     104.063262,
+     1.098608
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pasar-legenda": [
+   {
+    "nama": "Pasar Legenda B",
+    "xy": [
+     104.061202,
+     1.099016
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Legenda A",
+    "xy": [
+     104.060858,
+     1.098512
+    ],
+    "sumber": "google"
+   }
+  ],
+  "mega-legenda": [
+   {
+    "nama": "Mega Legenda A",
+    "xy": [
+     104.058335,
+     1.098994
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Mega Legenda A",
+    "xy": [
+     104.058081,
+     1.098531
+    ],
+    "sumber": "google"
+   }
+  ],
+  "legenda-bali": [
+   {
+    "nama": "Legenda Bali B",
+    "xy": [
+     104.049695,
+     1.099005
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Legenda Bali A",
+    "xy": [
+     104.049647,
+     1.098501
+    ],
+    "sumber": "google"
+   }
+  ],
+  "legenda-malaka": [
+   {
+    "nama": "Legenda Malaka B",
+    "xy": [
+     104.053499,
+     1.098973
+    ],
+    "sumber": "google"
+   }
+  ],
+  "dutamas": [
+   {
+    "nama": "Dutamas A",
+    "xy": [
+     104.044752,
+     1.099802
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Dutamas B",
+    "xy": [
+     104.045186,
+     1.100264
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-kepri": [
+   {
+    "nama": "Simpang Kepri B",
+    "xy": [
+     104.039803,
+     1.10217
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kepri-mall-pintu-2": [
+   {
+    "nama": "Kepri Mall Pintu 2",
+    "xy": [
+     104.035115,
+     1.102925
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sukajadi": [
+   {
+    "nama": "Sukajadi A",
+    "xy": [
+     104.02968,
+     1.107061
+    ],
+    "sumber": "google"
+   }
+  ],
+  "lapas-perempuan": [
+   {
+    "nama": "Lapas Perempuan",
+    "xy": [
+     104.020098,
+     1.119376
+    ],
+    "sumber": "google"
+   }
+  ],
+  "indomobil": [
+   {
+    "nama": "Indomobil A",
+    "xy": [
+     104.016511,
+     1.128908
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "indomobil B",
+    "xy": [
+     104.016881,
+     1.12889
+    ],
+    "sumber": "google"
+   }
+  ],
+  "polsek-lubuk-baja": [
+   {
+    "nama": "Polsek Lubuk Baja",
+    "xy": [
+     104.017134,
+     1.131826
+    ],
+    "sumber": "google"
+   }
+  ],
+  "baloi-centre": [
+   {
+    "nama": "Baloi Centre B",
+    "xy": [
+     104.005248,
+     1.133367
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Baloi Centre A",
+    "xy": [
+     104.00503,
+     1.133091
+    ],
+    "sumber": "google"
+   }
+  ],
+  "oto-medika": [
+   {
+    "nama": "Oto Medika A",
+    "xy": [
+     104.002103,
+     1.135873
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Oto Medika B",
+    "xy": [
+     104.002588,
+     1.135484
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rusun-kabil": [
+   {
+    "nama": "Rusun Kabil",
+    "xy": [
+     104.126244,
+     1.10539
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rs-soedarsono": [
+   {
+    "nama": "RS. Soedarsono",
+    "xy": [
+     104.140542,
+     1.121607
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Rs. Soedarsono",
+    "xy": [
+     104.14012,
+     1.121655
+    ],
+    "sumber": "google"
+   }
+  ],
+  "miftahul-hasanah": [
+   {
+    "nama": "Miftahul Hasanah",
+    "xy": [
+     104.138346,
+     1.141941
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Miftahul Hasanah",
+    "xy": [
+     104.13807,
+     1.142094
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pasar-tuah": [
+   {
+    "nama": "Pasar Tuah",
+    "xy": [
+     104.137216,
+     1.142836
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pasar Tuah",
+    "xy": [
+     104.137541,
+     1.142939
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-besar": [
+   {
+    "nama": "Simpang Batu Besar",
+    "xy": [
+     104.132972,
+     1.148702
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kampung-sambau": [
+   {
+    "nama": "Halte Trans Batam Kamp. Sambau",
+    "xy": [
+     104.1021742,
+     1.1614454
+    ],
+    "sumber": "google"
+   }
+  ],
+  "penuin": [
+   {
+    "nama": "Penuin",
+    "xy": [
+     104.008262,
+     1.136182
+    ],
+    "sumber": "google"
+   }
+  ],
+  "harmoni-suites": [
+   {
+    "nama": "Harmoni Suites (hotel)",
+    "xy": [
+     104.012384,
+     1.143212
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "pacific-hotel": [
+   {
+    "nama": "Hotel Pacific Palace",
+    "xy": [
+     104.001676,
+     1.151392
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "harbourbay": [
+   {
+    "nama": "Harbour Bay Ferry",
+    "xy": [
+     103.996801,
+     1.153333
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "tanjung-piayu-laut": [
+   {
+    "nama": "Pelantar Biru Piayu Laut",
+    "xy": [
+     104.087985,
+     1.000985
+    ],
+    "sumber": "perkiraan"
+   }
+  ]
+ }
+}
