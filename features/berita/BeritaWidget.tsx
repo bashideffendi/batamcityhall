@@ -2,7 +2,9 @@
 
 import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import "./berita.css";
+import ItemBerita from "./ItemBerita";
 import { useBerita, waktuCuplikan } from "./klien";
+import { kelompokTopik } from "./topik";
 
 const JUMLAH = 5;
 
@@ -18,21 +20,17 @@ export default function BeritaWidget({ judul = "Dari Media Lain" }: { judul?: st
       {keadaan.fase === "siap" && !item.length && (
         <p className="bch-berita-pesan">Belum ada berita baru hari ini.</p>
       )}
-      {item.length > 0 && (
-        <ol className="bch-berita-daftar">
-          {item.map((b) => (
-            <li key={b.tautan}>
-              <a href={b.tautan} target="_blank" rel="noopener noreferrer">
-                {b.judul}
-              </a>
-              <span className="bch-berita-meta">
-                {b.sumber}
-                {b.waktu && ` · ${waktuCuplikan(b.waktu)}`}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
+      {/* Lima judul terbaru, dikelompokkan per topik. Topik dengan berita terbaru di atas. */}
+      {kelompokTopik(item, "terbaru").map((t) => (
+        <div key={t.id} className="bch-berita-topik" data-topik={t.id}>
+          <h3>{t.nama}</h3>
+          <ul className="bch-berita-daftar">
+            {t.item.map((b) => (
+              <ItemBerita key={b.tautan} berita={b} waktu={waktuCuplikan} />
+            ))}
+          </ul>
+        </div>
+      ))}
       <TautanSelengkapnya href="/berita" tentang="Dari Media Lain" className="bch-aksi br-selengkapnya" />
     </section>
   );

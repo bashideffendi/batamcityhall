@@ -42,6 +42,7 @@ const ISI: BeritaResponse = {
   item: [
     {
       judul: "Judul pertama dari A",
+      topik: "transportasi",
       tautan: "https://media-a.example/1",
       sumberId: "a",
       sumber: "Media A",
@@ -50,6 +51,7 @@ const ISI: BeritaResponse = {
     },
     {
       judul: "Judul lintas tengah malam dari B",
+      topik: "kota",
       tautan: "https://media-b.example/1",
       sumberId: "b",
       sumber: "Media B",
@@ -58,6 +60,7 @@ const ISI: BeritaResponse = {
     },
     {
       judul: "Judul hari sebelumnya dari A",
+      topik: "transportasi",
       tautan: "https://media-a.example/2",
       sumberId: "a",
       sumber: "Media A",
@@ -65,6 +68,7 @@ const ISI: BeritaResponse = {
     },
     {
       judul: "Judul tanpa waktu dari A",
+      topik: "lain",
       tautan: "https://media-a.example/3",
       sumberId: "a",
       sumber: "Media A",
@@ -90,16 +94,19 @@ async function tiruApi(page: Page, berita: Parameters<Page["route"]>[1]) {
 const tiruIsi = (page: Page, isi: BeritaResponse = ISI) => tiruApi(page, (r) => r.fulfill({ json: isi }));
 
 test.describe("halaman berita", () => {
-  test("daftar terbaru dulu, tiap baris memuat media, tanggal, dan jam WIB", async ({ page }) => {
+  test("terbagi per topik, terbaru dulu di tiap topik, tiap baris memuat media, tanggal, dan jam WIB", async ({ page }) => {
     await tiruIsi(page);
     await page.goto("/berita");
     await expect(page.getByRole("heading", { level: 1, name: "Dari Media Lain" })).toBeVisible();
+    await expect(page.getByText("Tautan ke media lain. Barelang.co tidak menulis berita ini.")).toBeVisible();
+    await expect(page.locator(".bch-berita-topik h2")).toHaveText(["Kota dan Pemerintahan", "Transportasi dan Feri", "Topik Lain"]);
     await expect(page.locator(".bch-berita-daftar a")).toHaveText([
-      "Judul pertama dari A",
       "Judul lintas tengah malam dari B",
+      "Judul pertama dari A",
       "Judul hari sebelumnya dari A",
       "Judul tanpa waktu dari A",
     ]);
+    await expect(page.locator(".bch-berita-daftar a svg")).toHaveCount(4);
     // 18.30 UTC 4 Nov = 01.30 WIB 5 Nov: hari WIB, bukan hari UTC
     await expect(page.locator('li[data-sumber="b"] .bch-berita-meta')).toHaveText(
       "Media B · 5 November 2026, pukul 01.30 WIB",
@@ -123,6 +130,28 @@ test.describe("halaman berita", () => {
       .locator('.bch-berita-hari a[href^="http"]')
       .evaluateAll((els) => els.map((e) => e.getAttribute("rel")));
     expect(new Set(rel)).toEqual(new Set(["noopener noreferrer"]));
+  });
+
+  test("saringan topik, juga bersama saringan media", async ({ page }) => {
+    await tiruIsi(page);
+    await page.goto("/berita");
+    const topik = page.getByLabel("Topik");
+    await expect(topik.locator("option")).toHaveText(["Semua Topik", "Kota dan Pemerintahan", "Transportasi dan Feri", "Topik Lain"]);
+    await topik.selectOption("transportasi");
+    await expect(page.locator(".bch-berita-daftar a")).toHaveText(["Judul pertama dari A", "Judul hari sebelumnya dari A"]);
+    await expect(page.locator("[data-jumlah]")).toHaveAttribute("data-jumlah", "2");
+    await page.getByLabel("Media").selectOption("b");
+    await expect(page.getByText("Tidak ada judul dengan pilihan ini.")).toBeVisible();
+    await topik.selectOption("");
+    await expect(page.locator(".bch-berita-daftar a")).toHaveText(["Judul lintas tengah malam dari B"]);
+  });
+
+  test("balasan lama tanpa topik tetap tampil di Topik Lain", async ({ page }) => {
+    const lama = { ...ISI, item: ISI.item.map((i) => ({ ...i, topik: undefined })) } as unknown as BeritaResponse;
+    await tiruIsi(page, lama);
+    await page.goto("/berita");
+    await expect(page.locator(".bch-berita-topik h2")).toHaveText(["Topik Lain"]);
+    await expect(page.locator(".bch-berita-daftar a")).toHaveCount(4);
   });
 
   test("saringan media: Semua media dan media yang ada judulnya", async ({ page }) => {
@@ -212,6 +241,7 @@ test.describe("widget beranda", () => {
       tautan: `https://media-a.example/${i}`,
       sumberId: "a",
       sumber: "Media A",
+      topik: i === 1 ? "budaya" : "transportasi",
       waktu: new Date(Date.parse(ISI.diperbarui) - i * 3600_000).toISOString(),
     })),
   };
@@ -222,6 +252,9 @@ test.describe("widget beranda", () => {
     await page.goto("/");
     await expect(widget(page).locator("li")).toHaveCount(5);
     await expect(widget(page).locator("li a").first()).toHaveText("Judul nomor 1");
+    // Topik dengan berita terbaru di atas.
+    await expect(widget(page).locator("h3")).toHaveText(["Transportasi dan Feri", "Budaya"]);
+    await expect(widget(page).locator('[data-topik="budaya"] a')).toHaveText(["Judul nomor 2"]);
     await expect(widget(page).locator("li a").first()).toHaveAttribute("rel", "noopener noreferrer");
     // Hari ini ditulis jamnya, hari lain ditulis tanggalnya (3.2). Tes berjalan setelah tanggal contoh.
     await expect(widget(page).locator(".bch-berita-meta").first()).toHaveText(

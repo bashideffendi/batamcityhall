@@ -1,3 +1,5 @@
+import type { IdTopik } from "./topik";
+
 // Daftar feed yang dipakai dan bentuk respons /api/berita. Bukti tiap feed: docs/SUMBER_BERITA.md.
 
 export type SumberBerita = { id: string; nama: string; situs: string; feed: string };
@@ -40,6 +42,8 @@ export type BeritaItem = {
   sumberId: string;
   sumber: string;
   waktu: string | null;
+  /** Ditentukan server dari judulnya (topik.ts). */
+  topik: IdTopik;
 };
 
 export type BeritaResponse = {

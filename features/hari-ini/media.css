@@ -300,6 +300,16 @@
   max-width: none;
   margin: 0;
 }
+.mx .bch-berita-topik {
+  padding-bottom: var(--sp-3);
+}
+.mx .bch-berita-topik h3 {
+  margin: 0;
+  padding-bottom: var(--sp-2);
+  color: var(--bch-link);
+  font: 700 var(--fs-small) / var(--lh-ui) var(--bch-font-sans);
+  letter-spacing: 0;
+}
 .mx .bch-berita-daftar li {
   padding: 0;
   border-top: var(--hairline);

@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import ItemBerita from "./ItemBerita";
 import { jamWib, useBerita, waktuLengkap } from "./klien";
+import { kelompokTopik } from "./topik";
 
 export default function DaftarBerita() {
   const keadaan = useBerita();
   const [pilihan, setPilihan] = useState("");
+  const [topik, setTopik] = useState("");
 
   if (keadaan.fase === "memuat") return <p className="bch-berita-pesan">Memuat data</p>;
   if (keadaan.fase === "gagal") {
@@ -17,11 +20,26 @@ export default function DaftarBerita() {
   }
 
   const { item, sumber, diperbarui } = keadaan.data;
-  const tampil = pilihan ? item.filter((b) => b.sumberId === pilihan) : item;
+  const semuaTopik = kelompokTopik(item);
+  const kelompok = kelompokTopik(pilihan ? item.filter((b) => b.sumberId === pilihan) : item).filter(
+    (t) => !topik || t.id === topik,
+  );
+  const jumlah = kelompok.reduce((n, t) => n + t.item.length, 0);
 
   return (
     <>
       <div className="bch-berita-saring">
+        <label className="bch-field">
+          Topik
+          <select className="bch-select" value={topik} onChange={(e) => setTopik(e.target.value)}>
+            <option value="">Semua Topik</option>
+            {semuaTopik.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.nama}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="bch-field">
           Media
           <select className="bch-select" value={pilihan} onChange={(e) => setPilihan(e.target.value)}>
@@ -35,29 +53,28 @@ export default function DaftarBerita() {
               ))}
           </select>
         </label>
-        <p className="bch-berita-meta" role="status" data-jumlah={tampil.length}>
-          {tampil.length} judul · Diperbarui pukul {jamWib(diperbarui)} WIB
+        <p className="bch-berita-meta" role="status" data-jumlah={jumlah}>
+          {jumlah} judul · Diperbarui pukul {jamWib(diperbarui)} WIB
         </p>
       </div>
 
-      {!tampil.length && <p className="bch-note">Belum ada berita baru hari ini.</p>}
+      {!jumlah && (
+        <p className="bch-note">{item.length ? "Tidak ada judul dengan pilihan ini." : "Belum ada berita baru hari ini."}</p>
+      )}
 
-      {tampil.length > 0 && (
-        <section className="bch-berita-hari" aria-label="Daftar berita">
-          <ol className="bch-berita-daftar">
-            {tampil.map((b) => (
-              <li key={b.tautan} data-sumber={b.sumberId}>
-                <a href={b.tautan} target="_blank" rel="noopener noreferrer">
-                  {b.judul}
-                </a>
-                <span className="bch-berita-meta">
-                  {b.sumber}
-                  {b.waktu && ` · ${waktuLengkap(b.waktu)}`}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
+      {jumlah > 0 && (
+        <div className="bch-berita-hari">
+          {kelompok.map((t) => (
+            <section key={t.id} className="bch-berita-topik" aria-labelledby={`topik-${t.id}`} data-topik={t.id}>
+              <h2 id={`topik-${t.id}`}>{t.nama}</h2>
+              <ul className="bch-berita-daftar">
+                {t.item.map((b) => (
+                  <ItemBerita key={b.tautan} berita={b} waktu={waktuLengkap} />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       )}
     </>
   );

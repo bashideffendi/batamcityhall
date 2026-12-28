@@ -2,6 +2,7 @@
 // dari luar, jadi perilaku feed mati bisa diuji tanpa memanggil situs media.
 import { bacaFeed, type ItemFeed } from "./rss";
 import { tentangBatam } from "./saring";
+import { topikBerita } from "./tentukan-topik";
 import type { BeritaItem, BeritaResponse, StatusFeed, SumberBerita } from "./sumber";
 
 export const MAKS_PER_SUMBER = 10;
@@ -40,7 +41,7 @@ export function gabungBerita(per: { sumber: SumberBerita; item: ItemFeed[] }[]):
     for (const i of item) {
       if (terlihat.has(i.tautan)) continue;
       terlihat.add(i.tautan);
-      hasil.push({ judul: i.judul, tautan: i.tautan, waktu: i.waktu, sumberId: sumber.id, sumber: sumber.nama });
+      hasil.push({ judul: i.judul, tautan: i.tautan, waktu: i.waktu, sumberId: sumber.id, sumber: sumber.nama, topik: topikBerita(i.judul, i.tautan) });
     }
   }
   return hasil.sort(bandingWaktu).slice(0, MAKS_TOTAL);
