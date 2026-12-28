@@ -1,10 +1,10 @@
-import { KATA_TUGAS_EN, kaidahJudul } from "@/lib/judul";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cariDi, halamanSitus } from "@/features/cari/cocok";
 import { placeSchema, statsSchema } from "@/lib/data/schema";
-import { BAGIAN, bagianDiAlamat, KAKI_KETERANGAN } from "@/lib/site";
+import { KATA_TUGAS_EN, kaidahJudul } from "@/lib/judul";
+import { BAGIAN, bagianDiAlamat, KAKI_KETERANGAN, MENU, menuDiAlamat } from "@/lib/site";
 
 const baca = (p: string): unknown => JSON.parse(readFileSync(join(process.cwd(), p), "utf8"));
 
@@ -15,6 +15,40 @@ describe("teks wajib", () => {
 });
 
 describe("menu", () => {
+  it("enam kelompok, berlabel pendek supaya muat di ponsel", () => {
+    expect(MENU.map((m) => m.nama)).toEqual(["Hari Ini", "Makan", "Jelajah", "Layanan", "Baca", "Data"]);
+    for (const m of MENU) expect(m.nama.length, m.nama).toBeLessThanOrEqual(8);
+  });
+
+  it("semua halaman yang ada di 13 bagian lama tetap ada di menu, masing-masing sekali", () => {
+    const lama = BAGIAN.flatMap((b) => [b.href, ...b.isi.map((s) => s.href)]);
+    const menu = MENU.flatMap((m) => m.isi.map((s) => s.href));
+    expect([...menu].sort()).toEqual([...new Set(lama)].sort());
+    expect(new Set(menu).size).toBe(menu.length);
+  });
+
+  it("setiap alamat di menu punya halaman", () => {
+    for (const s of MENU.flatMap((m) => m.isi)) {
+      expect(existsSync(join(process.cwd(), "app", ...s.href.split("/").filter(Boolean), "page.tsx")), s.href).toBe(true);
+    }
+  });
+
+  it("alamat menunjuk kelompok dan butir yang benar", () => {
+    const di = (p: string) => {
+      const x = menuDiAlamat(p);
+      return x && [x.menu.id, x.href];
+    };
+    expect(di("/cuaca/hujan")).toEqual(["hari-ini", "/cuaca/hujan"]);
+    expect(di("/jalan/feri/panduan")).toEqual(["hari-ini", "/jalan/feri/panduan"]);
+    expect(di("/makan/tempat/golden-prawn")).toEqual(["makan", "/makan"]);
+    expect(di("/cerita/sejarah")).toEqual(["baca", "/cerita/sejarah"]);
+    expect(di("/cerita/angka")).toEqual(["data", "/cerita/angka"]);
+    expect(di("/berita")).toEqual(["baca", "/berita"]);
+    expect(di("/info/darurat")).toEqual(["layanan", "/info/darurat"]);
+    expect(di("/makanan-lain")).toBeUndefined();
+    expect(di("/")).toBeUndefined();
+  });
+
   it("urutan bagian sesuai keputusan pemilik", () => {
     // Urutan menurut keperluan pembaca (9 Nov 2026). Info Loker hanya ada saat formulir aktif, termasuk di tes.
     expect(BAGIAN.map((b) => b.nama)).toEqual([
@@ -23,8 +57,8 @@ describe("menu", () => {
       "Transportasi",
       "Layanan Warga",
       "Makanan",
-      "Things to Do",
-      "Berita",
+      "Tempat dan Kegiatan",
+      "Dari Media Lain",
       "Jurnal",
       "Infografik",
       "Dataset",
@@ -37,7 +71,7 @@ describe("menu", () => {
 
   it("setiap nama menu dan submenu memakai Title Case", () => {
     for (const b of BAGIAN) {
-      expect(kaidahJudul(b.nama, b.id === "kegiatan" ? KATA_TUGAS_EN : undefined), b.nama).toBe(b.nama);
+      expect(kaidahJudul(b.nama), b.nama).toBe(b.nama);
       for (const s of b.isi) expect(kaidahJudul(s.label), s.label).toBe(s.label);
     }
   });

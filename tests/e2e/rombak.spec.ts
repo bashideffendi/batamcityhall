@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Tes untuk rombak situs, November 2026: menu 11 bagian, pencarian, Food Court, Jurnal, Kartu Pos,
+// Tes untuk rombak situs, November 2026: menu, pencarian, Food Court, Jurnal, Kartu Pos,
 // peta tanpa klaster, dan alur admin Jurnal. Semua /api/* ditiru supaya tidak memanggil MSS, BMKG, atau feed berita.
 
 const SANDI = process.env.ADMIN_MODE_CONTOH ?? "";
@@ -22,99 +22,89 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-// Urutan menurut keperluan pembaca (keputusan pemilik 9 Nov 2026): kebutuhan saat ini, layanan, jalan-jalan,
-// bacaan, lalu warga.
-const BAGIAN_URUT = [
-  "Cuaca",
-  "CCTV",
-  "Transportasi",
-  "Layanan Warga",
-  "Makanan",
-  "Things to Do",
-  "Berita",
-  "Jurnal",
-  "Infografik",
-  "Dataset",
-  "Sejarah dan Budaya",
-  "Komunitas",
-  "Tukang Langganan",
-];
+const KELOMPOK = ["Hari Ini", "Makan", "Jelajah", "Layanan", "Baca", "Data"];
 
 test.describe("menu", () => {
-  test("bagian tampil berurutan, tanpa nomor", async ({ page }) => {
+  test("Beranda, enam kelompok, dan Cari dalam satu baris, tanpa burger dan tanpa Lainnya", async ({ page }) => {
     await page.goto("/");
-    // Butir langsung menu saja; tautan di panel Lainnya adalah isi bagian.
-    const nav = page.locator('nav[aria-label="Bagian situs"] .bch-menu-gulir > a');
-    await expect(nav.first()).toBeAttached();
-    // Info Loker hanya tampil bila basis data tersambung.
-    const label = (await nav.allTextContents()).map((t) => t.trim());
-    // Beranda di depan, terpisah dari bagian (permintaan pemilik 9 Nov 2026).
-    expect(label.filter((t) => t !== "Info Loker")).toEqual(["Beranda", ...BAGIAN_URUT]);
-    expect(label.length).toBeLessThanOrEqual(BAGIAN_URUT.length + 2);
-    // Menu tidak boleh meluap keluar wadahnya, termasuk saat Info Loker tampil, di layar lebar maupun ponsel.
-    const luap = await page.locator("nav.bch-menu").evaluate((m) => m.scrollWidth - m.clientWidth);
-    expect(luap).toBeLessThanOrEqual(0);
+    const nav = page.locator('nav[aria-label="Bagian situs"]');
+    const tautan = nav.locator(".bch-menu-gulir > a, .bch-menu-butir > a");
+    expect((await tautan.allTextContents()).map((t) => t.trim())).toEqual(["Beranda", ...KELOMPOK, "Cari"]);
+    await expect(page.getByRole("button", { name: /Buka menu|Lainnya/ })).toHaveCount(0);
+    const tengah = await tautan.evaluateAll((el) => el.map((e) => { const k = e.getBoundingClientRect(); return k.top + k.height / 2; }));
+    expect(Math.max(...tengah) - Math.min(...tengah)).toBeLessThanOrEqual(2);
+    // Sasaran sentuh minimal 44 px, dan halaman tidak ikut bergeser ke samping.
+    const tinggi = await tautan.evaluateAll((el) => el.map((e) => e.getBoundingClientRect().height));
+    expect(Math.min(...tinggi)).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 
-  test("Beranda aktif hanya di beranda", async ({ page }) => {
-    // Di ponsel ikon Beranda tidak tampil (nama situs di kepala ke beranda), tetapi tautannya tetap ada.
+  test("Beranda aktif hanya di beranda, kelompok aktif di halamannya", async ({ page }) => {
     const beranda = () => page.locator('nav[aria-label="Bagian situs"] a.bch-menu-beranda');
     await page.goto("/");
     await expect(beranda()).toHaveAttribute("aria-current", "page");
-    await page.goto("/cuaca");
+    await page.goto("/cerita/angka");
     await expect(beranda()).toHaveAttribute("href", "/");
     await expect(beranda()).not.toHaveAttribute("aria-current", "page");
+    const aktif = page.locator('.bch-menu-butir > a[aria-current="page"]');
+    await expect(aktif).toHaveText("Data");
+    // Di ponsel kelompok yang sedang dibuka digeser ke dalam layar.
+    const kotak = await aktif.boundingBox();
+    expect(kotak?.x ?? -1).toBeGreaterThanOrEqual(0);
+    expect((kotak?.x ?? 0) + (kotak?.width ?? 0)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
   });
 
-  test("ponsel: menu satu baris yang bisa digeser tanpa burger, Lainnya membuka sisanya", async ({ page }, info) => {
-    test.skip(info.project.name !== "hp", "tombol Lainnya hanya di layar sempit");
-    await page.goto("/makan");
-    // Pemilik 12 Nov 2026: "jangan pakai burger bar, tampilin aja menunya".
-    await expect(page.getByRole("button", { name: "Buka menu" })).toHaveCount(0);
-    const menu = page.locator(".bch-pita-menu nav.bch-menu");
-    const tampil = await menu.locator(".bch-menu-gulir > a, :scope > button").evaluateAll((el) =>
-      el
-        .filter((e) => (e as HTMLElement).offsetParent !== null)
-        .map((e) => {
-          const k = e.getBoundingClientRect();
-          return [e.textContent?.trim(), Math.round(k.top + k.height / 2)] as const;
-        }),
-    );
-    expect(tampil.map(([t]) => t)).toEqual(["Cuaca", "CCTV", "Transportasi", "Layanan Warga", "Makanan", "Things to Do", "Berita", "Lainnya"]);
-    // Pemilik 16 Nov 2026: dua baris menu ditambah submenu "bertumpuk tiga, membingungkan". Sekarang satu baris.
-    const tengah = tampil.map(([, y]) => y);
-    expect(Math.max(...tengah) - Math.min(...tengah)).toBeLessThanOrEqual(2);
-    // Bagian yang sedang dibuka digeser ke dalam layar, dan Lainnya tetap terlihat di ujung kanan.
-    const lebar = page.viewportSize()?.width ?? 0;
-    const aktif = await menu.locator('.bch-menu-gulir > a[aria-current="page"]').boundingBox();
-    expect(aktif?.x ?? -1).toBeGreaterThanOrEqual(0);
-    expect((aktif?.x ?? 0) + (aktif?.width ?? 0)).toBeLessThanOrEqual(lebar);
-    const lainnya = menu.getByRole("button", { name: "Lainnya" });
-    const kotakLainnya = await lainnya.boundingBox();
-    expect((kotakLainnya?.x ?? 0) + (kotakLainnya?.width ?? 0)).toBeLessThanOrEqual(lebar);
-    // Halaman tidak ikut bergeser ke samping.
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-    await expect(lainnya).toHaveAttribute("aria-expanded", "false");
-    await lainnya.click();
-    await expect(lainnya).toHaveAttribute("aria-expanded", "true");
-    const panel = menu.locator(".bch-menu-panel");
-    await expect(panel.getByRole("link", { name: "Jurnal", exact: true })).toBeVisible();
-    await expect(panel.getByRole("link", { name: "Makanan", exact: true })).toHaveCount(0);
+  test("menu tetap di atas layar saat halaman digulir", async ({ page }) => {
+    for (const h of ["/", "/jurnal/nongsa-dan-mandat-1829"]) {
+      await page.goto(h);
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await expect.poll(() => page.locator(".bch-pita-menu").evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(0);
+    }
+  });
+
+  test("layar lebar: tombol panah membuka isi kelompok, Esc menutup dan fokus kembali", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "di ponsel isi kelompok tampil sebagai submenu halaman");
+    await page.goto("/");
+    const nav = page.locator('nav[aria-label="Bagian situs"]');
+    const tombol = nav.getByRole("button", { name: "Isi Baca" });
+    await expect(tombol).toHaveAttribute("aria-expanded", "false");
+    await tombol.press("Enter");
+    await expect(tombol).toHaveAttribute("aria-expanded", "true");
+    await expect(nav.getByRole("link", { name: "Dari Media Lain" })).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(panel).toBeHidden();
-    await lainnya.click();
-    await panel.getByRole("link", { name: "Kamus", exact: true }).click();
-    await expect(page).toHaveURL(/\/cerita\/kamus$/);
-    await expect(page.locator(".bch-pita-menu .bch-menu-panel")).toBeHidden();
-    // Bagian di dalam Lainnya yang sedang dibuka ditandai pada tombolnya.
-    await expect(page.locator(".bch-pita-menu .bch-menu-lainnya")).toHaveAttribute("data-aktif", "");
+    await expect(nav.getByRole("link", { name: "Dari Media Lain" })).toBeHidden();
+    await expect(tombol).toBeFocused();
+    // Hanya satu panel terbuka, dan memilih isinya menutup panel.
+    await tombol.click();
+    await nav.getByRole("button", { name: "Isi Layanan" }).click();
+    await expect(tombol).toHaveAttribute("aria-expanded", "false");
+    await nav.getByRole("link", { name: "Bantuan Hukum" }).click();
+    await expect(page).toHaveURL(/\/info\/bantuan-hukum$/);
+    await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
+  });
+
+  test("submenu berisi semua halaman kelompoknya dan menandai yang dibuka", async ({ page }) => {
+    await page.goto("/cerita/kamus");
+    const sub = page.locator('nav.bch-submenu[aria-label="Baca"]');
+    await expect(sub.locator("a").first()).toHaveText("Jurnal");
+    await expect(sub.locator('[aria-current="page"]')).toHaveText("Kamus");
+    await expect(sub.locator('[aria-current="page"]')).toBeInViewport();
+  });
+
+  test("submenu hanya memuat isi bagian yang dibuka, dan di layar lebar muat satu baris", async ({ page }, info) => {
+    for (const [h, tidakAda] of [["/cuaca/hujan", "Pompong"], ["/jalan/feri", "Radar Hujan"], ["/jurnal", "Kamus"], ["/info", "Kirim Rekomendasi"]]) {
+      await page.goto(h);
+      const sub = page.locator(".bch-submenu-dalam");
+      await expect(sub.getByRole("link", { name: tidakAda, exact: true }), h).toHaveCount(0);
+      if (info.project.name === "desktop") expect(await sub.evaluate((e) => e.scrollWidth - e.clientWidth), h).toBeLessThanOrEqual(0);
+    }
   });
 
   test("peta transportasi di ujung submenu, bukan di antara Trans Batam dan Feri", async ({ page }) => {
     await page.goto("/jalan/trans-batam");
-    const sub = page.locator('nav.bch-submenu[aria-label="Transportasi"] a');
+    const sub = page.locator('nav.bch-submenu[aria-label="Hari Ini"] a');
     const label = (await sub.allTextContents()).map((t) => t.trim());
-    expect(label).toEqual(["Trans Batam", "Feri", "Pompong", "Panduan Menyeberang", "Peta Transportasi"]);
+    expect(label.slice(-6)).toEqual(["Transportasi", "Trans Batam", "Feri", "Pompong", "Panduan Menyeberang", "Peta Transportasi"]);
     expect(label.at(-1)).toBe("Peta Transportasi");
     expect(label.indexOf("Peta Transportasi")).not.toBe(label.indexOf("Trans Batam") + 1);
     await expect(sub.last()).toHaveAttribute("href", "/jalan/peta");
@@ -129,8 +119,11 @@ test.describe("menu", () => {
     }
   });
 
-  test("baris darurat 112 110 113 115 119 ada di puncak halaman", async ({ page }) => {
-    for (const h of ["/", "/tentang", "/jalan/peta"]) {
+  test("baris darurat 112 110 113 115 119 ada di puncak halaman, di beranda menjadi tombol Darurat", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".bch-darurat")).toHaveCount(0);
+    await expect(page.locator(".bch-sampul").getByRole("link", { name: "Darurat", exact: true })).toHaveAttribute("href", "/info/darurat");
+    for (const h of ["/tentang", "/jalan/peta"]) {
       await page.goto(h);
       const baris = page.locator(".bch-darurat");
       await expect(baris).toBeVisible();
@@ -141,7 +134,7 @@ test.describe("menu", () => {
 
   test("ikon cari di kepala menuju /cari", async ({ page }) => {
     await page.goto("/tentang");
-    await page.getByRole("link", { name: "Cari", exact: true }).click();
+    await page.locator("header.bch-kepala").getByRole("link", { name: "Cari", exact: true }).click();
     await expect(page).toHaveURL(/\/cari$/);
     await expect(page.getByRole("searchbox", { name: "Cari di Barelang.co" })).toBeFocused();
   });
@@ -204,7 +197,7 @@ test.describe("Food Court", () => {
 });
 
 test.describe("Jurnal", () => {
-  test("tulisan punya judul, penulis, tanggal, dan paragraf rata kanan-kiri", async ({ page }) => {
+  test("tulisan punya judul, penulis, tanggal, dan paragraf rata kiri", async ({ page }) => {
     await page.goto("/jurnal/nongsa-dan-mandat-1829");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nongsa dan Mandat 18 Desember 1829");
     await expect(page.locator(".bch-tulisan-byline")).toContainText("Redaksi Barelang.co");
@@ -212,7 +205,7 @@ test.describe("Jurnal", () => {
     await expect(page.locator(".bch-tulisan-byline time")).toContainText("5 November 2026");
     const p = page.locator(".bch-tulisan-isi p");
     expect(await p.count()).toBeGreaterThan(1);
-    expect(await p.first().evaluate((el) => getComputedStyle(el).textAlign)).toBe("justify");
+    expect(await p.first().evaluate((el) => getComputedStyle(el).textAlign)).toBe("start");
     // Narasi, bukan poin-poin.
     await expect(page.locator(".bch-tulisan-isi li")).toHaveCount(0);
   });
@@ -239,8 +232,7 @@ test.describe("Kartu Pos", () => {
 test.describe("beranda dan peta", () => {
   test("tidak ada klaster berangka, panel Tempat tertutup saat awal", async ({ page }) => {
     await page.goto("/");
-    // Peta Cari Tempat dimuat saat mendekati layar; di beranda media letaknya di bawah.
-    await page.locator("#br-tempat").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
     await expect(page.locator(".peta, .maplibregl-map").first()).toBeAttached({ timeout: 45_000 });
     await expect(page.locator('[class*="cluster"], [class*="klaster"]')).toHaveCount(0);
     await expect(page.locator("[data-panel-tempat]")).toHaveCount(0);
@@ -334,11 +326,22 @@ test.describe("admin Jurnal", () => {
 });
 
 test.describe("koreksi terakhir", () => {
-  test("paragraf rata kanan-kiri, label tetap rata kiri", async ({ page }) => {
+  test("tidak ada teks rata kanan-kiri, dan baris tulisan tidak lebih dari 66 karakter", async ({ page }) => {
+    for (const h of ["/jurnal/nongsa-dan-mandat-1829", "/cerita/sejarah", "/tentang", "/"]) {
+      await page.goto(h);
+      const rata = await page.locator("body *").evaluateAll((el) => el.filter((e) => getComputedStyle(e).textAlign === "justify").length);
+      expect(rata, h).toBe(0);
+    }
     await page.goto("/jurnal/nongsa-dan-mandat-1829");
-    const rata = (sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).textAlign);
-    expect(await rata(".bch-tulisan-isi p")).toBe("justify");
-    expect(await rata(".bch-tulisan-byline")).not.toBe("justify");
+    const isi = await page.locator(".bch-tulisan-isi").evaluate((e) => {
+      const c = document.createElement("span");
+      c.style.cssText = "position:absolute;width:66ch";
+      e.append(c);
+      const lebar = [e.getBoundingClientRect().width, c.getBoundingClientRect().width];
+      c.remove();
+      return lebar;
+    });
+    expect(isi[0]).toBeLessThanOrEqual(isi[1] + 1);
   });
 
   test("judul peta Cuaca terlihat di layar pertama", async ({ page }) => {
@@ -502,7 +505,7 @@ test.describe("masukan 7 November", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dari Sekitar 6.000 Jiwa pada 1965");
     await expect(page.locator(".ig-figur")).toContainText("1.394.459");
     await expect(page.locator(".ig-figur")).toContainText("1.296.960");
-    await expect(page.getByRole("link", { name: /Batam dalam Angka/ })).toHaveAttribute("href", "/cerita/angka");
+    await expect(page.locator("#isi").getByRole("link", { name: /Batam dalam Angka/ })).toHaveAttribute("href", "/cerita/angka");
   });
 });
 

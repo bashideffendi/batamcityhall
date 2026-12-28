@@ -31,7 +31,7 @@ function BarisTradisi({ t }: { t: TradisiPublik }) {
         </span>
         {t.kalender && (
           <Link href={`/things-to-do#${t.kalender}`} prefetch={false}>
-            Lihat di Things to Do
+            Lihat di Tempat dan Kegiatan
           </Link>
         )}
       </div>

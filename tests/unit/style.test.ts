@@ -6,20 +6,34 @@ import { baseStyle, LUAR_FOKUS, MAP_BOUNDS, PALET, SOURCE_ID, type MapTheme } fr
 
 // Teks status harus terbaca di kedua tema (PEDOMAN 4.2): token gelap tidak boleh mewarisi warna terang.
 describe("kontras teks di design_tokens.css", () => {
-  const css = readFileSync(join(process.cwd(), "data", "design", "design_tokens.css"), "utf8");
-  const blok = {
-    terang: css.slice(css.indexOf(":root"), css.indexOf('[data-theme="dark"]')),
-    gelap: css.slice(css.indexOf('[data-theme="dark"]')),
+  const belah = (...jalur: string[]) => {
+    const css = readFileSync(join(process.cwd(), ...jalur), "utf8");
+    const gelap = css.indexOf('[data-theme="dark"]');
+    return { terang: css.slice(css.indexOf(":root"), gelap), gelap: css.slice(gelap) };
   };
-  const token = (isi: string, nama: string) => {
-    const nilai = isi.match(new RegExp(`--bch-${nama}:\\s*(#[0-9A-Fa-f]{6})`))?.[1];
-    if (!nilai) throw new Error(`token ${nama} tidak ada`);
-    return nilai;
+  const blok = belah("data", "design", "design_tokens.css");
+  // Warna pokok ada di styles/tokens.css; design_tokens.css menunjuk ke sana lewat var(--c-*).
+  const pokok = belah("styles", "tokens.css");
+  const token = (tema: "terang" | "gelap", nama: string) => {
+    const nilai = blok[tema].match(new RegExp(`--bch-${nama}:\\s*(#[0-9A-Fa-f]{6}|var\\((--c-[a-z0-9-]+)\\))`));
+    const warna = nilai?.[2] ? pokok[tema].match(new RegExp(`${nilai[2]}:\\s*(#[0-9A-Fa-f]{6})`))?.[1] : nilai?.[1];
+    if (!warna) throw new Error(`token ${nama} tidak ada`);
+    return warna;
   };
 
   describe.each(["terang", "gelap"] as const)("tema %s", (tema) => {
     it.each(["ink", "ink-muted", "link", "status-ok", "status-caution", "status-danger"])("%s minimal 4,5 : 1", (nama) => {
-      expect(kontras(token(blok[tema], nama), token(blok[tema], "paper"))).toBeGreaterThanOrEqual(4.5);
+      expect(kontras(token(tema, nama), token(tema, "paper"))).toBeGreaterThanOrEqual(4.5);
+    });
+    // Kartu beranda memakai permukaan pasir, dan data basi memakai latar kuning.
+    const c = (nama: string) => pokok[tema].match(new RegExp(`--c-${nama}:\\s*(#[0-9a-f]{6})`))?.[1] ?? "";
+    it.each([
+      ["ink", "paper-2"],
+      ["ink-2", "paper-2"],
+      ["accent", "paper-2"],
+      ["warn-ink", "warn-bg"],
+    ])("%s di atas %s minimal 4,5 : 1", (teks, latar) => {
+      expect(kontras(c(teks), c(latar))).toBeGreaterThanOrEqual(4.5);
     });
   });
 });

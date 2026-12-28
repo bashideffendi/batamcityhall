@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { barisFeriSingapura, hitungFeri, ringkasHariIni } from "@/features/jalan/feri-terakhir";
 import { useEntriFeri } from "@/features/jalan/useFeri";
 import { useMedia, useNow, useOffline } from "@/features/langit-laut/hooks/useBrowser";
-import { BATAS_PONSEL, GAMBAR_DESKTOP, GAMBAR_PONSEL, GARIS_DESKTOP, GARIS_PONSEL } from "./peta-dasar";
+import { BATAS_PONSEL, BATAS_SATU_KOLOM, GAMBAR_DESKTOP, GAMBAR_PONSEL, GARIS_DESKTOP, GARIS_PONSEL } from "./peta-dasar";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import { IconWarn } from "@/features/langit-laut/components/icons";
 import type {
@@ -34,6 +34,7 @@ const PERINGATAN_MS = 2 * 60 * 1000;
 const GEMPA_MS = 5 * 60 * 1000;
 const UDARA_MS = 15 * 60 * 1000;
 const TICK_MS = 30 * 1000;
+const ULANG_MS = 20 * 1000;
 
 const jamWib = (iso: string) =>
   new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" })
@@ -71,11 +72,12 @@ const kapital = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 
 /**
  * Hari Ini di Batam: Peta Hari Ini dan baris angka. Versi lengkap memuat judul utama dan paragraf pembuka;
- * versi ringkas tampil di kolom kanan beranda bergaya media (9 Desember 2026), tanpa H1 karena H1 beranda
+ * versi ringkas tampil tepat di bawah menu beranda (kolom kanan di layar lebar), tanpa H1 karena H1 beranda
  * adalah judul tulisan Jurnal utama.
  */
 export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
   const offline = useOffline();
+  const satuKolom = useMedia(BATAS_SATU_KOLOM);
   const now = useNow(TICK_MS);
   const frames = useResource<FramesResponse>("/api/frames", SEGAR_MS, true, false);
   const perairan = useResource<PerairanResponse>("/api/perairan", OMBAK_MS, true, false);
@@ -87,6 +89,14 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
   const hasilFeri = useMemo(() => (feri.data ? hitungFeri(feri.data, new Date(now)) : null), [feri.data, now]);
   const baris = hasilFeri ? barisFeriSingapura(hasilFeri) : null;
   const ringkasFeri = hasilFeri ? ringkasHariIni(hasilFeri) : null;
+
+  // Sumber gelombang sering gagal di permintaan pertama lalu pulih. Jadwal ulangnya 10 menit, terlalu lama untuk ditunggu.
+  const { error: ombakGagal, data: ombak, load: muatOmbak } = perairan;
+  useEffect(() => {
+    if (!ombakGagal || ombak) return;
+    const t = setInterval(() => void muatOmbak(), ULANG_MS);
+    return () => clearInterval(t);
+  }, [ombakGagal, ombak, muatOmbak]);
 
   const daftar = frames.data?.frames ?? [];
   const rv = radarView({
@@ -138,6 +148,9 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
           ? `${current.text} untuk perairan Batam${current.until ? ` sampai pukul ${jamWib(current.until)} WIB` : ""}.`
           : "Peringatan gelombang: tidak ada untuk perairan Batam.";
 
+  // Keadaan tiap angka: gagal (belum pernah termuat) dan basi (yang tampil adalah data terakhir) ditandai warna dan kata.
+  const keadaan = (gagal: boolean, ada: boolean, basi = false) => (basi ? "basi" : ada ? undefined : gagal ? "gagal" : "memuat");
+
   return (
     <section className={ringkas ? "br-pertama br-ringkas" : "br-pertama"} aria-labelledby="br-judul">
       <div className="br-hari">
@@ -171,25 +184,28 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
         )}
       </div>
 
-      <PetaHariIni
-        hujan={hujan}
-        radar={radarPeta}
-        adaRingkasan={!!echo && (!!echo.kec || !echo.near)}
-        citra={radarPeta === "tersedia" && rv.latest ? radarCitra(rv.latest.ts) : null}
-        jam={jam}
-        jamFeri={baris?.jam ?? null}
-        sempit={ringkas}
-      />
+      {/* Di beranda ponsel cukup empat angka: petanya ada di Radar Hujan (brief rancang ulang 28 Des 2026). */}
+      {!(ringkas && satuKolom) && (
+        <PetaHariIni
+          hujan={hujan}
+          radar={radarPeta}
+          adaRingkasan={!!echo && (!!echo.kec || !echo.near)}
+          citra={radarPeta === "tersedia" && rv.latest ? radarCitra(rv.latest.ts) : null}
+          jam={jam}
+          jamFeri={baris?.jam ?? null}
+          sempit={ringkas}
+        />
+      )}
 
       <div className="br-angka">
         <dl>
-          <div data-baris="hujan">
+          <div data-baris="hujan" data-keadaan={keadaan(frames.error, !!echo, terputus && !!jam)}>
             <dt>
               <Link href="/cuaca/hujan" prefetch={false}>
                 Hujan
               </Link>
             </dt>
-            <dd className="nilai">{terputus ? "Terputus" : hujan ? kapital(hujan.level) : echo ? "Tidak ada" : "Memuat"}</dd>
+            <dd className="nilai">{terputus ? "Belum ada" : hujan ? kapital(hujan.level) : echo ? "Tidak ada" : "Memuat"}</dd>
             <dd className="ket">
               {terputus && jam
                 ? `Radar terakhir pukul ${jam} WIB`
@@ -202,7 +218,7 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
                     : "Memuat data"}
             </dd>
           </div>
-          <div data-baris="gelombang">
+          <div data-baris="gelombang" data-keadaan={keadaan(perairan.error, !!slot, perairan.error && !!slot)}>
             <dt>
               <Link href="/cuaca/gelombang" prefetch={false}>
                 Gelombang
@@ -226,7 +242,7 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
             <dd className="nilai">{kecAngin !== null ? `${kecAngin} km/jam` : perairan.error ? "Belum ada" : "Memuat"}</dd>
             <dd className="ket">{arahAngin ? `Dari ${arahAngin}` : "Perairan Batam"}</dd>
           </div>
-          <div data-baris="udara">
+          <div data-baris="udara" data-keadaan={keadaan(udara.error, !!udaraKini, udara.error && !!udaraKini)}>
             <dt>
               <Link href="/cuaca/udara" prefetch={false}>
                 Kualitas Udara
@@ -241,10 +257,10 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
                   : "Memuat data"}
             </dd>
           </div>
-          <div data-baris="feri">
+          <div data-baris="feri" data-keadaan={keadaan(!!feri.gagal, !!hasilFeri)}>
             <dt>
               <Link href="/jalan/feri#terakhir" prefetch={false}>
-                Feri Terakhir ke Singapura
+                {ringkas ? "Feri Terakhir" : "Feri Terakhir ke Singapura"}
               </Link>
             </dt>
             <dd className="nilai">
@@ -254,9 +270,11 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
               {feri.gagal
                 ? "Jadwal belum dapat dimuat"
                 : baris?.jam
-                  ? baris.terminal
+                  ? ringkas
+                    ? `Ke Singapura, ${baris.terminal}`
+                    : baris.terminal
                   : baris?.besok
-                    ? `Besok mulai pukul ${baris.besok} WIB`
+                    ? `Besok ${ringkas ? "" : "mulai "}pukul ${baris.besok} WIB`
                     : ringkasFeri
                       ? ringkasFeri.rincian
                       : "Memuat data"}
@@ -276,7 +294,8 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
             </div>
           )}
         </dl>
-        {barisPeringatan && <p className="br-catatan">{barisPeringatan}</p>}
+        {/* Versi ringkas hanya menyebut peringatan gelombang bila ada; baris Gelombang sudah menyebut data yang gagal. */}
+        {barisPeringatan && !(ringkas && !current.text) && <p className="br-catatan">{barisPeringatan}</p>}
         <p className="m-0">
           <TautanSelengkapnya href="/cuaca" tentang="Cuaca dan Laut" />
         </p>
@@ -395,7 +414,7 @@ function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam, jamFeri, sempit =
           );
         })}
         {jamFeri && (
-          <div className="br-catatan-peta" data-feri style={{ left: ponsel ? "52%" : "57%", top: "3%" }}>
+          <div className="br-catatan-peta" data-feri style={sempit ? { right: "3%", top: "3%" } : { left: ponsel ? "52%" : "57%", top: "3%" }}>
             <span>Feri ke Singapura</span>
             <br />
             terakhir pukul {jamFeri} WIB

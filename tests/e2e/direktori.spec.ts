@@ -26,7 +26,7 @@ async function tiruApi(page: Page, hujanDi: string | null = null) {
   await page.route("**/api/frames", (r) =>
     r.fulfill({
       json: {
-        frames: [{ ts, url: "", time: "12.00", day: "" }],
+        frames: [{ ts, url: "", time: "12.00", date: "Selasa, 29 Desember" }],
         echo: hujanDi
           ? { near: true, within: true, ringan: 30, sedang: 0, lebat: 0, maxLevel: "ringan", kec, lastTs: ts }
           : null,
@@ -354,53 +354,23 @@ test.describe("panduan", () => {
 
 test.describe("pin di peta beranda", () => {
   const pinTampil = async (page: Page) => Number(await page.locator(".br-tempat").getAttribute("data-pin-tampil"));
-  // Peta beranda baru dimuat saat hampir terlihat, jadi digulir dulu ke sana.
+  // Peta beranda baru dimuat setelah tombolnya ditekan, kecuali alamatnya menyebut satu tempat (?tempat=).
   const tungguPin = async (page: Page) => {
-    await page.locator("#br-tempat").scrollIntoViewIfNeeded();
+    if (!page.url().includes("tempat=")) await page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
     await expect(page.locator(".br-tempat")).toHaveAttribute("data-pin-tampil", /^\d+$/, { timeout: 30_000 });
   };
 
-  test("peta beranda belum diunduh sebelum hampir terlihat, dan penampungnya setinggi peta", async ({ page }) => {
-    // Di tes Hari Ini kosong, jadi peta sudah dekat layar pertama. IntersectionObserver ditahan dulu supaya
-    // keadaan "belum terlihat" bisa diperiksa, lalu dilepas seolah pembaca menggulir sampai ke peta.
-    await page.addInitScript(() => {
-      const w = window as unknown as { IntersectionObserver: unknown; __ioAsli: unknown; __ioTahan: unknown[] };
-      w.__ioAsli = w.IntersectionObserver;
-      w.__ioTahan = [];
-      w.IntersectionObserver = class {
-        cb: IntersectionObserverCallback;
-        el: Element | null = null;
-        constructor(cb: IntersectionObserverCallback) {
-          this.cb = cb;
-          w.__ioTahan.push(this);
-        }
-        observe(el: Element) {
-          this.el = el;
-        }
-        unobserve() {}
-        disconnect() {}
-        takeRecords() {
-          return [];
-        }
-      };
-    });
-    const pin: string[] = [];
+  test("peta dan pin tidak diunduh sebelum tombolnya ditekan, walau halaman digulir sampai bawah", async ({ page }) => {
+    const berat: string[] = [];
     page.on("request", (r) => {
-      if (r.url().includes("/info/direktori/pin.json")) pin.push(r.url());
+      if (/\/info\/direktori\/pin\.json|\/tiles\/|\/glyphs\//.test(r.url())) berat.push(r.url());
     });
     await page.goto("/");
-    await expect(page.locator(".br-peta-muat")).toBeVisible();
-    await page.waitForTimeout(1000);
-    expect(pin).toEqual([]);
-    const tinggiMuat = await page.locator(".br-peta-muat").evaluate((e) => e.getBoundingClientRect().height);
-    await page.evaluate(() => {
-      const w = window as unknown as { IntersectionObserver: unknown; __ioAsli: unknown; __ioTahan: { cb: IntersectionObserverCallback; el: Element }[] };
-      w.IntersectionObserver = w.__ioAsli;
-      for (const o of w.__ioTahan) o.cb([{ isIntersecting: true, target: o.el } as IntersectionObserverEntry], o as unknown as IntersectionObserver);
-    });
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+    expect(berat).toEqual([]);
     await tungguPin(page);
-    const tinggiPeta = await page.locator(".br-tempat").evaluate((e) => e.getBoundingClientRect().height);
-    expect(Math.abs(tinggiPeta - tinggiMuat)).toBeLessThan(60);
+    expect(berat.some((u) => u.includes("pin.json"))).toBe(true);
   });
 
   test("panel Tempat tertutup, dibuka tombol, dan kelompok bisa dimatikan", async ({ page }) => {

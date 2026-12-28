@@ -4,10 +4,10 @@ import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import "./berita.css";
 import { useBerita, waktuCuplikan } from "./klien";
 
-const JUMLAH = 3;
+const JUMLAH = 5;
 
 // Dimuat lewat klien supaya beranda tetap statis. Gagal cukup satu kalimat pendek dan langkah berikutnya.
-export default function BeritaWidget({ judul = "Berita" }: { judul?: string }) {
+export default function BeritaWidget({ judul = "Dari Media Lain" }: { judul?: string }) {
   const keadaan = useBerita();
   const item = keadaan.fase === "siap" ? keadaan.data.item.slice(0, JUMLAH) : [];
   return (
@@ -33,7 +33,7 @@ export default function BeritaWidget({ judul = "Berita" }: { judul?: string }) {
           ))}
         </ol>
       )}
-      <TautanSelengkapnya href="/berita" tentang="Berita" className="bch-aksi br-selengkapnya" />
+      <TautanSelengkapnya href="/berita" tentang="Dari Media Lain" className="bch-aksi br-selengkapnya" />
     </section>
   );
 }

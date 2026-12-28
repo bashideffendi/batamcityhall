@@ -1,11 +1,8 @@
-/* Sampul beranda (purwarupa 9 Nov 2026). Posisi mengikuti pola sampul majalah: peta isometrik selebar layar, judul
-   di tengah bawah, menu di pita dasar layar. Huruf dan warna tetap milik situs (PEDOMAN bagian 4). Tingginya selayar
-   dikurangi baris darurat. */
+/* Sampul beranda: peta isometrik selebar layar, setinggi separuh layar, supaya menu dan awal Hari Ini di Batam terlihat
+   di layar pertama (brief rancang ulang 28 Des 2026; sebelumnya setinggi layar penuh dengan judul Jurnal di atasnya). */
 .bch-sampul {
   position: relative;
-  height: calc(100svh - 45px);
-  min-height: 560px;
-  max-height: 1100px;
+  height: var(--hero-h);
   overflow: hidden;
   isolation: isolate;
   /* Laut di sekitar rangkaian pulau (gambar dan peta ditampilkan utuh, sisanya laut). */
@@ -187,7 +184,7 @@ main .bch-peta-gagal {
 .bch-sampul-atribusi {
   margin: 0;
   color: #fff;
-  font-size: 11px;
+  font-size: var(--fs-caption);
   font-weight: 600;
   line-height: 1.35;
   text-shadow:
@@ -213,19 +210,9 @@ main .bch-peta-gagal {
   color: var(--bch-ink);
   transform: translate(-50%, -50%);
 }
-/* Gelap tipis di bawah supaya judul dan pita tetap terbaca di atas peta yang ramai. */
-.bch-sampul::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, rgba(10, 14, 12, 0.36), rgba(10, 14, 12, 0) 40%);
-  pointer-events: none;
-}
-
 .bch-sampul-atas {
   position: absolute;
-  top: 24px;
+  top: var(--sp-4);
   left: 0;
   right: 0;
   display: flex;
@@ -256,15 +243,19 @@ main .bch-peta-gagal {
   align-items: flex-start;
   gap: 6px;
 }
+/* Tanggal di kiri bawah, di atas tombol Jelajahi Peta. */
 .bch-sampul-tanggal {
-  display: grid;
-  justify-items: end;
-  gap: 2px;
+  position: absolute;
+  left: var(--bch-gutter);
+  bottom: calc(var(--sp-4) + var(--tap-min) + 6px);
   padding: 6px 10px;
   background: var(--bch-paper);
   color: var(--bch-ink);
-  font-size: 13px;
-  line-height: 1.35;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+}
+.bch-sampul-tanggal > .bch-data {
+  display: none;
 }
 /* Tanggal baru terisi di peramban: sebelum itu kotaknya tidak tampil. */
 .bch-sampul-tanggal:has(> span:first-child:empty) {
@@ -273,131 +264,51 @@ main .bch-peta-gagal {
 .bch-sampul-alat {
   background: var(--bch-paper);
 }
-
-/* Tulisan Jurnal terbaru sebagai tautan kecil di kiri bawah; peta Pulau Batam jadi pusat sampul (pemilik 11 Nov 2026). */
-.bch-sampul-isi {
-  position: absolute;
-  left: var(--bch-gutter);
-  bottom: 84px;
-  display: grid;
-  justify-items: start;
-  gap: 6px;
-  max-width: min(860px, calc(100% - 2 * var(--bch-gutter)));
-  text-align: start;
-}
-.bch-sampul-label {
-  margin: 0;
-  padding: 5px 11px;
-  background: var(--bch-paper);
-  color: var(--bch-link);
-  font-size: 12px;
+.bch-sampul-darurat {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--sp-3);
+  box-sizing: border-box;
+  background: var(--c-danger-bg);
+  color: #fff;
+  font-size: var(--fs-small);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.bch-sampul-judul {
-  margin: 0;
-  font-family: var(--bch-font-display);
-  font-weight: 500;
-  font-size: clamp(26px, 3vw, 44px);
-  line-height: 1.2;
-  letter-spacing: -0.018em;
-  /* Baris dibagi rata supaya tidak ada satu kata tertinggal sendirian di baris terakhir. */
-  text-wrap: balance;
-}
-.bch-sampul-judul a {
-  color: var(--bch-ink);
   text-decoration: none;
 }
-/* Latar per baris supaya judul terbaca di atas peta; latarnya ikut patah baris. */
-.bch-sampul-judul span {
-  padding: 0 0.2em 0.04em;
-  background: var(--bch-paper);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.bch-sampul-darurat:hover {
+  color: #fff;
+  text-decoration: underline;
 }
-.bch-sampul-judul a:hover span {
-  color: var(--bch-link);
-}
-
-/* Label dan atribusi bukan paragraf isi: tidak ikut rata kanan-kiri (PEDOMAN koreksi rombak butir 15). */
-main .bch-sampul-label {
-  text-align: start;
-  hyphens: manual;
+/* Di sampul (bukan Jelajahi) tombol + dan − di kanan bawah, Jelajahi Peta di kiri bawah. */
+.bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
+  top: auto;
+  right: auto;
+  left: var(--bch-gutter);
+  bottom: var(--sp-4);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  transform: none;
 }
 main .bch-sampul-atribusi,
 main .bch-peta-atribusi {
   text-align: end;
-  hyphens: manual;
 }
 .bch-sampul-atribusi {
   position: absolute;
   right: var(--bch-gutter);
-  bottom: 62px;
-  max-width: calc(100% - 2 * var(--bch-gutter));
+  bottom: var(--sp-2);
 }
-
-/* Pita menu di dasar sampul: menu selebar wadah halaman, sama dengan kepala normal. */
-.bch-sampul-pita {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--bch-paper);
-  border-top: 2px solid var(--bch-rule-strong);
-}
-.bch-sampul-pita-dalam {
-  display: flex;
+.bch-sampul-atribusi a {
+  display: inline-flex;
   align-items: center;
-  min-height: 52px;
-  width: 100%;
-  max-width: var(--bch-wrap);
-  margin-inline: auto;
-  padding-inline: var(--bch-gutter);
-  box-sizing: border-box;
+  min-height: 24px;
+  color: inherit;
+  text-decoration: none;
 }
-.bch-sampul-menu {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-}
-/* Menu satu baris lebih pendek daripada pita, jadi panel Lainnya diangkat sampai di atas garis pita. */
-.bch-sampul-menu .bch-menu-panel[data-arah="atas"] {
-  bottom: calc(100% + 8px);
-}
-
-/* Di bawah 1241 px menu pita menjadi dua baris (kepala halaman sama): judul dan atribusi naik di atasnya. */
-@media (max-width: 1240px) {
-  .bch-sampul-isi {
-    bottom: 124px;
-  }
-  .bch-sampul-atribusi {
-    bottom: 98px;
-  }
-}
-@media (max-width: 700px) {
-  .bch-peta-atribusi {
-    font-size: 10px;
-  }
-  .bch-sampul {
-    min-height: 560px;
-  }
-  .bch-sampul-atas {
-    top: 16px;
-  }
-  .bch-sampul-tanggal {
-    display: none;
-  }
-  /* Atribusi di kiri, di atas pita menu satu baris; judul di atasnya. */
-  .bch-sampul-isi {
-    bottom: 84px;
-  }
-  .bch-sampul-atribusi {
-    left: var(--bch-gutter);
-    right: auto;
-    bottom: 58px;
-    font-size: 10px;
-  }
+.bch-sampul-atribusi a:hover {
+  text-decoration: underline;
 }
 
 /* Lapisan info wisatawan di Jelajahi (uji lokal 10 Nov 2026; data dari NEXT_PUBLIC_SAMPUL_POI). Penanda = overlay

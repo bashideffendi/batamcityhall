@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
@@ -7,11 +7,14 @@ import ServiceWorkerRegister from "@/features/langit-laut/components/ServiceWork
 import { SITE_NAME, SITE_PRATINJAU, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 // Font di-self-host next/font: tidak ada request ke Google dari browser pengguna.
+// Newsreader tidak di-preload: preload selalu mengambil versi tegak dan miring sekaligus (273 KB), padahal banyak
+// halaman tidak memakai yang miring. Peramban mengambil hanya yang dipakai begitu CSS terbaca.
 const display = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
   display: "swap",
+  preload: false,
   variable: "--font-display",
 });
 const sans = Plus_Jakarta_Sans({
@@ -19,14 +22,6 @@ const sans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-sans",
-});
-const mono = IBM_Plex_Mono({
-  // Bukan huruf utama: jangan bersaing dengan teks judul saat halaman pertama dimuat.
-  preload: false,
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-mono",
 });
 
 const DESC =
@@ -46,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#141414" },
+    { media: "(prefers-color-scheme: dark)", color: "#121417" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -59,7 +54,7 @@ const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("bch-theme"),d=
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

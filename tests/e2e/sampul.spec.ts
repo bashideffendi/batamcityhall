@@ -2,52 +2,55 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import rute from "../../data/peta/trans-batam-rute.json" with { type: "json" };
 
-// Purwarupa sampul beranda (9 Nov 2026): gambar selebar layar dan menu di pita bawah; menu yang diklik membuka
-// halaman dengan kepala normal. Semua /api/* ditiru supaya tes tidak memanggil MSS, BMKG, atau feed berita.
+// Peta sampul di puncak beranda, setinggi separuh layar, dengan menu tepat di bawahnya (rancang ulang 28 Des 2026).
+// Semua /api/* ditiru supaya tes tidak memanggil MSS, BMKG, atau feed berita.
+
+const SAMPUL = "Peta Batam, Rempang, dan Galang";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", (r) => r.fulfill({ status: 503, json: {} }));
 });
 
 test.describe("sampul beranda", () => {
-  test("gambar selebar layar, judul Jurnal, atribusi OpenStreetMap, tanpa kepala biasa", async ({ page }) => {
+  test("gambar selebar layar, tanpa judul tulisan, atribusi bertaut, tanpa kepala biasa", async ({ page }) => {
     await page.goto("/");
-    const sampul = page.getByRole("region", { name: "Sampul" });
+    const sampul = page.getByRole("region", { name: SAMPUL });
     await expect(sampul.locator("img")).toHaveAttribute("alt", /Peta isometrik/);
     const kotak = await sampul.boundingBox();
     expect(Math.round(kotak?.width ?? 0)).toBe(page.viewportSize()?.width);
-    // Judul sampul adalah tulisan Jurnal terbaru (di mode uji bisa tulisan buatan tes admin).
-    await expect(sampul.getByRole("heading", { level: 2 }).getByRole("link")).toHaveAttribute("href", /^\/jurnal\/.+/);
-    await expect(sampul.locator(".bch-sampul-atribusi")).toHaveText("© OpenStreetMap");
-    // Kepala biasa tidak tampil di beranda; menunya ada di pita bawah sampul.
+    expect(kotak?.y).toBe(0);
+    await expect(sampul.getByRole("heading")).toHaveCount(0);
+    await expect(sampul.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
+    // Kepala biasa tidak tampil di beranda; menunya tepat di bawah peta.
     await expect(page.locator("header.bch-kepala")).toHaveCount(0);
     await expect(page.locator('nav[aria-label="Bagian situs"]')).toHaveCount(1);
   });
 
-  test("pita menu di dasar sampul, dan menu membuka halaman berkepala normal", async ({ page }) => {
+  test("menu tepat di bawah peta, Hari Ini di Batam terlihat di layar pertama", async ({ page }, info) => {
+    await page.setViewportSize(info.project.name === "hp" ? { width: 375, height: 812 } : { width: 1366, height: 850 });
     await page.goto("/");
-    const sampul = page.getByRole("region", { name: "Sampul" });
-    const pita = page.locator(".bch-sampul-pita");
-    const [s, p] = [await sampul.boundingBox(), await pita.boundingBox()];
-    expect(Math.round((p?.y ?? 0) + (p?.height ?? 0))).toBe(Math.round((s?.y ?? 0) + (s?.height ?? 0)));
-    await pita.getByRole("link", { name: "Cuaca", exact: true }).click();
+    const kotak = async (sel: string) => {
+      const k = await page.locator(sel).boundingBox();
+      return { atas: k?.y ?? 0, bawah: (k?.y ?? 0) + (k?.height ?? 0) };
+    };
+    const [sampul, menu, hari] = [await kotak(".bch-sampul"), await kotak(".bch-pita-menu"), await kotak(".br-ringkas")];
+    expect(Math.abs(menu.atas - sampul.bawah)).toBeLessThanOrEqual(1);
+    expect(hari.atas).toBeLessThanOrEqual(info.project.name === "hp" ? 500 : 600);
+    await expect(page.locator('.br-ringkas [data-baris="hujan"]')).toBeInViewport({ ratio: 1 });
+    await page.locator('.bch-pita-menu').getByRole("link", { name: "Hari Ini", exact: true }).click();
     await expect(page).toHaveURL(/\/cuaca$/);
     await expect(page.locator("header.bch-kepala .bch-wordmark")).toBeVisible();
-    await expect(page.getByRole("region", { name: "Sampul" })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: SAMPUL })).toHaveCount(0);
   });
 
-  test("di ponsel menu tampil di pita sampul dan Lainnya membuka ke atas", async ({ page }, info) => {
-    test.skip(info.project.name !== "hp", "tombol Lainnya hanya di layar sempit");
+  test("Lewati peta memindahkan fokus ke isi beranda", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "tidak ada keyboard fisik di profil HP");
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Buka menu" })).toHaveCount(0);
-    const pita = page.locator(".bch-sampul-pita");
-    await expect(pita.getByRole("link", { name: "Cuaca", exact: true })).toBeVisible();
-    await pita.getByRole("button", { name: "Lainnya" }).click();
-    const panel = pita.locator(".bch-menu-panel");
-    await expect(panel.getByRole("link", { name: "Jurnal", exact: true })).toBeVisible();
-    const [p, k] = [await pita.boundingBox(), await panel.boundingBox()];
-    expect((k?.y ?? 0) + (k?.height ?? 0)).toBeLessThanOrEqual((p?.y ?? 0) + 1);
-    expect(k?.y ?? -1).toBeGreaterThanOrEqual(0);
+    const lewati = page.getByRole("link", { name: "Lewati peta" });
+    await lewati.focus();
+    await expect(lewati).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#isi-beranda")).toBeFocused();
   });
 
   test("desktop: peta interaktif menggantikan gambar, gulir biasa tetap menggulir halaman", async ({ page }, info) => {

@@ -61,7 +61,7 @@ export default function AdminAgenda({ baris }: { baris: BarisAgenda[] }) {
         className="bch-adm-lembar"
         onSubmit={(e) => {
           e.preventDefault();
-          kirim({ aksi: "simpan_agenda", data: f }, f.terbit ? "Acara tampil di Things to Do." : "Draf tersimpan.", () => setF(KOSONG));
+          kirim({ aksi: "simpan_agenda", data: f }, f.terbit ? "Acara tampil di Tempat dan Kegiatan." : "Draf tersimpan.", () => setF(KOSONG));
         }}
       >
         <h2 className="bch-judul-seksi">{f.id ? "Ubah Acara" : "Acara Baru"}</h2>

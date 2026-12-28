@@ -36,7 +36,7 @@
   list-style: none;
 }
 .sj-jangkar {
-  scroll-margin-top: calc(44px + var(--bch-space-4));
+  scroll-margin-top: calc(var(--nav-h) + var(--bch-space-4));
 }
 
 /* Esai */
@@ -459,6 +459,7 @@ html[data-gerak="tenang"] .sj-penanda {
 .sj-ide-angka {
   margin: 0;
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--bch-text-data-lg);
   line-height: 1.15;
   overflow-wrap: anywhere;

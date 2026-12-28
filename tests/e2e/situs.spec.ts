@@ -9,8 +9,8 @@ const KAKI = "Proyek independen warga Batam. Tanpa iklan.";
 const ADA_TILE = existsSync(join(process.cwd(), "public", "tiles", "batam.pmtiles"));
 
 const ASAL_PETA = new URL(PETA_SAMPUL.dzi).origin;
-// Peta Cari Tempat baru dimuat saat mendekati layar. Sejak beranda media (9 Des 2026) letaknya di bawah, jadi digulir dulu.
-const keCariTempat = (page: Page) => page.locator("#br-tempat").scrollIntoViewIfNeeded();
+// Peta Cari Tempat baru dimuat setelah tombolnya ditekan (rancang ulang 28 Des 2026).
+const keCariTempat = (page: Page) => page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
 const petaSiap = async (page: Page) => {
   await keCariTempat(page);
   await expect(page.locator(".ll-peta .maplibregl-canvas")).toBeVisible({ timeout: 45_000 });
@@ -80,9 +80,9 @@ test.describe("halaman", () => {
     await expect(page.locator("main")).toContainText("tidak memasang iklan, tidak memakai pelacak");
   });
 
-  test("Kolofon mencatat ketiga huruf", async ({ page }) => {
+  test("Kolofon mencatat kedua huruf", async ({ page }) => {
     await page.goto("/kolofon");
-    for (const f of ["Newsreader", "Plus Jakarta Sans", "IBM Plex Mono"]) {
+    for (const f of ["Newsreader", "Plus Jakarta Sans"]) {
       await expect(page.locator("main")).toContainText(f);
     }
   });
@@ -178,8 +178,8 @@ test.describe("aksesibilitas", () => {
         await page.addInitScript((t) => localStorage.setItem("bch-theme", t), tema);
         await page.goto(path);
         if (path === "/" && ADA_TILE) await petaSiap(page);
-        // Sampul poster di kartu Infografik hanya gambar kecil (aria-hidden); isinya dibaca di halaman infografik.
-        const { violations } = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").exclude(".ig-sampul").analyze();
+        // Cuplikan poster di kartu Infografik hanya gambar kecil (aria-hidden); isinya dibaca di halaman infografik.
+        const { violations } = await new AxeBuilder({ page }).exclude(".maplibregl-canvas").exclude(".mx-ig-gambar").analyze();
         expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
       });
     }

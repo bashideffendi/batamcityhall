@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Beranda bergaya media di bawah sampul: tulisan utama, Infografik, Hari Ini, Jelajahi Batam, Seri Sejarah, Kata Hari Ini. Semua /api/* ditiru supaya tidak memanggil MSS,
+// Isi beranda di bawah peta sampul: Hari Ini, Pilihan Redaksi, Jelajahi Batam, Makan Sekarang, Dari Media Lain, Infografik,
+// Seri Sejarah, Kata Hari Ini, dan Cari Tempat. Semua /api/* ditiru supaya tidak memanggil MSS,
 // BMKG, atau feed berita. Jadwal feri diambil dari /jalan/feri/terakhir.json milik situs sendiri.
 
 test.beforeEach(async ({ page }) => {
@@ -30,14 +31,70 @@ test.describe("beranda bergaya media", () => {
     await expect(utama.locator(".bch-data").first()).toContainText("Redaksi Barelang.co");
   });
 
-  test("infografik tampil sebagai poster dan menaut ke halamannya", async ({ page }) => {
+  test("urutan bagian sesuai rancangan, dan judul tulisan utama hanya sekali", async ({ page }) => {
+    await page.goto("/");
+    const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua).*$/, "").trim());
+    expect(judul).toEqual([
+      "Hari Ini di Batam",
+      "Pilihan Redaksi",
+      "Jelajahi Batam",
+      "Makan Sekarang",
+      "Dari Media Lain",
+      "Infografik",
+      "Seri Sejarah Batam",
+      "Kata Hari Ini",
+      "Cari Tempat di Batam",
+    ]);
+    const utama = (await page.getByRole("heading", { level: 1 }).textContent()) ?? "-";
+    await expect(page.locator("main").getByText(utama, { exact: true })).toHaveCount(1);
+  });
+
+  test("dua cuplikan infografik, judulnya teks biasa, tanpa tulisan kecil di gambar", async ({ page }) => {
     await page.goto("/");
     const kartu = modul(page, "mx-infografik").locator("a.mx-ig");
-    await expect(kartu).toHaveCount(4);
+    await expect(kartu).toHaveCount(2);
     await expect(kartu.first()).toHaveAttribute("href", /^\/infografik\/[a-z0-9-]+$/);
-    await expect(kartu.first().locator(".ig-sampul")).toBeVisible();
-    await expect(modul(page, "mx-infografik").locator(".ig-poster").first()).toBeVisible();
-    await expect(modul(page, "mx-infografik").getByRole("link", { name: "Semua Infografik →" })).toHaveAttribute("href", "/infografik");
+    await expect(kartu.first().locator(".judul")).toBeVisible();
+    await expect(modul(page, "mx-infografik").getByRole("link", { name: "Semua →" })).toHaveAttribute("href", "/infografik");
+  });
+
+  test("tidak ada teks di bawah 12 px, dan paling banyak sembilan ukuran huruf", async ({ page }) => {
+    await pada(page, "2026-11-09", "14:00");
+    await page.goto("/");
+    await expect(modul(page, "br-kata").locator("[data-kata]")).toBeVisible();
+    const ukuran = await page.evaluate(() => {
+      const isi = new Map<number, string>();
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const teks = w.currentNode.textContent?.trim();
+        const e = w.currentNode.parentElement;
+        if (!teks || !e || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) || !e.checkVisibility({ visibilityProperty: true })) continue;
+        const k = e.getBoundingClientRect();
+        // Angka besar di cuplikan infografik bagian dari gambar, bukan tipografi halaman.
+        const f = Math.round(parseFloat(getComputedStyle(e).fontSize) * 10) / 10;
+        if (k.width < 2 || k.height < 2 || (e.closest(".ig-poster") && f >= 12)) continue;
+        isi.set(f, teks.slice(0, 30));
+      }
+      return [...isi].sort((a, b) => a[0] - b[0]);
+    });
+    expect(ukuran.filter(([f]) => f < 12)).toEqual([]);
+    expect(ukuran.length, JSON.stringify(ukuran)).toBeLessThanOrEqual(9);
+  });
+
+  test("Makan Sekarang: hanya tempat yang sedang buka menurut jam WIB", async ({ page }) => {
+    await pada(page, "2026-11-09", "12:30");
+    await page.goto("/");
+    const kartu = modul(page, "mx-makan").locator("li");
+    await expect(kartu).toHaveCount(3);
+    for (const t of await kartu.allInnerTexts()) expect(t).toMatch(/Buka (sampai \d{2}\.\d{2} WIB|24 jam)/);
+    await expect(kartu.first().getByRole("link")).toHaveAttribute("href", /^\/makan\/tempat\/[a-z0-9-]+$/);
+    const siang = await kartu.locator(".judul").allInnerTexts();
+    // Besoknya tempatnya berganti.
+    await pada(page, "2026-11-10", "12:30");
+    await page.reload();
+    await expect(kartu).toHaveCount(3);
+    expect(await kartu.locator(".judul").allInnerTexts()).not.toEqual(siang);
+    await expect(modul(page, "mx-makan").getByRole("link", { name: /^Lihat \d+ Tempat/ })).toHaveAttribute("href", "/makan");
   });
 
   test("Jelajahi Batam berisi tujuh bagian pilihan pemilik", async ({ page }) => {
@@ -53,21 +110,31 @@ test.describe("beranda bergaya media", () => {
     const bab = modul(page, "mx-seri").locator(".mx-seri li");
     await expect(bab).toHaveCount(5);
     await expect(bab.first()).toContainText("Dari Prasejarah ke Bulang");
+    // Tiap kartu menuju babnya sendiri, dan bab itu ada di halaman sejarah.
+    const href = await bab.locator("a").evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""));
+    expect(new Set(href).size).toBe(5);
+    await page.goto(href[3]);
+    await expect(page.locator(`[id="${href[3].split("#")[1]}"]`)).toBeInViewport();
   });
 
-  test("Hari Ini di Batam ringkas: tanpa H1 sendiri, peta dan angka tetap ada", async ({ page }) => {
+  test("Hari Ini di Batam ringkas: empat angka, peta hanya di layar lebar", async ({ page }, info) => {
     await pada(page, "2026-11-09", "14:00");
     await page.goto("/");
     const kini = page.locator(".br-pertama.br-ringkas");
     await expect(kini.getByRole("heading", { level: 2, name: /Hari Ini di Batam/ })).toBeVisible();
-    await expect(kini.locator("[data-peta-hari-ini]")).toBeVisible();
+    await expect(kini.locator("[data-peta-hari-ini]")).toHaveCount(info.project.name === "hp" ? 0 : 1);
+    await expect(kini.locator("dl > div:visible")).toHaveCount(4);
     await expect(kini.locator('[data-baris="feri"]')).toBeVisible();
     await expect(kini.locator('[data-baris="angin"]')).toBeHidden();
   });
 
-  test("peta Cari Tempat tetap ada di bawahnya", async ({ page }) => {
+  test("data yang gagal disebut belum ada, bukan memuat terus", async ({ page }) => {
+    await page.route("**/api/perairan", (r) => r.fulfill({ status: 503, json: {} }));
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 2, name: "Cari Tempat di Batam" })).toBeAttached();
+    const baris = page.locator('.br-ringkas [data-baris="gelombang"]');
+    await expect(baris).toHaveAttribute("data-keadaan", "gagal");
+    await expect(baris).toContainText("Belum ada");
+    await expect(baris).toContainText("Data belum dapat dimuat");
   });
 });
 
@@ -95,7 +162,7 @@ test.describe("tautan Selengkapnya", () => {
   test("tampil Selengkapnya, pembaca layar mendengar tujuannya", async ({ page }) => {
     await page.goto("/");
     const tujuan = [
-      ["Berita", "/berita"],
+      ["Dari Media Lain", "/berita"],
       ["Cuaca dan Laut", "/cuaca"],
     ];
     for (const [nama, href] of tujuan) {
@@ -116,8 +183,8 @@ test.describe("aksesibilitas", () => {
       await page.goto("/");
       await expect(page.locator('.br-ringkas [data-baris="feri"]')).toBeVisible();
       await expect(modul(page, "br-kata").locator("[data-kata]")).toBeVisible();
-      // Sampul poster di kartu Infografik hanya gambar kecil (aria-hidden); judulnya ditulis lagi di bawahnya.
-      const { violations } = await new AxeBuilder({ page }).include(".mx").exclude(".ig-sampul").analyze();
+      // Cuplikan poster di kartu Infografik hanya gambar kecil (aria-hidden); judulnya ditulis lagi di bawahnya.
+      const { violations } = await new AxeBuilder({ page }).include(".mx").exclude(".mx-ig-gambar").analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }

@@ -112,7 +112,8 @@
   color: var(--bch-ink);
 }
 .br-kepala-peta span {
-  font: 400 0.75rem/1.3 var(--bch-font-mono);
+  font: 400 var(--fs-caption)/1.3 var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--bch-ink-muted);
 }
 .br-bingkai {
@@ -138,7 +139,7 @@
 .br-lbl {
   position: absolute;
   transform: translate(10px, -50%);
-  font-size: 12.5px;
+  font-size: var(--fs-caption);
   font-weight: 700;
   color: #161616;
   white-space: nowrap;
@@ -162,9 +163,9 @@
 .br-geo {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: 11px;
+  font-size: var(--fs-caption);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #3b3b3b;
   white-space: nowrap;
@@ -175,7 +176,7 @@
   transform: translate(-50%, -50%);
   font-family: var(--bch-font-display);
   font-style: italic;
-  font-size: 15px;
+  font-size: var(--fs-small);
   color: #0067a5;
   white-space: nowrap;
   text-shadow: 0 0 3px #fff, 0 0 4px #fff;
@@ -185,7 +186,7 @@
   background: #fff;
   border: 1.5px solid #161616;
   padding: 7px 10px;
-  font-size: 12.5px;
+  font-size: var(--fs-caption);
   line-height: 1.35;
   font-weight: 600;
   white-space: nowrap;
@@ -202,7 +203,7 @@
   left: 3%;
   bottom: 3%;
   color: #161616;
-  font-size: 11px;
+  font-size: var(--fs-caption);
   font-weight: 600;
 }
 .br-skala i {
@@ -214,7 +215,7 @@
 }
 .br-peta-hari figcaption {
   margin-top: var(--bch-space-2);
-  font-size: 0.84375rem;
+  font-size: var(--fs-caption);
   color: var(--bch-ink-muted);
 }
 .br-legenda-peta {
@@ -236,7 +237,7 @@
 .br-skala-radar {
   flex: 0 1 189px;
   min-width: 189px;
-  font-size: 0.75rem;
+  font-size: var(--fs-caption);
 }
 .br-batang-radar {
   display: flex;
@@ -618,6 +619,7 @@
 }
 .br-berita .bch-berita-meta {
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   color: var(--bch-ink-muted);
 }
@@ -686,9 +688,6 @@
   }
   .br-sekitar-teks {
     display: none;
-  }
-  .br-lbl {
-    font-size: 10.8px;
   }
   .br-legenda-osm {
     margin-left: 0;

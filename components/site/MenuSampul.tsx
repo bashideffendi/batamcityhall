@@ -1,26 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import MenuBagian from "@/components/site/MenuBagian";
 import { CARI, Icon, MOON, SUN } from "@/components/site/SiteNav";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
 import { toggleTheme } from "@/lib/theme";
 
-/**
- * Pita menu di dasar sampul beranda: menu bagian yang sama dengan kepala halaman lain, di semua ukuran layar. Panel
- * Lainnya membuka ke atas karena pita menempel di dasar layar.
- */
-export function MenuSampul() {
-  return (
-    <div className="bch-sampul-pita">
-      <div className="bch-sampul-pita-dalam">
-        <MenuBagian path="/" className="bch-menu bch-sampul-menu" arah="atas" />
-      </div>
-    </div>
-  );
-}
-
-/** Tombol cari dan tema di kanan atas sampul, di samping tanggal. */
+/** Cari, tema, dan Darurat di kanan atas peta sampul. */
 export function AlatSampul() {
   const theme = useSiteTheme();
   return (
@@ -36,6 +21,9 @@ export function AlatSampul() {
       >
         <Icon d={theme === "dark" ? SUN : MOON} />
       </button>
+      <Link href="/info/darurat" prefetch={false} className="bch-sampul-darurat">
+        Darurat
+      </Link>
     </>
   );
 }

@@ -4,7 +4,7 @@ import DaftarBerita from "@/features/berita/DaftarBerita";
 import "@/features/berita/berita.css";
 
 export const metadata: Metadata = {
-  title: "Berita",
+  title: "Dari Media Lain",
   description: "Judul berita terbaru tentang Batam dari media lokal.",
 };
 

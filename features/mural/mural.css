@@ -352,5 +352,6 @@
   width: 100%;
   min-height: 12rem;
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--bch-text-small);
 }

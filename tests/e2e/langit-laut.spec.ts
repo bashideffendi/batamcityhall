@@ -145,17 +145,19 @@ async function bukaPanel(page: Page) {
 const HALAMAN_MODE = { hujan: "/cuaca/hujan", ombak: "/cuaca/gelombang", cctv: "/cctv" } as const;
 
 test.describe("Cuaca dan CCTV", () => {
-  test("tiga halaman mode terbuka dan submenu Cuaca menautkan keempatnya", async ({ page }) => {
+  test("tiga halaman mode terbuka dan submenu Hari Ini menautkan semuanya", async ({ page }) => {
     await tiruSumber(page);
     await page.goto(HALAMAN_MODE.hujan);
     await petaSiap(page);
-    const sub = page.locator('nav.bch-submenu[aria-label="Cuaca"] a');
-    expect((await sub.allTextContents()).map((t) => t.trim())).toEqual([
+    const sub = page.locator('nav.bch-submenu[aria-label="Hari Ini"] a');
+    expect((await sub.allTextContents()).map((t) => t.trim()).slice(0, 7)).toEqual([
+      "Cuaca",
       "Radar Hujan",
       "Tinggi Gelombang",
       "Peringatan Dini",
       "Kualitas Udara",
       "Gempa Terkini",
+      "CCTV",
     ]);
     await page.goto(HALAMAN_MODE.ombak);
     await petaSiap(page);
@@ -424,7 +426,7 @@ test.describe("Hari ini di beranda", () => {
   test("Cuaca tertaut dari menu dan dari beranda", async ({ page }) => {
     await tiruSumber(page);
     await page.goto("/");
-    await expect(page.locator('nav[aria-label="Bagian situs"] a[href="/cuaca"]')).toHaveText("Cuaca");
+    await expect(page.locator('nav[aria-label="Bagian situs"] .bch-menu-butir > a[href="/cuaca"]')).toHaveText("Hari Ini");
     await expect(page.locator('.br-pertama a[href="/cuaca"]').first()).toBeVisible();
   });
 });
@@ -557,7 +559,7 @@ test.describe("jalan masuk ke halaman BMKG", () => {
   test("menu Cuaca selalu menaut ke peringatan dan gempa", async ({ page }) => {
     await tiruSumber(page);
     await page.goto("/cuaca/hujan");
-    const sub = page.locator('nav.bch-submenu[aria-label="Cuaca"]');
+    const sub = page.locator('nav.bch-submenu[aria-label="Hari Ini"]');
     await expect(sub.getByRole("link", { name: "Peringatan Dini" })).toHaveAttribute("href", "/cuaca/peringatan");
     await expect(sub.getByRole("link", { name: "Gempa Terkini" })).toHaveAttribute("href", "/cuaca/gempa");
   });

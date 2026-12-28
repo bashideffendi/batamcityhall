@@ -62,7 +62,7 @@ export default function StandarRedaksi() {
             teks.
           </li>
           <li>
-            <strong>Berita</strong> memuat judul dari media lain dan menautkan ke artikel aslinya. Isi artikel menjadi
+            <strong>Dari Media Lain</strong> memuat judul dari media lain dan menautkan ke artikel aslinya. Isi artikel menjadi
             tanggung jawab media tersebut.
           </li>
           <li>

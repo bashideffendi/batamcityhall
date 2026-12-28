@@ -61,7 +61,7 @@ export default function EsaiGulir({ langkah }: { langkah: LangkahEsai[] }) {
       <PanelPoros langkah={langkah[aktif]} />
       <div className="sj-esai-teks">
         {langkah.map((l, i) => (
-          <section key={l.id} data-indeks={i} data-aktif={aktif === i || undefined} className="sj-langkah">
+          <section key={l.id} id={l.id} data-indeks={i} data-aktif={aktif === i || undefined} className="sj-langkah">
             <p className="bch-kicker m-0">{l.label}</p>
             <h3 className="mt-1">{kaidahJudul(l.judul)}</h3>
             {l.paragraf.map((p) => (

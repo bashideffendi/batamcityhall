@@ -93,7 +93,7 @@ test.describe("halaman berita", () => {
   test("daftar terbaru dulu, tiap baris memuat media, tanggal, dan jam WIB", async ({ page }) => {
     await tiruIsi(page);
     await page.goto("/berita");
-    await expect(page.getByRole("heading", { level: 1, name: "Berita" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Dari Media Lain" })).toBeVisible();
     await expect(page.locator(".bch-berita-daftar a")).toHaveText([
       "Judul pertama dari A",
       "Judul lintas tengah malam dari B",
@@ -163,7 +163,7 @@ test.describe("halaman berita", () => {
     await tiruApi(page, (r) => r.abort());
     await page.goto("/berita");
     await expect(page.getByText("Data tidak dapat dimuat. Coba muat ulang.")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1, name: "Berita" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Dari Media Lain" })).toBeVisible();
   });
 
   test("balasan bukan bentuk yang dikenal tidak dianggap berhasil", async ({ page }) => {
@@ -217,17 +217,17 @@ test.describe("widget beranda", () => {
   };
   const widget = (page: Page) => page.locator(".bch-berita-widget");
 
-  test("tiga judul, media, waktu, dan tautan ke halaman berita", async ({ page }) => {
+  test("lima judul, media, waktu, dan tautan ke halaman berita", async ({ page }) => {
     await tiruIsi(page, banyak);
     await page.goto("/");
-    await expect(widget(page).locator("li")).toHaveCount(3);
+    await expect(widget(page).locator("li")).toHaveCount(5);
     await expect(widget(page).locator("li a").first()).toHaveText("Judul nomor 1");
     await expect(widget(page).locator("li a").first()).toHaveAttribute("rel", "noopener noreferrer");
     // Hari ini ditulis jamnya, hari lain ditulis tanggalnya (3.2). Tes berjalan setelah tanggal contoh.
     await expect(widget(page).locator(".bch-berita-meta").first()).toHaveText(
       /^Media A · (pukul 08\.00 WIB|5 November 2026)$/,
     );
-    await widget(page).getByRole("link", { name: "Selengkapnya tentang Berita" }).click();
+    await widget(page).getByRole("link", { name: "Selengkapnya tentang Dari Media Lain" }).click();
     await expect(page).toHaveURL(/\/berita$/);
   });
 
@@ -270,7 +270,7 @@ test.describe("widget beranda", () => {
       await tiruIsi(page, banyak);
       await page.emulateMedia({ colorScheme: tema });
       await page.goto("/");
-      await expect(widget(page).locator("li")).toHaveCount(3);
+      await expect(widget(page).locator("li")).toHaveCount(5);
       const hasil = await new AxeBuilder({ page }).include(".bch-berita-widget").analyze();
       expect(hasil.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
     });

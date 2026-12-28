@@ -132,6 +132,7 @@
   height: 1.3em;
   margin-top: 4px;
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
 }
 .cu-skala-titik span {
@@ -221,6 +222,7 @@
   justify-content: space-between;
   gap: var(--bch-space-3);
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   color: var(--bch-ink-muted);
 }
@@ -362,6 +364,7 @@
 .cu-entri .no {
   margin-top: var(--bch-space-3);
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   color: var(--bch-ink-faint);
 }
@@ -394,12 +397,12 @@
     max-width: none;
     margin: 0;
     padding: 0;
-    /* Tinggi kepala (darurat, nama situs, menu, submenu) diukur 16 Nov 2026: 239 px di 701-899 px (menu dua baris),
-       196 px di ponsel (menu satu baris). Lembar bawah tertutup dan judulnya tetap di layar pertama. Memakai svh
+    /* Tinggi kepala (darurat, nama situs, menu, submenu) diukur 29 Des 2026: 205 px di layar lebar dan tablet, 200 px
+       di ponsel. Lembar bawah tertutup dan judulnya tetap di layar pertama. Memakai svh
        (layar terkecil), bukan dvh: tinggi peta tidak ikut berubah saat bilah Safari menciut, jadi kanvas peta
        tidak digambar ulang tiap menggulir. */
-    height: calc(100vh - 239px);
-    height: calc(100svh - 239px);
+    height: calc(100vh - 205px);
+    height: calc(100svh - 205px);
     min-height: 30rem;
     border-bottom: 0;
   }
@@ -514,8 +517,8 @@ main .cu-panel p {
 }
 @media (max-width: 700px) {
   .cu-kerja {
-    height: calc(100vh - 196px);
-    height: calc(100svh - 196px);
+    height: calc(100vh - 200px);
+    height: calc(100svh - 200px);
   }
 }
 

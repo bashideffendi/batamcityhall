@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import MenuBagian from "@/components/site/MenuBagian";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
-import { bagianDiAlamat, SITE_LOGO } from "@/lib/site";
+import { SITE_LOGO, submenuDi } from "@/lib/site";
 import { followSystemTheme, toggleTheme } from "@/lib/theme";
 
 export const Icon = ({ d }: { d: string }) => (
@@ -37,7 +37,7 @@ const DARURAT = [
   { nomor: "119", nama: "Ambulans" },
 ];
 
-/** Baris darurat di puncak setiap halaman. */
+/** Baris darurat di puncak setiap halaman selain beranda. */
 function BarisDarurat() {
   return (
     <nav className="bch-darurat" aria-label="Nomor Darurat">
@@ -63,26 +63,24 @@ function BarisDarurat() {
   );
 }
 
-/** Submenu bagian yang sedang dibuka. Yang dipilih adalah alamat terpanjang yang cocok. */
+/** Submenu kelompok yang sedang dibuka, satu baris. Yang ditandai adalah alamat terpanjang yang cocok. */
 function Submenu({ path }: { path: string }) {
   const dalam = useRef<HTMLDivElement>(null);
-  const bagian = bagianDiAlamat(path);
-  const aktif = bagian?.isi
-    .filter((s) => path === s.href || path.startsWith(`${s.href}/`))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const kini = submenuDi(path);
   // Di ponsel submenu bisa lebih lebar dari layar: butir yang aktif digeser ke dalam layar.
   useEffect(() => {
-    const el = dalam.current?.querySelector<HTMLElement>('[aria-current="page"]');
     const wadah = dalam.current;
+    const el = wadah?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!el || !wadah || wadah.scrollWidth <= wadah.clientWidth) return;
-    wadah.scrollLeft = el.offsetLeft - (wadah.clientWidth - el.offsetWidth) / 2;
-  }, [aktif]);
-  if (!bagian?.isi.length) return null;
+    const [k, w] = [el.getBoundingClientRect(), wadah.getBoundingClientRect()];
+    wadah.scrollLeft += k.left - w.left - (w.width - k.width) / 2;
+  }, [kini?.href]);
+  if (!kini) return null;
   return (
-    <nav className="bch-submenu" aria-label={bagian.nama}>
+    <nav className="bch-submenu" aria-label={kini.menu.nama}>
       <div className="bch-submenu-dalam" ref={dalam}>
-        {bagian.isi.map((s) => (
-          <Link key={s.href} href={s.href} prefetch={false} aria-current={s.href === aktif ? "page" : undefined}>
+        {kini.isi.map((s) => (
+          <Link key={s.href} href={s.href} prefetch={false} aria-current={s.href === kini.href ? "page" : undefined}>
             {s.label}
           </Link>
         ))}
@@ -92,10 +90,9 @@ function Submenu({ path }: { path: string }) {
 }
 
 /**
- * Kepala situs. Di beranda kepala ini tidak tampil: sampul beranda (components/site/SampulBeranda.tsx) membawa nama
- * situs dan menu di pita bawahnya, seperti sampul majalah. Halaman lain memakai kepala normal: nama situs di tengah,
- * pita menu di bawahnya (purwarupa arah "kalcer", 9 Nov 2026). Tanpa tombol burger di ukuran layar mana pun: menu
- * selalu tampil, di ponsel dua baris dengan tombol Lainnya (pemilik 12 Nov 2026).
+ * Kepala situs. Beranda tidak memakainya: di sana peta sampul ada paling atas, lalu menu tepat di bawahnya
+ * (components/site/SampulBeranda.tsx), dan nomor darurat menjadi tombol merah di pojok peta. Halaman lain memakai baris
+ * darurat, nama situs di tengah, lalu menu yang sama. Tidak ada tombol burger (pemilik 12 Nov 2026).
  */
 export default function SiteNav() {
   const path = usePathname();
@@ -127,9 +124,9 @@ export default function SiteNav() {
 
   return (
     <>
-      <BarisDarurat />
       {!beranda && (
         <>
+          <BarisDarurat />
           <header className="bch-kepala">
             <div className="bch-kepala-utama">
               <span aria-hidden="true" />
@@ -152,7 +149,7 @@ export default function SiteNav() {
             </div>
           </header>
           <div className="bch-pita-menu">
-            <MenuBagian path={path} className="bch-menu" />
+            <MenuBagian path={path} />
           </div>
           <Submenu path={path} />
         </>

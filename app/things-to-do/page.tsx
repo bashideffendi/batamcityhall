@@ -10,7 +10,7 @@ import { agendaMendatang } from "@/features/konten/baca";
 import "@/features/budaya/budaya.css";
 
 export const metadata: Metadata = {
-  title: "Things to Do",
+  title: "Tempat dan Kegiatan",
   description: "Acara di Batam sepanjang tahun dan tempat untuk dikunjungi.",
 };
 

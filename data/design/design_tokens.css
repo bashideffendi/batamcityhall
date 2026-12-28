@@ -1,14 +1,14 @@
 /* Batam City Hall: token tampilan editorial (pedoman 4.2). Menggantikan isi lama data/design/design_tokens.css. */
 :root {
   /* kertas dan tinta */
-  --bch-paper: #FFFFFF;
-  --bch-paper-2: #F6F4EF;
-  --bch-ink: #161616;
-  --bch-ink-muted: #5B5B5B;
+  --bch-paper: var(--c-paper);
+  --bch-paper-2: var(--c-paper-2);
+  --bch-ink: var(--c-ink);
+  --bch-ink-muted: var(--c-ink-2);
   --bch-ink-faint: #767676;      /* hanya nomor kecil di menu dan indeks loket */
-  --bch-rule: #E8E6E1;
-  --bch-rule-strong: #161616;
-  --bch-link: #0067A5;
+  --bch-rule: var(--c-line);
+  --bch-rule-strong: var(--c-ink);
+  --bch-link: var(--c-accent);
 
   /* tinta Riso: grafis, nomor loket besar, garis menu aktif, rute feri, pita kaki halaman */
   --bch-riso-blue: #0078BF;
@@ -18,7 +18,7 @@
   /* status (titik 7 px + teks) */
   --bch-status-ok: #1E7A4F;
   --bch-status-caution: #9A6400;
-  --bch-status-danger: #B42318;
+  --bch-status-danger: var(--c-danger);
 
   /* peta kerja */
   --bch-map-sea: #E4EFF7;
@@ -65,17 +65,17 @@
 }
 
 [data-theme="dark"] {
-  --bch-paper: #141414;
+  --bch-paper: var(--c-paper);
   --bch-paper-2: #F6F4EF;        /* alas grafis Riso tetap terang */
-  --bch-ink: #F2F0EB;
-  --bch-ink-muted: #B3B0A8;
+  --bch-ink: var(--c-ink);
+  --bch-ink-muted: var(--c-ink-2);
   --bch-ink-faint: #8F8C85;
-  --bch-rule: #2E2D2A;
-  --bch-rule-strong: #F2F0EB;
-  --bch-link: #6CB8EA;
+  --bch-rule: var(--c-line);
+  --bch-rule-strong: var(--c-ink);
+  --bch-link: var(--c-accent);
   --bch-status-ok: #46B886;      /* versi gelap: kontras 4,5 : 1 ke atas di atas #141414 */
   --bch-status-caution: #E0A93F;
-  --bch-status-danger: #F28B82;
+  --bch-status-danger: var(--c-danger);
   --bch-map-sea: #16222C;
   --bch-map-land: #22201B;
   --bch-map-land-other: #1B1A17;

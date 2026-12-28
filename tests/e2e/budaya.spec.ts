@@ -262,7 +262,7 @@ test.describe("aksesibilitas", () => {
   });
 });
 
-test.describe("Things to Do: daftar bertahap", () => {
+test.describe("Tempat dan Kegiatan: daftar bertahap", () => {
   test("mulai dari bulan berjalan, tiga bulan pertama, lalu Tampilkan Semua Bulan", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-11-05T05:00:00Z"));
     await page.goto("/things-to-do");

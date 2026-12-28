@@ -50,6 +50,7 @@
   display: block;
   margin: 0;
   font-family: var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8125rem;
   color: var(--bch-ink-muted);
 }

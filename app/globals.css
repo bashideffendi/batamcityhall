@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 @import "../data/design/design_tokens.css";
 
 /* Huruf self-host lewat next/font: variabel --font-* dipasang di <html> (app/layout.tsx). PEDOMAN 4.3.
@@ -7,31 +8,32 @@
   --bch-font-display: var(--font-display), "Newsreader", Georgia, serif;
   --bch-font-serif: var(--bch-font-display);
   --bch-font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bch-font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  /* Plus Jakarta Sans punya angka sama lebar (tnum), jadi IBM Plex Mono tidak dimuat lagi (28 Des 2026). */
+  --bch-font-mono: var(--bch-font-sans);
 
-  --bch-text-display: clamp(2.25rem, 1.45rem + 2.5vw, 3.625rem);
-  --bch-text-h1: clamp(2.25rem, 1.7rem + 2.1vw, 3.5rem);
-  --bch-text-h2: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
-  --bch-text-h3: clamp(1.3125rem, 1.2rem + 0.4vw, 1.625rem);
-  --bch-text-lede: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --bch-text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
-  --bch-text-small: 0.90625rem;
-  --bch-text-caption: 0.8125rem;
-  --bch-text-kicker: 0.75rem;
-  --bch-text-data: 0.8125rem;
-  --bch-text-data-lg: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
-  --bch-leading-tight: 1.03;
-  --bch-leading-heading: 1.08;
-  --bch-leading-body: 1.6;
+  --bch-text-display: var(--fs-display);
+  --bch-text-h1: var(--fs-h1);
+  --bch-text-h2: var(--fs-h2);
+  --bch-text-h3: var(--fs-h3);
+  --bch-text-lede: var(--fs-body);
+  --bch-text-body: var(--fs-ui);
+  --bch-text-small: var(--fs-small);
+  --bch-text-caption: var(--fs-caption);
+  --bch-text-kicker: var(--fs-caption);
+  --bch-text-data: var(--fs-caption);
+  --bch-text-data-lg: var(--fs-h2);
+  --bch-leading-tight: var(--lh-tight);
+  --bch-leading-heading: var(--lh-heading);
+  --bch-leading-body: var(--lh-body);
   --bch-leading-data: 1.45;
   --bch-tracking-display: -0.022em;
   --bch-tracking-heading: -0.015em;
-  --bch-tracking-kicker: 0.14em;
+  --bch-tracking-kicker: 0.08em;
   --bch-tracking-caption: 0.01em;
 
   --bch-measure: 42.5rem;
   --bch-gutter: 24px;
-  --bch-seksi: clamp(2.5rem, 1.9rem + 2.2vw, 4rem);
+  --bch-seksi: var(--section-gap);
   --bch-space-1: 0.25rem;
   --bch-space-2: 0.5rem;
   --bch-space-3: 0.75rem;
@@ -73,7 +75,7 @@
   --bch-status-caution-bg: transparent;
   --bch-status-danger-bg: transparent;
   --bch-shadow-lift: var(--bch-shadow-panel);
-  --bch-nav-h: 0px;
+  --bch-nav-h: var(--nav-h);
 
   color-scheme: light;
 }
@@ -120,6 +122,10 @@ html[data-gerak="tenang"] {
 html {
   background: var(--bch-paper);
 }
+/* Tautan ke judul tidak tertutup menu yang menempel di atas. */
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--sp-4));
+}
 body {
   margin: 0;
   background: var(--bch-paper);
@@ -149,6 +155,7 @@ h1,
 h2,
 h3,
 h4 {
+  text-wrap: balance;
   font-family: var(--bch-font-display);
   font-optical-sizing: auto;
   font-weight: 500;
@@ -300,7 +307,7 @@ h4 {
   background: var(--bch-status-danger);
   border-radius: 999px;
   color: var(--bch-paper);
-  font: 800 0.71875rem/1.3 var(--bch-font-sans);
+  font: 800 var(--fs-caption)/1.3 var(--bch-font-sans);
   letter-spacing: 0.04em;
   text-decoration: none;
 }
@@ -324,13 +331,14 @@ h4 {
   gap: 5px;
   padding-block: 7px;
   color: var(--bch-ink-muted);
-  font-size: 0.78125rem;
+  font-size: var(--fs-caption);
   text-decoration: none;
   white-space: nowrap;
 }
 .bch-darurat li a b {
   color: var(--bch-ink);
   font: 700 0.84375rem/1 var(--bch-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .bch-darurat li a:hover,
 .bch-darurat li a:hover b {
@@ -360,7 +368,7 @@ h4 {
     font-size: 0.9375rem;
   }
   .bch-darurat li a span {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1;
   }
@@ -448,132 +456,119 @@ h4 {
 .bch-icon-btn:hover {
   color: var(--bch-link);
 }
-/* Menu bagian. Layar lebar (mulai 1241 px): Beranda (ikon) dan 14 bagian termasuk Info Loker dalam satu baris, 14 px
-   dan jarak 10 px. Layar sedang: semua bagian dua baris di tengah. Ponsel: tujuh bagian dalam satu baris yang bisa
-   digeser dan tombol Lainnya untuk sisanya (pemilik 16 Nov 2026: dua baris menu ditambah submenu "bertumpuk tiga,
-   membingungkan"). Tidak ada tombol burger (pemilik 12 Nov 2026). */
+/* Menu utama: Beranda, enam kelompok, Cari. Pita selebar layar yang menempel di atas saat halaman digulir; isinya
+   sebatas wadah halaman (brief rancang ulang 28 Des 2026). Tidak ada tombol burger (pemilik 12 Nov 2026). */
+.bch-pita-menu {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  width: 100%;
+  background: var(--bch-paper);
+  border-block: var(--hairline);
+}
 .bch-menu {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 2px solid var(--bch-rule-strong);
-  border-bottom: 1px solid var(--bch-rule-strong);
-}
-/* Pembungkus tautan: tidak membentuk kotak di layar lebar, jadi tautan tetap anak fleks menu. */
-.bch-menu-gulir {
-  display: contents;
-}
-.bch-menu-gulir > a,
-.bch-menu-lainnya {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--bch-ink);
-  text-decoration: none;
-  white-space: nowrap;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
+  width: 100%;
+  max-width: var(--bch-wrap);
+  margin-inline: auto;
+  padding-inline: var(--bch-gutter);
   box-sizing: border-box;
 }
+.bch-menu-gulir {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-5);
+}
+/* position: relative menahan teks sr-only di dalam baris yang digeser; tanpa itu halaman ikut melebar di ponsel. */
+.bch-menu-gulir > a,
+.bch-menu-butir > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: var(--nav-h);
+  min-width: 24px;
+  box-sizing: border-box;
+  border-block: 2px solid transparent;
+  color: var(--bch-ink);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
 .bch-menu-gulir > a:hover,
-.bch-menu-lainnya:hover {
+.bch-menu-butir > a:hover,
+.bch-menu-buka:hover {
   color: var(--bch-link);
 }
 .bch-menu-gulir > a[aria-current="page"],
-.bch-menu-lainnya[data-aktif] {
-  border-bottom-color: var(--bch-riso-blue);
+.bch-menu-butir > a[aria-current="page"] {
+  border-bottom-color: var(--bch-link);
 }
-.bch-menu-lainnya,
-.bch-menu-panel {
-  display: none;
-}
-.bch-menu-lainnya {
-  gap: 3px;
-  padding: 0;
-  background: none;
-  border-width: 0 0 3px;
-  font-family: inherit;
-  cursor: pointer;
-}
-.bch-menu-lainnya svg {
-  transition: transform var(--bch-dur-fast) var(--bch-ease);
-}
-.bch-menu-lainnya[aria-expanded="true"] svg {
-  transform: rotate(180deg);
-}
-/* Panel Lainnya: bagian sisanya dan isinya, gaya daftar isi majalah. */
-.bch-menu-panel:not([hidden]) {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 60;
-  display: block;
-  max-height: min(70vh, 560px);
-  overflow-y: auto;
-  padding: 0 var(--bch-space-4);
-  background: var(--bch-paper);
-  border: 1.5px solid var(--bch-ink);
-  box-shadow: var(--bch-shadow-panel);
-}
-.bch-menu-panel[data-arah="bawah"] {
-  top: calc(100% + 1px);
-}
-.bch-menu-panel[data-arah="atas"] {
-  bottom: calc(100% + 2px);
-}
-.bch-menu-panel ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.bch-menu-panel li {
-  padding-block: 8px;
-  border-bottom: 1px solid var(--bch-rule);
-}
-.bch-menu-panel li:last-child {
-  border-bottom: 0;
-}
-.bch-menu-panel-bagian {
+.bch-menu-butir {
+  position: relative;
   display: flex;
-  align-items: center;
-  min-height: 40px;
-  color: var(--bch-ink);
-  font: 500 1.3125rem/1.2 var(--bch-font-display);
-  text-decoration: none;
+  flex: none;
 }
-.bch-menu-panel-bagian[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: var(--bch-riso-blue);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
-}
-.bch-menu-panel-isi {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-}
-.bch-menu-panel-isi a {
+.bch-menu-buka {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  justify-content: center;
+  width: 28px;
+  min-height: var(--nav-h);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--bch-ink-muted);
-  font-size: 0.875rem;
+  cursor: pointer;
+}
+.bch-menu-buka svg {
+  transition: transform var(--bch-dur-fast) var(--bch-ease);
+}
+.bch-menu-buka[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.bch-menu-cari {
+  margin-left: auto;
+}
+.bch-menu-panel:not([hidden]) {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: calc(-1 * var(--sp-4));
+  z-index: 1;
+  min-width: 232px;
+  max-height: calc(100vh - var(--nav-h) - var(--sp-5));
+  margin: 0;
+  padding: var(--sp-2) 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+  list-style: none;
+  background: var(--bch-paper);
+  border: var(--hairline);
+}
+.bch-menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--sp-4);
+  color: var(--bch-ink);
+  font-size: var(--fs-ui);
   font-weight: 500;
   text-decoration: none;
 }
 .bch-menu-panel a:hover {
-  color: var(--bch-link);
+  background: color-mix(in srgb, var(--bch-ink) 6%, var(--bch-paper));
 }
-/* Submenu: satu baris, sama di semua bagian. */
+.bch-menu-panel a[aria-current="page"] {
+  color: var(--bch-link);
+  font-weight: 700;
+}
+/* Submenu: isi kelompok yang sedang dibuka, satu baris. */
 .bch-submenu {
-  border-bottom: 1px solid var(--bch-rule);
+  border-bottom: var(--hairline);
 }
 .bch-submenu-dalam {
   display: flex;
-  gap: 26px;
+  gap: var(--sp-5);
   width: 100%;
   max-width: var(--bch-wrap);
   margin-inline: auto;
@@ -588,30 +583,25 @@ h4 {
 .bch-submenu a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
   flex: none;
+  min-height: var(--tap-min);
   color: var(--bch-ink-muted);
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  border-bottom: 3px solid transparent;
-  box-sizing: border-box;
 }
 .bch-submenu a:hover {
   color: var(--bch-ink);
 }
 .bch-submenu a[aria-current="page"] {
   color: var(--bch-ink);
-  border-bottom-color: var(--bch-riso-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--bch-link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 @media (max-width: 1240px) {
-  .bch-menu {
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 22px;
-    row-gap: 0;
-  }
   .bch-wordmark {
     font-size: 32px;
   }
@@ -629,75 +619,38 @@ h4 {
   .bch-wordmark {
     font-size: 26px;
   }
-  /* Satu baris yang bisa digeser; Lainnya tetap di ujung kanan. Nama situs di kepala menjadi jalan ke beranda. */
+  /* Satu baris yang digeser; tepi kanan memudar sebagai tanda masih ada isi lain. */
   .bch-menu {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    column-gap: 0;
+    padding-inline: 0;
   }
   .bch-menu-gulir {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    gap: 22px;
-    padding-right: 26px;
+    gap: var(--sp-5);
+    padding-inline: var(--bch-gutter) 28px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--bch-gutter);
     scrollbar-width: none;
-    /* Tepi kanan memudar: tanda masih ada bagian lain bila digeser. */
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
   }
   .bch-menu-gulir::-webkit-scrollbar {
     display: none;
   }
-  .bch-menu-gulir > a {
-    flex: none;
-    font-size: 15px;
-    margin-bottom: 0;
+  .bch-menu-gulir > * {
+    scroll-snap-align: start;
   }
-  .bch-menu-gulir > .bch-menu-beranda,
-  .bch-menu-gulir > a[data-lain] {
+  /* Isi kelompok tampil sebagai submenu di halamannya, jadi panah pembuka tidak dipakai di ponsel. */
+  .bch-menu-buka,
+  .bch-menu-panel:not([hidden]) {
     display: none;
   }
-  .bch-menu-lainnya {
-    display: inline-flex;
-    flex: none;
-    padding-left: 12px;
-    font-size: 15px;
-    margin-bottom: 0;
-  }
-  /* Submenu di pita berwarna dengan huruf lebih kecil, supaya terbaca sebagai isi bagian, bukan menu kedua. */
-  .bch-submenu {
-    background: color-mix(in srgb, var(--bch-ink) 6%, var(--bch-paper));
-    border-bottom: 0;
-  }
-  .bch-submenu-dalam {
-    gap: 22px;
-  }
-  .bch-submenu a {
-    min-height: 40px;
-    font-size: 13.5px;
-    font-weight: 500;
-  }
-  .bch-submenu a[aria-current="page"] {
-    font-weight: 700;
-    border-bottom-color: var(--bch-ink);
-  }
-}
-/* Menu di luar kepala: pembungkus selebar wadah halaman, supaya garis menu tetap sebatas isi seperti sebelumnya. */
-.bch-pita-menu {
-  width: 100%;
-  max-width: var(--bch-wrap);
-  margin-inline: auto;
-  padding-inline: var(--bch-gutter);
-  box-sizing: border-box;
 }
 
 /* ---------- Kaki halaman: peta situs ---------- */
 .bch-footer {
   margin-top: var(--bch-space-7);
-  font-size: 14px;
+  font-size: var(--fs-small);
   color: var(--bch-ink-muted);
   border-top: 1px solid var(--bch-rule);
   background: color-mix(in srgb, var(--bch-paper) 97%, var(--bch-ink));
@@ -769,7 +722,7 @@ h4 {
 .bch-footer-merek {
   margin: 0 0 2px;
   font-family: var(--bch-font-sans);
-  font-size: 20px;
+  font-size: var(--fs-lead);
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -1204,7 +1157,7 @@ h4 {
 }
 .bch-kategori-samping {
   position: sticky;
-  top: var(--bch-space-4);
+  top: calc(var(--nav-h) + var(--bch-space-4));
   margin-top: var(--bch-space-4);
 }
 .bch-kategori-peta,
@@ -1541,7 +1494,7 @@ a.bch-card:hover {
   align-items: center;
   justify-content: center;
   gap: var(--bch-space-2);
-  min-height: 42px;
+  min-height: var(--tap-min);
   padding: 0 18px;
   background: var(--bch-ink);
   color: var(--bch-paper);
@@ -1549,7 +1502,7 @@ a.bch-card:hover {
   border-radius: var(--bch-radius-pill);
   cursor: pointer;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--fs-ui);
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -2130,11 +2083,12 @@ main h1 + .bch-note {
 .bch-tulisan-isi {
   margin-top: var(--bch-space-5);
   font-family: var(--bch-font-display);
-  font-size: 1.25rem;
-  line-height: 1.65;
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: start;
+  hyphens: manual;
+  text-wrap: pretty;
 }
 .bch-tulisan-isi p {
   margin: 0 0 1.1em;
@@ -2406,30 +2360,10 @@ main h1 + .bch-note {
   }
 }
 
-/* ---------- Paragraf rata kanan-kiri, desktop dan ponsel (keputusan pemilik) ---------- */
-/* Baris terakhir tetap rata kiri, jadi kalimat satu baris tidak berubah. */
+/* ---------- Paragraf rata kiri di seluruh situs (brief 28 Des 2026, menggantikan rata kanan-kiri) ---------- */
 main p {
-  text-align: justify;
-  hyphens: auto;
-}
-/* Label, alamat, dan teks di kolom sempit tetap rata kiri: di sana rata kanan-kiri justru membuat renggang. */
-main .bud-bidang,
-main .bud-samping p,
-main .bch-baris p,
-main .bch-kicker,
-main .bch-data,
-main .bch-footer-merek,
-main .bch-card-loc,
-main table p,
-main dl p,
-main figcaption,
-main nav p,
-main .bch-kartu-museum .bch-card-loc,
-main .bch-adm-pesan,
-main .bch-adm-baris p,
-main .bch-tulisan-byline {
   text-align: start;
-  hyphens: manual;
+  text-wrap: pretty;
 }
 
 /* ---------- Tautan Instagram: logo dan nama akun ---------- */

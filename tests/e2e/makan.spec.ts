@@ -72,7 +72,7 @@ test.describe("kerangka situs", () => {
 
   test("menu Makan menandai halaman yang dibuka", async ({ page }) => {
     await page.goto("/makan/hidangan/sup-ikan");
-    const menu = page.locator('nav.bch-submenu[aria-label="Makanan"]');
+    const menu = page.locator('nav.bch-submenu[aria-label="Makan"]');
     await expect(menu.getByRole("link", { name: "Hidangan" })).toHaveAttribute("aria-current", "page");
     for (const nama of ["Kawasan", "Food Court", "Panduan", "Dekat Feri", "Peta", "Simpanan"]) {
       await expect(menu.getByRole("link", { name: nama })).toBeVisible();
@@ -389,7 +389,7 @@ test.describe("peta", () => {
     const galat: string[] = [];
     page.on("pageerror", (e) => galat.push(e.message));
     await page.goto("/makan/peta");
-    await page.locator('nav.bch-submenu[aria-label="Makanan"]').getByRole("link", { name: "Panduan" }).click();
+    await page.locator('nav.bch-submenu[aria-label="Makan"]').getByRole("link", { name: "Panduan" }).click();
     await page.waitForURL("**/makan/panduan");
     expect(galat).toEqual([]);
   });
@@ -446,7 +446,7 @@ test.describe("simpanan", () => {
   test("kosong menunjuk ke semua tempat", async ({ page }) => {
     await page.goto("/makan/simpanan");
     await expect(page.getByText("Belum ada. Tekan ikon hati pada tempat mana pun.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Semua tempat" })).toHaveAttribute("href", "/makan/peta");
+    await expect(page.locator("#isi").getByRole("link", { name: "Semua Tempat" })).toHaveAttribute("href", "/makan/peta");
   });
 });
 

@@ -133,7 +133,7 @@ export const BAGIAN: Bagian[] = [
   },
   {
     id: "kegiatan",
-    nama: "Things to Do",
+    nama: "Tempat dan Kegiatan",
     href: "/things-to-do",
     lede: "Acara sepanjang tahun dan tempat untuk dikunjungi",
     aktifDi: ["/things-to-do"],
@@ -142,7 +142,7 @@ export const BAGIAN: Bagian[] = [
   },
   {
     id: "berita",
-    nama: "Berita",
+    nama: "Dari Media Lain",
     href: "/berita",
     lede: "Judul terbaru tentang Batam dari media lokal",
     aktifDi: ["/berita"],
@@ -226,3 +226,72 @@ export const bagianDari = (id: string): Bagian => {
 /** Bagian yang memuat alamat ini. */
 export const bagianDiAlamat = (path: string): Bagian | undefined =>
   BAGIAN.find((b) => b.aktifDi.some((p) => path === p || path.startsWith(`${p}/`)));
+
+/** `induk`: butir yang hanya tampil di submenu saat bagian itu sedang dibuka. Di panel menu semua butir tampil. */
+export type ButirMenu = { label: string; href: string; induk?: string };
+export type Menu = { id: string; nama: string; href: string; isi: ButirMenu[] };
+
+const tautan = (id: string): ButirMenu => {
+  const b = bagianDari(id);
+  return { label: b.nama, href: b.href };
+};
+const isiBagian = (id: string): ButirMenu[] => bagianDari(id).isi.map(({ label, href }) => ({ label, href, induk: id }));
+const ALAMAT_ANGKA = "/cerita/angka";
+
+/**
+ * Menu utama: enam kelompok (brief rancang ulang 28 Des 2026, menggantikan 13 bagian dan tombol Lainnya). Hanya
+ * pengelompokan: alamat tidak berubah, dan setiap halaman yang dulu ada di menu tetap ada di salah satu kelompok.
+ */
+export const MENU: Menu[] = [
+  {
+    id: "hari-ini",
+    nama: "Hari Ini",
+    href: "/cuaca",
+    isi: [tautan("cuaca"), ...isiBagian("cuaca"), tautan("cctv"), tautan("transportasi"), ...isiBagian("transportasi")],
+  },
+  { id: "makan", nama: "Makan", href: "/makan", isi: [{ label: "Semua Tempat", href: "/makan" }, ...isiBagian("makanan")] },
+  {
+    id: "jelajah",
+    nama: "Jelajah",
+    href: "/things-to-do",
+    isi: [tautan("kegiatan"), tautan("komunitas")],
+  },
+  {
+    id: "layanan",
+    nama: "Layanan",
+    href: "/info",
+    isi: [tautan("layanan"), ...isiBagian("layanan"), tautan("tukang"), ...isiBagian("tukang").slice(1), ...(KIRIMAN_AKTIF ? [tautan("loker")] : [])],
+  },
+  {
+    id: "baca",
+    nama: "Baca",
+    href: "/jurnal",
+    isi: [tautan("jurnal"), tautan("berita"), tautan("budaya"), ...isiBagian("budaya").filter((s) => s.href !== ALAMAT_ANGKA)],
+  },
+  {
+    id: "data",
+    nama: "Data",
+    href: "/infografik",
+    isi: [tautan("infografik"), tautan("dataset"), { label: "Batam dalam Angka", href: ALAMAT_ANGKA }],
+  },
+];
+
+const cocokAlamat = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
+
+/** Kelompok menu dan butir yang memuat alamat ini. Yang menang alamat terpanjang, jadi /cerita/angka masuk Data. */
+export function menuDiAlamat(path: string): { menu: Menu; href: string } | undefined {
+  return MENU.flatMap((menu) => menu.isi.map((s) => ({ menu, href: s.href })))
+    .filter((x) => cocokAlamat(path, x.href))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+}
+
+/**
+ * Isi submenu di halaman ini: butir utama kelompoknya, ditambah halaman di dalam bagian yang sedang dibuka saja.
+ * Kelompok Hari Ini punya 13 halaman; semuanya sekaligus tidak muat dalam satu baris, bahkan di layar lebar.
+ */
+export function submenuDi(path: string): { menu: Menu; href: string; isi: ButirMenu[] } | undefined {
+  const kini = menuDiAlamat(path);
+  if (!kini) return undefined;
+  const bagian = bagianDiAlamat(path)?.id;
+  return { ...kini, isi: kini.menu.isi.filter((s) => !s.induk || s.induk === bagian) };
+}

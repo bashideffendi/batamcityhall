@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import ItikBerbaris from "./ItikBerbaris";
 
 const Penampung = () => (
@@ -14,37 +14,24 @@ const Penampung = () => (
 const PetaTempat = dynamic(() => import("./PetaTempat"), { ssr: false, loading: Penampung });
 
 const tanpaLangganan = () => () => {};
-// Tautan ?tempat= langsung membuka kartu di peta, jadi petanya tidak menunggu digulir.
+// Tautan ?tempat= langsung membuka kartu di peta, jadi petanya tidak menunggu tombol.
 const adaTempatDiUrl = () => new URLSearchParams(window.location.search).has("tempat");
 
 /**
- * Peta di beranda berada jauh di bawah. MapLibre, arsip peta, dan pin baru diunduh saat peta hampir terlihat,
- * supaya pembaca yang berhenti di Hari Ini tidak ikut membayar beberapa ratus KB.
+ * MapLibre, arsip peta, dan pin tempat (lebih dari 1 MB) baru diunduh setelah tombolnya ditekan, supaya pembaca yang
+ * tidak mencari tempat tidak ikut membayar (brief rancang ulang 28 Des 2026). Tautan ?tempat= langsung membukanya.
  */
 export default function PetaMuat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Record<string, number> }) {
-  const ref = useRef<HTMLDivElement>(null);
   const langsung = useSyncExternalStore(tanpaLangganan, adaTempatDiUrl, () => false);
-  const [dekat, setDekat] = useState(false);
+  const [buka, setBuka] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (langsung || !el) return;
-    const io = new IntersectionObserver(
-      (entri) => {
-        if (!entri.some((e) => e.isIntersecting)) return;
-        setDekat(true);
-        io.disconnect();
-      },
-      { rootMargin: "800px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [langsung]);
-
-  if (langsung || dekat) return <PetaTempat jumlahTanpaTitik={jumlahTanpaTitik} />;
+  if (langsung || buka) return <PetaTempat jumlahTanpaTitik={jumlahTanpaTitik} />;
   return (
-    <div ref={ref}>
-      <Penampung />
+    <div className="br-peta-tutup">
+      <p>Hotel, rumah sakit, tempat ibadah, sekolah, dan layanan lain dalam satu peta.</p>
+      <button type="button" className="bch-btn" onClick={() => setBuka(true)}>
+        Tampilkan Peta Tempat
+      </button>
     </div>
   );
 }

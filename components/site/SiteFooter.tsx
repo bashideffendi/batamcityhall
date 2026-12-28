@@ -55,7 +55,7 @@ export default function SiteFooter() {
               Aksesibilitas
             </Link>
           </nav>
-          <FormNewsletter aktif={KIRIMAN_AKTIF} />
+          {KIRIMAN_AKTIF && <FormNewsletter />}
         </div>
         <div className="bch-footer-bawah">
           <p>

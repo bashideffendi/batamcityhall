@@ -3,8 +3,8 @@
 import { useId, useState, useTransition } from "react";
 import { kirimJson, KolomMadu } from "@/features/tukang/Kolom";
 
-/** Langganan newsletter di kaki situs. Selama basis data belum tersambung, formulirnya jujur belum dibuka. */
-export default function FormNewsletter({ aktif }: { aktif: boolean }) {
+/** Langganan newsletter di kaki situs. Selama basis data belum tersambung, SiteFooter tidak menampilkannya. */
+export default function FormNewsletter() {
   const id = useId();
   const [email, setEmail] = useState("");
   const [pesan, setPesan] = useState<{ teks: string; nada: "ok" | "gagal" } | null>(null);
@@ -45,20 +45,16 @@ export default function FormNewsletter({ aktif }: { aktif: boolean }) {
           autoComplete="email"
           placeholder="nama@contoh.com"
           required
-          disabled={!aktif || sibuk}
+          disabled={sibuk}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit" className="bch-btn" disabled={!aktif || sibuk}>
+        <button type="submit" className="bch-btn" disabled={sibuk}>
           Langganan
         </button>
       </div>
       <KolomMadu />
-      {aktif ? (
-        <p className="bch-footer-kecil">Email hanya dipakai untuk newsletter.</p>
-      ) : (
-        <p className="bch-footer-kecil">Belum dibuka.</p>
-      )}
+      <p className="bch-footer-kecil">Email hanya dipakai untuk newsletter.</p>
       {pesan && (
         <p className={pesan.nada === "ok" ? "bch-adm-pesan" : "bch-tk-galat"} role={pesan.nada === "ok" ? "status" : "alert"}>
           {pesan.teks}

@@ -27,7 +27,7 @@ export default function Kolofon() {
 
       <div className="bch-prose">
         <h2>Huruf</h2>
-        <p>Newsreader, Plus Jakarta Sans, dan IBM Plex Mono (SIL Open Font License).</p>
+        <p>Newsreader dan Plus Jakarta Sans (SIL Open Font License).</p>
 
         <h2>Peta</h2>
         <p>Peta dasar dari kontributor OpenStreetMap, diolah dengan Protomaps dan MapLibre.</p>

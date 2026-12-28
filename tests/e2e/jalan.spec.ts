@@ -208,9 +208,9 @@ test.describe("feri terakhir", () => {
     await bekukan(page, "12:00");
     await page.goto("/");
     const baris = page.locator('.br-pertama [data-baris="feri"]');
-    await expect(baris).toContainText("Feri Terakhir ke Singapura");
+    await expect(baris.locator("dt")).toHaveText("Feri Terakhir");
     await expect(baris).toContainText("20.30");
-    await expect(baris).toContainText("Batam Centre dan Harbour Bay");
+    await expect(baris).toContainText("Ke Singapura, Batam Centre dan Harbour Bay");
     await expect(page.locator(".br-pembuka")).toContainText("Feri terakhir ke Singapura pukul 20.30 WIB.");
   });
 
@@ -219,7 +219,7 @@ test.describe("feri terakhir", () => {
     await page.goto("/");
     const baris = page.locator('.br-pertama [data-baris="feri"]');
     await expect(baris).toContainText("Habis");
-    await expect(baris).toContainText("Besok mulai pukul 06.00 WIB");
+    await expect(baris).toContainText("Besok pukul 06.00 WIB");
     await expect(page.locator(".br-pembuka")).toContainText("Tidak ada lagi keberangkatan ke Singapura hari ini.");
   });
 
