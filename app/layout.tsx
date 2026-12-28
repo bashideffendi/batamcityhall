@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
@@ -7,15 +8,24 @@ import ServiceWorkerRegister from "@/features/langit-laut/components/ServiceWork
 import { SITE_NAME, SITE_PRATINJAU, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 // Font di-self-host next/font: tidak ada request ke Google dari browser pengguna.
-// Newsreader tidak di-preload: preload selalu mengambil versi tegak dan miring sekaligus (273 KB), padahal banyak
-// halaman tidak memakai yang miring. Peramban mengambil hanya yang dipakai begitu CSS terbaca.
+// Newsreader tidak di-preload: peramban mengambilnya begitu CSS terbaca, dan ikon serta angka tidak menunggunya.
 const display = Newsreader({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: ["normal"],
   axes: ["opsz"],
   display: "swap",
   preload: false,
   variable: "--font-display",
+});
+// Yang miring satu ketebalan saja, tanpa ukuran optik (24 KB): hanya dipakai di label dan istilah asing
+// (--bch-font-miring).
+const miring = localFont({
+  src: "../node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  preload: false,
+  variable: "--font-display-miring",
 });
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -54,7 +64,7 @@ const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("bch-theme"),d=
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${display.variable} ${miring.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

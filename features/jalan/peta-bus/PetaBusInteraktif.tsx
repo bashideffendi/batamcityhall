@@ -9,13 +9,14 @@ type Kotak = [number, number, number, number];
 type Pandang = { x: number; y: number; w: number; h: number };
 
 const SKALA_MAKS = 3.2;
-/** Di bawah skala ini nama halte biasa disembunyikan; nama terminal tetap. */
-const SKALA_LABEL = 0.45;
-/** Pusat awal: Baloi, di antara Sekupang, Jodoh, dan Batam Centre. Skala awal: nama halte sekitar 10 px. */
+/** Di bawah skala ini nama halte biasa disembunyikan (terlalu kecil untuk dibaca); nama terminal tetap dan dibesarkan. */
+const SKALA_LABEL = 1;
+const SKALA_SIMPUL = 0.7;
+/** Pusat awal: Baloi, di antara Sekupang, Jodoh, dan Batam Centre. Skala awal: nama halte sekitar 12 px. */
 const PUSAT_AWAL: [number, number] = [1000, 800];
-const SKALA_AWAL = 0.85;
-/** Di layar sempit pandangan awal lebih luas supaya arah tetap terbaca. */
-const SKALA_AWAL_SEMPIT = 0.6;
+const SKALA_AWAL = 1.1;
+/** Di layar sempit pandangan awal lebih luas dan hanya memuat nama terminal. */
+const SKALA_AWAL_SEMPIT = 0.9;
 
 export default function PetaBusInteraktif({
   lebar,
@@ -51,8 +52,10 @@ export default function PetaBusInteraktif({
     const v = pandang.current;
     el.setAttribute("viewBox", `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
     const skala = W / v.w;
-    if (skala < SKALA_LABEL) el.setAttribute("data-jauh", "");
+    // Nama yang tersisa tetap 12 px di layar. Di bawah SKALA_SIMPUL hanya nama terminal yang muat.
+    if (skala < SKALA_LABEL) el.setAttribute("data-jauh", skala < SKALA_SIMPUL ? "terminal" : "");
     else el.removeAttribute("data-jauh");
+    el.style.setProperty("--pb-teks", `${(12 / skala).toFixed(1)}px`);
   }, []);
 
   /** Batasi pandangan: tidak lebih kecil dari seluruh peta, tidak lebih besar dari SKALA_MAKS, tetap di kanvas. */
@@ -101,9 +104,24 @@ export default function PetaBusInteraktif({
     [pasang],
   );
 
+  /** Satu koridor utuh. Tepinya dalam piksel layar: nama terminal di kiri dan kanan, papan nama dan tombol peta di atas. */
+  const muatKoridor = useCallback(
+    ([x0, y0, x1, y1]: Kotak) => {
+      const { W, H } = ukuranLayar();
+      const samping = 80;
+      const atas = W < 640 ? 212 : 64;
+      const bawah = 48;
+      const skala = Math.min((W - 2 * samping) / (x1 - x0 || 1), (H - atas - bawah) / (y1 - y0 || 1));
+      const w = W / skala;
+      const h = H / skala;
+      pasang({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2 - (atas - bawah) / 2 / skala, w, h });
+    },
+    [pasang],
+  );
+
   const awal = useCallback(() => {
     if (sorotAwal && batas[sorotAwal]) {
-      muatKotak(batas[sorotAwal]);
+      muatKoridor(batas[sorotAwal]);
       return;
     }
     const { W, H } = ukuranLayar();
@@ -112,7 +130,7 @@ export default function PetaBusInteraktif({
     const w = W / skala;
     const h = H / skala;
     pasang({ x: PUSAT_AWAL[0] - w / 2, y: PUSAT_AWAL[1] - h / 2, w, h });
-  }, [batas, lebar, tinggi, muatKotak, pasang, sorotAwal]);
+  }, [batas, lebar, tinggi, muatKoridor, pasang, sorotAwal]);
 
   const seluruhPeta = useCallback(() => muatKotak([0, 0, lebar, tinggi], 10), [lebar, tinggi, muatKotak]);
 
@@ -286,7 +304,7 @@ export default function PetaBusInteraktif({
   const pilihKoridor = (id: string) => {
     const baru = sorot === id ? null : id;
     setSorot(baru);
-    if (baru && batas[baru]) muatKotak(batas[baru]);
+    if (baru && batas[baru]) muatKoridor(batas[baru]);
   };
 
   const aktif = koridor.find((k) => k.id === sorot);

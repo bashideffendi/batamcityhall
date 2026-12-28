@@ -531,7 +531,10 @@ test.describe("dashboard Infografik dan Newsletter", () => {
     // proyek desktop dan ponsel bisa saling mendahului, jadi tes membuka halamannya langsung.
     await page.goto(`/infografik/${judul.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(judul);
-    await expect(page.locator(".ig-figur img")).toHaveAttribute("alt", "Teks alternatif uji: tiga batang dan satu lingkaran.");
+    // Alt menyebut judulnya; isi lengkapnya tampil sebagai teks di bawah gambar dan terhubung lewat aria-describedby.
+    await expect(page.locator(".ig-figur img")).toHaveAttribute("alt", `Infografik: ${judul}`);
+    await expect(page.locator(".ig-figur img")).toHaveAttribute("aria-describedby", "ig-isi-teks");
+    await expect(page.locator("#ig-isi-teks")).toHaveText("Teks alternatif uji: tiga batang dan satu lingkaran.");
   });
 
   test("pelanggan newsletter tampil di dashboard", async ({ page }, info) => {

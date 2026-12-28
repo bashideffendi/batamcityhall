@@ -123,3 +123,4 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Tempat untuk Dilihat di Jelajahi Peta (11 Des 2026): tambahan, tidak ada di situs lama; kartu tempat kecil diganti panel info yang sama untuk semua penanda — unit dan e2e
 - Garis rute Trans Batam di Jelajahi Peta (11 Des 2026): tambahan di peta isometrik; Peta Bus di /jalan tidak berubah; Koridor 2—9 masih draf — unit dan e2e
 - Rancang ulang "Editorial Clean" (29 Des 2026): susunan beranda dan menu berubah, tidak ada halaman atau alamat yang hilang; Makan Sekarang tambahan — unit dan e2e, tayang 29 Des 2026
+- Rancang ulang F6 sampai F10 (29 Des 2026): topik di Dari Media Lain, Rujukan dan Baca Juga di tulisan, tabel angka infografik, gambar bagikan; semuanya tambahan, tidak ada alamat atau fitur yang hilang — unit dan e2e, belum tayang

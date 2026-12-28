@@ -35,7 +35,7 @@
   color: var(--bch-penanda-makan);
 }
 .mk-label {
-  font-family: var(--bch-font-display);
+  font-family: var(--bch-font-miring);
   font-style: italic;
   font-size: 1.0625em;
   color: var(--bch-label-kurasi);
@@ -856,7 +856,7 @@
 }
 .mk-pita p {
   margin: 0;
-  font: italic 500 clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem)/1.15 var(--bch-font-display);
+  font: italic 400 clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem)/1.15 var(--bch-font-miring);
 }
 .mk-pita-tautan {
   display: flex;
@@ -1082,7 +1082,7 @@
   font-size: 0.875rem;
 }
 .mk-peta .maplibregl-ctrl-attrib {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
 }
 .mk-peta .maplibregl-ctrl-attrib a {
   text-decoration: underline;
@@ -1371,7 +1371,7 @@
   top: 7px;
   padding-inline: 3px;
   background: var(--bch-paper);
-  font: 400 0.6875rem/1.3 var(--bch-font-mono);
+  font: 400 0.75rem/1.3 var(--bch-font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--bch-ink-muted);
 }

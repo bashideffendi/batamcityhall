@@ -16,85 +16,148 @@
 @media (max-width: 520px) {
   .ig-kisi {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
   }
 }
 .ig-kartu {
   display: grid;
-  gap: var(--bch-space-2);
+  gap: var(--sp-2);
+  align-content: start;
   color: var(--bch-ink);
   text-decoration: none;
 }
-.ig-sampul {
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 1px solid var(--bch-rule);
-  border-radius: 4px;
-  background: var(--bch-paper-2);
-  transition: transform 0.15s ease;
+.ig-kartu-teks {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
 }
-.ig-sampul img {
+/* Di ponsel cuplikannya di samping teks, supaya beberapa infografik terlihat sekaligus. */
+@media (max-width: 520px) {
+  .ig-kartu {
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}
+.ig-kartu .bch-kicker {
+  color: var(--bch-link);
+}
+.ig-kartu-judul {
+  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+}
+.ig-kartu:hover .ig-kartu-judul {
+  color: var(--bch-link);
+}
+.ig-kartu-ringkas {
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+.ig-kartu .bch-data {
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+}
+
+/* Cuplikan persegi. Judul, keterangan, dan kaki poster disembunyikan karena terlalu kecil untuk dibaca di sini. */
+.ig-cuplikan {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--c-paper-2);
+}
+.ig-cuplikan > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
-.ig-kartu:hover .ig-sampul {
-  transform: translateY(-2px);
+.ig-cuplikan .ig-poster {
+  height: 100%;
+  border-radius: 0;
 }
-.ig-kartu:focus-visible {
-  outline: none;
+.ig-cuplikan
+  .ig-poster
+  :is(
+    .ig-kicker,
+    .ig-judul,
+    .ig-kaki,
+    .ig-ket,
+    .ig-teks,
+    .ig-sub,
+    .ig-legenda,
+    .ig-daftar,
+    .ig-panah,
+    .ig-kotak,
+    .ig-batang-nama,
+    .ig-batang-nilai
+  ) {
+  display: none;
 }
-.ig-kartu:focus-visible .ig-sampul {
-  outline: 3px solid var(--bch-focus, var(--bch-link));
-  outline-offset: 3px;
+.ig-cuplikan .ig-dalam {
+  height: 100%;
+  min-height: 0;
+  justify-content: center;
+  padding: 9cqi;
 }
-.ig-kartu-judul {
-  font-family: var(--bch-font-display);
-  font-size: 1.25rem;
-  line-height: 1.2;
+.ig-cuplikan .ig-dua {
+  grid-template-columns: minmax(0, 1fr);
 }
-.ig-kartu:hover .ig-kartu-judul {
-  color: var(--bch-link);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ig-sampul {
-    transition: none;
-  }
-  .ig-kartu:hover .ig-sampul {
-    transform: none;
-  }
+.ig-cuplikan .ig-dua .ig-angka {
+  font-size: 18cqi;
 }
 
+/* ---------- Halaman infografik ---------- */
 .ig-detail h1 {
-  margin: var(--bch-space-2) 0 var(--bch-space-1);
+  margin: var(--sp-2) 0 0;
   max-width: 24ch;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+}
+.ig-detail > :is(.ig-figur, .ig-isi, .bch-tulisan-dek, .bch-tulisan-byline, .bch-tulisan-kaki) {
+  max-width: 720px;
 }
 .ig-figur {
-  max-width: 720px;
-  margin: var(--bch-space-5) 0 var(--bch-space-4);
+  margin: 0;
 }
 .ig-figur img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--bch-rule);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
-.ig-teks-alternatif {
-  max-width: 720px;
+.ig-figur figcaption {
+  margin-top: var(--sp-2);
 }
-.ig-teks-alternatif summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-weight: 600;
+.ig-isi {
+  margin-top: var(--sp-6);
+}
+.ig-isi h2 {
+  margin: 0;
+  padding: var(--sp-3) 0;
+  border-top: 2px solid var(--bch-rule-strong);
+  font-size: var(--fs-h3);
+}
+.ig-isi + p {
+  margin: var(--sp-4) 0 0;
+}
+.ig-isi p {
+  margin: 0;
+  white-space: pre-line;
+}
+.ig-isi .bch-table {
+  border-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ig-isi tbody th {
+  color: var(--bch-ink);
+  font-size: inherit;
+  border-bottom-color: var(--bch-rule);
 }
 
 /* ---------- Poster ---------- */
-/* Warna poster tetap seperti cetakan, tidak ikut tema gelap. */
+/* Warna poster tetap seperti cetakan, tidak ikut tema gelap. Bentuknya paling pendek 4:5; di ponsel hurufnya berhenti
+   mengecil di 12 piksel, jadi posternya yang memanjang. */
 .ig-poster {
   --ig-kertas: #fbf7ee;
   --ig-tinta: #161616;
@@ -104,7 +167,6 @@
   --ig-pudar: rgba(22, 22, 22, 0.12);
   container-type: inline-size;
   position: relative;
-  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--ig-kertas);
   color: var(--ig-tinta);
@@ -131,8 +193,9 @@
   opacity: 0.25;
 }
 .ig-dalam {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 125cqi;
   display: flex;
   flex-direction: column;
   gap: 3cqi;
@@ -147,7 +210,7 @@
   hyphens: manual;
 }
 .ig-kicker {
-  font: 600 2.8cqi/1 var(--bch-font-mono);
+  font: 600 max(12px, 2.8cqi)/1.2 var(--bch-font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -167,7 +230,7 @@
   font-size: 20cqi;
 }
 .ig-angka[data-warna="merah"] {
-  color: var(--ig-merah);
+  color: #c42a3b;
 }
 .ig-angka[data-warna="biru"] {
   color: var(--ig-biru);
@@ -175,15 +238,15 @@
 .ig-ket {
   display: block;
   margin-top: 1cqi;
-  font-size: 2.9cqi;
+  font-size: max(13px, 2.9cqi);
   line-height: 1.3;
 }
 .ig-teks {
-  font-size: 3.2cqi;
+  font-size: max(13px, 3.2cqi);
   line-height: 1.35;
 }
 .ig-sub {
-  font-size: 3.2cqi;
+  font-size: max(13px, 3.2cqi);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -195,12 +258,12 @@
   margin-top: auto;
   padding-top: 2cqi;
   border-top: 0.5cqi solid currentColor;
-  font: 500 2.4cqi/1.2 var(--bch-font-mono);
+  font: 500 max(12px, 2.4cqi)/1.2 var(--bch-font-mono);
   font-variant-numeric: tabular-nums;
 }
 .ig-dua {
   display: grid;
-  grid-template-columns: auto auto 1fr;
+  grid-template-columns: minmax(0, 30cqi) auto minmax(0, 1fr);
   align-items: start;
   gap: 3cqi;
 }
@@ -221,13 +284,13 @@
 .ig-daftar {
   display: grid;
   gap: 1.4cqi;
-  font-size: 3cqi;
+  font-size: max(13px, 3cqi);
   line-height: 1.3;
 }
 .ig-daftar b {
   display: inline-block;
   min-width: 20cqi;
-  font: 600 3.2cqi/1.2 var(--bch-font-mono);
+  font: 600 max(13px, 3.2cqi)/1.2 var(--bch-font-mono);
   font-variant-numeric: tabular-nums;
 }
 .ig-batang {
@@ -238,7 +301,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.8cqi 2cqi;
-  font-size: 3cqi;
+  font-size: max(13px, 3cqi);
   line-height: 1.2;
 }
 .ig-batang-nilai {
@@ -277,7 +340,7 @@
 .ig-legenda {
   display: grid;
   gap: 1.6cqi;
-  font-size: 3.2cqi;
+  font-size: max(13px, 3.2cqi);
 }
 .ig-legenda li {
   display: flex;
@@ -304,7 +367,7 @@
   font-size: 15cqi;
 }
 .ig-darurat .ig-ket {
-  font-size: 3.4cqi;
+  font-size: max(13px, 3.4cqi);
   font-weight: 600;
 }
 .ig-tiga {

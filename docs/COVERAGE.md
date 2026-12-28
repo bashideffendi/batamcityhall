@@ -29,6 +29,11 @@ Aturan:
 - [x] KecamatanLayer, atribusi di peta dan Credit · Batas kecamatan BIG dari hujandibatam dipakai ulang (lisensi dicatat)
 - [x] lib/site.ts · Atribusi gabungan di footer/kolofon
 - [x] lib/redirect-lama.ts (dites tests/unit/redirect-lama.test.ts), deploy/situs-lama/ (vercel.json dan sw.js per situs); eksekusi menunggu izin pemilik · Peta redirect 301 + sw.js pengganti siap (eksekusi hanya setelah izin pemilik proyek)
+- [x] features/berita/topik.ts, tentukan-topik.ts, DaftarBerita.tsx, BeritaWidget.tsx · Rancang ulang F6: Dari Media Lain per topik dengan saringan topik dan media
+- [x] app/jurnal/[slug], features/jurnal/KakiTulisan.tsx, lib/kartu-bagikan.tsx, components/site/Remah.tsx, lib/data-terstruktur.ts · Rancang ulang F7: templat tulisan, Rujukan, Baca Juga, gambar bagikan, jejak halaman, data terstruktur
+- [x] app/infografik, features/infografik/Cuplikan.tsx, sorotan.ts · Rancang ulang F8: poster terbaca di ponsel, angka dalam tabel, daftar berketerangan
+- [x] lib/gambar-kecil.ts, tools/grafis/kecil.py, components/site/PetaSampul.tsx, app/layout.tsx · Rancang ulang F9: gambar kecil, data lapisan peta saat dibuka, huruf miring terpisah
+- [x] app/globals.css, features/jalan/peta-bus, features/langit-laut, tests/e2e/tulisan.spec.ts · Rancang ulang F10: fokus tidak tertutup menu, teks paling kecil 12 px, kontras, tautan dalam situs
 
 ## 00-keputusan-percakapan.md
 

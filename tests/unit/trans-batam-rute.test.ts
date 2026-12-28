@@ -80,9 +80,12 @@ describe("data garis rute Trans Batam", () => {
 
   it("halte berasal dari sumber, tiap koridor punya ujung, dan letak perkiraan tetap ditandai", () => {
     const ids = new Set(data.koridor.map((k) => k.id));
+    // Satu nama salah ketik di OSM, dibetulkan di trans_batam_rute.py.
+    const diOsm: Record<string, string> = { "Transferpoint Batam Centre": "Tranferpoint Batam Centre" };
     for (const [k, , , nama, , perkiraan] of dataHalte) {
+      expect(nama).not.toMatch(/Tranfer/);
       expect(ids.has(k)).toBe(true);
-      const asal = halte.filter((f) => f.properties.koridor === k && f.properties.nama === nama);
+      const asal = halte.filter((f) => f.properties.koridor === k && [nama, diOsm[nama]].includes(f.properties.nama as string));
       expect(asal.length).toBeGreaterThan(0);
       expect(perkiraan).toBe(asal.some((f) => f.properties.sumber === "perkiraan") ? 1 : 0);
     }

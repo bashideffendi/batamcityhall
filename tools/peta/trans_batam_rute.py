@@ -42,6 +42,9 @@ POTONG_PENDEK_PX = 160  # ±40 m: selingan kelompok yang lebih pendek ikut kelom
 JARAK_GABUNG_PX = 12  # ±3 m di peta penuh: halte arah pergi dan balik yang sama
 
 
+# Nama halte yang salah ketik di OSM. Sumbernya tidak diubah.
+SALAH_KETIK = {"Tranferpoint Batam Centre": "Transferpoint Batam Centre"}
+
 def tulis_atomik(path: Path, isi: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -161,15 +164,16 @@ def main() -> None:
         p = f["properties"]
         if p["koridor"] not in per_koridor or p["koridor"] not in dipakai:
             continue
+        nama = SALAH_KETIK.get(p["nama"], p["nama"])
         (x, y), = ke_piksel([f["geometry"]["coordinates"]])
         ujung = {"awal": 1, "akhir": 2}.get(p.get("ujung"), 0)
         perkiraan = 1 if p.get("sumber") == "perkiraan" else 0
-        sama = next((h for h in hasil_halte if h[0] == p["koridor"] and h[3] == p["nama"]
+        sama = next((h for h in hasil_halte if h[0] == p["koridor"] and h[3] == nama
                      and abs(h[1] - x) <= JARAK_GABUNG_PX and abs(h[2] - y) <= JARAK_GABUNG_PX), None)
         if sama:
             sama[4] = sama[4] or ujung
             continue
-        hasil_halte.append([p["koridor"], x, y, p["nama"], ujung, perkiraan])
+        hasil_halte.append([p["koridor"], x, y, nama, ujung, perkiraan])
 
     data = {
         "catatan": "Dibuat tools/peta/trans_batam_rute.py dari data/trans_batam/lapisan-rute.geojson.json dan "

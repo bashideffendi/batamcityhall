@@ -57,7 +57,7 @@
   background: var(--bch-paper);
   color: var(--bch-ink-muted);
   font-family: var(--bch-font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
 }
 .peta .maplibregl-ctrl-attrib a {
   color: var(--bch-ink);

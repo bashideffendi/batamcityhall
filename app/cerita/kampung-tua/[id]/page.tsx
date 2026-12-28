@@ -1,3 +1,5 @@
+import { bagikan } from "@/lib/bagikan";
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
 import Link from "next/link";
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const k = kampungPerId.get((await params).id);
   if (!k) return {};
   const description = [lapisanDari(k.id).nama, lokasiKampung(k)].filter(Boolean).join(", ") + `. ${k.ringkasan}`;
-  return { title: k.nama, description, openGraph: { title: k.nama, description } };
+  return { title: k.nama, description, openGraph: bagikan(k.nama, description) };
 }
 
 // Tokoh yang kartunya berkaitan langsung. Hanya yang disebut di ringkasan kampungnya sendiri.
@@ -52,9 +54,7 @@ export default async function KartuKampung({ params }: Props) {
 
   return (
     <div className="bch-page bch-baca">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/cerita/kampung-tua" prefetch={false}>Kampung Tua</Link> / {lapisan.nama}
-      </nav>
+      <Remah jejak={[{ nama: "Kampung Tua", href: "/cerita/kampung-tua" }]} kini={k.nama} tampil={lapisan.nama} />
 
       <article className="bch-card bch-kartu-museum mt-3">
         <h1>{k.nama}</h1>

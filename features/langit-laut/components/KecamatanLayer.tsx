@@ -51,9 +51,9 @@ function textWidth(s: string, font: string): number {
   return measureCtx.measureText(s).width;
 }
 function labelSize(name: string, level: EchoLevel | undefined, full: boolean, family: string): [number, number] {
-  const width = textWidth(name.toUpperCase(), (level ? "800" : "700") + " 11px " + family) + name.length * 1.54;
-  const detail = level && full ? textWidth(LEVEL_WORD[level], "600 10px " + family) : 0;
-  return [Math.max(width, detail) + 4, level && full ? 30 : 17];
+  const width = textWidth(name.toUpperCase(), (level ? "800" : "700") + " 12px " + family) + name.length * 1.68;
+  const detail = level && full ? textWidth(LEVEL_WORD[level], "600 12px " + family) : 0;
+  return [Math.max(width, detail) + 4, level && full ? 33 : 18];
 }
 const LABEL_GAP = 4;
 

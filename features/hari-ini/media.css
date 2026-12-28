@@ -85,6 +85,8 @@
   font: 500 var(--fs-display) / 1.08 var(--bch-font-display);
   letter-spacing: -0.022em;
   text-wrap: balance;
+  /* Judul dari dashboard bisa memuat kata yang lebih lebar dari layar ponsel. */
+  overflow-wrap: anywhere;
 }
 .mx-utama > a:hover .mx-judul-utama {
   color: var(--bch-link);
@@ -327,7 +329,7 @@
   line-height: var(--lh-ui);
 }
 
-/* Infografik: cuplikan gambarnya, judul di bawah sebagai teks. */
+/* Infografik: cuplikannya di features/infografik/infografik.css, judul di bawah sebagai teks. */
 .mx-igs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -339,38 +341,6 @@
 .mx-ig {
   display: grid;
   gap: var(--sp-3);
-}
-.mx-ig-gambar {
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--c-paper-2);
-}
-.mx-ig-gambar > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-/* Di cuplikan hanya angka dan gambarnya: judul, keterangan, dan kaki poster terlalu kecil untuk dibaca di sini. */
-.mx-ig-gambar .ig-poster {
-  height: 100%;
-  aspect-ratio: auto;
-  border-radius: 0;
-}
-.mx .mx-ig-gambar :is(.ig-kicker, .ig-judul, .ig-kaki, .ig-ket, .ig-teks, .ig-sub, .ig-legenda, .ig-daftar, .ig-panah, .ig-kotak) {
-  display: none;
-}
-.mx-ig-gambar .ig-dalam {
-  justify-content: center;
-  padding: 9cqi;
-}
-.mx-ig-gambar .ig-dua {
-  grid-template-columns: minmax(0, 1fr);
-}
-.mx-ig-gambar .ig-dua .ig-angka {
-  font-size: 18cqi;
 }
 .mx-ig .judul {
   font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);

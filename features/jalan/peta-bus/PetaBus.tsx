@@ -23,7 +23,7 @@ function Teks({ l, kelas }: { l: Label; kelas: string }) {
       data-k={l.koridor.join(" ") || undefined}
     >
       {l.baris.map((b, i) => (
-        <tspan key={i} x={l.x} dy={i === 0 ? 0 : l.ukuran * 1.13}>
+        <tspan key={i} x={l.x} dy={i === 0 ? 0 : "1.13em"}>
           {b}
         </tspan>
       ))}

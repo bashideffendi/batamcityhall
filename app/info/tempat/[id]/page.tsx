@@ -1,3 +1,5 @@
+import { bagikan } from "@/lib/bagikan";
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import { kaidahJudul } from "@/lib/judul";
 import TautanKirim from "@/components/site/TautanKirim";
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = tempatPerId.get((await params).id);
   if (!p) return {};
   const description = `${[labelSub(p.subkategori), lokasiTeks(p)].filter(Boolean).join(", ")}.`;
-  return { title: p.nama, description, openGraph: { title: p.nama, description } };
+  return { title: p.nama, description, openGraph: bagikan(p.nama, description, false) };
 }
 
 const BATAS_KAMERA_KM = 1;
@@ -84,10 +86,15 @@ export default async function Tempat({ params }: Props) {
   return (
     <div className="bch-page bch-detail-tata">
       <div className="bch-detail-kepala">
-        <nav className="bch-remah" aria-label="Remah roti">
-          <Link href="/info">Layanan Warga</Link> / <Link href="/info/direktori">Direktori</Link> /{" "}
-          <Link href={`/info/direktori/${slugKategori(kunciTampil(p.kategori))}`}>{namaKategori(p.kategori)}</Link>
-        </nav>
+        <Remah
+          jejak={[
+            { nama: "Layanan Warga", href: "/info" },
+            { nama: "Direktori", href: "/info/direktori" },
+            { nama: namaKategori(p.kategori), href: `/info/direktori/${slugKategori(kunciTampil(p.kategori))}` },
+          ]}
+          kini={p.nama}
+          tampil={null}
+        />
         <p className="bch-kicker mt-4 mb-0">{penanda}</p>
         <h1 className="mt-2">{p.nama}</h1>
         <p className="bch-detail-bawah">

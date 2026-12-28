@@ -274,6 +274,13 @@
 .pb-svg[data-jauh] .pb-l-feri {
   display: none;
 }
+/* 12 px di layar pada skala berapa pun (PetaBusInteraktif.tsx). */
+.pb-svg[data-jauh] :is(.pb-l-utama, .pb-l-simpul) {
+  font-size: var(--pb-teks, 13.5px);
+}
+.pb-svg[data-jauh="terminal"] :is(.pb-l-simpul, .pb-lencana) {
+  display: none;
+}
 
 /* Sorot: koridor lain diredam. */
 .pb-sorotan {
@@ -385,6 +392,17 @@
   color: var(--bch-link);
   text-decoration: underline;
   white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .pb-sorot-label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+  }
+  .pb-sorot-tutup {
+    grid-column: 2;
+    margin-left: 0;
+  }
 }
 
 /* Legenda */

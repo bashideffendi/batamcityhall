@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import { kaidahJudul } from "@/lib/judul";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,9 +28,7 @@ export default function Darurat() {
   const telepon = nasional.filter((n) => n.jenis === "telepon");
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Nomor Darurat" />
       <h1 className="mt-2">Nomor Darurat</h1>
       <p className="bch-lede">Dalam keadaan darurat, hubungi 112.</p>
 

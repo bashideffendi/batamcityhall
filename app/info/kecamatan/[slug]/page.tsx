@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,9 +39,7 @@ export default async function Kecamatan({ params }: Props) {
 
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini={`Kecamatan ${nama}`} />
       <h1 className="mt-2">Kecamatan {nama}</h1>
       <p className="bch-lede">Ada {tempat.length} tempat tercatat.</p>
       <p>

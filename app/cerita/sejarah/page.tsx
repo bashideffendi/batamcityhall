@@ -1,5 +1,8 @@
 import { kaidahJudul } from "@/lib/judul";
+import JsonLd from "@/components/site/JsonLd";
 import PembukaHalaman from "@/components/site/PembukaHalaman";
+import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GARIS_WAKTU, LABEL_KATEGORI, LABEL_METODE, PENDUDUK, WISMAN } from "@/features/sejarah/data";
@@ -44,6 +47,9 @@ export default function Sejarah() {
   const bacaan = bacaanLanjutan();
   return (
     <div className="bch-page">
+      <JsonLd
+        data={grafLd(artikel({ judul: "Sejarah Batam", ringkasan: LEDE, alamat: "/cerita/sejarah", penulis: `Redaksi ${SITE_NAME}` }), organisasi())}
+      />
       <PembukaHalaman judul="Sejarah Batam" gambar="sejarah">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>

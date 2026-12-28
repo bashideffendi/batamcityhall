@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
 import Link from "next/link";
@@ -54,9 +55,7 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
   const lencana = lencanaKoridor(k);
   const Kepala = (
     <>
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/jalan/trans-batam" prefetch={false}>Trans Batam</Link> / {k.id}
-      </nav>
+      <Remah jejak={[{ nama: "Trans Batam", href: "/jalan/trans-batam" }]} kini={`Koridor ${k.id}`} />
       <h1
         className="mt-2 jl-k jl-judul-koridor"
         style={gayaKoridor(k)}

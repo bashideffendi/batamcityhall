@@ -713,7 +713,7 @@ html[data-theme="dark"] .app-root {
   pointer-events: none;
   color: var(--place-text);
   font-weight: 600;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   text-shadow: var(--place-shadow);
   padding: 0;
@@ -992,7 +992,7 @@ html[data-theme="dark"] .app-root {
   background: var(--panel-bg) !important;
   color: var(--text-muted) !important;
   font-family: var(--font-ui), "Plus Jakarta Sans", system-ui, sans-serif !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   line-height: 1.4 !important;
   padding: 2px 7px !important;
   border-radius: 0;

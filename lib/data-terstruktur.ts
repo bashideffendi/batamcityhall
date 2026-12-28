@@ -39,29 +39,71 @@ export function situsWeb(): Simpul {
   };
 }
 
+export type Jejak = { nama: string; href?: string };
+
+/** Letak halaman di situs. Halaman yang sedang dibuka ada di akhir dan tidak perlu alamat. */
+export function remahLd(jejak: Jejak[]): Simpul {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: jejak.map((j, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: j.nama,
+      ...(j.href ? { item: urlPenuh(j.href) } : {}),
+    })),
+  };
+}
+
 /** Penulis bernama "Redaksi …" adalah situs ini sendiri, bukan orang. */
 const penulisLd = (nama: string): Simpul =>
   /^redaksi\b/i.test(nama.trim()) ? { "@id": ID_ORGANISASI } : { "@type": "Person", name: nama };
 
 export function artikel(a: {
+  /** Tulisan Jurnal adalah NewsArticle; infografik dan esai adalah Article. */
+  jenis?: "NewsArticle" | "Article";
   judul: string;
   ringkasan: string;
-  tanggal: string;
-  gambar?: string | null;
+  /** Hanya tanggal: jam terbit tidak dicatat, jadi tidak dikarang. Kosong untuk panduan dan esai tanpa tanggal terbit. */
+  tanggal?: string;
+  diperbarui?: string;
+  gambar?: string | string[] | null;
   alamat: string;
   penulis: string;
 }): Simpul {
+  const gambar = a.gambar ? [a.gambar].flat() : [];
   return {
-    "@type": "Article",
+    "@type": a.jenis ?? "Article",
     headline: a.judul,
     description: a.ringkasan,
-    datePublished: a.tanggal,
-    ...(a.gambar ? { image: urlPenuh(a.gambar) } : {}),
+    ...(a.tanggal ? { datePublished: a.tanggal, dateModified: a.diperbarui ?? a.tanggal } : {}),
+    ...(gambar.length ? { image: gambar.map(urlPenuh) } : {}),
     url: urlPenuh(a.alamat),
     mainEntityOfPage: urlPenuh(a.alamat),
     inLanguage: "id-ID",
     author: penulisLd(a.penulis),
     publisher: { "@id": ID_ORGANISASI },
+  };
+}
+
+/** Halaman katalog. Lisensi tidak dinyatakan penyedia dan berkasnya tidak dibagikan, jadi keduanya tidak ditulis. */
+export function kumpulanData(d: {
+  judul: string;
+  keterangan: string;
+  alamat: string;
+  penyedia: string;
+  periode?: string | null;
+}): Simpul {
+  return {
+    "@type": "Dataset",
+    name: d.judul,
+    description: d.keterangan,
+    url: urlPenuh(d.alamat),
+    inLanguage: "id-ID",
+    creator: { "@type": "Organization", name: d.penyedia },
+    includedInDataCatalog: { "@type": "DataCatalog", name: `Dataset ${SITE_NAME}`, url: urlPenuh("/dataset") },
+    ...(d.periode && /^\d{4}(?:\s*[-–]\s*\d{4})?$/.test(d.periode.trim())
+      ? { temporalCoverage: d.periode.trim().replace(/\s*[-–]\s*/, "/") }
+      : {}),
   };
 }
 

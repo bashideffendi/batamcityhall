@@ -29,10 +29,10 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 6. **Beranda bergaya media di bawah sampul peta** (pemilik 9 Des 2026, menggantikan "beranda adalah dasbor"): sampul peta isometrik tetap di atas, lalu tulisan Jurnal utama dengan agenda, deretan poster Infografik, kolom Hari Ini di Batam (Peta Hari Ini dan angka), Dari Media Lain, Kata Hari Ini, Jelajahi Batam (tujuh ubin), Seri Sejarah, dan peta Cari Tempat di bawahnya. Rincian di 3.2.
 > 7. **Halaman bagian rapat:** judul, keterangan bila perlu, lalu isi. Tidak ada ruang kosong besar.
 > 8. **Peta tanpa klaster.** Titik tidak pernah digabung dan tidak ada angka gabungan. Saat jauh tampil titik kecil supaya sebarannya terlihat, ikon mulai zoom 13. Kamera di koordinat yang sama dikipas di layar, datanya tidak berubah. Ini menggantikan aturan klaster di bagian 5. Peta selalu di dalam wadah halaman, kecuali di ponsel.
-> 9. **Jurnal terpisah dari Berita.** Tulisan memakai judul, nama penulis, tanggal, dan narasi rata kanan-kiri, bukan poin-poin.
+> 9. **Jurnal terpisah dari Berita.** Tulisan memakai judul, nama penulis, tanggal, dan narasi, bukan poin-poin. (Sejak 29 Des 2026 rata kiri.)
 > 10. **Things to Do** menggantikan Kalender: tempat untuk dikunjungi, agenda bertanggal (konser, festival, pameran), dan acara sepanjang tahun. Agenda hanya tampil bila ada datanya, tidak dikarang.
 > 11. **Dashboard `/admin`** untuk Jurnal, foto makanan, data makanan, dan agenda. Foto tetap boleh ditaruh di `public/foto/makan/<id-tempat>/`.
-> 15. **Paragraf rata kanan-kiri** di desktop dan ponsel, di seluruh situs. Label, alamat, dan teks di kolom sempit tetap rata kiri.
+> 15. ~~Paragraf rata kanan-kiri.~~ Dicabut 28 Des 2026: semua teks rata kiri (blok Rancang ulang butir 3).
 > 14. **Info Loker** (`/loker`) adalah bagian baru, diisi lewat dashboard. Menunya tampil setelah basis data tersambung. Lowongan yang lewat batas lamaran tidak tampil.
 > 13. **Kategori Makanan** diganti dengan 32 kategori pemilik, persis dan seurut daftarnya, di `data/makan/categories.json`. Ejaan pemilik yang dipakai: Mie, Sop, Seafood, Dimsum, Chinese Food, Coffee Shop, Bakery, Ice Cream, AYCE. Tempat boleh masuk lebih dari satu kategori lewat `kategori_lain`. Tabel kategori di 3.4 tidak berlaku lagi.
 > 16. **Garis judul seksi menempel pada judulnya, isi diberi jarak di bawah garis** (7 Nov 2026). Tidak ada tombol, kolom, atau teks yang menempel di garis. Judul kecil ke paragraf juga diberi napas.
@@ -104,6 +104,16 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 9. **Makan Sekarang** hanya memuat tempat yang sedang buka menurut jam WIB, berganti tiap hari. Tempat tanpa jam buka tidak ikut.
 > 10. **Peta Cari Tempat baru diunduh setelah tombolnya ditekan**, kecuali alamatnya menyebut satu tempat (`?tempat=`). Peta Hari Ini tidak dimuat di ponsel.
 > 11. **Data yang gagal ditulis "Belum ada"** dengan keterangan "Data belum dapat dimuat", bukan "Memuat" terus.
+>
+> F6 sampai F10 (29 Des 2026; keputusan rincinya diserahkan pemilik ke Claude: "ambil keputusan sendiri"):
+>
+> 12. **Dari Media Lain dikelompokkan per topik**, bukan per hari. Delapan topik tetap (`features/berita/topik.ts`) ditentukan dari kata di judul (`tentukan-topik.ts`), tanpa AI. Judul yang salah kelompok dibetulkan lewat `data/berita/koreksi-topik.json`. Topik yang ramai menampilkan lima judul dulu, sisanya lewat Tampilkan Semua.
+> 13. **Tulisan Jurnal** memuat, berurutan: jejak halaman, judul, ringkasan, penulis dan tanggal terbit, gambar dengan keterangan, isi, Rujukan, Kirim Koreksi, dan tiga Baca Juga. Tiap tulisan di repo wajib punya `rujukan` dan `ketGambar` (dijaga tes); gambar buatan AI disebut terang di keterangannya. Rujukan berupa teks tanpa tautan (2.9), dan hanya dokumen yang benar-benar dibaca. Di dashboard, rujukan ditulis di akhir isi setelah baris "Rujukan". Tanggal "Diperbarui" hanya untuk perubahan isi yang berarti.
+> 14. **Infografik:** daftar memuat cuplikan, rubrik, judul, ringkasan, dan tanggal. Halamannya memuat poster yang tulisannya terbaca di ponsel (paling kecil 12 px), lalu angka yang sama dalam tabel. Tabel dan poster membaca data yang sama (`features/infografik/sorotan.ts`). Gambar unggahan punya tombol Buka Gambar Penuh dan isinya sebagai teks.
+> 15. **Jejak halaman** (`components/site/Remah.tsx`) dipakai semua halaman bertingkat dan sekaligus menulis data `BreadcrumbList`. Jangan menulis jejak sendiri di halaman.
+> 16. **Gambar bagikan** 1200 × 630 dibuat `lib/kartu-bagikan.tsx`: satu untuk situs, satu per tulisan, dan satu per infografik. Halaman yang menulis `openGraph` sendiri memakai `bagikan()` di `lib/bagikan.ts` supaya gambarnya tidak hilang.
+> 17. **Kecepatan:** gambar tulisan memakai salinan 768 px bila ada (`lib/gambar-kecil.ts`, dibuat `tools/grafis/kecil.py`). Data lapisan Jelajahi baru diunduh saat peta dibuka. Newsreader miring satu berkas kecil terpisah: elemen serif yang miring memakai `--bch-font-miring`.
+> 18. **Papan ketik dan ukuran:** elemen yang difokus tidak boleh tertutup menu lengket (`scroll-padding-top` di `html`, jadi `scroll-margin-top` tidak perlu menghitung tinggi menu lagi). Teks di diagram dan peta paling kecil 12 px di layar; di Peta Bus nama halte biasa baru tampil saat cukup besar untuk dibaca. Pengecualian: gambar kartu pos dan nomor koridor di lencana Peta Bus.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -984,10 +994,11 @@ Keterangan kategori hanya menyebut jenis tempat yang benar-benar ada di data. Bi
 - Judul: Jasa Dokumen dan Usaha
 - Lede: Halaman ini memuat konsultan pajak, penilai properti, dan layanan izin usaha di Batam.
 
-**Berita Batam (/info/berita)**
-- Judul: Berita Batam
-- Lede: Judul berita terbaru tentang Batam dari media lokal. Setiap judul membuka artikel di situs medianya.
-- Saringan: Semua media · {nama media}
+**Dari Media Lain (/berita)**
+- Judul: Dari Media Lain
+- Lede: Tautan ke media lain. Barelang.co tidak menulis berita ini.
+- Saringan: Semua Topik · {topik}, dan Semua Media · {nama media}
+- Judul kelompok: {topik}. Tombol: Tampilkan Semua ({jumlah})
 - Isi tiap baris: {judul} · {nama media} · {tanggal}, pukul {jam} WIB
 - Kosong: Belum ada berita baru tentang Batam hari ini.
 - Hanya berita tentang Batam dan sekitarnya yang ditampilkan (lihat 8.4).
@@ -1604,7 +1615,8 @@ Nomor merujuk galeri screenshot 5 November 2026.
   - kawasan utama: Nagoya, Jodoh, Batam Centre, Tiban, Batu Aji, Sekupang, Harbour Bay, Bengkong, Tanjung Uncang, Muka Kuning.
 - Judul nasional dan internasional tidak tampil.
 - Bila hasilnya sedikit, tampilkan sedikit. Jangan diisi berita lain.
-- Cuplikan di beranda tiga judul.
+- Cuplikan di beranda lima judul terbaru, dikelompokkan per topik; topik dengan berita terbaru di atas.
+- Topik (29 Des 2026): Kota dan Pemerintahan, Transportasi dan Feri, Ekonomi dan Investasi, dan seterusnya sesuai `features/berita/topik.ts`. Judul yang tidak cocok dengan satu pun masuk Topik Lain, tidak dipaksakan.
 
 ### 8.5 Teknis
 

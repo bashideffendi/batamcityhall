@@ -108,6 +108,25 @@
   font-size: var(--fs-caption);
   line-height: var(--lh-ui);
 }
+.bch-berita-akhir {
+  white-space: nowrap;
+}
+.bch-berita-semua {
+  display: block;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-top: var(--hairline);
+  background: none;
+  color: var(--bch-link);
+  font: 600 var(--fs-small) / var(--lh-ui) var(--bch-font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.bch-berita-semua:hover {
+  color: var(--bch-ink);
+}
 @media (min-width: 1024px) {
   .bch-berita-hari {
     columns: 2;

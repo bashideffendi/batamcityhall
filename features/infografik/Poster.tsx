@@ -1,13 +1,12 @@
 // Poster infografik bawaan. Ukurannya mengikuti lebar wadah (satuan cqi), jadi poster yang sama tajam di kisi
 // maupun di halaman detail. Teksnya teks sungguhan, terbaca pembaca layar dan mesin pencari.
 import type { CSSProperties, ReactNode } from "react";
-import nasional from "@/data/darurat/nomor_darurat_09.json";
-import { categories, categoryCounts, kawasanBerisi, places } from "@/features/makan/lib/data";
+import { categories, kawasanBerisi, places } from "@/features/makan/lib/data";
 import { faktaInfografik } from "@/features/sejarah/angka";
 import { kaidahJudul } from "@/lib/judul";
 import type { IdPoster } from "./data";
+import { angkaKe, kategoriTerisi, nomorDarurat, persenLaut } from "./sorotan";
 
-const angkaKe = (s: string) => Number(s.replace(/[^\d,]/g, "").replace(",", "."));
 const ribuan = (n: number) => n.toLocaleString("id-ID");
 
 function Bingkai({ tema = "kertas", kicker, judul, kaki, children }: { tema?: "kertas" | "kuning"; kicker: string; judul: string; kaki: string; children: ReactNode }) {
@@ -82,7 +81,7 @@ function Penduduk() {
 
 function Laut() {
   const f = faktaInfografik();
-  const persen = Math.round((angkaKe(f.perairan) / (angkaKe(f.perairan) + angkaKe(f.daratan))) * 100);
+  const persen = persenLaut();
   return (
     <Bingkai kicker="Geografi" judul="Hampir 3 dari 4 Bagian Batam Adalah Laut" kaki="Luas wilayah Kota Batam">
       <p className="ig-angka ig-angka-besar" data-warna="biru">
@@ -125,7 +124,7 @@ function Wisman() {
 }
 
 function Darurat() {
-  const nomor = (nasional as { nama: string; kontak: string }[]).filter((n) => /^\d{3}$/.test(n.kontak));
+  const nomor = nomorDarurat();
   return (
     <Bingkai kicker="Layanan Warga" judul="Lima Nomor Darurat" kaki="Simpan di ponsel">
       <ul className="ig-darurat">
@@ -143,11 +142,7 @@ function Darurat() {
 }
 
 function Makan() {
-  const teratas = [...categories]
-    .map((c) => ({ nama: kaidahJudul(c.name_id), nilai: categoryCounts[c.id] ?? 0 }))
-    .filter((c) => c.nilai > 0)
-    .sort((a, b) => b.nilai - a.nilai || a.nama.localeCompare(b.nama, "id"))
-    .slice(0, 6);
+  const teratas = kategoriTerisi().slice(0, 6);
   return (
     <Bingkai tema="kuning" kicker="Makanan" judul="Peta Rasa Batam" kaki="Data Makanan Barelang.co">
       <ul className="ig-tiga">

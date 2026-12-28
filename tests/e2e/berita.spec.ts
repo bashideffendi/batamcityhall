@@ -135,7 +135,7 @@ test.describe("halaman berita", () => {
   test("saringan topik, juga bersama saringan media", async ({ page }) => {
     await tiruIsi(page);
     await page.goto("/berita");
-    const topik = page.getByLabel("Topik");
+    const topik = page.getByRole("combobox", { name: "Topik" });
     await expect(topik.locator("option")).toHaveText(["Semua Topik", "Kota dan Pemerintahan", "Transportasi dan Feri", "Topik Lain"]);
     await topik.selectOption("transportasi");
     await expect(page.locator(".bch-berita-daftar a")).toHaveText(["Judul pertama dari A", "Judul hari sebelumnya dari A"]);

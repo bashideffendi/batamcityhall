@@ -174,7 +174,7 @@
 .br-laut {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-family: var(--bch-font-display);
+  font-family: var(--bch-font-miring);
   font-style: italic;
   font-size: var(--fs-small);
   color: #0067a5;
@@ -223,6 +223,13 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--bch-space-1) var(--bch-space-3);
+}
+.br-peta-hari figcaption > a {
+  display: inline-block;
+  padding-block: 3px;
+}
+.br-legenda-peta > :is(a, .br-kunci-peta) {
+  align-self: center;
 }
 .br-status-radar {
   color: var(--bch-ink);

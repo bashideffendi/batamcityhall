@@ -160,6 +160,7 @@
 .kp-alamat p { margin: 0; text-align: start; }
 .kp-pesan .kp-dari {
   margin-top: 1.9cqw;
+  font-family: var(--bch-font-miring);
   font-style: italic;
 }
 .kp-perangko {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PembukaBagian from "@/components/site/PembukaBagian";
-import Poster from "@/features/infografik/Poster";
+import Cuplikan from "@/features/infografik/Cuplikan";
 import "@/features/infografik/infografik.css";
 import { tanggalTulisan } from "@/features/jurnal/data";
 import { semuaInfografik } from "@/features/konten/baca";
@@ -22,18 +22,13 @@ export default async function DaftarInfografik() {
         {daftar.map((i, n) => (
           <li key={i.slug}>
             <Link href={`/infografik/${i.slug}`} prefetch={false} className="ig-kartu">
-              {/* Sampul hanya hiasan: isinya dibaca di halaman infografik. */}
-              <span className="ig-sampul" aria-hidden="true">
-                {i.poster ? (
-                  <Poster id={i.poster} />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={i.gambar?.src} alt="" width={i.gambar?.w} height={i.gambar?.h} loading={n < 3 ? "eager" : "lazy"} />
-                )}
+              <Cuplikan i={i} segera={n < 3} />
+              <span className="ig-kartu-teks">
+                <span className="bch-kicker">{i.rubrik}</span>
+                <span className="ig-kartu-judul">{i.judul}</span>
+                <span className="ig-kartu-ringkas">{i.ringkasan}</span>
+                <span className="bch-data">{tanggalTulisan(i.tanggal)}</span>
               </span>
-              <span className="bch-kicker">{i.rubrik}</span>
-              <span className="ig-kartu-judul">{i.judul}</span>
-              <span className="bch-data">{tanggalTulisan(i.tanggal)}</span>
             </Link>
           </li>
         ))}

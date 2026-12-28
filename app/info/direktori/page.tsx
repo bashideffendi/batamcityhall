@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import { kaidahJudul } from "@/lib/judul";
 import type { Metadata } from "next";
@@ -23,9 +24,7 @@ export default function Direktori() {
         kategori={DAFTAR_KATEGORI.map(({ kategori, nama }) => ({ kategori, nama }))}
         kepala={
           <>
-            <nav className="bch-remah" aria-label="Remah roti">
-              <Link href="/info">Layanan Warga</Link> / <span aria-current="page">Direktori</span>
-            </nav>
+            <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Direktori" />
             <h1 className="mt-2">Direktori</h1>
             <p className="bch-lede">
               Sebanyak {TEMPAT.length.toLocaleString("id-ID")} tempat di Batam tercatat, tanpa bayaran untuk masuk

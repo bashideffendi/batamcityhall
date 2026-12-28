@@ -41,7 +41,14 @@ export function gabungBerita(per: { sumber: SumberBerita; item: ItemFeed[] }[]):
     for (const i of item) {
       if (terlihat.has(i.tautan)) continue;
       terlihat.add(i.tautan);
-      hasil.push({ judul: i.judul, tautan: i.tautan, waktu: i.waktu, sumberId: sumber.id, sumber: sumber.nama, topik: topikBerita(i.judul, i.tautan) });
+      hasil.push({
+        judul: i.judul,
+        tautan: i.tautan,
+        waktu: i.waktu,
+        sumberId: sumber.id,
+        sumber: sumber.nama,
+        topik: topikBerita(i.judul, i.tautan),
+      });
     }
   }
   return hasil.sort(bandingWaktu).slice(0, MAKS_TOTAL);

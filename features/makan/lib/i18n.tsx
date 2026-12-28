@@ -133,7 +133,7 @@ const DICT = {
   show_on_map: { id: "Tampilkan di Peta", en: "Show on map", zh: "在地图上显示" },
   detail: { id: "Lihat Detail", en: "View details", zh: "查看详情" },
   close: { id: "Tutup", en: "Close", zh: "关闭" },
-  breadcrumb: { id: "Remah roti", en: "Breadcrumb", zh: "导航路径" },
+  breadcrumb: { id: "Lokasi Halaman", en: "Breadcrumb", zh: "导航路径" },
   view_map: { id: "Peta", en: "Map", zh: "地图" },
   view_list: { id: "Daftar", en: "List", zh: "列表" },
   view_label: { id: "Tampilan", en: "View", zh: "视图" },

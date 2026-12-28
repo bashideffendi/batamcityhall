@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IkonLingkaran, KATEGORI_DIREKTORI } from "@/components/map/icons";
@@ -18,12 +19,7 @@ export default function HalamanFoodCourt() {
   const berTitik = FOOD_COURT.filter((f) => f.lat !== null && f.lng !== null);
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/makan" prefetch={false}>
-          Makanan
-        </Link>{" "}
-        / Food Court
-      </nav>
+      <Remah jejak={[{ nama: "Makanan", href: "/makan" }]} kini="Food Court" />
       <div className="mk-fc-kepala">
         {ikon && <IkonLingkaran glyph={ikon.glyph} warna={ikon.warna} ukuran={40} />}
         <h1 className="m-0">Food Court</h1>

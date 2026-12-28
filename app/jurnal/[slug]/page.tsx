@@ -1,11 +1,14 @@
+import Remah from "@/components/site/Remah";
+import { srcSetTulisan } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/site/JsonLd";
-import { tanggalTulisan, TULISAN } from "@/features/jurnal/data";
-import { semuaTulisan } from "@/features/konten/baca";
+import KakiTulisan from "@/features/jurnal/KakiTulisan";
+import "@/features/jurnal/tulisan.css";
+import { bacaJuga, tanggalTulisan, TULISAN } from "@/features/jurnal/data";
+import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
 
 export const revalidate = 300;
@@ -24,40 +27,73 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function HalamanTulisan({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const t = await cariTulisan(slug);
+  const [semua, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
+  const t = semua.find((x) => x.slug === slug);
   if (!t) notFound();
+  const redaksi = /^redaksi\b/i.test(t.penulis);
   return (
     <article className="bch-page bch-tulisan">
       <JsonLd
         data={grafLd(
-          artikel({ judul: t.judul, ringkasan: t.ringkasan, tanggal: t.tanggal, gambar: t.gambar, alamat: `/jurnal/${t.slug}`, penulis: t.penulis }),
+          artikel({
+            jenis: "NewsArticle",
+            judul: t.judul,
+            ringkasan: t.ringkasan,
+            tanggal: t.tanggal,
+            diperbarui: t.diperbarui,
+            gambar: [t.gambar, `/jurnal/${t.slug}/opengraph-image`],
+            alamat: `/jurnal/${t.slug}`,
+            penulis: t.penulis,
+          }),
           organisasi(),
         )}
       />
       <header>
-        <nav className="bch-remah" aria-label="Lokasi Halaman">
-          <Link href="/jurnal">Jurnal</Link> / {t.rubrik}
-        </nav>
+        <Remah jejak={[{ nama: "Jurnal", href: "/jurnal" }]} kini={t.judul} tampil={t.rubrik} />
         <h1>{t.judul}</h1>
         <p className="bch-tulisan-dek">{t.ringkasan}</p>
         <p className="bch-tulisan-byline">
-          <span>Oleh {t.penulis}</span>
-          <time dateTime={t.tanggal}>{tanggalTulisan(t.tanggal)}</time>
+          {/* Tulisan atas nama Redaksi menaut ke halaman yang menjelaskan siapa redaksinya. */}
+          <span>
+            Oleh{" "}
+            {redaksi ? (
+              <Link href="/tentang" prefetch={false}>
+                {t.penulis}
+              </Link>
+            ) : (
+              t.penulis
+            )}
+          </span>
+          <span className="tanggal">
+            Terbit <time dateTime={t.tanggal}>{tanggalTulisan(t.tanggal)}</time>
+            {t.diperbarui && t.diperbarui > t.tanggal && (
+              <>
+                {" · "}Diperbarui <time dateTime={t.diperbarui}>{tanggalTulisan(t.diperbarui)}</time>
+              </>
+            )}
+          </span>
         </p>
       </header>
-      <Image className="bch-grafis" src={versiIlustrasi(t.gambar)} alt="" width={1200} height={800} unoptimized priority />
+      <figure className="bch-tulisan-gambar">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="bch-grafis"
+          src={versiIlustrasi(t.gambar)}
+          srcSet={srcSetTulisan(t.gambar)}
+          sizes="(max-width: 680px) calc(100vw - 32px), 648px"
+          alt=""
+          width={1200}
+          height={800}
+          fetchPriority="high"
+        />
+        {t.ketGambar && <figcaption>{t.ketGambar}</figcaption>}
+      </figure>
       <div className="bch-tulisan-isi">
         {t.isi.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
-      {t.tautan && (
-        <p className="bch-tulisan-kaki">
-          <Link href={t.tautan.href} className="bch-aksi" prefetch={false}>
-            {t.tautan.label} →
-          </Link>
-        </p>
-      )}
+      <KakiTulisan rujukan={t.rujukan} bacaan={bacaJuga(t, semua, infografik)} />
     </article>
   );
 }

@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import poi from "@/data/osm/lapisan/poi.json";
 import Link from "next/link";
@@ -61,10 +62,7 @@ export default async function Kategori({ params }: Props) {
 
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link> / <Link href="/info/direktori">Direktori</Link> /{" "}
-        <span aria-current="page">{k.nama}</span>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }, { nama: "Direktori", href: "/info/direktori" }]} kini={k.nama} />
       <div className="bch-judul-ikon">
         {ikon && <IkonLingkaran glyph={ikon.glyph} warna={ikon.warna} ukuran={76} />}
         <h1>{kaidahJudul(k.nama)}</h1>

@@ -1,5 +1,4 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { salinanKecil } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +12,7 @@ import HariIniMuat from "@/features/hari-ini/HariIniMuat";
 import { ringkasKata } from "@/features/hari-ini/kata-hari-ini";
 import ModulKata from "@/features/hari-ini/ModulKata";
 import { BATAS_SATU_KOLOM, GAMBAR_DESKTOP } from "@/features/hari-ini/peta-dasar";
-import Poster from "@/features/infografik/Poster";
+import Cuplikan from "@/features/infografik/Cuplikan";
 import { tanggalTulisan } from "@/features/jurnal/data";
 import { agendaMendatang, semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
@@ -36,20 +35,19 @@ const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;
 // Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026. Gambarnya salinan 256 px dari
 // tools/grafis/kecil.py: ikon ini tampil selebar 84 sampai 128 px.
 const JELAJAHI = [
-  { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", gambar: "/grafis/kecil/sub-radar.webp" },
-  { href: "/cuaca/gelombang", nama: "Tinggi Gelombang", ket: "Perairan Batam", gambar: "/grafis/kecil/jelajahi-gelombang.webp" },
+  { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", gambar: "/grafis/kecil/jelajahi-radar.webp" },
+  {
+    href: "/cuaca/gelombang",
+    nama: "Tinggi Gelombang",
+    ket: "Perairan Batam",
+    gambar: "/grafis/kecil/jelajahi-gelombang.webp",
+  },
   { href: "/cctv", nama: "CCTV", ket: `${MAPPED_CAMS.length} Kamera`, gambar: "/grafis/kecil/cctv.webp" },
   { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", gambar: "/grafis/kecil/loket-transportasi.webp" },
   { href: "/makan", nama: "Makanan", ket: `${places.length} Tempat`, gambar: "/grafis/kecil/loket-makan.webp" },
   { href: "/things-to-do", nama: "Kegiatan", ket: "Acara dan Tempat", gambar: "/grafis/kecil/agenda.webp" },
   { href: "/info", nama: "Layanan Warga", ket: "Direktori", gambar: "/grafis/kecil/loket-informasi.webp" },
 ];
-
-/** Gambar tulisan utama tampil paling lebar 780 px. Dipakai salinan 768 px bila ada, gambar unggahan dipakai apa adanya. */
-const gambarUtama = (path: string) => {
-  const kecil = `/grafis/kecil/${path.split("/").at(-1)}`;
-  return path.startsWith("/grafis/") && existsSync(join(process.cwd(), "public", kecil)) ? kecil : versiIlustrasi(path);
-};
 
 const SERI = ESAI.slice(0, 5);
 const KATA = daftarKata().map(ringkasKata);
@@ -86,7 +84,14 @@ export default async function Beranda() {
           <article className="mx-utama">
             <p className="mx-label">Pilihan Redaksi</p>
             <Link href={`/jurnal/${utama.slug}`} prefetch={false}>
-              <Image className="bch-grafis" src={gambarUtama(utama.gambar)} alt="" width={1200} height={800} unoptimized />
+              <Image
+                className="bch-grafis"
+                src={salinanKecil(utama.gambar) ?? versiIlustrasi(utama.gambar)}
+                alt=""
+                width={1200}
+                height={800}
+                unoptimized
+              />
               <p className="bch-kicker">Jurnal · {utama.rubrik}</p>
               <h1 className="mx-judul-utama">{utama.judul}</h1>
               <p className="mx-ringkas">{utama.ringkasan}</p>
@@ -117,7 +122,15 @@ export default async function Beranda() {
             {JELAJAHI.map((j) => (
               <li key={j.href}>
                 <Link href={j.href} prefetch={false}>
-                  <Image className="bch-grafis" src={j.gambar} alt="" width={320} height={320} unoptimized loading="lazy" />
+                  <Image
+                    className="bch-grafis"
+                    src={j.gambar}
+                    alt=""
+                    width={320}
+                    height={320}
+                    unoptimized
+                    loading="lazy"
+                  />
                   <b>{j.nama}</b>
                   <span>{j.ket}</span>
                 </Link>
@@ -142,15 +155,7 @@ export default async function Beranda() {
               {infografik.slice(0, 2).map((i) => (
                 <li key={i.slug}>
                   <Link className="mx-ig" href={`/infografik/${i.slug}`} prefetch={false}>
-                    {/* Cuplikan gambarnya saja: tulisan kecil di poster disembunyikan, isinya dibaca di halaman infografik. */}
-                    <span className="mx-ig-gambar" aria-hidden="true">
-                      {i.poster ? (
-                        <Poster id={i.poster} />
-                      ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={i.gambar?.src} alt="" width={i.gambar?.w} height={i.gambar?.h} loading="lazy" />
-                      )}
-                    </span>
+                    <Cuplikan i={i} />
                     <span className="judul">{i.judul}</span>
                   </Link>
                 </li>

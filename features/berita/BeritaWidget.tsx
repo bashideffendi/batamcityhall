@@ -16,10 +16,10 @@ export default function BeritaWidget({ judul = "Dari Media Lain" }: { judul?: st
     <section className="bch-berita-widget br-modul" aria-labelledby="berita-terbaru" data-fase={keadaan.fase}>
       <h2 id="berita-terbaru">{judul}</h2>
       {keadaan.fase === "memuat" && <p className="bch-berita-pesan">Memuat data</p>}
-      {keadaan.fase === "gagal" && <p className="bch-berita-pesan">Berita tidak dapat dimuat. Coba muat ulang sebentar lagi.</p>}
-      {keadaan.fase === "siap" && !item.length && (
-        <p className="bch-berita-pesan">Belum ada berita baru hari ini.</p>
+      {keadaan.fase === "gagal" && (
+        <p className="bch-berita-pesan">Berita tidak dapat dimuat. Coba muat ulang sebentar lagi.</p>
       )}
+      {keadaan.fase === "siap" && !item.length && <p className="bch-berita-pesan">Belum ada berita baru hari ini.</p>}
       {/* Lima judul terbaru, dikelompokkan per topik. Topik dengan berita terbaru di atas. */}
       {kelompokTopik(item, "terbaru").map((t) => (
         <div key={t.id} className="bch-berita-topik" data-topik={t.id}>

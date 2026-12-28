@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
 import { ROBOTS_TERSEMBUNYI } from "@/lib/site";
@@ -18,9 +19,7 @@ export const metadata: Metadata = {
 export default function Legalitas() {
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/cerita/kampung-tua" prefetch={false}>Kampung Tua</Link> / Kronologi
-      </nav>
+      <Remah jejak={[{ nama: "Kampung Tua", href: "/cerita/kampung-tua" }]} kini="Kronologi" />
       <h1 className="mt-2">Kronologi Legalitas Kampung Tua</h1>
       <PitaBertanggal />
       <p className="bch-lede">{LEDE}</p>

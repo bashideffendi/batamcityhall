@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,9 +24,7 @@ export default async function TemaDataset({ params }: { params: Promise<{ tema: 
   const daftar = datasetDiTema(t.id);
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Lokasi Halaman">
-        <Link href="/dataset">Dataset</Link> / {t.nama}
-      </nav>
+      <Remah jejak={[{ nama: "Dataset", href: "/dataset" }]} kini={t.nama} />
       <h1>{t.nama}</h1>
       <p className="bch-lede">{daftar.length.toLocaleString("id-ID")} dataset.</p>
       <ul className="ds-daftar">

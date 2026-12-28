@@ -22,6 +22,16 @@ const pada = (page: Page, tgl: string, jam: string) => page.clock.setFixedTime(n
 const modul = (page: Page, id: string) => page.locator(`section[aria-labelledby="${id}"]`);
 
 test.describe("beranda bergaya media", () => {
+  test("judul dengan kata sangat panjang tidak melebarkan halaman di ponsel kecil", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/");
+    const lebih = await page.evaluate(() => {
+      document.querySelector("h1")!.textContent = `Judul ${"panjang".repeat(12)}`;
+      return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    });
+    expect(lebih).toBeLessThanOrEqual(0);
+  });
+
   test("tulisan Jurnal terbaru menjadi H1 dan menaut ke tulisannya", async ({ page }) => {
     await page.goto("/");
     const utama = page.locator(".mx-utama");
@@ -184,7 +194,7 @@ test.describe("aksesibilitas", () => {
       await expect(page.locator('.br-ringkas [data-baris="feri"]')).toBeVisible();
       await expect(modul(page, "br-kata").locator("[data-kata]")).toBeVisible();
       // Cuplikan poster di kartu Infografik hanya gambar kecil (aria-hidden); judulnya ditulis lagi di bawahnya.
-      const { violations } = await new AxeBuilder({ page }).include(".mx").exclude(".mx-ig-gambar").analyze();
+      const { violations } = await new AxeBuilder({ page }).include(".mx").exclude(".ig-cuplikan").analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }

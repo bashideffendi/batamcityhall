@@ -5,10 +5,14 @@ import ItemBerita from "./ItemBerita";
 import { jamWib, useBerita, waktuLengkap } from "./klien";
 import { kelompokTopik } from "./topik";
 
+/** Judul per topik sebelum tombol Tampilkan Semua. */
+const AWAL = 5;
+
 export default function DaftarBerita() {
   const keadaan = useBerita();
   const [pilihan, setPilihan] = useState("");
   const [topik, setTopik] = useState("");
+  const [terbuka, setTerbuka] = useState<string[]>([]);
 
   if (keadaan.fase === "memuat") return <p className="bch-berita-pesan">Memuat data</p>;
   if (keadaan.fase === "gagal") {
@@ -59,21 +63,32 @@ export default function DaftarBerita() {
       </div>
 
       {!jumlah && (
-        <p className="bch-note">{item.length ? "Tidak ada judul dengan pilihan ini." : "Belum ada berita baru hari ini."}</p>
+        <p className="bch-note">
+          {item.length ? "Tidak ada judul dengan pilihan ini." : "Belum ada berita baru hari ini."}
+        </p>
       )}
 
       {jumlah > 0 && (
         <div className="bch-berita-hari">
-          {kelompok.map((t) => (
-            <section key={t.id} className="bch-berita-topik" aria-labelledby={`topik-${t.id}`} data-topik={t.id}>
-              <h2 id={`topik-${t.id}`}>{t.nama}</h2>
-              <ul className="bch-berita-daftar">
-                {t.item.map((b) => (
-                  <ItemBerita key={b.tautan} berita={b} waktu={waktuLengkap} />
-                ))}
-              </ul>
-            </section>
-          ))}
+          {kelompok.map((t) => {
+            // Topik yang ramai dipotong dulu supaya topik di bawahnya cepat terlihat. Topik yang dipilih tampil semua.
+            const penuh = Boolean(topik) || terbuka.includes(t.id) || t.item.length <= AWAL + 1;
+            return (
+              <section key={t.id} className="bch-berita-topik" aria-labelledby={`topik-${t.id}`} data-topik={t.id}>
+                <h2 id={`topik-${t.id}`}>{t.nama}</h2>
+                <ul className="bch-berita-daftar">
+                  {(penuh ? t.item : t.item.slice(0, AWAL)).map((b) => (
+                    <ItemBerita key={b.tautan} berita={b} waktu={waktuLengkap} />
+                  ))}
+                </ul>
+                {!penuh && (
+                  <button type="button" className="bch-berita-semua" onClick={() => setTerbuka((x) => [...x, t.id])}>
+                    Tampilkan Semua ({t.item.length})<span className="sr-only"> judul {t.nama}</span>
+                  </button>
+                )}
+              </section>
+            );
+          })}
         </div>
       )}
     </>

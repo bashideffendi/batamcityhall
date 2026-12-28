@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { buatSlug, pecahParagraf } from "../skema";
+import { buatSlug, pecahParagraf, pisahRujukan } from "../skema";
 import type { BarisJurnal } from "../store";
 import { KolomArea, KolomTeks, Pesan, TombolUnggah, useKirim } from "./Bersama";
 
@@ -25,7 +25,8 @@ export default function AdminJurnal({ baris, tanggal, penulis }: { baris: BarisJ
   const [slugManual, setSlugManual] = useState(false);
   const { galat, pesan, sibuk, kirim } = useKirim();
   const atur = (kunci: Partial<Isian>) => setF((x) => ({ ...x, ...kunci }));
-  const jumlahParagraf = pecahParagraf(f.isi).length;
+  const bagian = pisahRujukan(f.isi);
+  const jumlahParagraf = pecahParagraf(bagian.isi).length;
 
   return (
     <>
@@ -76,7 +77,7 @@ export default function AdminJurnal({ baris, tanggal, penulis }: { baris: BarisJ
           nilai={f.isi}
           baris={14}
           wajib
-          petunjuk={`Pisahkan paragraf dengan satu baris kosong. Sekarang ${jumlahParagraf} paragraf.`}
+          petunjuk={`Pisahkan paragraf dengan satu baris kosong. Untuk rujukan, tulis baris "Rujukan" di akhir, lalu satu rujukan per baris. Sekarang ${jumlahParagraf} paragraf dan ${bagian.rujukan.length} rujukan.`}
           galat={galat.isi}
           ubah={(v) => atur({ isi: v })}
         />

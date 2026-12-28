@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-29 · Rancang ulang "Editorial Clean" F6 sampai F10
+
+Dikerjakan di cabang `redesign/editorial-clean`, belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 12 sampai 18; ukurannya di `docs/AUDIT-RANCANG-ULANG.md`.
+
+- **Dari Media Lain** dikelompokkan per topik, di halaman dan di beranda, dengan saringan topik dan media. Topik ditentukan dari kata di judul, tanpa AI.
+- **Tulisan Jurnal** punya keterangan gambar, tanggal terbit, kotak Rujukan, ajakan mengoreksi, dan Baca Juga. Tulisan "Nongsa dan Mandat 18 Desember 1829" diperiksa ulang ke tiga dokumen yang kini tercantum di Rujukan. Dashboard menerima rujukan di akhir isi.
+- **Infografik:** tulisan di poster terbaca di ponsel, dan angkanya ada dalam tabel. Daftarnya memuat rubrik, ringkasan, dan tanggal.
+- **Gambar bagikan** 1200 × 630 untuk situs, tiap tulisan, dan tiap infografik. Jejak halaman seragam di semua halaman bertingkat, lengkap dengan data terstrukturnya; halaman dataset, esai, dan panduan juga mendapat data terstruktur.
+- **Lebih ringan:** unduhan awal beranda laptop turun dari 2.023 KB ke 1.335 KB, ponsel dari 912 KB ke 889 KB. Gambar utama tulisan tampil pada 2,1 detik di ponsel (sebelumnya 2,8). Data lapisan Jelajahi baru diambil saat peta dibuka.
+- **Aksesibilitas:** elemen yang difokus dengan papan ketik tidak lagi tertutup menu, teks 10 sampai 11 px di peta cuaca, atribusi, silsilah, dan garis waktu menjadi 12 px, warna merah angka infografik digelapkan.
+- **Peta Bus Trans Batam:** nama terminal tetap 12 px pada perbesaran berapa pun, dan satu koridor selalu muat utuh bersama nama ujungnya. Nama halte biasa tampil setelah diperbesar.
+- Ikon Radar Hujan di Jelajahi Batam digambar ulang dengan Codex, sepasang dengan ikon Tinggi Gelombang.
+- Judul dari dashboard yang memuat kata sangat panjang tidak lagi melebarkan beranda di ponsel.
+- Nama halte "Tranferpoint Batam Centre" (salah ketik di OSM) ditulis Transferpoint di Jelajahi Peta.
+- Tes baru: `tests/unit/topik-berita.test.ts`, `tests/unit/tulisan.test.ts`, `tests/e2e/tulisan.spec.ts`.
+
 ## 2026-12-29 · Rancang ulang "Editorial Clean"
 
 - Fase F0 sampai F5 dari brief pemilik (28 Des 2026), dikerjakan di cabang `redesign/editorial-clean` dan ditayangkan 29 Des 2026 setelah pemilik setuju. Aturannya di PEDOMAN, blok Rancang ulang; angka sebelum dan sesudah di `docs/AUDIT-RANCANG-ULANG.md`.
@@ -9,7 +25,7 @@
 - Data gelombang yang gagal dimuat dicoba lagi tiap 20 detik; sebelumnya menunggu 10 menit.
 - Kartu Seri Sejarah menuju babnya masing-masing, bukan ke puncak halaman yang sama.
 - Ikon Jelajahi dan gambar tulisan utama di beranda memakai versi kecil (`public/grafis/kecil/`, dibuat `tools/grafis/kecil.py`).
-- Belum dikerjakan: F6 (Dari Media Lain per topik), F7 (templat tulisan), F8 (detail infografik), F9 dan F10.
+- F6 sampai F10 menyusul (lihat catatan di atas).
 
 ## 2026-12-29 · Pilihan lapisan di Jelajahi gampang ditutup
 

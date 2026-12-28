@@ -1,3 +1,5 @@
+import { bagikan } from "@/lib/bagikan";
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import { KIRIMAN_AKTIF } from "@/lib/site";
 import Link from "next/link";
@@ -24,7 +26,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = tokohPerId.get((await params).id);
   if (!t) return {};
-  return { title: t.nama, description: t.ringkasan, openGraph: { title: t.nama, description: t.ringkasan } };
+  return { title: t.nama, description: t.ringkasan, openGraph: bagikan(t.nama, t.ringkasan) };
 }
 
 export default async function KartuTokoh({ params }: Props) {
@@ -37,9 +39,7 @@ export default async function KartuTokoh({ params }: Props) {
 
   return (
     <div className="bch-page bch-baca">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/cerita/nama-jalan" prefetch={false}>Nama Jalan</Link> / {kelompok}
-      </nav>
+      <Remah jejak={[{ nama: "Nama Jalan", href: "/cerita/nama-jalan" }]} kini={t.nama} tampil={kelompok} />
 
       <article className="bch-card bch-kartu-museum nj-kartu mt-3" data-hikayat={t.status.hikayat}>
         <h1>{t.nama}</h1>

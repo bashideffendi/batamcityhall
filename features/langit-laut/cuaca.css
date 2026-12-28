@@ -289,7 +289,7 @@
   box-shadow: none;
   padding: 0;
   font-family: var(--bch-font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -312,7 +312,7 @@
 }
 .app-root .kec-pill span {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;

@@ -1,5 +1,5 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { angkaResmi } from "@/features/direktori/angka";
 import { TEMPAT, type Place } from "@/features/direktori/data";
 import KartuTempat from "@/features/direktori/KartuTempat";
@@ -27,9 +27,7 @@ export default function BantuanHukum() {
   const obh = angkaResmi("obh_terakreditasi_kepri");
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Bantuan Hukum" />
       <h1 className="mt-2">Bantuan Hukum</h1>
       <p className="bch-lede">Bantuan hukum gratis ada di pos bantuan hukum pengadilan dan lembaga bantuan hukum.</p>
 

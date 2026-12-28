@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
 import { ROBOTS_TERSEMBUNYI } from "@/lib/site";
@@ -34,9 +35,7 @@ export default function Rempang() {
   const kampung = KAMPUNG.filter((k) => k.lapisan === "rempang");
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/cerita/kampung-tua" prefetch={false}>Kampung Tua</Link> / Rempang
-      </nav>
+      <Remah jejak={[{ nama: "Kampung Tua", href: "/cerita/kampung-tua" }]} kini="Rempang" />
       <h1 className="mt-2">Kronologi Rempang</h1>
       <PitaBertanggal />
       <p className="bch-lede">{LEDE}</p>

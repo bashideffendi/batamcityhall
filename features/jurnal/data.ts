@@ -9,14 +9,45 @@ export type Tulisan = {
   rubrik: string;
   ringkasan: string;
   gambar: string;
+  /** Keterangan di bawah gambar: kredit, dan disebut terang bila dibuat dengan AI. */
+  ketGambar?: string;
   isi: string[];
-  tautan?: { label: string; href: string };
+  /** Tanggal perubahan isi yang berarti (YYYY-MM-DD). Kosong bila belum pernah berubah. */
+  diperbarui?: string;
+  /** Dokumen dan tulisan yang dipakai, sebagai teks tanpa tautan. Wajib untuk tulisan di repo. */
+  rujukan?: string[];
+  /** Halaman lain di situs ini yang dipilih redaksi untuk Baca Juga. */
+  terkait?: BacaJuga[];
 };
+
+export type BacaJuga = { judul: string; href: string; jenis: string };
 
 /** Terbaru lebih dulu. */
 export const TULISAN: Tulisan[] = [...(tulisanRaw as Tulisan[])].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 
 export const cariTulisan = (slug: string) => TULISAN.find((t) => t.slug === slug);
+
+export const KET_ILUSTRASI = "Ilustrasi cat air, dibuat dengan AI.";
+
+/** Sampai tiga bacaan lain: pilihan redaksi dulu, lalu tulisan serubrik, tulisan lain, dan infografik. */
+export function bacaJuga(
+  t: Tulisan,
+  semua: Tulisan[],
+  infografik: { slug: string; judul: string }[],
+  jumlah = 3,
+): BacaJuga[] {
+  const lain = semua.filter((x) => x.slug !== t.slug);
+  const daftar: BacaJuga[] = [
+    ...(t.terkait ?? []),
+    ...[...lain.filter((x) => x.rubrik === t.rubrik), ...lain.filter((x) => x.rubrik !== t.rubrik)].map((x) => ({
+      judul: x.judul,
+      href: `/jurnal/${x.slug}`,
+      jenis: x.rubrik,
+    })),
+    ...infografik.map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })),
+  ];
+  return [...new Map(daftar.map((b) => [b.href, b])).values()].slice(0, jumlah);
+}
 
 export const tanggalTulisan = (iso: string) =>
   new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(

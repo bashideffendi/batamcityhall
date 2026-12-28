@@ -7,6 +7,7 @@
     "rubrik": "Sejarah",
     "ringkasan": "Usia Batam dihitung dari sebuah kampung pesisir dan mandat yang diterima Nong Isa pada 1829.",
     "gambar": "/grafis/cerita-nongsa.webp",
+    "ketGambar": "Ilustrasi cat air, dibuat dengan AI.",
     "isi": [
       "Setiap 18 Desember, Batam memperingati hari jadinya. Tanggal itu merujuk ke tahun 1829, jauh sebelum kawasan industri dan pelabuhan feri berdiri: hari ketika Raja Isa bin Raja Ali menerima mandat untuk memegang perintah atas Nongsa dan rantau sekitarnya.",
       "Raja Isa dikenal dengan nama timang Nong Isa, dan dari nama itulah Nongsa berasal. Penduduk awal kampung ini adalah orang Melayu keturunan Riau-Lingga dan orang Bugis. Pada peta tahun 1847, namanya sudah tercatat sebagai Kampong Nongsa.",
@@ -14,6 +15,27 @@
       "Jejak masa itu masih bisa dikunjungi. Di kampung ini ada Kompleks Makam Zuriat Raja Isa, yang ditetapkan sebagai cagar budaya lewat SK 483/2022. Makam keturunannya ada di sana, tetapi letak makam Nong Isa sendiri sampai kini belum diketahui.",
       "Tradisi yang tercatat di Nongsa antara lain tepuk tepung tawar, mandi Safar, dan bubur Asyura. Dari kampung ini pula ada penyeberangan ke Pulau Putri, tidak jauh dari Pantai Nongsa."
     ],
-    "tautan": { "label": "Kampung Tua Nongsa Pantai", "href": "/cerita/kampung-tua/kt-nongsa-pantai" }
+    "rujukan": [
+      "Peraturan Daerah Kota Batam Nomor 4 Tahun 2009 tentang Hari Jadi Kota Batam.",
+      "Keputusan Wali Kota Batam Nomor 483 Tahun 2022 tentang penetapan cagar budaya, seperti diberitakan ANTARA Kepulauan Riau, 28 Februari 2023.",
+      "Salman Alfarisy dan Erniwati, “Eksistensi Kampung Tua Nongsa Pantai di tengah Modernisasi Kota Batam 2004-2023”, jurnal Kronologi, Vol. 7 No. 3, 2025. Memuat peta 1847, tradisi, dan keterangan tentang makam Nong Isa."
+    ],
+    "terkait": [
+      {
+        "judul": "Kampung Tua Nongsa Pantai",
+        "href": "/cerita/kampung-tua/kt-nongsa-pantai",
+        "jenis": "Kampung Tua"
+      },
+      {
+        "judul": "Poros Pertama: Pemerintahan Lokal",
+        "href": "/cerita/sejarah#mandat",
+        "jenis": "Seri Sejarah"
+      },
+      {
+        "judul": "Raja Isa bin Raja Ali (Nong Isa)",
+        "href": "/cerita/nama-jalan/nong_isa",
+        "jenis": "Nama Jalan"
+      }
+    ]
   }
 ]

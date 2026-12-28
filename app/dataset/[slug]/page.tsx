@@ -1,5 +1,7 @@
+import JsonLd from "@/components/site/JsonLd";
+import Remah from "@/components/site/Remah";
+import { grafLd, kumpulanData } from "@/lib/data-terstruktur";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cariDataset, DATASET, pratinjau, ringkasJenis, tanggalPanjang, temaDari } from "@/features/dataset/data";
 import "@/features/dataset/dataset.css";
@@ -34,15 +36,22 @@ export default async function HalamanDataset({ params }: { params: Promise<{ slu
   const tampil = p?.baris.length ?? 0;
   return (
     <article className="bch-page">
-      <nav className="bch-remah" aria-label="Lokasi Halaman">
-        <Link href="/dataset">Dataset</Link>
-        {tema && (
-          <>
-            {" / "}
-            <Link href={`/dataset/tema/${tema.id}`}>{tema.nama}</Link>
-          </>
+      <JsonLd
+        data={grafLd(
+          kumpulanData({
+            judul: d.judul,
+            keterangan: `${d.judul}. ${ringkasJenis(d)}, ${d.kolom.toLocaleString("id-ID")} kolom. Penyedia: ${d.penyedia}.`,
+            alamat: `/dataset/${d.slug}`,
+            penyedia: d.penyedia,
+            periode: d.periode,
+          }),
         )}
-      </nav>
+      />
+      <Remah
+        jejak={[{ nama: "Dataset", href: "/dataset" }, ...(tema ? [{ nama: tema.nama, href: `/dataset/tema/${tema.id}` }] : [])]}
+        kini={d.judul}
+        tampil={null}
+      />
       <h1 className="ds-judul">{d.judul}</h1>
 
       <dl className="bch-tabel-info">

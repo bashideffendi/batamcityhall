@@ -7,6 +7,8 @@
 :root {
   --bch-font-display: var(--font-display), "Newsreader", Georgia, serif;
   --bch-font-serif: var(--bch-font-display);
+  /* Newsreader miring ada di berkas terpisah: elemen serif yang miring harus menyebutnya sendiri. */
+  --bch-font-miring: var(--font-display-miring), "Newsreader", Georgia, serif;
   --bch-font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Plus Jakarta Sans punya angka sama lebar (tnum), jadi IBM Plex Mono tidak dimuat lagi (28 Des 2026). */
   --bch-font-mono: var(--bch-font-sans);
@@ -121,10 +123,11 @@ html[data-gerak="tenang"] {
 
 html {
   background: var(--bch-paper);
+  /* Judul tujuan tautan dan elemen yang difokus dengan papan ketik tidak tertutup menu yang menempel di atas. */
+  scroll-padding-top: calc(var(--nav-h) + var(--sp-2));
 }
-/* Tautan ke judul tidak tertutup menu yang menempel di atas. */
 [id] {
-  scroll-margin-top: calc(var(--nav-h) + var(--sp-4));
+  scroll-margin-top: var(--sp-2);
 }
 body {
   margin: 0;
@@ -156,6 +159,7 @@ h2,
 h3,
 h4 {
   text-wrap: balance;
+  overflow-wrap: break-word;
   font-family: var(--bch-font-display);
   font-optical-sizing: auto;
   font-weight: 500;
@@ -303,6 +307,7 @@ h4 {
   align-items: center;
   gap: 5px;
   flex: none;
+  min-height: 24px;
   padding: 3px 9px 3px 7px;
   background: var(--bch-status-danger);
   border-radius: 999px;
@@ -1300,6 +1305,7 @@ h4 {
   max-width: var(--bch-measure);
 }
 .bch-tautan-tombol {
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: none;
@@ -2046,68 +2052,6 @@ main h1 + .bch-note {
   .bch-jurnal-daftar a {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--bch-space-3);
-  }
-}
-.bch-tulisan {
-  --bch-kolom-tulisan: 42.5rem;
-}
-.bch-tulisan > * {
-  max-width: var(--bch-kolom-tulisan);
-  margin-inline: auto;
-}
-.bch-tulisan h1 {
-  margin: var(--bch-space-3) 0 0;
-  font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
-}
-.bch-tulisan-dek {
-  margin: var(--bch-space-3) 0 0;
-  color: var(--bch-ink-muted);
-  font-size: 1.1875rem;
-  line-height: 1.45;
-}
-.bch-tulisan-byline {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px var(--bch-space-4);
-  margin: var(--bch-space-4) 0 var(--bch-space-5);
-  padding-block: 10px;
-  border-block: 1px solid var(--bch-rule-strong);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.bch-tulisan-byline time {
-  color: var(--bch-ink-muted);
-  font-weight: 500;
-}
-.bch-tulisan-isi {
-  margin-top: var(--bch-space-5);
-  font-family: var(--bch-font-display);
-  max-width: var(--measure);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  text-align: start;
-  hyphens: manual;
-  text-wrap: pretty;
-}
-.bch-tulisan-isi p {
-  margin: 0 0 1.1em;
-}
-.bch-tulisan-isi p:first-child::first-letter {
-  float: left;
-  margin: 0.08em 0.1em 0 0;
-  font-size: 3.4em;
-  line-height: 0.85;
-  font-weight: 500;
-}
-.bch-tulisan-kaki {
-  margin-top: var(--bch-space-2);
-  padding-top: var(--bch-space-3);
-  border-top: 1px solid var(--bch-rule);
-}
-@media (max-width: 560px) {
-  .bch-tulisan-isi {
-    font-size: 1.125rem;
   }
 }
 

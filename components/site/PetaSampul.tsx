@@ -232,6 +232,31 @@ export default function PetaSampul() {
     return a;
   }, []);
 
+  /** Tempat, data kota, dan garis rute Trans Batam. Penandanya hanya terlihat di Jelajahi, jadi datanya (sekitar 270 KB)
+   *  baru diambil saat Jelajahi dibuka pertama kali. Yang gagal dimuat dilewati. */
+  const lapisanDiminta = useRef(false);
+  const muatLapisan = useCallback(() => {
+    const O = osdRef.current;
+    const v = viewerRef.current;
+    if (!O || !v || lapisanDiminta.current) return;
+    lapisanDiminta.current = true;
+    const sumber = [POI, KOTA].filter((u): u is string => Boolean(u));
+    const janji = [...sumber.map((u) => muatTempat(u)), muatRute()].map((j) => j.catch(() => null));
+    void Promise.all(janji).then((hasil) => {
+      const d = gabungData(hasil.filter((x): x is DataTempat => x !== null));
+      if (!d || viewerRef.current !== v) return;
+      // Yang mati saat dibuka (bawaan_sembunyi di data): rumah sakit, spa, darurat, dan semua data kota.
+      sembunyiRef.current = d.bawaanSembunyi;
+      penanda.current = pasangPenanda(O, v, d, pilihPoi, () => lapisPilihan.current?.rapikan() ?? []);
+      // Klik peta saat pilihan lapisan terbuka hanya menutup pilihan itu, tidak membuka info wilayah di bawahnya.
+      kanvas.current = pasangKanvas(O, v, d, () => sembunyiRef.current, (t) => {
+        if (!panelRef.current) pilihPoi(t);
+      });
+      setSembunyi(d.bawaanSembunyi);
+      setDataTempat(d);
+    });
+  }, [pilihPoi]);
+
   const buatPenampil = useCallback(async () => {
     if (viewerRef.current || !wadah.current) return;
     setKeadaan("muat");
@@ -294,24 +319,7 @@ export default function PetaSampul() {
         tempatAwalPilihan.current = null;
         if (awalPilihan) pilihPilihan(awalPilihan);
         else if (antre.current) setGiliran((g) => g + 1);
-        const sumber = [POI, KOTA].filter((u): u is string => Boolean(u));
-        if (!penanda.current) {
-          // Tempat, data kota, dan garis rute Trans Batam; yang gagal dimuat dilewati.
-          const janji = [...sumber.map((u) => muatTempat(u)), muatRute()].map((j) => j.catch(() => null));
-          void Promise.all(janji).then((hasil) => {
-            const d = gabungData(hasil.filter((x): x is DataTempat => x !== null));
-            if (!d || viewerRef.current !== v) return;
-            // Yang mati saat dibuka (bawaan_sembunyi di data): rumah sakit, spa, darurat, dan semua data kota.
-            sembunyiRef.current = d.bawaanSembunyi;
-            penanda.current = pasangPenanda(O, v, d, pilihPoi, () => lapisPilihan.current?.rapikan() ?? []);
-            // Klik peta saat pilihan lapisan terbuka hanya menutup pilihan itu, tidak membuka info wilayah di bawahnya.
-            kanvas.current = pasangKanvas(O, v, d, () => sembunyiRef.current, (t) => {
-              if (!panelRef.current) pilihPoi(t);
-            });
-            setSembunyi(d.bawaanSembunyi);
-            setDataTempat(d);
-          });
-        }
+        if (jelajahRef.current) muatLapisan();
       });
       v.addHandler("open-failed", () => setKeadaan("gagal"));
       // Pixel art: tajam saat diperbesar, halus saat diperkecil supaya tidak bergerigi.
@@ -336,7 +344,7 @@ export default function PetaSampul() {
     } catch {
       setKeadaan("gagal");
     }
-  }, [bingkaiSampul, tulisHash, pilihPilihan, pilihPoi]);
+  }, [bingkaiSampul, tulisHash, pilihPilihan, muatLapisan]);
 
   const janjiMuat = useRef<Promise<void> | null>(null);
   const muat = useCallback(() => {
@@ -354,8 +362,9 @@ export default function PetaSampul() {
     v.setCooperativeGestures?.(false);
     aturZoomMin(v, 0);
     if (v.canvas) v.canvas.tabIndex = 0;
+    if (v.isOpen()) muatLapisan();
     tulisHash();
-  }, [muat, tulisHash]);
+  }, [muat, muatLapisan, tulisHash]);
 
   const tutup = useCallback(() => {
     jelajahRef.current = false;

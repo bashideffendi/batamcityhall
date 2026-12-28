@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import { ROBOTS_TERSEMBUNYI } from "@/lib/site";
 import Link from "next/link";
@@ -12,9 +13,7 @@ export const metadata: Metadata = {
 export default function WargaBaru() {
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Warga Baru" />
       <h1 className="mt-2">Warga Baru</h1>
       <p className="bch-lede">Mulai dari sini kalau baru pindah ke Batam.</p>
 

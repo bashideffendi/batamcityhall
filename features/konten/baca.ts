@@ -1,9 +1,9 @@
 // Pembacaan konten untuk halaman publik. Hanya di server. Bila basis data bermasalah, situs tetap tampil dari
 // berkas repo: daftar dari basis data dianggap kosong dan galatnya dicatat.
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
-import { TULISAN, type Tulisan } from "@/features/jurnal/data";
+import { KET_ILUSTRASI, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import type { Foto } from "@/features/makan/lib/foto";
-import { pecahParagraf } from "./skema";
+import { pecahParagraf, pisahRujukan } from "./skema";
 import { ambilKonten, type BarisAgenda, type BarisInfografik, type BarisJurnal, type BarisLoker } from "./store";
 
 const GAMBAR_JURNAL = "/grafis/bagian/jurnal.webp";
@@ -17,16 +17,22 @@ async function aman<T>(ambil: () => Promise<T>, cadangan: T): Promise<T> {
   }
 }
 
-export const tulisanDariBaris = (b: BarisJurnal): Tulisan => ({
-  slug: b.slug,
-  judul: b.judul,
-  penulis: b.penulis,
-  tanggal: b.tanggal,
-  rubrik: b.rubrik,
-  ringkasan: b.ringkasan,
-  gambar: b.gambar ?? GAMBAR_JURNAL,
-  isi: pecahParagraf(b.isi),
-});
+export const tulisanDariBaris = (b: BarisJurnal): Tulisan => {
+  const { isi, rujukan } = pisahRujukan(b.isi);
+  return {
+    slug: b.slug,
+    judul: b.judul,
+    penulis: b.penulis,
+    tanggal: b.tanggal,
+    rubrik: b.rubrik,
+    ringkasan: b.ringkasan,
+    gambar: b.gambar ?? GAMBAR_JURNAL,
+    // Asal gambar unggahan tidak tercatat, jadi tidak diberi keterangan.
+    ...(b.gambar ? {} : { ketGambar: KET_ILUSTRASI }),
+    isi: pecahParagraf(isi),
+    ...(rujukan.length ? { rujukan } : {}),
+  };
+};
 
 /** Tulisan di basis data menang bila alamatnya sama dengan tulisan di repo. Terbaru lebih dulu. */
 export function gabungTulisan(repo: Tulisan[], db: Tulisan[]): Tulisan[] {
@@ -44,7 +50,12 @@ export const agendaBelumLewat = (daftar: BarisAgenda[], hariIni: string) =>
   daftar.filter((a) => (a.selesai ?? a.mulai) >= hariIni).sort((a, b) => a.mulai.localeCompare(b.mulai));
 
 const hariIniWib = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 
 export async function agendaMendatang(): Promise<BarisAgenda[]> {
   const semua = await aman(async () => (await (await ambilKonten())?.agenda(false)) ?? [], [] as BarisAgenda[]);
@@ -68,7 +79,13 @@ export async function petaFoto(): Promise<Record<string, Foto[]>> {
   const semua = await aman(async () => (await (await ambilKonten())?.foto()) ?? [], []);
   const peta: Record<string, Foto[]> = {};
   for (const f of semua) {
-    (peta[f.tempat_id] ??= []).push({ src: f.src, w: f.w, h: f.h, alt: f.alt ?? undefined, kredit: f.kredit ?? undefined });
+    (peta[f.tempat_id] ??= []).push({
+      src: f.src,
+      w: f.w,
+      h: f.h,
+      alt: f.alt ?? undefined,
+      kredit: f.kredit ?? undefined,
+    });
   }
   return peta;
 }

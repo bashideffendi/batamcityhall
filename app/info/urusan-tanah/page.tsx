@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
 import panduan from "@/data/panduan/urusan_tanah.json";
@@ -17,9 +18,7 @@ export default function UrusanTanah() {
   const ppatMpp = tempatPerId.get("ppat-yulianti");
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Urusan Tanah dan Rumah" />
       <h1 className="mt-2">Urusan Tanah dan Rumah</h1>
       <p className="bch-lede">Cari tempat mengurus pembayaran UWT, sertifikat, dan jual beli di Batam.</p>
       <p className="bch-measure">

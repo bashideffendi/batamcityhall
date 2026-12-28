@@ -12,6 +12,7 @@ import { slugHidangan } from "../lib/hidangan";
 import { catName, miring, namaTerminal, placeDesc, useI18n } from "../lib/i18n";
 import { panduanUntuk } from "../lib/panduan";
 import { HalalBadge, LabelBadge, StatusBuka } from "./Badges";
+import Remah from "./Remah";
 import BarisTempat from "./BarisTempat";
 import FavButton from "./FavButton";
 import { foodCourtDari } from "../lib/foodcourt";
@@ -57,13 +58,13 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
   return (
     <div className="bch-page mk-detail">
       <header className="mk-detail-kepala">
-        <nav className="bch-remah" aria-label={t("breadcrumb")}>
-          <Link href="/makan">{t("nav_home")}</Link>
-          {" / "}
-          <Link href={`/makan/hidangan/${slugHidangan(p.category)}`}>{kategori}</Link>
-          {" / "}
-          <span aria-current="page">{p.name}</span>
-        </nav>
+        <Remah
+          isi={[
+            { teks: t("nav_home"), href: "/makan" },
+            { teks: kategori, href: `/makan/hidangan/${slugHidangan(p.category)}` },
+            { teks: p.name },
+          ]}
+        />
         <p className="bch-kicker mk-penanda">
           {kategori} · {area}
         </p>

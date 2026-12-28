@@ -1,7 +1,7 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
 import poi from "@/data/osm/lapisan/poi.json";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import CatatanData from "@/features/direktori/CatatanData";
 import DaftarBertahap from "@/features/direktori/DaftarBertahap";
@@ -68,10 +68,10 @@ export default async function Subkategori({ params }: Props) {
   const osm = (poi.daftar as Record<string, { nama: string; osm: string }[]>)[`${kategori}/${sub}`] ?? [];
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link> / <Link href="/info/direktori">Direktori</Link> /{" "}
-        <Link href={`/info/direktori/${kategori}`}>{h.k.nama}</Link>
-      </nav>
+      <Remah
+        jejak={[{ nama: "Layanan Warga", href: "/info" }, { nama: "Direktori", href: "/info/direktori" }, { nama: h.k.nama, href: `/info/direktori/${kategori}` }]}
+        kini={kaidahJudul(h.nama)}
+      />
       <h1 className="mt-2">{kaidahJudul(h.nama)}</h1>
       {h.tempat.length === 0 ? (
         <p className="bch-lede">

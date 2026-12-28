@@ -55,6 +55,17 @@ export const pecahParagraf = (isi: string) =>
     .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
     .filter(Boolean);
 
+/** Tulisan dari dashboard boleh diakhiri baris "Rujukan" lalu satu rujukan per baris. Bagian itu tampil sebagai kotak. */
+export function pisahRujukan(isi: string): { isi: string; rujukan: string[] } {
+  const m = /^([\s\S]*\n)[ \t]*rujukan[ \t]*:?[ \t]*\n([\s\S]*)$/i.exec(isi.replace(/\r\n/g, "\n"));
+  if (!m || !m[1].trim()) return { isi, rujukan: [] };
+  const rujukan = m[2]
+    .split("\n")
+    .map((b) => b.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, "").trim())
+    .filter(Boolean);
+  return rujukan.length ? { isi: m[1], rujukan } : { isi, rujukan: [] };
+}
+
 /** Alamat gambar hasil unggah. Di mode contoh gambarnya ikut di alamat, jadi batasnya longgar. */
 const gambar = z
   .string()

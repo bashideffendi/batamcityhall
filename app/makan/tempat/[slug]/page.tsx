@@ -1,3 +1,4 @@
+import { bagikan } from "@/lib/bagikan";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/site/JsonLd";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPlace(slug);
   if (!p) return {};
-  return { title: p.name, description: p.desc_id, openGraph: { title: p.name, description: p.desc_id } };
+  return { title: p.name, description: p.desc_id, openGraph: bagikan(p.name, p.desc_id) };
 }
 
 export default async function Halaman({ params }: { params: Promise<{ slug: string }> }) {

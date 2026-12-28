@@ -1,3 +1,4 @@
+import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TEMPAT } from "@/features/direktori/data";
@@ -31,9 +32,7 @@ const BAGIAN = [
 export default function JasaDokumen() {
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/info">Layanan Warga</Link>
-      </nav>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Jasa Dokumen dan Usaha" />
       <h1 className="mt-2">Jasa Dokumen dan Usaha</h1>
       <p className="bch-lede">Cari konsultan pajak, penilai properti, dan layanan izin usaha di Batam.</p>
 

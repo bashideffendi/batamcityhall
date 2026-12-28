@@ -231,7 +231,7 @@
 }
 .bud-contoh {
   margin-top: 2px;
-  font-family: var(--bch-font-serif);
+  font-family: var(--bch-font-miring);
   font-style: italic;
   color: var(--bch-ink-muted);
 }
@@ -270,7 +270,7 @@
   gap: var(--bch-space-3) var(--bch-space-6);
   padding-block: var(--bch-space-4);
   border-bottom: 1px solid var(--bch-rule);
-  scroll-margin-top: calc(var(--bch-nav-h) + 16px);
+  scroll-margin-top: 16px;
 }
 .bud-nama {
   margin: 0;

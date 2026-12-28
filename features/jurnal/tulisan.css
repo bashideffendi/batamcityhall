@@ -1,0 +1,138 @@
+/* Halaman tulisan Jurnal. Penutupnya (rujukan, koreksi, Baca Juga) juga dipakai halaman infografik. */
+
+.bch-tulisan > * {
+  max-width: 40.5rem;
+  margin-inline: auto;
+}
+.bch-tulisan h1 {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+.bch-tulisan-dek {
+  margin: var(--sp-3) 0 0;
+  color: var(--bch-ink-muted);
+  font: 400 var(--fs-lead) / 1.45 var(--bch-font-display);
+  text-wrap: pretty;
+}
+.bch-tulisan-byline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--sp-4);
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding-block: var(--sp-3);
+  border-block: var(--hairline);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  font-weight: 600;
+}
+.bch-tulisan-byline a {
+  color: var(--bch-link);
+}
+.bch-tulisan-byline .tanggal {
+  color: var(--bch-ink-muted);
+  font-weight: 500;
+}
+.bch-tulisan-gambar {
+  margin-block: 0;
+}
+.bch-tulisan-gambar .bch-grafis {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bch-tulisan-gambar figcaption {
+  margin-top: var(--sp-2);
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-ui);
+}
+.bch-tulisan-isi {
+  margin-top: var(--sp-5);
+  /* Paling lebar 66 karakter, dan tidak lebih lebar dari judul dan gambarnya. */
+  max-width: min(var(--measure), 40.5rem);
+  font-family: var(--bch-font-display);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: start;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+.bch-tulisan-isi p {
+  margin: 0 0 1.1em;
+}
+.bch-tulisan-isi p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
+  font-size: 3.4em;
+  line-height: 0.85;
+  font-weight: 500;
+}
+
+.bch-tulisan-kaki {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-6);
+}
+.bch-tulisan-kaki h2 {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+.bch-rujukan {
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--c-paper-2);
+}
+.bch-rujukan ol {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding-left: 1.4em;
+  list-style: decimal;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.bch-tulisan-koreksi {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.bch-baca-juga h2 {
+  padding: var(--sp-3) 0;
+  border-top: 2px solid var(--bch-rule-strong);
+}
+.bch-baca-juga ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bch-baca-juga li {
+  border-top: var(--hairline);
+}
+.bch-baca-juga a {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--sp-3);
+  color: var(--bch-ink);
+  text-decoration: none;
+}
+.bch-baca-juga .jenis {
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+}
+.bch-baca-juga .judul {
+  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+}
+.bch-baca-juga a:hover .judul {
+  color: var(--bch-link);
+}
+@media (min-width: 700px) {
+  .bch-baca-juga ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-5);
+  }
+}

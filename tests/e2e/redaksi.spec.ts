@@ -67,7 +67,7 @@ test.describe("data terstruktur", () => {
 
   test("Jurnal: artikel dengan tanggal dan penerbit", async ({ page }) => {
     await page.goto("/jurnal/nongsa-dan-mandat-1829");
-    const art = (await ambilLd(page)).find((n) => n["@type"] === "Article");
+    const art = (await ambilLd(page)).find((n) => n["@type"] === "NewsArticle");
     expect(art?.datePublished).toBe("2026-11-05");
     expect(art?.publisher).toEqual({ "@id": expect.stringMatching(/#organisasi$/) });
   });

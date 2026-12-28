@@ -1,20 +1,27 @@
+import JsonLd from "@/components/site/JsonLd";
+import Remah from "@/components/site/Remah";
+import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Panduan Menyeberang",
-  description: "Siapkan hal berikut sebelum naik feri ke Singapura atau Malaysia.",
-};
+const LEDE = "Siapkan hal berikut sebelum naik feri ke Singapura atau Malaysia.";
+
+export const metadata: Metadata = { title: "Panduan Menyeberang", description: LEDE };
 
 // Ditulis ulang dari data/feri/info_praktis.md, tanpa bagian yang ditujukan untuk penyusun.
 export default function Panduan() {
   return (
     <div className="bch-page">
-      <nav className="bch-remah" aria-label="Remah roti">
-        <Link href="/jalan/feri" prefetch={false}>Feri</Link> / Panduan
-      </nav>
+      <JsonLd
+        data={grafLd(
+          artikel({ judul: "Panduan Menyeberang", ringkasan: LEDE, alamat: "/jalan/feri/panduan", penulis: `Redaksi ${SITE_NAME}` }),
+          organisasi(),
+        )}
+      />
+      <Remah jejak={[{ nama: "Feri", href: "/jalan/feri" }]} kini="Panduan Menyeberang" tampil="Panduan" />
       <h1 className="mt-2">Panduan Menyeberang</h1>
-      <p className="bch-lede">Siapkan hal berikut sebelum naik feri ke Singapura atau Malaysia.</p>
+      <p className="bch-lede">{LEDE}</p>
 
       <div className="bch-prose mt-5">
         <h2 id="paspor">Paspor dan Imigrasi</h2>

@@ -97,6 +97,16 @@
   font-size: 11.5px;
   fill: var(--bch-ink-muted);
 }
+/* Di ponsel diagram mengecil 0,9 kali; teksnya dibesarkan supaya tetap 12 px di layar. */
+@media (max-width: 640px) {
+  .nj-label,
+  .nj-simpul-status {
+    font-size: 13.4px;
+  }
+  .nj-simpul-nama {
+    font-size: 14px;
+  }
+}
 .nj-relasi {
   max-width: var(--bch-measure);
   padding-left: var(--bch-space-5);
