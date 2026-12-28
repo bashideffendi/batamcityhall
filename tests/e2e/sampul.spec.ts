@@ -236,7 +236,7 @@ test.describe("Jelajahi: Tempat untuk Dilihat", () => {
 
 // Garis rute Trans Batam (pemilik 11 Des 2026: digambar di peta isometrik, dinilai di barelang.co).
 test.describe("Jelajahi: rute Trans Batam", () => {
-  test("menu Lapisan punya kelompok Trans Batam: satu tombol per koridor, catatan draf, bisa dimatikan", async ({ page }) => {
+  test("menu Lapisan punya kelompok Trans Batam: satu tombol per koridor, catatan asal garis, bisa dimatikan", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Jelajahi Peta" }).click();
     const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
@@ -248,7 +248,8 @@ test.describe("Jelajahi: rute Trans Batam", () => {
     await expect(grup.getByRole("button")).toHaveText(koridor);
     for (const nama of koridor) await expect(grup.getByRole("button", { name: nama, exact: true })).toHaveAttribute("aria-pressed", "true");
     const draf = rute.koridor.filter((k) => k.draf).map((k) => Number(k.nomor));
-    await expect(grup).toContainText(`Koridor ${draf[0]}–${draf[draf.length - 1]} masih draf dan belum dicek`);
+    await expect(grup).toContainText(`Koridor ${draf[0]}–${draf[draf.length - 1]} disusun dari Peta Bus Batam`);
+    await expect(grup).not.toContainText(/draf/i);
     const k1 = grup.getByRole("button", { name: "Koridor 1", exact: true });
     await k1.click();
     await expect(k1).toHaveAttribute("aria-pressed", "false");
@@ -272,6 +273,6 @@ test.describe("Jelajahi: rute Trans Batam", () => {
         await page.mouse.move(cx, cy);
         return (await tip.isVisible()) ? await tip.getAttribute("data-k") : null;
       }, { timeout: 15_000 })
-      .toMatch(/^Koridor \d+( · draf)?$/);
+      .toMatch(/^Koridor \d+$/);
   });
 });

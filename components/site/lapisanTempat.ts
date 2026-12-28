@@ -62,7 +62,7 @@ export type DataTempat = {
   warna: Record<Kategori, string>;
   /** Keterangan tombol saringan (nama rute koridor). */
   keterangan: Record<Kategori, string>;
-  /** Kategori yang datanya masih draf. */
+  /** Kategori yang garisnya disusun sendiri, bukan dari relasi OSM; menu Lapisan memuat catatan asalnya. */
   draf: Kategori[];
   garis: Record<Kategori, Garis[]>;
   halte: Halte[];
@@ -609,7 +609,7 @@ export function pasangKanvas(
     if (!terbaik) return null;
     return {
       g: terbaik,
-      label: `${data.kategori[terbaik.k]}${data.draf.includes(terbaik.k) ? " · draf" : ""}`,
+      label: data.kategori[terbaik.k],
       teks: terbaik.putus ? `${terbaik.teks} (belum pasti)` : terbaik.teks,
     };
   };

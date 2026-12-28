@@ -667,7 +667,8 @@ export default function PetaSampul() {
                       ))}
                       {draf.length > 0 && (
                         <p className="bch-poi-catatan">
-                          {gabungNomor(draf)} masih draf dan belum dicek.
+                          {gabungNomor(draf)} disusun dari Peta Bus Batam, Google Maps, dan pengecekan sendiri. Letak halte di
+                          lapangan bisa berbeda.
                         </p>
                       )}
                     </div>

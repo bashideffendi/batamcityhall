@@ -54,9 +54,10 @@ export default function Kolofon() {
           Wikipedia dan OpenStreetMap. Tombol Street View dan Google Maps membuka Google Maps.
         </p>
         <p>
-          Garis rute Trans Batam di Jelajahi Peta: Koridor 1 dari relasi rute OpenStreetMap. Koridor lain masih draf,
-          ditarik mengikuti jalan besar di OpenStreetMap; letak haltenya dari OpenStreetMap, penanda halte di Google
+          Garis rute Trans Batam di Jelajahi Peta: Koridor 1 dari relasi rute OpenStreetMap. Koridor lain
+          disusun sendiri mengikuti jalan besar di OpenStreetMap; letak haltenya dari OpenStreetMap, penanda halte di Google
           Maps, dan pengecekan sendiri. Urutan halte per arah dari Peta Bus Batam karya Farhan S. Fadhillah (CC BY 4.0).
+          Letak halte di lapangan bisa berbeda.
         </p>
 
         <h2>Data</h2>

@@ -3,6 +3,7 @@
 ## 2026-12-29 · Garis Koridor 1 dirapikan
 
 - Garis Koridor 1 dari relasi OSM terpotong-potong: bundaran tergambar lingkaran utuh dan ada cabang masuk ke halaman hotel di Bundaran Madani (pemilik: "ga rapi, ngapain masuk masuk"). `tools/trans_batam/rapikan_k1.py` menyusun ruas relasi yang sama jadi satu garis per arah (`draf/k1-rapi.json`), dengan tes agar tidak terulang.
+- Tulisan "masih draf dan belum dicek" di menu Lapisan, label garis, dan Kolofon diganti catatan asal garis, setelah pemilik memeriksa rutenya.
 
 ## 2026-12-28 · Garis koridor bersandingan, urutan dari Peta Bus Batam
 
