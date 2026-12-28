@@ -69,6 +69,15 @@ describe("lapisan rute Trans Batam", () => {
     }
   });
 
+  it("tiap arah Koridor 1 satu garis utuh, tanpa cabang yang balik ke titik yang sama", () => {
+    for (const pola of ["K1_pergi", "K1_balik"]) {
+      const g = rute.filter((f) => f.properties.pola === pola);
+      expect(g).toHaveLength(1);
+      const titik = (g[0].geometry.coordinates as number[][]).map((p) => p.join());
+      expect(new Set(titik).size).toBe(titik.length);
+    }
+  });
+
   it("tiap arah draf bersambung dari satu titik awal ke satu titik akhir", () => {
     const polaDraf = [...new Set(rute.filter((f) => f.properties.status === "draf").map((f) => f.properties.pola))];
     expect(polaDraf.length).toBeGreaterThan(0);

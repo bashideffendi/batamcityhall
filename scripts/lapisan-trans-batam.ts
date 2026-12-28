@@ -83,6 +83,10 @@ const folder = process.argv[2];
 if (!folder) throw new Error("Sebutkan folder relasi OSM, mis. data/osm/2026-12-11");
 const ditarik = basename(folder);
 
+/** Ruas relasi yang sudah disusun jadi satu garis bersambung (tools/trans_batam/rapikan_k1.py). */
+const RAPI = "data/trans_batam/draf/k1-rapi.json";
+const rapi: Record<string, Titik[]> = existsSync(RAPI) ? JSON.parse(readFileSync(RAPI, "utf8")) : {};
+
 const fitur: GeoJSON.Feature[] = [];
 const relasiDipakai: { osm: string; versi: number | undefined; diubah: string | undefined; pola: string }[] = [];
 const polaBergaris = new Map<string, string>();
@@ -106,7 +110,7 @@ for (const berkas of readdirSync(folder).filter((f) => /^relasi-\d+\.json$/.test
   const anggota = rel.members ?? [];
   const ruas = anggota.filter((m) => m.type === "way" && m.role === "").map((m) => way.get(m.ref));
   if (ruas.some((r) => !r)) throw new Error(`${berkas}: ada ruas jalan tanpa geometri`);
-  const garis = rangkai(ruas as Titik[][]);
+  const garis = rapi[polaId] ? [rapi[polaId]] : rangkai(ruas as Titik[][]);
   if (!garis.every((g) => g.every(dalam))) throw new Error(`${berkas}: garis keluar dari area Batam`);
 
   const osm = `relation/${rel.id}`;
