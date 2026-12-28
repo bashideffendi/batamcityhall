@@ -607,6 +607,10 @@
     "kelompok": "simpang-bandara"
    },
    {
+    "nama": "Bandara Hang Nadim (pintu kedatangan)",
+    "kelompok": "bandara-hang-nadim"
+   },
+   {
     "nama": "Dotamana",
     "kelompok": "dotamana"
    },
@@ -747,6 +751,10 @@
    {
     "nama": "Dotamana",
     "kelompok": "dotamana"
+   },
+   {
+    "nama": "Bandara Hang Nadim (pintu kedatangan)",
+    "kelompok": "bandara-hang-nadim"
    },
    {
     "nama": "Simpang Bandara",
@@ -2111,5 +2119,6 @@
     "kelompok": "tp-sekupang"
    }
   ]
- }
+ },
+ "catatan": "Koridor 7 masuk Bandara Hang Nadim (titik kedatangan) sejak 2 Juli 2026, lebih baru dari peta 2024. Sumber: Wikipedia bahasa Indonesia \"Trans Batam\"; GoWest.ID Juni 2026 (Kepala UPT Trans Batam: bus masuk area bandara hingga titik kedatangan). Dibaca 28 Des 2026."
 }

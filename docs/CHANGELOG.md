@@ -3,7 +3,7 @@
 ## 2026-12-28 · Garis koridor bersandingan, urutan dari Peta Bus Batam
 
 - Koridor yang berbagi jalan digambar sejajar, tidak saling menutupi (pemilik: "jangan tertutup", "buat bersandingan"). `trans_batam_rute.py` mencatat ruas yang dipakai bersama; `titikLajur()` menggesernya di layar. Koridor yang dimatikan tidak memakan tempat.
-- Urutan halte per arah untuk Koridor 2—9 dari Peta Bus Batam (Farhan S. Fadhillah, CC BY 4.0, Oktober 2024; `draf/urutan-peta-bus.json`): putaran Engku Putri, putaran Nongsa Koridor 7, Batu Ampar Koridor 5 dua arah, Kepri Mall Koridor 8, putaran Punggur. Koridor 7 hanya lewat Simpang Bandara, tidak masuk terminal.
+- Urutan halte per arah untuk Koridor 2—9 dari Peta Bus Batam (Farhan S. Fadhillah, CC BY 4.0, Oktober 2024; `draf/urutan-peta-bus.json`): putaran Engku Putri, putaran Nongsa Koridor 7, Batu Ampar Koridor 5 dua arah, Kepri Mall Koridor 8, putaran Punggur. Koridor 7 masuk Bandara Hang Nadim sejak 2 Juli 2026 (lebih baru dari peta itu).
 - Titik halte dicek ulang ke penanda Google Maps; OSM dipakai hanya bila penandanya tidak ada.
 - Ruas putus-putus kini hanya yang haltenya masih perkiraan.
 
