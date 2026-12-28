@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-29 · Pilihan lapisan di Jelajahi gampang ditutup
+
+- Pemilik mengira tombol Tutup di pojok kanan atas menutup pilihan lapisan, ternyata menutup peta. Tombol itu kini bertulisan Keluar Peta, dan panel lapisan punya ✕ dan tombol Selesai sendiri. Esc atau klik di peta juga menutup pilihannya dulu.
+- Tiap kelompok (Tempat, Data Kota, Trans Batam) bisa dimatikan atau dinyalakan sekaligus. "Hapus Semua" tidak lagi memakai tanda ✕ yang mirip tombol tutup.
+- Panel lebih ramping di laptop dan menjadi lembar dari bawah di ponsel. Kartu tempat dan tombol +/− tidak lagi menimpanya.
+- Di layar selebar tablet, panel info tempat tidak lagi menutupi tombol Lapisan.
+
 ## 2026-12-29 · Garis Koridor 1 dirapikan
 
 - Garis Koridor 1 dari relasi OSM terpotong-potong: bundaran tergambar lingkaran utuh dan ada cabang masuk ke halaman hotel di Bundaran Madani (pemilik: "ga rapi, ngapain masuk masuk"). `tools/trans_batam/rapikan_k1.py` menyusun ruas relasi yang sama jadi satu garis per arah (`draf/k1-rapi.json`), dengan tes agar tidak terulang.

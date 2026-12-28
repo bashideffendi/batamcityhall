@@ -66,7 +66,7 @@ test.describe("sampul beranda", () => {
     await page.getByRole("button", { name: "Jelajahi Peta" }).click();
     const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("button", { name: "Tutup" })).toBeFocused();
+    await expect(dialog.getByRole("button", { name: "Keluar Peta" })).toBeFocused();
     await expect(page.locator(".bch-peta-sampul .openseadragon-canvas").first()).toBeAttached({ timeout: 30_000 });
     await dialog.getByRole("button", { name: "Perbesar peta isometrik" }).click();
     await expect.poll(() => page.evaluate(() => location.hash), { timeout: 10_000 }).toMatch(/^#\d+,\d+,\d*\.?\d+$/);
@@ -234,6 +234,91 @@ test.describe("Jelajahi: Tempat untuk Dilihat", () => {
   });
 });
 
+// Pilihan lapisan (pemilik 28 Des 2026: tombol Tutup di pojok disangka menutup pilihan, ternyata menutup peta).
+test.describe("Jelajahi: pilihan lapisan", () => {
+  async function bukaLapisan(page: Page) {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Jelajahi Peta" }).click();
+    const dialog = page.getByRole("dialog", { name: "Jelajahi Peta" });
+    const lapisan = dialog.getByRole("button", { name: /^Lapisan/ });
+    await expect(lapisan).toBeVisible({ timeout: 30_000 });
+    await lapisan.click();
+    const pilihan = dialog.getByRole("region", { name: "Pilihan lapisan peta" });
+    await expect(pilihan).toBeVisible();
+    return { dialog, lapisan, pilihan };
+  }
+
+  test("tombol silang, Selesai, dan Esc menutup pilihan saja, peta tetap terbuka", async ({ page }) => {
+    const { dialog, lapisan, pilihan } = await bukaLapisan(page);
+    const cara = [
+      () => pilihan.getByRole("button", { name: "Tutup pilihan lapisan" }).click(),
+      () => pilihan.getByRole("button", { name: "Selesai" }).click(),
+      () => page.keyboard.press("Escape"),
+    ];
+    for (const tutup of cara) {
+      if (!(await pilihan.isVisible())) await lapisan.click();
+      await expect(pilihan).toBeVisible();
+      await tutup();
+      await expect(pilihan).toBeHidden();
+      await expect(dialog).toBeVisible();
+      await expect(lapisan).toBeFocused();
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  });
+
+  test("klik di peta menutup pilihan tanpa membuka info apa pun", async ({ page }) => {
+    const { dialog, pilihan } = await bukaLapisan(page);
+    await pilihan.getByRole("button", { name: "Hapus Semua Lapisan" }).click();
+    await pilihan.getByRole("button", { name: "Kecamatan", exact: true }).click();
+    const lebar = page.viewportSize()!.width;
+    await page.locator(".bch-peta-sampul-osd").click({ position: { x: lebar * 0.75, y: 190 } });
+    await expect(pilihan).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("region", { name: "Info tempat" })).toHaveCount(0);
+  });
+
+  test("satu kelompok bisa dimatikan dan dinyalakan sekaligus, pilihannya tetap setelah ditutup", async ({ page }) => {
+    const { lapisan, pilihan } = await bukaLapisan(page);
+    const bus = pilihan.getByRole("group", { name: "Trans Batam di peta" });
+    const menyala = bus.locator('.bch-poi-chip[aria-pressed="true"]');
+    await bus.getByRole("button", { name: "Hapus Semua Trans Batam" }).click();
+    await expect(menyala).toHaveCount(0);
+    await bus.getByRole("button", { name: "Pilih Semua Trans Batam" }).click();
+    await expect(menyala).toHaveCount(rute.koridor.length);
+    await pilihan.getByRole("button", { name: "Hapus Semua Tempat" }).click();
+    await pilihan.getByRole("button", { name: "Selesai" }).click();
+    await expect(lapisan).toHaveText(`Lapisan${rute.koridor.length}`);
+  });
+
+  test("tombol Selesai selalu terlihat dan tidak tertimpa kendali lain", async ({ page }) => {
+    const { pilihan } = await bukaLapisan(page);
+    for (const nama of ["Selesai", "Tutup pilihan lapisan"]) {
+      const tombol = pilihan.getByRole("button", { name: nama });
+      await expect(tombol).toBeInViewport({ ratio: 1 });
+      await tombol.click({ trial: true });
+    }
+  });
+
+  test("layar sempit: membuka Lapisan menutup info tempat supaya tidak bertumpuk", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    const { dialog, lapisan, pilihan } = await bukaLapisan(page);
+    await pilihan.getByRole("button", { name: "Selesai" }).click();
+    await dialog.getByRole("region", { name: "Tempat untuk Dilihat" }).getByRole("button", { name: "Nagoya" }).click();
+    const info = dialog.getByRole("region", { name: "Info tempat" });
+    await expect(info).toBeVisible();
+    await lapisan.click();
+    await expect(pilihan).toBeVisible();
+    await expect(info).toHaveCount(0);
+  });
+
+  test("Jelajahi dengan pilihan lapisan terbuka lolos axe", async ({ page }) => {
+    await bukaLapisan(page);
+    const { violations } = await new AxeBuilder({ page }).include(".bch-peta-sampul").analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
+
 // Garis rute Trans Batam (pemilik 11 Des 2026: digambar di peta isometrik, dinilai di barelang.co).
 test.describe("Jelajahi: rute Trans Batam", () => {
   test("menu Lapisan punya kelompok Trans Batam: satu tombol per koridor, catatan asal garis, bisa dimatikan", async ({ page }) => {
@@ -245,7 +330,7 @@ test.describe("Jelajahi: rute Trans Batam", () => {
     await lapisan.click();
     const grup = dialog.getByRole("group", { name: "Trans Batam di peta" });
     const koridor = rute.koridor.map((k) => `Koridor ${k.nomor}`);
-    await expect(grup.getByRole("button")).toHaveText(koridor);
+    await expect(grup.locator(".bch-poi-chip")).toHaveText(koridor);
     for (const nama of koridor) await expect(grup.getByRole("button", { name: nama, exact: true })).toHaveAttribute("aria-pressed", "true");
     const draf = rute.koridor.filter((k) => k.draf).map((k) => Number(k.nomor));
     await expect(grup).toContainText(`Koridor ${draf[0]}–${draf[draf.length - 1]} disusun dari Peta Bus Batam`);

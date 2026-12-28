@@ -93,10 +93,12 @@
 .bch-peta-jelajahi:hover {
   color: var(--bch-link);
 }
-/* Semua kendali di atas peta isometrik (nama peta, cari, Lapisan, +, −, Jelajahi Peta, Tutup) adalah kotak putih
+/* Semua kendali di atas peta isometrik (nama peta, cari, Lapisan, +, −, Jelajahi Peta, Keluar Peta) adalah kotak putih
    persegi tanpa garis dan tanpa bayangan, sama dengan nama situs di sampul (penyelarasan 12 Nov 2026). */
 .bch-peta-tutup {
+  flex: none;
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 7px;
   /* setinggi kotak nama peta di kirinya (huruf + padding 8 dan 9 px) */
@@ -106,8 +108,9 @@
 .bch-peta-tutup svg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.6;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Jelajahi: layar penuh di atas seluruh halaman. */
@@ -124,6 +127,15 @@
 .bch-peta-sampul[data-jelajah] .bch-peta-sampul-osd {
   z-index: 0;
 }
+/* Menyeret peta tidak ikut memblok tulisan label dan tombol. Isi panel info tetap bisa disalin. */
+.bch-peta-sampul[data-jelajah] :is(.bch-peta-sampul-osd, .bch-peta-kendali, .bch-peta-jelajah-atas, .bch-tempat-deret) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.bch-peta-sampul[data-jelajah] .bch-poi-cari-isian {
+  -webkit-user-select: text;
+  user-select: text;
+}
 .bch-peta-sampul[data-jelajah] .bch-peta-kendali {
   top: auto;
   bottom: 56px;
@@ -139,7 +151,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  /* Ruang kosong di antara judul dan Tutup tetap bisa dipakai menggeser peta. */
+  /* Ruang kosong di antara judul dan Keluar Peta tetap bisa dipakai menggeser peta. */
   pointer-events: none;
 }
 .bch-peta-jelajah-atas > * {
@@ -753,6 +765,12 @@ main .bch-peta-atribusi {
 .bch-poi-lapisan svg {
   stroke-width: 1.5;
 }
+.bch-poi-lapisan .bch-poi-lapisan-panah {
+  stroke-width: 2;
+}
+.bch-poi-lapisan[aria-expanded="true"] .bch-poi-lapisan-panah {
+  transform: rotate(180deg);
+}
 .bch-poi-jumlah {
   display: inline-grid;
   place-items: center;
@@ -764,25 +782,101 @@ main .bch-peta-atribusi {
   color: var(--bch-paper);
   font: 700 11px / 1 var(--bch-font-sans);
 }
+/* Kepala (judul dan ✕) dan kaki (Selesai) tetap di tempat; hanya isinya yang bergulir (pemilik 28 Des 2026: tombol Tutup
+   di pojok disangka menutup pilihan ini). */
 .bch-poi-panel {
-  display: grid;
-  gap: 12px;
-  width: min(640px, calc(100vw - 2 * var(--bch-gutter)));
-  max-height: min(60vh, 520px);
-  overflow-y: auto;
-  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(480px, calc(100vw - 2 * var(--bch-gutter)));
+  /* bilah atas: 16 px, kotak nama peta, jarak, dan baris cari */
+  max-height: calc(100dvh - 16px - clamp(22px, 2.2vw, 32px) - 17px - 6px - 47px - 6px - 20px);
   box-sizing: border-box;
   background: var(--bch-paper);
   color: var(--bch-ink);
 }
+.bch-poi-panel-isi {
+  display: grid;
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 18px;
+  scrollbar-width: thin;
+}
 .bch-poi-panel[hidden] {
   display: none;
 }
-.bch-poi-panel-atas {
+.bch-poi-panel-atas,
+.bch-poi-panel-bawah {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.bch-poi-panel-atas {
+  padding: 4px 4px 4px 16px;
+  border-bottom: 1px solid var(--bch-rule);
+}
+.bch-poi-panel-bawah {
+  padding: 8px 16px;
+  border-top: 1px solid var(--bch-rule);
+}
+.bch-poi-panel-tutup {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bch-ink);
+  cursor: pointer;
+}
+.bch-poi-panel-tutup svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.bch-poi-teks {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bch-ink-muted);
+  font: 600 13px / 1 var(--bch-font-sans);
+  cursor: pointer;
+}
+.bch-poi-panel-bawah .bch-poi-teks {
+  min-height: 40px;
+}
+.bch-poi-panel-tutup:hover,
+.bch-poi-teks:hover {
+  color: var(--bch-link);
+}
+.bch-poi-selesai {
+  min-height: 40px;
+  padding: 0 22px;
+  border: 1.5px solid var(--bch-ink);
+  border-radius: 999px;
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+  font: 600 14px / 1 var(--bch-font-sans);
+  cursor: pointer;
+}
+.bch-poi-selesai:hover {
+  border-color: var(--bch-link);
+  background: var(--bch-link);
+}
+.bch-poi-panel-tutup:focus-visible,
+.bch-poi-teks:focus-visible,
+.bch-poi-selesai:focus-visible {
+  outline: 2px solid var(--bch-link);
+  outline-offset: 2px;
+}
+.bch-poi-panel-tutup:focus-visible {
+  outline-offset: -4px;
 }
 main .bch-poi-panel-judul {
   margin: 0;
@@ -795,9 +889,49 @@ main .bch-poi-panel-judul {
   width: auto;
   padding-bottom: 0;
 }
-.bch-poi-panel .bch-poi-grup {
+.bch-poi-grup-kepala {
   flex-basis: 100%;
-  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* Selama pilihan lapisan terbuka: peta kecil, dan deretan kartu yang akan tertimpa, disembunyikan (ukurannya tetap). */
+.bch-peta-sampul[data-lapisan] .bch-peta-jelajah-atas {
+  z-index: 3;
+}
+.bch-peta-sampul[data-lapisan] .navigator {
+  visibility: hidden;
+}
+@media (max-width: 1800px) {
+  .bch-peta-sampul[data-lapisan] .bch-tempat-deret {
+    visibility: hidden;
+  }
+}
+@media (max-width: 640px) {
+  /* Ponsel: lembar dari bawah, tombolnya dekat jempol dan peta tetap terlihat di atasnya. */
+  .bch-poi-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 62dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .bch-poi-panel .bch-poi-chip {
+    min-height: 40px;
+  }
+  .bch-poi-teks {
+    min-height: 40px;
+  }
+  .bch-poi-panel-bawah .bch-poi-selesai {
+    min-height: 44px;
+    padding: 0 28px;
+  }
+  .bch-peta-sampul[data-lapisan] .bch-peta-kendali {
+    visibility: hidden;
+  }
 }
 
 /* Tempat untuk Dilihat (pola miniWorld, 11 Des 2026): deretan kartu di bawah peta, panel info, dan penanda yang
@@ -916,6 +1050,13 @@ main .bch-tempat-deret-judul {
   padding: 16px 18px 18px;
   background: var(--bch-paper);
   color: var(--bch-ink);
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Tablet: mulai di bawah baris cari, supaya tombol Lapisan tidak tertutup. */
+  .bch-tempat-panel {
+    top: 118px;
+    max-height: calc(100% - 118px - max(var(--bch-tinggi-deret, 150px) + 40px, 166px));
+  }
 }
 /* Margin nol dengan spesifisitas rendah supaya margin per kelas di bawah tetap berlaku. */
 .bch-tempat-panel :where(p, h2, dl, dd) {

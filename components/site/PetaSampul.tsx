@@ -99,6 +99,8 @@ export default function PetaSampul() {
   const [cari, setCari] = useState("");
   /** Panel saringan lapisan; tertutup saat dibuka supaya peta tidak tertutup deretan tombol (pemilik 11 Nov 2026). */
   const [panel, setPanel] = useState(false);
+  const panelRef = useRef(false);
+  const tombolLapisan = useRef<HTMLButtonElement>(null);
   const penanda = useRef<Penanda | null>(null);
   const kanvas = useRef<Kanvas | null>(null);
   const sembunyiRef = useRef<Kategori[]>([]);
@@ -167,6 +169,7 @@ export default function PetaSampul() {
       ambilPemicu();
       pilihanRef.current = t;
       lapisPilihan.current?.tandai(t.id);
+      setPanel(false);
       setTempatPilih(null);
       setPilihan(t);
       antre.current = { titik: t.px, kotak: t.kotak };
@@ -182,6 +185,7 @@ export default function PetaSampul() {
       ambilPemicu();
       pilihanRef.current = null;
       lapisPilihan.current?.tandai(null);
+      setPanel(false);
       setPilihan(null);
       setTempatPilih(t);
       antre.current = { titik: [t.x, t.y], kotak: [t.x, t.y, t.x, t.y], bilaTertutup: true };
@@ -201,6 +205,12 @@ export default function PetaSampul() {
     pemicu.current = null;
     if (el?.isConnected && el.offsetParent !== null) el.focus();
   }, [tulisHash]);
+
+  /** Tombol ✕, Selesai, dan Esc menutup pilihan lapisan saja; petanya tetap terbuka dan fokus kembali ke Lapisan. */
+  const tutupLapisan = useCallback(() => {
+    setPanel(false);
+    tombolLapisan.current?.focus();
+  }, []);
 
   /** Area peta yang tidak tertutup nama peta, panel info, dan deretan kartu (piksel elemen penampil). */
   const areaBebas = useCallback((): Area | null => {
@@ -294,7 +304,10 @@ export default function PetaSampul() {
             // Yang mati saat dibuka (bawaan_sembunyi di data): rumah sakit, spa, darurat, dan semua data kota.
             sembunyiRef.current = d.bawaanSembunyi;
             penanda.current = pasangPenanda(O, v, d, pilihPoi, () => lapisPilihan.current?.rapikan() ?? []);
-            kanvas.current = pasangKanvas(O, v, d, () => sembunyiRef.current, pilihPoi);
+            // Klik peta saat pilihan lapisan terbuka hanya menutup pilihan itu, tidak membuka info wilayah di bawahnya.
+            kanvas.current = pasangKanvas(O, v, d, () => sembunyiRef.current, (t) => {
+              if (!panelRef.current) pilihPoi(t);
+            });
             setSembunyi(d.bawaanSembunyi);
             setDataTempat(d);
           });
@@ -312,6 +325,10 @@ export default function PetaSampul() {
         if (wadah.current) aturZoomTempat(wadah.current, v.viewport.viewportToImageZoom(v.viewport.getZoom(true)));
       });
       v.addHandler("animation-finish", tulisHash);
+      // Klik (bukan seret) di peta menutup pilihan lapisan.
+      v.addHandler("canvas-click", (e) => {
+        if (e.quick) setPanel(false);
+      });
       // label yang bertumpuk disembunyikan setelah peta berhenti bergerak (bukan tiap bingkai)
       v.addHandler("animation-finish", () =>
         penanda.current ? penanda.current.rapikanLabel() : lapisPilihan.current?.rapikan(),
@@ -343,6 +360,7 @@ export default function PetaSampul() {
   const tutup = useCallback(() => {
     jelajahRef.current = false;
     setJelajah(false);
+    setPanel(false);
     setTempatPilih(null);
     setPilihan(null);
     pilihanRef.current = null;
@@ -405,8 +423,8 @@ export default function PetaSampul() {
     [],
   );
 
-  // Selama Jelajahi: halaman di belakang tidak tergulir, fokus ke tombol Tutup. Esc menutup panel info dulu, lalu
-  // Jelajahi.
+  // Selama Jelajahi: halaman di belakang tidak tergulir, fokus ke tombol Keluar Peta. Esc menutup yang paling
+  // atas dulu: pilihan lapisan, panel info, lalu Jelajahi.
   useEffect(() => {
     if (!jelajah) return;
     const html = document.documentElement;
@@ -415,7 +433,8 @@ export default function PetaSampul() {
     tombolTutup.current?.focus();
     const tekan = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (adaPanel.current) tutupPanel();
+      if (panelRef.current) tutupLapisan();
+      else if (adaPanel.current) tutupPanel();
       else tutup();
     };
     window.addEventListener("keydown", tekan);
@@ -423,7 +442,7 @@ export default function PetaSampul() {
       html.style.overflow = lama;
       window.removeEventListener("keydown", tekan);
     };
-  }, [jelajah, tutup, tutupPanel]);
+  }, [jelajah, tutup, tutupPanel, tutupLapisan]);
 
   // Kamera bergerak setelah panel dirender, karena ukurannya menentukan area peta yang tidak tertutup.
   useEffect(() => {
@@ -482,6 +501,19 @@ export default function PetaSampul() {
     setSembunyi(dataTempat.bawaanSembunyi);
     setHanyaRek(false);
   };
+  /** Satu kelompok sekaligus, mis. mematikan semua tempat supaya tinggal jalur bus (pemilik 28 Des 2026). */
+  const alihGrup = (ks: Kategori[], nyalakan: boolean) => {
+    setSembunyi((s) => (nyalakan ? s.filter((k) => !ks.includes(k)) : [...new Set([...s, ...ks])]));
+    if (!nyalakan && tempatPilih && ks.includes(tempatPilih.kategori)) setTempatPilih(null);
+  };
+  const alihLapisan = () => {
+    // Di layar sempit pilihan lapisan dan info tempat akan bertumpuk: hanya satu yang terbuka.
+    if (!panel && window.matchMedia("(max-width: 900px)").matches && adaPanel.current) {
+      pemicu.current = null;
+      tutupPanel();
+    }
+    setPanel(!panel);
+  };
 
   const isiPanel: IsiPanel | null = pilihan
     ? {
@@ -516,6 +548,7 @@ export default function PetaSampul() {
 
   useEffect(() => {
     adaPanel.current = isiPanel !== null;
+    panelRef.current = panel;
   });
 
   const zoom = (faktor: number) => {
@@ -533,6 +566,7 @@ export default function PetaSampul() {
       data-keadaan={keadaan}
       data-jelajah={jelajah ? "" : undefined}
       data-panel={jelajah && isiPanel ? "" : undefined}
+      data-lapisan={jelajah && panel ? "" : undefined}
       role={jelajah ? "dialog" : undefined}
       aria-modal={jelajah ? true : undefined}
       aria-label={jelajah ? "Jelajahi Peta" : undefined}
@@ -564,9 +598,14 @@ export default function PetaSampul() {
                     aria-label="Cari tempat di peta"
                     value={cari}
                     onChange={(e) => setCari(e.target.value)}
+                    onFocus={() => setPanel(false)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && hasilCari[0]) pilihHasil(hasilCari[0]);
-                      if (e.key === "Escape") setCari("");
+                      if (e.key === "Escape" && cari) {
+                        // Esc pertama hanya mengosongkan isian, tidak ikut menutup peta.
+                        e.stopPropagation();
+                        setCari("");
+                      }
                     }}
                   />
                   {hasilCari.length > 0 && (
@@ -588,11 +627,12 @@ export default function PetaSampul() {
                   )}
                 </div>
                 <button
+                  ref={tombolLapisan}
                   type="button"
                   className="bch-poi-hapus bch-poi-lapisan"
                   aria-expanded={panel}
                   aria-controls="bch-poi-panel"
-                  onClick={() => setPanel((v) => !v)}
+                  onClick={alihLapisan}
                 >
                   <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
                     <path d="M8 2 1.8 5.2 8 8.4l6.2-3.2zM1.8 8 8 11.2 14.2 8M1.8 10.8 8 14l6.2-3.2" />
@@ -601,88 +641,112 @@ export default function PetaSampul() {
                   <span className="bch-poi-jumlah">
                     {jumlahMenyala}
                   </span>
+                  <svg className="bch-poi-lapisan-panah" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M3 6l5 5 5-5" />
+                  </svg>
                 </button>
               </div>
             )}
             {dataTempat && (
-              <div id="bch-poi-panel" className="bch-poi-panel" hidden={!panel}>
+              <section id="bch-poi-panel" className="bch-poi-panel" aria-label="Pilihan lapisan peta" hidden={!panel}>
                 <div className="bch-poi-panel-atas">
                   <p className="bch-poi-panel-judul">Tampilkan di Peta</p>
                   <button
                     type="button"
-                    className="bch-poi-hapus"
+                    className="bch-poi-panel-tutup"
+                    onClick={tutupLapisan}
+                    aria-label="Tutup pilihan lapisan"
+                  >
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+                    </svg>
+                  </button>
+                </div>
+                <div className="bch-poi-panel-isi">
+                  {(["tempat", "kota", "bus"] as const).map((grup) => {
+                    const ks = (Object.keys(dataTempat.kategori) as Kategori[]).filter(
+                      (k) => dataTempat.grup[k] === grup,
+                    );
+                    if (!ks.length) return null;
+                    const judul = JUDUL_GRUP[grup];
+                    const draf = ks.filter((k) => dataTempat.draf.includes(k)).map((k) => dataTempat.kategori[k]);
+                    const menyala = ks.some((k) => !sembunyi.includes(k));
+                    return (
+                      <div key={grup} className="bch-poi-saring" role="group" aria-label={`${judul} di peta`}>
+                        <div className="bch-poi-grup-kepala">
+                          <span className="bch-poi-grup">{judul}</span>
+                          <button
+                            type="button"
+                            className="bch-poi-teks"
+                            // Mode Malam mengubah seluruh peta, jadi tidak ikut "Pilih Semua".
+                            onClick={() => alihGrup(menyala ? ks : ks.filter((k) => k !== "malam"), !menyala)}
+                            aria-label={`${menyala ? "Hapus Semua" : "Pilih Semua"} ${judul}`}
+                          >
+                            {menyala ? "Hapus Semua" : "Pilih Semua"}
+                          </button>
+                        </div>
+                        {grup === "tempat" && dataTempat.tempat.some((x) => x.rekomendasi) && (
+                          <button
+                            type="button"
+                            className="bch-poi-chip bch-poi-chip-rek"
+                            aria-pressed={hanyaRek}
+                            onClick={() => setHanyaRek((v) => !v)}
+                            title="Hanya tempat dengan rating dan jumlah ulasan tinggi"
+                          >
+                            <span className="bch-poi-chip-bintang" aria-hidden="true">
+                              <Bintang />
+                            </span>
+                            Rekomendasi Saja
+                          </button>
+                        )}
+                        {ks.map((k) => (
+                          <button
+                            key={k}
+                            type="button"
+                            className="bch-poi-chip"
+                            data-k={k}
+                            aria-pressed={!sembunyi.includes(k)}
+                            onClick={() => alihKategori(k)}
+                            title={dataTempat.keterangan[k]}
+                            style={{ "--poi-warna": warnaDari(dataTempat, k) } as CSSProperties}
+                          >
+                            <span className="bch-poi-titik" aria-hidden="true" />
+                            {dataTempat.kategori[k]}
+                          </button>
+                        ))}
+                        {draf.length > 0 && (
+                          <p className="bch-poi-catatan">
+                            {gabungNomor(draf)} disusun dari Peta Bus Batam, Google Maps, dan pengecekan sendiri. Letak halte di
+                            lapangan bisa berbeda.
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="bch-poi-panel-bawah">
+                  <button
+                    type="button"
+                    className="bch-poi-teks"
                     onClick={adaYangMenyala ? hapusSemua : aturUlang}
                     title={adaYangMenyala ? "Matikan semua lapisan" : "Kembalikan pilihan awal"}
                   >
-                    {adaYangMenyala ? (
-                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                        <path d="M4 4l8 8M12 4l-8 8" />
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                        <path d="M3.2 9.2A5 5 0 1 0 4.6 4.4M3.4 1.8v3h3" />
-                      </svg>
-                    )}
-                    {adaYangMenyala ? "Hapus Semua" : "Atur Ulang"}
+                    {adaYangMenyala ? "Hapus Semua Lapisan" : "Atur Ulang"}
+                  </button>
+                  <button type="button" className="bch-poi-selesai" onClick={tutupLapisan}>
+                    Selesai
                   </button>
                 </div>
-                {(["tempat", "kota", "bus"] as const).map((grup) => {
-                  const ks = (Object.keys(dataTempat.kategori) as Kategori[]).filter(
-                    (k) => dataTempat.grup[k] === grup,
-                  );
-                  if (!ks.length) return null;
-                  const judul = JUDUL_GRUP[grup];
-                  const draf = ks.filter((k) => dataTempat.draf.includes(k)).map((k) => dataTempat.kategori[k]);
-                  return (
-                    <div key={grup} className="bch-poi-saring" role="group" aria-label={`${judul} di peta`}>
-                      <span className="bch-poi-grup">{judul}</span>
-                      {grup === "tempat" && dataTempat.tempat.some((x) => x.rekomendasi) && (
-                        <button
-                          type="button"
-                          className="bch-poi-chip bch-poi-chip-rek"
-                          aria-pressed={hanyaRek}
-                          onClick={() => setHanyaRek((v) => !v)}
-                          title="Hanya tempat dengan rating dan jumlah ulasan tinggi"
-                        >
-                          <span className="bch-poi-chip-bintang" aria-hidden="true">
-                            <Bintang />
-                          </span>
-                          Rekomendasi Saja
-                        </button>
-                      )}
-                      {ks.map((k) => (
-                        <button
-                          key={k}
-                          type="button"
-                          className="bch-poi-chip"
-                          data-k={k}
-                          aria-pressed={!sembunyi.includes(k)}
-                          onClick={() => alihKategori(k)}
-                          title={dataTempat.keterangan[k]}
-                          style={{ "--poi-warna": warnaDari(dataTempat, k) } as CSSProperties}
-                        >
-                          <span className="bch-poi-titik" aria-hidden="true" />
-                          {dataTempat.kategori[k]}
-                        </button>
-                      ))}
-                      {draf.length > 0 && (
-                        <p className="bch-poi-catatan">
-                          {gabungNomor(draf)} disusun dari Peta Bus Batam, Google Maps, dan pengecekan sendiri. Letak halte di
-                          lapangan bisa berbeda.
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              </section>
             )}
           </div>
           {/* Kotak putih seperti nama peta dan tombol lain di atas peta isometrik (penyelarasan 12 Nov 2026). */}
           <button ref={tombolTutup} type="button" className="bch-peta-jelajahi bch-peta-tutup" onClick={tutup}>
+            {/* Panah keluar, bukan ✕: ✕ di layar ini berarti menutup panel (pemilik 28 Des 2026). */}
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+              <path d="M6.5 2.5h-4v11h4M6.5 8h7M10.5 5l3 3-3 3" />
             </svg>
-            Tutup
+            Keluar Peta
           </button>
         </div>
       )}
