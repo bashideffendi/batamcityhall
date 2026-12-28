@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 · Garis koridor bersandingan, urutan dari Peta Bus Batam
+
+- Koridor yang berbagi jalan digambar sejajar, tidak saling menutupi (pemilik: "jangan tertutup", "buat bersandingan"). `trans_batam_rute.py` mencatat ruas yang dipakai bersama; `titikLajur()` menggesernya di layar. Koridor yang dimatikan tidak memakan tempat.
+- Urutan halte per arah untuk Koridor 2—9 dari Peta Bus Batam (Farhan S. Fadhillah, CC BY 4.0, Oktober 2024; `draf/urutan-peta-bus.json`): putaran Engku Putri, putaran Nongsa Koridor 7, Batu Ampar Koridor 5 dua arah, Kepri Mall Koridor 8, putaran Punggur. Koridor 7 hanya lewat Simpang Bandara, tidak masuk terminal.
+- Titik halte dicek ulang ke penanda Google Maps; OSM dipakai hanya bila penandanya tidak ada.
+- Ruas putus-putus kini hanya yang haltenya masih perkiraan.
+
 ## 2026-12-28 · Jalur Trans Batam mengikuti jalan besar, dua arah
 
 - Garis draf Koridor 2—9 dihitung ulang. Garis lama masuk ke perumahan, kompleks, dan parkiran karena titik haltenya perkiraan (pemilik: "biasanya cuma jalan jalan besar", "cuma masuk bandara"). `tools/trans_batam/tarik_draf_jalan_besar.py` mencocokkan urutan halte ke jaringan jalan OSM: gang, parkiran, dan putar balik dibuat mahal; bus masuk hanya ke terminal, bandara, dan pelabuhan.

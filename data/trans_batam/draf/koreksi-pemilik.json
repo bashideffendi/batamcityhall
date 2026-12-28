@@ -8,6 +8,9 @@
     {"nomor": 5, "nama": "Permata Bandara", "koridor": ["K7"], "lat": 1.138536, "lon": 104.118568, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Permata Bandara A"},
     {"nomor": 6, "nama": "Bandara Hang Nadim (pintu kedatangan)", "koridor": ["K7"], "lat": 1.122594, "lon": 104.114369, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Bandara Hadim"},
     {"nomor": 7, "nama": "Botania 2", "koridor": ["K7"], "lat": 1.106407, "lon": 104.087552, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Botania II A"},
-    {"nomor": 8, "nama": "Mustafa Plaza", "koridor": ["K7"], "lat": 1.10628, "lon": 104.082229, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Mustafa Plaza A"}
+    {"nomor": 8, "nama": "Mustafa Plaza", "koridor": ["K7"], "lat": 1.10628, "lon": 104.082229, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Mustafa Plaza A"},
+    {"nomor": 9, "nama": "Classic", "koridor": ["K2"], "lat": 1.045881, "lon": 103.960769, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Klasik B"},
+    {"nomor": 10, "nama": "SMPN 9 Batam", "koridor": ["K2", "K4"], "lat": 1.049493, "lon": 103.945935, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: SMP 9 B"},
+    {"nomor": 11, "nama": "Top 100 Regency", "koridor": ["K2", "K4"], "lat": 1.047103, "lon": 103.937209, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Top 100 Regency"}
   ]
 }

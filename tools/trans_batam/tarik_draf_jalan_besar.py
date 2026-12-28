@@ -3,8 +3,10 @@
 # halte boleh menempel ke jalan besar di dekatnya, putar balik didenda. Halte tampil bila paling jauh 60 m dari garis.
 # Titik halte: draf/halte-google.json (penanda Google Maps + titik pemilik), lalu OSM di draf/cocok.json.
 # Pemakaian (dari akar repo): python -X utf8 tools/trans_batam/tarik_draf_jalan_besar.py <jalan.json> [pola ...]
+# Urutan per arah: draf/urutan-peta-bus.json (Peta Bus Batam, Farhan S. Fadhillah, CC BY 4.0); arah yang tidak ada di
+# situ memakai urutan kurasi, dibalik untuk arah pulang.
 # jalan.json: [[id way OSM, kelas, oneway, nama, [[node, lon, lat], ...]], ...] dari snapshot OSM setempat.
-# Hasil: draf/draf-rute.geojson.json (arah kurasi) dan draf/draf-rute-balik.geojson.json (arah balik = urutan dibalik).
+# Hasil: draf/draf-rute.geojson.json (arah pergi) dan draf/draf-rute-balik.geojson.json (arah pulang).
 import heapq, json, math, sys, time
 from collections import defaultdict
 from pathlib import Path
@@ -12,12 +14,15 @@ from pathlib import Path
 D = Path(__file__).resolve().parents[2] / "data/trans_batam/draf"
 cocok = json.load(open(D / "cocok.json", encoding="utf-8"))
 google = json.load(open(D / "halte-google.json", encoding="utf-8"))["halte"]
+peta_bus = json.load(open(D / "urutan-peta-bus.json", encoding="utf-8"))["urutan"]
+osm_halte = {b["kelompok"]: b["osm"] for v in cocok.values() for b in v if b.get("osm")}
 FAKTOR = {"motorway": 1, "trunk": 1, "primary": 1, "secondary": 1, "tertiary": 1.15, "unclassified": 2, "residential": 4,
           "living_street": 5, "road": 4, "service": 5}
 LEKAT = {"tertiary": 10, "unclassified": 120, "residential": 250, "living_street": 300, "road": 250, "service": 350}
-DIMASUKI = ("tp-", "bandara-", "pelabuhan-", "harbourbay")
+DIMASUKI = ("tp-", "bandara-", "pelabuhan-")
 KX, KY = 111320 * math.cos(math.radians(1.1)), 110574
 RADIUS, DEKAT, LEWAT = 130, 60, 1500
+KETAT = ("K3_balik", "K5_")                                                  # putar balik di Jodoh: jangan berbalik sebelum haltenya
 
 
 def xy(p):
@@ -50,8 +55,8 @@ for _, kelas, ow, nama, c in json.load(open(sys.argv[1])):
                 grid[(int((p[0] + (q[0] - p[0]) * t) // 150), int((p[1] + (q[1] - p[1]) * t) // 150))].append(i)
 
 
-def lekat(titik):
-    out = {}
+def lekat(titik, ketat):
+    out, jauh = {}, {}
     for t in titik:
         p = xy(t)
         gx, gy = int(p[0] // 150), int(p[1] // 150)
@@ -59,11 +64,14 @@ def lekat(titik):
             u, v, _, _, _, kelas, _ = E[i]
             d, _, sisi = jarak(p, xy(simpul[u]), xy(simpul[v]))
             if d <= RADIUS:
+                jauh[i] = min(d, jauh.get(i, 1e9))
                 w = 2 * d + LEKAT.get(kelas, 0) + (15 if sisi < 0 else 0)     # titik di kanan arah jalan: sisi seberang
                 if w < out.get(i, 1e9):
                     out[i] = w
     if not out:
         return {}
+    if ketat and min(jauh.values()) <= DEKAT - 10:                          # ada jalan di depan halte: harus benar-benar sampai
+        out = {i: w for i, w in out.items() if jauh[i] <= DEKAT - 5}
     m = min(out.values())
     return {i: w for i, w in out.items() if w < m + 260}
 
@@ -75,8 +83,8 @@ def belok(i, j):
     return 600 if d > 2.6 else 25 if d > .8 else 0
 
 
-def cari(halte):
-    lapis = [lekat([k["xy"] for k in b["k"]]) for b in halte]
+def cari(halte, lewat_biasa, ketat):
+    lapis = [lekat([k["xy"] for k in b["k"]], ketat) for b in halte]
     kini = {i: (w, None) for i, w in lapis[0].items()}                       # ruas -> (biaya, jejak)
     jejak = lambda i, s: (i, s)
     kini = {i: (w, (i, None)) for i, (w, _) in kini.items()}
@@ -85,7 +93,9 @@ def cari(halte):
         if not tuju:
             continue
         akhir = n == len(halte) - 1
-        lewat = 9000 if halte[n]["kelompok"].startswith(DIMASUKI) else LEWAT
+        lewat = 9000 if halte[n]["kelompok"].startswith(DIMASUKI) else lewat_biasa
+        if halte[n]["k"][0]["sumber"] == "perkiraan" and not akhir:
+            lewat = 300                                                     # letaknya dugaan: jangan sampai menarik garis
         J, asal, Q, sisa = {}, {}, [], set(tuju)
         for i, (w, s) in kini.items():
             J[i] = w
@@ -102,7 +112,7 @@ def cari(halte):
             selesai.add(i)
             if i in sisa:
                 sisa.discard(i)
-                batas = min(batas, w + 2500)
+                batas = min(batas, w + 2500 + lewat_biasa)
             for j in keluar[E[i][1]]:
                 b = w + E[j][3] + belok(i, j)
                 if b < J.get(j, 1e12):
@@ -115,7 +125,7 @@ def cari(halte):
                 if w + lewat < baru.get(i, (1e12,))[0]:
                     baru[i] = (w + lewat, s)
         m = min(w for w, _ in baru.values())
-        kini = {i: v for i, v in baru.items() if v[0] < m + 6000}
+        kini = {i: v for i, v in baru.items() if v[0] < m + 9000 + lewat_biasa}
     s = min(kini.values(), key=lambda v: v[0])[1]
     ruas = []
     while s:
@@ -125,13 +135,12 @@ def cari(halte):
 
 
 def tarik(pola, baris):
-    # K8 lewat Jl. Sudirman: haltenya "Kepri Mall Pintu 2" di jalan itu, bukan halte Kepri Mall di jalan utara-selatan (K2/K6).
-    semua = [b for b in baris if not b.get("celah") and not (pola.startswith("K8_") and b["kelompok"] == "kepri-mall")]
-    halte = [{**b, "k": google.get(b["kelompok"]) or [{"xy": o["xy"], "sumber": "osm", "nama": o["osm"]} for o in b["osm"]]}
+    semua = peta_bus.get(pola) or [b for b in baris if not b.get("celah")]
+    halte = [{**b, "k": google.get(b["kelompok"]) or [{"xy": o["xy"], "sumber": "osm", "nama": o["osm"]} for o in osm_halte.get(b["kelompok"], [])]}
              for b in semua]
     tak = [b["nama"] for b in halte if not b["k"]]
     halte = [b for b in halte if b["k"]]
-    ruas = cari(halte)
+    ruas = cari(halte, 6000 if pola in peta_bus else LEWAT, pola.startswith(KETAT))                  # urutan dari peta bus: halte wajib dilewati
     P = [simpul[E[ruas[0]][0]]] + [simpul[E[i][1]] for i in ruas]
     X = [xy(p) for p in P]
     cum = [0]
@@ -171,7 +180,7 @@ def tarik(pola, baris):
         fitur.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[round(c, 6) for c in p] for p in koord]},
                       "properties": {"jenis": "potong", "pola": pola, "urut": i + 1, "dari": halte[a[0]]["nama"],
                                      "ke": halte[b[0]]["nama"], "m": round(d), "memutar": d > 1.8 * lurus + 500,
-                                     "pasti": "perkiraan" not in (a[5]["sumber"], b[5]["sumber"]) and lurus <= 1500,
+                                     "pasti": "perkiraan" not in (a[5]["sumber"], b[5]["sumber"]),
                                      "cara": "jalan-terpendek"}})
     for i, v in enumerate(via):
         b, k = halte[v[0]], v[5]

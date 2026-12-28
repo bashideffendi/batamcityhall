@@ -39,7 +39,15 @@ type Poligon = [[number, number, number, number], [number, number][], string?];
 export type Grup = "tempat" | "kota" | "bus";
 
 /** Garis rute di piksel gambar (titik datar x,y,...); putus = ruas draf yang belum pasti. */
-type Garis = { k: Kategori; kotak: [number, number, number, number]; titik: number[]; putus: boolean; teks: string };
+type Garis = {
+  k: Kategori;
+  kotak: [number, number, number, number];
+  titik: number[];
+  putus: boolean;
+  teks: string;
+  /** Mulai ruas ke-`dari`, koridor `sama` berbagi jalan ini; `tanda` = searah (1) atau berlawanan (-1) arah acuan. */
+  lajur: { dari: number; sama: Kategori[]; tanda: number }[];
+};
 type Halte = { k: Kategori; x: number; y: number; nama: string; ujung: boolean; perkiraan: boolean };
 
 export type DataTempat = {
@@ -147,10 +155,48 @@ export async function muatTempat(url: string): Promise<DataTempat> {
 /** data/peta/trans-batam-rute.json, dibuat tools/peta/trans_batam_rute.py. */
 type RuteMentah = {
   koridor: { id: string; nomor: string; rute: string; warna: string; draf: boolean }[];
-  garis: [string, number, [number, number, number, number], number[]][];
+  garis: [string, number, [number, number, number, number], number[], number[]][];
+  bersama: string[][];
   ruas: string[];
   halte: [string, number, number, string, number, number][];
 };
+
+/**
+ * Titik garis yang digeser ke lajurnya: koridor yang berbagi jalan digambar sejajar berjarak `langkah`, bukan saling
+ * menutupi (pemilik 28 Des 2026: "aku ga nemu garis koridor 2"). Koridor yang disembunyikan tidak memakan lajur.
+ */
+export function titikLajur(g: Garis, sembunyi: Set<Kategori>, langkah: number): number[] {
+  const t = g.titik;
+  const n = t.length / 2;
+  const geser = g.lajur.map(({ sama, tanda }) => {
+    const nyala = sama.filter((k) => !sembunyi.has(k));
+    return nyala.length > 1 ? (nyala.indexOf(g.k) - (nyala.length - 1) / 2) * langkah * tanda : 0;
+  });
+  if (geser.every((x) => x === 0)) return t;
+  const hasil = new Array<number>(t.length);
+  let l = 0;
+  let [px, py, pg] = [0, 0, 0];
+  for (let i = 0; i < n; i++) {
+    let [nx, ny, ng] = [px, py, pg];
+    if (i < n - 1) {
+      while (l + 1 < g.lajur.length && g.lajur[l + 1].dari <= i) l++;
+      const dx = t[2 * i + 2] - t[2 * i];
+      const dy = t[2 * i + 3] - t[2 * i + 1];
+      const p = Math.hypot(dx, dy) || 1;
+      [nx, ny, ng] = [-dy / p, dx / p, geser[l]];
+    }
+    if (i === 0) [px, py, pg] = [nx, ny, ng];
+    // Di belokan: arah tengah kedua ruas, diperpanjang secukupnya supaya jarak antarlajur tetap.
+    const mx = nx + px;
+    const my = ny + py;
+    const m2 = mx * mx + my * my;
+    const f = ((ng + pg) / 2) * (m2 > 1 ? 2 / m2 : 0.5);
+    hasil[2 * i] = t[2 * i] + mx * f;
+    hasil[2 * i + 1] = t[2 * i + 1] + my * f;
+    [px, py, pg] = [nx, ny, ng];
+  }
+  return hasil;
+}
 
 /**
  * Garis rute Trans Batam (pemilik 11 Des 2026: digambar di peta isometrik, dinilai di barelang.co). Koridor 1 dari
@@ -161,8 +207,18 @@ export async function muatRute(): Promise<DataTempat> {
   const kunci = (id: string) => `bus-${id.toLowerCase()}`;
   const nama = Object.fromEntries(d.koridor.map((c) => [c.id, c.rute]));
   const garis: Record<Kategori, Garis[]> = {};
-  d.garis.forEach(([id, jenis, kotak, titik], i) => {
-    (garis[kunci(id)] ??= []).push({ k: kunci(id), kotak, titik, putus: jenis === 2, teks: d.ruas[i] || nama[id] });
+  const bersama = d.bersama.map((b) => b.map(kunci));
+  d.garis.forEach(([id, jenis, kotak, titik, l], i) => {
+    const lajur: Garis["lajur"] = [];
+    for (let j = 0; j < l.length; j += 3) lajur.push({ dari: l[j], sama: bersama[l[j + 1]] ?? [], tanda: l[j + 2] });
+    (garis[kunci(id)] ??= []).push({
+      k: kunci(id),
+      kotak,
+      titik,
+      putus: jenis === 2,
+      teks: d.ruas[i] || nama[id],
+      lajur,
+    });
   });
   return {
     sumber: ["OpenStreetMap"],
@@ -384,6 +440,8 @@ export type Kanvas = { gambar: () => void; hapus: () => void };
 const URUT_SOROT = ["perumahan", "taman", "kebunraya", "industri", "kecamatan"];
 
 /** Halte tampil bila satu piksel peta >= 0,03 piksel layar (±12 km selebar layar laptop). */
+/** Jarak antargaris koridor yang berbagi jalan, piksel layar (garis 3,2 + celah putih). */
+const LAJUR = 4.4;
 const HALTE_MIN = 0.03;
 
 /** Kuadrat jarak titik (x, y) ke ruas (ax, ay)-(bx, by). */
@@ -442,7 +500,10 @@ export function pasangKanvas(
     industri: { isi: 0.07, lebar: 1.4, putus: [4, 3] },
   };
   /** Garis rute yang menyala, sesuai urutan data: draf dulu, Koridor 1 (OSM) paling atas. */
-  const ruteTampak = (s: Set<Kategori>) => Object.values(data.garis).flat().filter((g) => !s.has(g.k));
+  const ruteTampak = (s: Set<Kategori>) =>
+    Object.values(data.garis)
+      .flat()
+      .filter((g) => !s.has(g.k));
   const jalur = (c: CanvasRenderingContext2D, t: number[]) => {
     c.beginPath();
     c.moveTo(t[0], t[1]);
@@ -463,6 +524,7 @@ export function pasangKanvas(
       ({ kotak: [x0, y0, x1, y1] }) => !(x1 < bx0 || x0 > bx1 || y1 < by0 || y0 > by1),
     );
     if (daftar.length) {
+      const titik = new Map(daftar.map((g) => [g, titikLajur(g, s, (LAJUR * dpr) / skala)]));
       c.setTransform(skala, 0, 0, skala, ox, oy);
       c.lineJoin = "round";
       const garis = (g: Garis, lebar: number, warna: string, putus: boolean) => {
@@ -470,7 +532,7 @@ export function pasangKanvas(
         c.setLineDash(putus ? [7, 5].map((d) => (d * dpr) / skala) : []);
         c.lineWidth = (lebar * dpr) / skala;
         c.strokeStyle = warna;
-        jalur(c, g.titik);
+        jalur(c, titik.get(g)!);
         c.stroke();
       };
       c.globalAlpha = 0.85;
@@ -527,12 +589,14 @@ export function pasangKanvas(
     const x = (px - ox) / skala;
     const y = (py - oy) / skala;
     const tol = (6 * dpr) / skala;
+    const langkah = (LAJUR * dpr) / skala;
+    const luar = tol + langkah * 4;
     let terbaik: Garis | null = null;
     let jarak = tol * tol;
     for (const g of ruteTampak(s)) {
       const [x0, y0, x1, y1] = g.kotak;
-      if (x < x0 - tol || x > x1 + tol || y < y0 - tol || y > y1 + tol) continue;
-      const t = g.titik;
+      if (x < x0 - luar || x > x1 + luar || y < y0 - luar || y > y1 + luar) continue;
+      const t = titikLajur(g, s, langkah);
       for (let i = 2; i < t.length; i += 2) {
         const d = jarakRuas(x, y, t[i - 2], t[i - 1], t[i], t[i + 1]);
         // <=: garis yang tergambar belakangan (di atas) menang bila sama dekat
@@ -866,7 +930,10 @@ export function pasangPilihan(
       const poli = document.createElementNS(SVG, "polygon");
       poli.setAttribute("points", t.bentuk.map((p) => p.join(",")).join(" "));
       svg.append(poli);
-      v.addOverlay({ element: svg as unknown as HTMLElement, location: v.viewport.imageToViewportRectangle(x0, y0, w, h) });
+      v.addOverlay({
+        element: svg as unknown as HTMLElement,
+        location: v.viewport.imageToViewportRectangle(x0, y0, w, h),
+      });
       bentuk = svg;
     },
     rapikan: () => {

@@ -67,10 +67,10 @@
   ],
   "top-100-batuaji": [
    {
-    "nama": "Top 100 Batu Aji B",
+    "nama": "Halte Top 100 Tembesi",
     "xy": [
-     104.002057,
-     1.04118
+     104.002633,
+     1.041134
     ],
     "sumber": "google"
    }
@@ -1815,22 +1815,22 @@
   ],
   "pacific-hotel": [
    {
-    "nama": "Hotel Pacific Palace",
+    "nama": "Pacific Hotel North",
     "xy": [
-     104.001676,
-     1.151392
+     104.002897,
+     1.151346
     ],
-    "sumber": "perkiraan"
+    "sumber": "google"
    }
   ],
   "harbourbay": [
    {
-    "nama": "Harbour Bay Ferry",
+    "nama": "Harbourbay",
     "xy": [
-     103.996801,
-     1.153333
+     104.003013,
+     1.154108
     ],
-    "sumber": "perkiraan"
+    "sumber": "google"
    }
   ],
   "tanjung-piayu-laut": [
@@ -1841,6 +1841,1474 @@
      1.000985
     ],
     "sumber": "perkiraan"
+   }
+  ],
+  "kebun-raya-batam": [
+   {
+    "nama": "Kebun Raya Batam",
+    "xy": [
+     104.080773,
+     1.170063
+    ],
+    "sumber": "google"
+   }
+  ],
+  "nuvasa-bay": [
+   {
+    "nama": "Halte Trans Batam Nuvasa Bay",
+    "xy": [
+     104.084652,
+     1.189522
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Nuvasa Bay A",
+    "xy": [
+     104.08279,
+     1.18851
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kampung-bakau-serip": [
+   {
+    "nama": "Kampung Bakau Serip",
+    "xy": [
+     104.076534,
+     1.174954
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pura-jaya-resort": [
+   {
+    "nama": "Pura Jaya Resort A",
+    "xy": [
+     104.075984,
+     1.175819
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kinema": [
+   {
+    "nama": "Kinema",
+    "xy": [
+     104.101547,
+     1.184835
+    ],
+    "sumber": "google"
+   }
+  ],
+  "turi-beach": [
+   {
+    "nama": "Turi A",
+    "xy": [
+     104.103821,
+     1.184137
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rs-awal-bros": [
+   {
+    "nama": "RS Awal Bros B",
+    "xy": [
+     104.017398,
+     1.122835
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "RS Awal Bros",
+    "xy": [
+     104.01679,
+     1.122813
+    ],
+    "sumber": "google"
+   }
+  ],
+  "casablanca": [
+   {
+    "nama": "Halte Bus Puri Casablanca",
+    "xy": [
+     104.015747,
+     1.122228
+    ],
+    "sumber": "google"
+   }
+  ],
+  "orchid": [
+   {
+    "nama": "Orchid A",
+    "xy": [
+     104.025376,
+     1.125116
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte Bus Orchid arah Sekupang",
+    "xy": [
+     104.025411,
+     1.124731
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bengkong-garama": [
+   {
+    "nama": "Garama",
+    "xy": [
+     104.015639,
+     1.162497
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Garama",
+    "xy": [
+     104.014976,
+     1.162545
+    ],
+    "sumber": "google"
+   }
+  ],
+  "monte-siena": [
+   {
+    "nama": "Monte Siena",
+    "xy": [
+     104.004932,
+     1.162716
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Monte Siena",
+    "xy": [
+     104.004388,
+     1.163069
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bank-riau": [
+   {
+    "nama": "Bank Riau A",
+    "xy": [
+     104.029799,
+     1.131154
+    ],
+    "sumber": "google"
+   }
+  ],
+  "classic": [
+   {
+    "nama": "Klasik A",
+    "xy": [
+     103.960682,
+     1.046282
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Klasik B",
+    "xy": [
+     103.960769,
+     1.045881
+    ],
+    "sumber": "google"
+   }
+  ],
+  "smpn-9-batam": [
+   {
+    "nama": "SMP 9 B",
+    "xy": [
+     103.945935,
+     1.049493
+    ],
+    "sumber": "pemilik"
+   },
+   {
+    "nama": "SMP 9 A",
+    "xy": [
+     103.946956,
+     1.050245
+    ],
+    "sumber": "google"
+   }
+  ],
+  "top-100-regency": [
+   {
+    "nama": "Top 100 Regency",
+    "xy": [
+     103.937209,
+     1.047103
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "mutiara-view": [
+   {
+    "nama": "Mutiara View",
+    "xy": [
+     103.96247,
+     1.109357
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Mutiara View",
+    "xy": [
+     103.962572,
+     1.109738
+    ],
+    "sumber": "google"
+   }
+  ],
+  "windsor": [
+   {
+    "nama": "Winsor",
+    "xy": [
+     104.012329,
+     1.142224
+    ],
+    "sumber": "google"
+   }
+  ],
+  "osella": [
+   {
+    "nama": "Osella",
+    "xy": [
+     104.021504,
+     1.116619
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kawasan-kabil": [
+   {
+    "nama": "Kwsn. Kabil",
+    "xy": [
+     104.133081,
+     1.11286
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Kwsn. Kabil",
+    "xy": [
+     104.132554,
+     1.112979
+    ],
+    "sumber": "google"
+   }
+  ],
+  "masjid-agung-sultan-riayat-syah": [
+   {
+    "nama": "Masjid Mahmud",
+    "xy": [
+     103.935052,
+     1.048996
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pltu-tanjung-kasam": [
+   {
+    "nama": "PLTU Kasam A",
+    "xy": [
+     104.128869,
+     1.045199
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "PLTU Kasam B",
+    "xy": [
+     104.129099,
+     1.045356
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bcs-sdn-007": [
+   {
+    "nama": "SDN 007",
+    "xy": [
+     104.014005,
+     1.132847
+    ],
+    "sumber": "google"
+   }
+  ],
+  "labroy": [
+   {
+    "nama": "Labroy",
+    "xy": [
+     104.12773,
+     1.034919
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kua-nongsa": [
+   {
+    "nama": "KUA Nogsa",
+    "xy": [
+     104.139419,
+     1.140922
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-bandara": [
+   {
+    "nama": "Simp Bandara A",
+    "xy": [
+     104.108191,
+     1.128472
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simp Bandara B",
+    "xy": [
+     104.107625,
+     1.128568
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bandar-victory": [
+   {
+    "nama": "Bandar Victory",
+    "xy": [
+     103.93806,
+     1.117652
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sdn-008": [
+   {
+    "nama": "SD 008 A",
+    "xy": [
+     103.948495,
+     1.101333
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "SD 008 B",
+    "xy": [
+     103.948463,
+     1.101151
+    ],
+    "sumber": "google"
+   }
+  ],
+  "imperium": [
+   {
+    "nama": "Imperium",
+    "xy": [
+     104.023064,
+     1.116858
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kantor-camat-batam-kota": [
+   {
+    "nama": "Kantor Camat Batam B",
+    "xy": [
+     104.080311,
+     1.106418
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rusun-lancang-kuning": [
+   {
+    "nama": "Halte Bumi Lancang Kuning",
+    "xy": [
+     104.002127,
+     1.155415
+    ],
+    "sumber": "google"
+   }
+  ],
+  "stm": [
+   {
+    "nama": "STM",
+    "xy": [
+     103.989673,
+     1.042067
+    ],
+    "sumber": "google"
+   }
+  ],
+  "planet-futsal": [
+   {
+    "nama": "Planet Futsal",
+    "xy": [
+     103.966379,
+     1.045692
+    ],
+    "sumber": "google"
+   }
+  ],
+  "taman-jasinta": [
+   {
+    "nama": "Taman Jasinta",
+    "xy": [
+     104.123687,
+     1.069585
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tunas-b": [
+   {
+    "nama": "Tunas B",
+    "xy": [
+     103.936177,
+     1.047704
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bidaayu-pintu": [
+   {
+    "nama": "Bida Ayu pintu 2 B",
+    "xy": [
+     104.056942,
+     1.040179
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tp-sekupang": [
+   {
+    "nama": "Transferpoint Sekupang",
+    "xy": [
+     103.928239,
+     1.126187
+    ],
+    "sumber": "google"
+   }
+  ],
+  "taman-palapa": [
+   {
+    "nama": "Taman Palapa",
+    "xy": [
+     103.937863,
+     1.118592
+    ],
+    "sumber": "google"
+   }
+  ],
+  "telkom-sekupang": [
+   {
+    "nama": "Telkom Sekupang",
+    "xy": [
+     103.940272,
+     1.116002
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Telkom Sekupang",
+    "xy": [
+     103.94062,
+     1.116383
+    ],
+    "sumber": "google"
+   }
+  ],
+  "shangrila": [
+   {
+    "nama": "Shangrila B",
+    "xy": [
+     103.943646,
+     1.113851
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Shangrila A",
+    "xy": [
+     103.943914,
+     1.114152
+    ],
+    "sumber": "google"
+   }
+  ],
+  "pci": [
+   {
+    "nama": "PCI",
+    "xy": [
+     103.948056,
+     1.110633
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kartini": [
+   {
+    "nama": "kartini",
+    "xy": [
+     103.95106,
+     1.108767
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "kartini",
+    "xy": [
+     103.951693,
+     1.107726
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sei-harapan": [
+   {
+    "nama": "Sei Harapan",
+    "xy": [
+     103.95342,
+     1.106342
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Sei Harapan A",
+    "xy": [
+     103.953318,
+     1.106943
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10594193818",
+    "xy": [
+     103.958239,
+     1.108886
+    ],
+    "sumber": "osm"
+   },
+   {
+    "nama": "node/10594193819",
+    "xy": [
+     103.958523,
+     1.108657
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "stc": [
+   {
+    "nama": "Sei Harapan",
+    "xy": [
+     103.95342,
+     1.106342
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Sei Harapan A",
+    "xy": [
+     103.953318,
+     1.106943
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte stc",
+    "xy": [
+     103.952499,
+     1.107571
+    ],
+    "sumber": "google"
+   }
+  ],
+  "gor-sekupang": [
+   {
+    "nama": "Gor Sekupang B",
+    "xy": [
+     103.958484,
+     1.108541
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Gor Sekupang A",
+    "xy": [
+     103.958066,
+     1.108794
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tiban-iii": [
+   {
+    "nama": "Tiban III",
+    "xy": [
+     103.964771,
+     1.109271
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10594193821",
+    "xy": [
+     103.964739,
+     1.108821
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "tiban-center": [
+   {
+    "nama": "Halte Tiban Centre",
+    "xy": [
+     103.978705,
+     1.112205
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Tiban Centre",
+    "xy": [
+     103.978621,
+     1.112289
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tiban-ayu": [
+   {
+    "nama": "Tiban Ayu A",
+    "xy": [
+     103.980859,
+     1.112387
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10594193824",
+    "xy": [
+     103.981337,
+     1.112029
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "uib": [
+   {
+    "nama": "UIB A",
+    "xy": [
+     104.003813,
+     1.118153
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10594193827",
+    "xy": [
+     104.004235,
+     1.118876
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "gelael": [
+   {
+    "nama": "Gelael A",
+    "xy": [
+     104.029369,
+     1.12564
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Gelael B",
+    "xy": [
+     104.029562,
+     1.125254
+    ],
+    "sumber": "google"
+   }
+  ],
+  "raflesia": [
+   {
+    "nama": "Raflesia A",
+    "xy": [
+     104.033537,
+     1.12729
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Raflesia B",
+    "xy": [
+     104.033897,
+     1.127013
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kawasaki": [
+   {
+    "nama": "Kawasaki A",
+    "xy": [
+     104.037073,
+     1.12889
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Kawasaki B",
+    "xy": [
+     104.037027,
+     1.128429
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte Bus Kawasaki B",
+    "xy": [
+     104.03703,
+     1.128417
+    ],
+    "sumber": "google"
+   }
+  ],
+  "bundaran-madani": [
+   {
+    "nama": "Bundaran Madani",
+    "xy": [
+     104.042449,
+     1.133787
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Bundaran Madani",
+    "xy": [
+     104.041697,
+     1.132559
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kadin": [
+   {
+    "nama": "Kadin",
+    "xy": [
+     104.045538,
+     1.132028
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Kadin",
+    "xy": [
+     104.0453,
+     1.131839
+    ],
+    "sumber": "google"
+   }
+  ],
+  "ikan-daun": [
+   {
+    "nama": "Ikan Daun",
+    "xy": [
+     104.047626,
+     1.129853
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10594193840",
+    "xy": [
+     104.047987,
+     1.129437
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "inko": [
+   {
+    "nama": "Inko",
+    "xy": [
+     104.049791,
+     1.128389
+    ],
+    "sumber": "google"
+   }
+  ],
+  "imigrasi": [
+   {
+    "nama": "Imigrasi",
+    "xy": [
+     104.056526,
+     1.127614
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tp-batam-center": [
+   {
+    "nama": "Halte Tranfer Point Batam Center",
+    "xy": [
+     104.054233,
+     1.129891
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kantor-pos": [
+   {
+    "nama": "Kantor Pos",
+    "xy": [
+     104.051278,
+     1.13036
+    ],
+    "sumber": "google"
+   }
+  ],
+  "yos-sudarso": [
+   {
+    "nama": "Yos Sudarso",
+    "xy": [
+     104.043307,
+     1.125562
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte Yos Sudarso",
+    "xy": [
+     104.042658,
+     1.125397
+    ],
+    "sumber": "google"
+   }
+  ],
+  "masjid-agung": [
+   {
+    "nama": "Masjid Agung",
+    "xy": [
+     104.052512,
+     1.12566
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Masjid Agung A",
+    "xy": [
+     104.052191,
+     1.1258
+    ],
+    "sumber": "google"
+   }
+  ],
+  "centro-coffee": [
+   {
+    "nama": "centro coffee",
+    "xy": [
+     104.051252,
+     1.121329
+    ],
+    "sumber": "google"
+   }
+  ],
+  "taman-niaga": [
+   {
+    "nama": "Taman Niaga B",
+    "xy": [
+     104.035333,
+     1.09169
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Taman Niaga A",
+    "xy": [
+     104.03514,
+     1.092039
+    ],
+    "sumber": "google"
+   }
+  ],
+  "damkar-temenggung": [
+   {
+    "nama": "Damkar A",
+    "xy": [
+     104.033897,
+     1.088836
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Damkar B",
+    "xy": [
+     104.034217,
+     1.088707
+    ],
+    "sumber": "google"
+   }
+  ],
+  "stadion-temenggung": [
+   {
+    "nama": "Stadion Temenggung A",
+    "xy": [
+     104.033467,
+     1.087725
+    ],
+    "sumber": "google"
+   }
+  ],
+  "best-western-panbil": [
+   {
+    "nama": "Best Western Panbil A",
+    "xy": [
+     104.030675,
+     1.082399
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/12408548889",
+    "xy": [
+     104.03015,
+     1.080894
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "tembesi-sayur": [
+   {
+    "nama": "Tembesi Sayur B",
+    "xy": [
+     104.005866,
+     1.044974
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10595266537",
+    "xy": [
+     104.004845,
+     1.043423
+    ],
+    "sumber": "osm"
+   },
+   {
+    "nama": "node/10595266538",
+    "xy": [
+     104.005508,
+     1.044811
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "sei-kasam": [
+   {
+    "nama": "Sei Kasam",
+    "xy": [
+     104.00485,
+     1.043472
+    ],
+    "sumber": "google"
+   }
+  ],
+  "simpang-tembesi": [
+   {
+    "nama": "Simpang Tembesi B",
+    "xy": [
+     103.998728,
+     1.03904
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simpang Tembesi A",
+    "xy": [
+     103.997997,
+     1.039181
+    ],
+    "sumber": "google"
+   }
+  ],
+  "villa-mukakuning": [
+   {
+    "nama": "Villa Muka kuning A",
+    "xy": [
+     103.991538,
+     1.041616
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10595266548",
+    "xy": [
+     103.99136,
+     1.041269
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "putri-tujuh": [
+   {
+    "nama": "Putri Tujuh",
+    "xy": [
+     103.987386,
+     1.041058
+    ],
+    "sumber": "google"
+   }
+  ],
+  "jpo-plaza-sp": [
+   {
+    "nama": "JPO Plaza SP B",
+    "xy": [
+     103.982742,
+     1.041973
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "(Halte Trans Batam) JPO Plaza SP A",
+    "xy": [
+     103.982861,
+     1.042236
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "JPO Plaza SP A",
+    "xy": [
+     103.982923,
+     1.042302
+    ],
+    "sumber": "google"
+   }
+  ],
+  "putri-hijau": [
+   {
+    "nama": "Putri Hijau A",
+    "xy": [
+     103.978181,
+     1.044459
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/702350238",
+    "xy": [
+     103.977996,
+     1.044117
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "pandawa": [
+   {
+    "nama": "Pandawa",
+    "xy": [
+     103.97168,
+     1.044733
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Halte Pandawa",
+    "xy": [
+     103.97172,
+     1.04511
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Pandawa A",
+    "xy": [
+     103.971744,
+     1.045134
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kavling-baru": [
+   {
+    "nama": "r Kavling Baru B",
+    "xy": [
+     103.96917,
+     1.045001
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Kavling Baru A",
+    "xy": [
+     103.969459,
+     1.045402
+    ],
+    "sumber": "google"
+   }
+  ],
+  "buana-raya": [
+   {
+    "nama": "Halte Buana Raya",
+    "xy": [
+     103.966209,
+     1.045398
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Buana Raya",
+    "xy": [
+     103.966069,
+     1.045334
+    ],
+    "sumber": "google"
+   }
+  ],
+  "puskopkar": [
+   {
+    "nama": "Puskopkar A",
+    "xy": [
+     103.96359,
+     1.046003
+    ],
+    "sumber": "google"
+   }
+  ],
+  "kavling-lama": [
+   {
+    "nama": "Kavling Lama A",
+    "xy": [
+     103.95461,
+     1.047162
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10595266559",
+    "xy": [
+     103.955939,
+     1.046356
+    ],
+    "sumber": "osm"
+   },
+   {
+    "nama": "node/12408548884",
+    "xy": [
+     103.954332,
+     1.046888
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "basecamp": [
+   {
+    "nama": "Basecamp A",
+    "xy": [
+     103.949907,
+     1.051661
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10595266564",
+    "xy": [
+     103.950893,
+     1.051926
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "taman-carina": [
+   {
+    "nama": "Taman Carina A",
+    "xy": [
+     103.943652,
+     1.0487
+    ],
+    "sumber": "google"
+   }
+  ],
+  "jpo-pjb": [
+   {
+    "nama": "Jpo PJB B",
+    "xy": [
+     103.941381,
+     1.047157
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Jpo PJB A",
+    "xy": [
+     103.94127,
+     1.047424
+    ],
+    "sumber": "google"
+   }
+  ],
+  "mts": [
+   {
+    "nama": "MTS",
+    "xy": [
+     103.939257,
+     1.046363
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tunas": [
+   {
+    "nama": "Halte Tunas Regency",
+    "xy": [
+     103.935572,
+     1.048119
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10595266571",
+    "xy": [
+     103.936152,
+     1.047729
+    ],
+    "sumber": "osm"
+   },
+   {
+    "nama": "node/12408548850",
+    "xy": [
+     103.934858,
+     1.048787
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "hidayatullah": [
+   {
+    "nama": "Hidayatullah B",
+    "xy": [
+     103.931966,
+     1.050924
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Hidayatullah A",
+    "xy": [
+     103.932157,
+     1.051231
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tp-jodoh": [
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "xy": [
+     104.00465,
+     1.149947
+    ],
+    "sumber": "google"
+   }
+  ],
+  "latrade": [
+   {
+    "nama": "Latrade A",
+    "xy": [
+     103.926716,
+     1.045725
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tanjung-uncang-tp": [
+   {
+    "nama": "TP TG Uncang",
+    "xy": [
+     103.936378,
+     1.047928
+    ],
+    "sumber": "google"
+   }
+  ],
+  "fanindo": [
+   {
+    "nama": "Halte Trans Batam Fanindo",
+    "xy": [
+     103.936494,
+     1.047951
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/12408548855",
+    "xy": [
+     103.937295,
+     1.047372
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "smpn-47": [
+   {
+    "nama": "SMPN 47 A",
+    "xy": [
+     103.951237,
+     1.054257
+    ],
+    "sumber": "google"
+   }
+  ],
+  "d-merlion-hotel": [
+   {
+    "nama": "D Merlion Hotel A",
+    "xy": [
+     103.948609,
+     1.056156
+    ],
+    "sumber": "google"
+   }
+  ],
+  "balai-pelatihan-kesehatan": [
+   {
+    "nama": "Balai Pelatihan Kesehatan B",
+    "xy": [
+     103.929774,
+     1.068788
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Balai Pelatihan Kesehatan A",
+    "xy": [
+     103.929548,
+     1.068863
+    ],
+    "sumber": "google"
+   }
+  ],
+  "marina-waterfront": [
+   {
+    "nama": "Marina Waterfront A",
+    "xy": [
+     103.933454,
+     1.077981
+    ],
+    "sumber": "google"
+   }
+  ],
+  "harris-resort": [
+   {
+    "nama": "Harris Resort A",
+    "xy": [
+     103.937477,
+     1.08195
+    ],
+    "sumber": "google"
+   }
+  ],
+  "jambu-marina": [
+   {
+    "nama": "Jambu Marina A",
+    "xy": [
+     103.942112,
+     1.086133
+    ],
+    "sumber": "google"
+   }
+  ],
+  "subdit-agribisnis": [
+   {
+    "nama": "Subdit Agribisnis A",
+    "xy": [
+     103.934269,
+     1.095219
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Subdit Agribisnis B",
+    "xy": [
+     103.934537,
+     1.09494
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sman-24": [
+   {
+    "nama": "SMAN 24 A",
+    "xy": [
+     103.940706,
+     1.100539
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "SMAN 24 B",
+    "xy": [
+     103.940663,
+     1.100335
+    ],
+    "sumber": "google"
+   }
+  ],
+  "amtek": [
+   {
+    "nama": "Amtek",
+    "xy": [
+     104.043858,
+     1.114177
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/10595266519",
+    "xy": [
+     104.043657,
+     1.114635
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "sekolah-global": [
+   {
+    "nama": "Sekolah Global",
+    "xy": [
+     104.050998,
+     1.121543
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tunas-kda": [
+   {
+    "nama": "Tunas B",
+    "xy": [
+     103.936177,
+     1.047704
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "node/12408548850",
+    "xy": [
+     103.934858,
+     1.048787
+    ],
+    "sumber": "osm"
    }
   ]
  }

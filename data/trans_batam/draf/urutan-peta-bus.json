@@ -1,0 +1,2115 @@
+{
+ "sumber": "Peta Bus Batam (Trans Batam), Farhan S. Fadhillah, kontribusi Hazakura, akurat per 24 Oktober 2024, CC BY 4.0. Dikirim pemilik 28 Des 2026; urutan halte per arah dibaca dari peta itu.",
+ "urutan": {
+  "K2_ke_tanjung_uncang__balik": [
+   {
+    "nama": "Hidayatullah",
+    "kelompok": "hidayatullah"
+   },
+   {
+    "nama": "Masjid Agung Sultan Riayat Syah",
+    "kelompok": "masjid-agung-sultan-riayat-syah"
+   },
+   {
+    "nama": "Fanindo",
+    "kelompok": "fanindo"
+   },
+   {
+    "nama": "JPO PJB",
+    "kelompok": "jpo-pjb"
+   },
+   {
+    "nama": "Taman Carina",
+    "kelompok": "taman-carina"
+   },
+   {
+    "nama": "SMPN 9 Batam",
+    "kelompok": "smpn-9-batam"
+   },
+   {
+    "nama": "Base Camp",
+    "kelompok": "basecamp"
+   },
+   {
+    "nama": "GOR Batuaji",
+    "kelompok": "gor-batuaji"
+   },
+   {
+    "nama": "Kavling Lama",
+    "kelompok": "kavling-lama"
+   },
+   {
+    "nama": "Classic",
+    "kelompok": "classic"
+   },
+   {
+    "nama": "Puskopkar",
+    "kelompok": "puskopkar"
+   },
+   {
+    "nama": "Planet Futsal",
+    "kelompok": "planet-futsal"
+   },
+   {
+    "nama": "Kavling Baru",
+    "kelompok": "kavling-baru"
+   },
+   {
+    "nama": "Pandawa",
+    "kelompok": "pandawa"
+   },
+   {
+    "nama": "Putri Hijau",
+    "kelompok": "putri-hijau"
+   },
+   {
+    "nama": "JPO Plaza SP",
+    "kelompok": "jpo-plaza-sp"
+   },
+   {
+    "nama": "Putri Tujuh",
+    "kelompok": "putri-tujuh"
+   },
+   {
+    "nama": "STM",
+    "kelompok": "stm"
+   },
+   {
+    "nama": "Villa Mukakuning",
+    "kelompok": "villa-mukakuning"
+   },
+   {
+    "nama": "Simpang Tembesi",
+    "kelompok": "simpang-tembesi"
+   },
+   {
+    "nama": "Sei Kasam",
+    "kelompok": "sei-kasam"
+   },
+   {
+    "nama": "Tembesi Sayur",
+    "kelompok": "tembesi-sayur"
+   },
+   {
+    "nama": "Cipta Buana",
+    "kelompok": "cipta-buana"
+   },
+   {
+    "nama": "Rusun Muka Kuning",
+    "kelompok": "rusun-muka-kuning"
+   },
+   {
+    "nama": "Batamindo",
+    "kelompok": "batamindo"
+   },
+   {
+    "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+    "kelompok": "panbil"
+   },
+   {
+    "nama": "Best Western Panbil",
+    "kelompok": "best-western-panbil"
+   },
+   {
+    "nama": "Stadion Temenggung",
+    "kelompok": "stadion-temenggung"
+   },
+   {
+    "nama": "Damkar",
+    "kelompok": "damkar-temenggung"
+   },
+   {
+    "nama": "Taman Niaga",
+    "kelompok": "taman-niaga"
+   },
+   {
+    "nama": "Kepri Mall",
+    "kelompok": "kepri-mall"
+   },
+   {
+    "nama": "Plamo",
+    "kelompok": "plamo"
+   },
+   {
+    "nama": "Simpang Kara",
+    "kelompok": "simpang-kara"
+   },
+   {
+    "nama": "Anggrek Sari",
+    "kelompok": "anggrek-sari"
+   },
+   {
+    "nama": "Simpang Frangky",
+    "kelompok": "simpang-frangky"
+   },
+   {
+    "nama": "Politeknik",
+    "kelompok": "politeknik"
+   },
+   {
+    "nama": "Centro Coffee",
+    "kelompok": "centro-coffee"
+   },
+   {
+    "nama": "Masjid Agung",
+    "kelompok": "masjid-agung"
+   },
+   {
+    "nama": "Engku Putri",
+    "kelompok": "engku-putri"
+   },
+   {
+    "nama": "Imigrasi",
+    "kelompok": "imigrasi"
+   },
+   {
+    "nama": "Mega Mall",
+    "kelompok": "mega-mall"
+   },
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   }
+  ],
+  "K5_ke_batam_center": [
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "kelompok": "tp-jodoh"
+   },
+   {
+    "nama": "Top 100 Jodoh",
+    "kelompok": "top-100-jodoh"
+   },
+   {
+    "nama": "Pasar Angkasa",
+    "kelompok": "pasar-angkasa"
+   },
+   {
+    "nama": "DC Mall",
+    "kelompok": "dc-mall"
+   },
+   {
+    "nama": "DC Mall SW",
+    "kelompok": "dc-mall-sw"
+   },
+   {
+    "nama": "Pasar Angkasa",
+    "kelompok": "pasar-angkasa"
+   },
+   {
+    "nama": "Pasar Induk",
+    "kelompok": "pasar-induk"
+   },
+   {
+    "nama": "Pacific Hotel",
+    "kelompok": "pacific-hotel"
+   },
+   {
+    "nama": "Rusun Lancang Kuning",
+    "kelompok": "rusun-lancang-kuning"
+   },
+   {
+    "nama": "Polsek Batu Ampar",
+    "kelompok": "polsek-batu-ampar"
+   },
+   {
+    "nama": "Monte Siena",
+    "kelompok": "monte-siena"
+   },
+   {
+    "nama": "Bengkong Garama",
+    "kelompok": "bengkong-garama"
+   },
+   {
+    "nama": "Damkar Sei Panas",
+    "kelompok": "damkar-sei-panas"
+   },
+   {
+    "nama": "Bank Riau Kepri",
+    "kelompok": "bank-riau"
+   },
+   {
+    "nama": "Rafflesia",
+    "kelompok": "raflesia"
+   },
+   {
+    "nama": "Kawasaki",
+    "kelompok": "kawasaki"
+   },
+   {
+    "nama": "Royal Grande",
+    "kelompok": "royal-grande"
+   },
+   {
+    "nama": "Bundaran Madani",
+    "kelompok": "bundaran-madani"
+   },
+   {
+    "nama": "Kadin",
+    "kelompok": "kadin"
+   },
+   {
+    "nama": "Ikan Daun",
+    "kelompok": "ikan-daun"
+   },
+   {
+    "nama": "INKO",
+    "kelompok": "inko"
+   },
+   {
+    "nama": "Engku Putri",
+    "kelompok": "engku-putri"
+   },
+   {
+    "nama": "Imigrasi",
+    "kelompok": "imigrasi"
+   },
+   {
+    "nama": "Mega Mall",
+    "kelompok": "mega-mall"
+   },
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   }
+  ],
+  "K5_ke_batam_center__balik": [
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   },
+   {
+    "nama": "Kantor Pos",
+    "kelompok": "kantor-pos"
+   },
+   {
+    "nama": "Harmoni One",
+    "kelompok": "harmoni-one"
+   },
+   {
+    "nama": "Kadin",
+    "kelompok": "kadin"
+   },
+   {
+    "nama": "Bundaran Madani",
+    "kelompok": "bundaran-madani"
+   },
+   {
+    "nama": "Royal Grande",
+    "kelompok": "royal-grande"
+   },
+   {
+    "nama": "Kawasaki",
+    "kelompok": "kawasaki"
+   },
+   {
+    "nama": "Rafflesia",
+    "kelompok": "raflesia"
+   },
+   {
+    "nama": "Bank Riau Kepri",
+    "kelompok": "bank-riau"
+   },
+   {
+    "nama": "Damkar Sei Panas",
+    "kelompok": "damkar-sei-panas"
+   },
+   {
+    "nama": "Bengkong Garama",
+    "kelompok": "bengkong-garama"
+   },
+   {
+    "nama": "Monte Siena",
+    "kelompok": "monte-siena"
+   },
+   {
+    "nama": "Polsek Batu Ampar",
+    "kelompok": "polsek-batu-ampar"
+   },
+   {
+    "nama": "Harbourbay",
+    "kelompok": "harbourbay"
+   },
+   {
+    "nama": "BRI Jodoh",
+    "kelompok": "bri-jodoh"
+   },
+   {
+    "nama": "BPJS Ketenagakerjaan",
+    "kelompok": "bpjs-ketenagakerjaan"
+   },
+   {
+    "nama": "Dana Graha",
+    "kelompok": "dana-graha"
+   },
+   {
+    "nama": "Bank Mandiri",
+    "kelompok": "bank-mandiri"
+   },
+   {
+    "nama": "Nagoya Hill",
+    "kelompok": "nagoya-hill"
+   },
+   {
+    "nama": "BRI Nagoya",
+    "kelompok": "bri-nagoya"
+   },
+   {
+    "nama": "Dana Graha",
+    "kelompok": "dana-graha"
+   },
+   {
+    "nama": "Hotel Harmoni",
+    "kelompok": "hotel-harmoni"
+   },
+   {
+    "nama": "BCA Jodoh",
+    "kelompok": "bca-jodoh"
+   },
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "kelompok": "tp-jodoh"
+   }
+  ],
+  "K6_pergi__balik": [
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   },
+   {
+    "nama": "Masjid Agung",
+    "kelompok": "masjid-agung"
+   },
+   {
+    "nama": "Sekolah Global",
+    "kelompok": "sekolah-global"
+   },
+   {
+    "nama": "Politeknik",
+    "kelompok": "politeknik"
+   },
+   {
+    "nama": "Amtek",
+    "kelompok": "amtek"
+   },
+   {
+    "nama": "Anggrek Sari",
+    "kelompok": "anggrek-sari"
+   },
+   {
+    "nama": "Simpang Kara",
+    "kelompok": "simpang-kara"
+   },
+   {
+    "nama": "Plamo",
+    "kelompok": "plamo"
+   },
+   {
+    "nama": "Kepri Mall",
+    "kelompok": "kepri-mall"
+   },
+   {
+    "nama": "Taman Niaga",
+    "kelompok": "taman-niaga"
+   },
+   {
+    "nama": "Damkar",
+    "kelompok": "damkar-temenggung"
+   },
+   {
+    "nama": "Stadion Temenggung",
+    "kelompok": "stadion-temenggung"
+   },
+   {
+    "nama": "Best Western Panbil",
+    "kelompok": "best-western-panbil"
+   },
+   {
+    "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+    "kelompok": "panbil"
+   },
+   {
+    "nama": "Pintu 2 Mukakuning",
+    "kelompok": "pintu-2-mukakuning"
+   },
+   {
+    "nama": "Pintu 3 Mukakuning",
+    "kelompok": "pintu-3-mukakuning"
+   },
+   {
+    "nama": "Pintu 4 Mukakuning",
+    "kelompok": "pintu-4-mukakuning"
+   },
+   {
+    "nama": "Bukit Sentosa",
+    "kelompok": "bukit-sentosa"
+   },
+   {
+    "nama": "Nusa Indah",
+    "kelompok": "nusa-indah"
+   },
+   {
+    "nama": "Bidadari",
+    "kelompok": "bidadari"
+   },
+   {
+    "nama": "SMPN 16",
+    "kelompok": "smpn-16"
+   },
+   {
+    "nama": "Bidaayu Pintu",
+    "kelompok": "bidaayu-pintu"
+   },
+   {
+    "nama": "Bidaayu Pintu 3",
+    "kelompok": "bidaayu-pintu-3"
+   },
+   {
+    "nama": "Simpang ATB",
+    "kelompok": "simpang-atb"
+   },
+   {
+    "nama": "Simpang Bagan",
+    "kelompok": "simpang-bagan"
+   },
+   {
+    "nama": "Pasar Pancur",
+    "kelompok": "pasar-pancur"
+   },
+   {
+    "nama": "Simpang Pancur",
+    "kelompok": "simpang-pancur"
+   },
+   {
+    "nama": "SMPN 40",
+    "kelompok": "smpn-40"
+   },
+   {
+    "nama": "Masjid Jami",
+    "kelompok": "masjid-jami"
+   },
+   {
+    "nama": "Rhabayu Asri",
+    "kelompok": "rhabayu-asri"
+   },
+   {
+    "nama": "Bukit Barelang",
+    "kelompok": "bukit-barelang"
+   },
+   {
+    "nama": "Oleana",
+    "kelompok": "oleana"
+   },
+   {
+    "nama": "Laguna",
+    "kelompok": "laguna"
+   },
+   {
+    "nama": "Kampung Jawa",
+    "kelompok": "kampung-jawa"
+   },
+   {
+    "nama": "Tanjung Piayu Laut",
+    "kelompok": "tanjung-piayu-laut"
+   }
+  ],
+  "K7_pergi": [
+   {
+    "nama": "Teluk Mata Ikan",
+    "kelompok": "teluk-mata-ikan"
+   },
+   {
+    "nama": "Turi Beach",
+    "kelompok": "turi-beach"
+   },
+   {
+    "nama": "Kinema",
+    "kelompok": "kinema"
+   },
+   {
+    "nama": "Pelabuhan Nongsa",
+    "kelompok": "pelabuhan-nongsa"
+   },
+   {
+    "nama": "Nuvasa Bay",
+    "kelompok": "nuvasa-bay"
+   },
+   {
+    "nama": "Pura Jaya Resort",
+    "kelompok": "pura-jaya-resort"
+   },
+   {
+    "nama": "Kampung Bakau Serip",
+    "kelompok": "kampung-bakau-serip"
+   },
+   {
+    "nama": "Kebun Raya Batam",
+    "kelompok": "kebun-raya-batam"
+   },
+   {
+    "nama": "Kampung Sambau",
+    "kelompok": "kampung-sambau"
+   },
+   {
+    "nama": "Polda Kepri",
+    "kelompok": "polda-kepri"
+   },
+   {
+    "nama": "Bandoeng Resto",
+    "kelompok": "bandoeng-resto"
+   },
+   {
+    "nama": "Citra Mas",
+    "kelompok": "citra-mas"
+   },
+   {
+    "nama": "Kampung Mangga",
+    "kelompok": "kampung-mangga"
+   },
+   {
+    "nama": "Kampung Tengah",
+    "kelompok": "kampung-tengah"
+   },
+   {
+    "nama": "BRI Batu Besar",
+    "kelompok": "bri-batu-besar"
+   },
+   {
+    "nama": "Al Munawaroh",
+    "kelompok": "al-munawaroh"
+   },
+   {
+    "nama": "Simpang Ojek",
+    "kelompok": "simpang-ojek"
+   },
+   {
+    "nama": "Darul Falah",
+    "kelompok": "darul-falah"
+   },
+   {
+    "nama": "Pura Asri",
+    "kelompok": "pura-asri"
+   },
+   {
+    "nama": "Family Garden",
+    "kelompok": "family-garden"
+   },
+   {
+    "nama": "Permata Bandara",
+    "kelompok": "permata-bandara"
+   },
+   {
+    "nama": "Pasar MTC",
+    "kelompok": "pasar-mtc"
+   },
+   {
+    "nama": "Simpang Bandara",
+    "kelompok": "simpang-bandara"
+   },
+   {
+    "nama": "Dotamana",
+    "kelompok": "dotamana"
+   },
+   {
+    "nama": "Hawai Garden",
+    "kelompok": "hawai-garden"
+   },
+   {
+    "nama": "Bida Asri 2",
+    "kelompok": "bida-asri-2"
+   },
+   {
+    "nama": "Kapita Plaza",
+    "kelompok": "kapita-plaza"
+   },
+   {
+    "nama": "Botania 2",
+    "kelompok": "botania-2"
+   },
+   {
+    "nama": "Uniba",
+    "kelompok": "uniba"
+   },
+   {
+    "nama": "Mustafa Plaza",
+    "kelompok": "mustafa-plaza"
+   },
+   {
+    "nama": "Kantor Camat Batam Kota",
+    "kelompok": "kantor-camat-batam-kota"
+   },
+   {
+    "nama": "KDA",
+    "kelompok": "kda"
+   },
+   {
+    "nama": "Tunas",
+    "kelompok": "tunas-b"
+   },
+   {
+    "nama": "Puri Legenda",
+    "kelompok": "puri-legenda"
+   },
+   {
+    "nama": "Grand Mas",
+    "kelompok": "grand-mas"
+   },
+   {
+    "nama": "Purimas",
+    "kelompok": "purimas"
+   },
+   {
+    "nama": "Gedung LAM",
+    "kelompok": "gedung-lam"
+   },
+   {
+    "nama": "BPK/PGN",
+    "kelompok": "bpk-pgn"
+   },
+   {
+    "nama": "Mega Mall",
+    "kelompok": "mega-mall"
+   },
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   }
+  ],
+  "K7_pergi__balik": [
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   },
+   {
+    "nama": "Engku Putri",
+    "kelompok": "engku-putri"
+   },
+   {
+    "nama": "Imigrasi",
+    "kelompok": "imigrasi"
+   },
+   {
+    "nama": "BPK/PGN",
+    "kelompok": "bpk-pgn"
+   },
+   {
+    "nama": "Gedung LAM",
+    "kelompok": "gedung-lam"
+   },
+   {
+    "nama": "Purimas",
+    "kelompok": "purimas"
+   },
+   {
+    "nama": "Grand Mas",
+    "kelompok": "grand-mas"
+   },
+   {
+    "nama": "Puri Legenda",
+    "kelompok": "puri-legenda"
+   },
+   {
+    "nama": "Tunas",
+    "kelompok": "tunas-b"
+   },
+   {
+    "nama": "KDA",
+    "kelompok": "kda"
+   },
+   {
+    "nama": "Kantor Camat Batam Kota",
+    "kelompok": "kantor-camat-batam-kota"
+   },
+   {
+    "nama": "Mustafa Plaza",
+    "kelompok": "mustafa-plaza"
+   },
+   {
+    "nama": "Uniba",
+    "kelompok": "uniba"
+   },
+   {
+    "nama": "Botania 2",
+    "kelompok": "botania-2"
+   },
+   {
+    "nama": "Kapita Plaza",
+    "kelompok": "kapita-plaza"
+   },
+   {
+    "nama": "Bida Asri 2",
+    "kelompok": "bida-asri-2"
+   },
+   {
+    "nama": "Hawai Garden",
+    "kelompok": "hawai-garden"
+   },
+   {
+    "nama": "Dotamana",
+    "kelompok": "dotamana"
+   },
+   {
+    "nama": "Simpang Bandara",
+    "kelompok": "simpang-bandara"
+   },
+   {
+    "nama": "Pasar MTC",
+    "kelompok": "pasar-mtc"
+   },
+   {
+    "nama": "Permata Bandara",
+    "kelompok": "permata-bandara"
+   },
+   {
+    "nama": "Family Garden",
+    "kelompok": "family-garden"
+   },
+   {
+    "nama": "Pura Asri",
+    "kelompok": "pura-asri"
+   },
+   {
+    "nama": "Darul Falah",
+    "kelompok": "darul-falah"
+   },
+   {
+    "nama": "Simpang Ojek",
+    "kelompok": "simpang-ojek"
+   },
+   {
+    "nama": "Al Munawaroh",
+    "kelompok": "al-munawaroh"
+   },
+   {
+    "nama": "BRI Batu Besar",
+    "kelompok": "bri-batu-besar"
+   },
+   {
+    "nama": "Kampung Tengah",
+    "kelompok": "kampung-tengah"
+   },
+   {
+    "nama": "Kampung Mangga",
+    "kelompok": "kampung-mangga"
+   },
+   {
+    "nama": "Citra Mas",
+    "kelompok": "citra-mas"
+   },
+   {
+    "nama": "Bandoeng Resto",
+    "kelompok": "bandoeng-resto"
+   },
+   {
+    "nama": "Polda Kepri",
+    "kelompok": "polda-kepri"
+   },
+   {
+    "nama": "Teluk Mata Ikan",
+    "kelompok": "teluk-mata-ikan"
+   }
+  ],
+  "K8_ke_jodoh": [
+   {
+    "nama": "Transferpoint Punggur",
+    "kelompok": "tp-punggur"
+   },
+   {
+    "nama": "Labroy",
+    "kelompok": "labroy"
+   },
+   {
+    "nama": "SMPN 17",
+    "kelompok": "smpn-17"
+   },
+   {
+    "nama": "PLTU Tanjung Kasam",
+    "kelompok": "pltu-tanjung-kasam"
+   },
+   {
+    "nama": "TPA",
+    "kelompok": "tpa"
+   },
+   {
+    "nama": "Tunas Kabil",
+    "kelompok": "tunas-kabil"
+   },
+   {
+    "nama": "Polsek Nongsa",
+    "kelompok": "polsek-nongsa"
+   },
+   {
+    "nama": "Pasar Top One",
+    "kelompok": "pasar-top-one"
+   },
+   {
+    "nama": "Bumi Perkemahan",
+    "kelompok": "bumi-perkemahan"
+   },
+   {
+    "nama": "Kaliban",
+    "kelompok": "kaliban"
+   },
+   {
+    "nama": "Simpang PTK",
+    "kelompok": "simpang-ptk"
+   },
+   {
+    "nama": "Purna Yudha Indah",
+    "kelompok": "purna-yudha-indah"
+   },
+   {
+    "nama": "Kabil Raya",
+    "kelompok": "kabil-raya"
+   },
+   {
+    "nama": "Simpang Raya",
+    "kelompok": "simpang-raya"
+   },
+   {
+    "nama": "Cendana",
+    "kelompok": "cendana"
+   },
+   {
+    "nama": "Simpang KDA",
+    "kelompok": "simpang-kda"
+   },
+   {
+    "nama": "Mediterania Lama",
+    "kelompok": "mediterania-lama"
+   },
+   {
+    "nama": "Mediterania Baru",
+    "kelompok": "mediterania-baru"
+   },
+   {
+    "nama": "Pasar Legenda",
+    "kelompok": "pasar-legenda"
+   },
+   {
+    "nama": "Mega Legenda",
+    "kelompok": "mega-legenda"
+   },
+   {
+    "nama": "Legenda Bali",
+    "kelompok": "legenda-bali"
+   },
+   {
+    "nama": "Legenda Malaka",
+    "kelompok": "legenda-malaka"
+   },
+   {
+    "nama": "Dutamas",
+    "kelompok": "dutamas"
+   },
+   {
+    "nama": "Kepri Mall",
+    "kelompok": "kepri-mall"
+   },
+   {
+    "nama": "Kepri Mall Pintu 2",
+    "kelompok": "kepri-mall-pintu-2"
+   },
+   {
+    "nama": "Anggrek Mas",
+    "kelompok": "anggrek-mas"
+   },
+   {
+    "nama": "Sukajadi",
+    "kelompok": "sukajadi"
+   },
+   {
+    "nama": "Osella",
+    "kelompok": "osella"
+   },
+   {
+    "nama": "Lapas Perempuan",
+    "kelompok": "lapas-perempuan"
+   },
+   {
+    "nama": "Casablanca",
+    "kelompok": "casablanca"
+   },
+   {
+    "nama": "RS Awal Bros",
+    "kelompok": "rs-awal-bros"
+   },
+   {
+    "nama": "Indomobil",
+    "kelompok": "indomobil"
+   },
+   {
+    "nama": "Polsek Lubuk Baja",
+    "kelompok": "polsek-lubuk-baja"
+   },
+   {
+    "nama": "Baloi Persero",
+    "kelompok": "baloi-persero"
+   },
+   {
+    "nama": "BCS SDN 007",
+    "kelompok": "bcs-sdn-007"
+   },
+   {
+    "nama": "Baloi Centre",
+    "kelompok": "baloi-centre"
+   },
+   {
+    "nama": "Oto Medika",
+    "kelompok": "oto-medika"
+   },
+   {
+    "nama": "Tanjunguma",
+    "kelompok": "tanjunguma"
+   },
+   {
+    "nama": "DC Mall SW",
+    "kelompok": "dc-mall-sw"
+   },
+   {
+    "nama": "Pasar Angkasa",
+    "kelompok": "pasar-angkasa"
+   },
+   {
+    "nama": "Pasar Induk",
+    "kelompok": "pasar-induk"
+   },
+   {
+    "nama": "Pacific Hotel",
+    "kelompok": "pacific-hotel"
+   },
+   {
+    "nama": "BRI Jodoh",
+    "kelompok": "bri-jodoh"
+   },
+   {
+    "nama": "BCA Jodoh",
+    "kelompok": "bca-jodoh"
+   },
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "kelompok": "tp-jodoh"
+   }
+  ],
+  "K8_ke_jodoh__balik": [
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "kelompok": "tp-jodoh"
+   },
+   {
+    "nama": "Top 100 Jodoh",
+    "kelompok": "top-100-jodoh"
+   },
+   {
+    "nama": "Pasar Angkasa",
+    "kelompok": "pasar-angkasa"
+   },
+   {
+    "nama": "DC Mall",
+    "kelompok": "dc-mall"
+   },
+   {
+    "nama": "DC Mall SW",
+    "kelompok": "dc-mall-sw"
+   },
+   {
+    "nama": "Tanjunguma",
+    "kelompok": "tanjunguma"
+   },
+   {
+    "nama": "Oto Medika",
+    "kelompok": "oto-medika"
+   },
+   {
+    "nama": "Baloi Centre",
+    "kelompok": "baloi-centre"
+   },
+   {
+    "nama": "BCS SDN 007",
+    "kelompok": "bcs-sdn-007"
+   },
+   {
+    "nama": "Baloi Persero",
+    "kelompok": "baloi-persero"
+   },
+   {
+    "nama": "Polsek Lubuk Baja",
+    "kelompok": "polsek-lubuk-baja"
+   },
+   {
+    "nama": "Indomobil",
+    "kelompok": "indomobil"
+   },
+   {
+    "nama": "Orchid",
+    "kelompok": "orchid"
+   },
+   {
+    "nama": "Imperium",
+    "kelompok": "imperium"
+   },
+   {
+    "nama": "Sukajadi",
+    "kelompok": "sukajadi"
+   },
+   {
+    "nama": "Anggrek Mas",
+    "kelompok": "anggrek-mas"
+   },
+   {
+    "nama": "Simpang Kepri",
+    "kelompok": "simpang-kepri"
+   },
+   {
+    "nama": "Dutamas",
+    "kelompok": "dutamas"
+   },
+   {
+    "nama": "Legenda Malaka",
+    "kelompok": "legenda-malaka"
+   },
+   {
+    "nama": "Legenda Bali",
+    "kelompok": "legenda-bali"
+   },
+   {
+    "nama": "Mega Legenda",
+    "kelompok": "mega-legenda"
+   },
+   {
+    "nama": "Pasar Legenda",
+    "kelompok": "pasar-legenda"
+   },
+   {
+    "nama": "Mediterania Baru",
+    "kelompok": "mediterania-baru"
+   },
+   {
+    "nama": "Mediterania Lama",
+    "kelompok": "mediterania-lama"
+   },
+   {
+    "nama": "Simpang KDA",
+    "kelompok": "simpang-kda"
+   },
+   {
+    "nama": "Cendana",
+    "kelompok": "cendana"
+   },
+   {
+    "nama": "Simpang Raya",
+    "kelompok": "simpang-raya"
+   },
+   {
+    "nama": "Kabil Raya",
+    "kelompok": "kabil-raya"
+   },
+   {
+    "nama": "Purna Yudha Indah",
+    "kelompok": "purna-yudha-indah"
+   },
+   {
+    "nama": "Simpang PTK",
+    "kelompok": "simpang-ptk"
+   },
+   {
+    "nama": "Kaliban",
+    "kelompok": "kaliban"
+   },
+   {
+    "nama": "Taman Jasinta",
+    "kelompok": "taman-jasinta"
+   },
+   {
+    "nama": "Pasar Top One",
+    "kelompok": "pasar-top-one"
+   },
+   {
+    "nama": "Polsek Nongsa",
+    "kelompok": "polsek-nongsa"
+   },
+   {
+    "nama": "Tunas Kabil",
+    "kelompok": "tunas-kabil"
+   },
+   {
+    "nama": "TPA",
+    "kelompok": "tpa"
+   },
+   {
+    "nama": "PLTU Tanjung Kasam",
+    "kelompok": "pltu-tanjung-kasam"
+   },
+   {
+    "nama": "Teluk Nipah",
+    "kelompok": "teluk-nipah"
+   },
+   {
+    "nama": "Transferpoint Punggur",
+    "kelompok": "tp-punggur"
+   }
+  ],
+  "K9_pergi": [
+   {
+    "nama": "Transferpoint Punggur",
+    "kelompok": "tp-punggur"
+   },
+   {
+    "nama": "Labroy",
+    "kelompok": "labroy"
+   },
+   {
+    "nama": "SMPN 17",
+    "kelompok": "smpn-17"
+   },
+   {
+    "nama": "PLTU Tanjung Kasam",
+    "kelompok": "pltu-tanjung-kasam"
+   },
+   {
+    "nama": "TPA",
+    "kelompok": "tpa"
+   },
+   {
+    "nama": "Tunas Kabil",
+    "kelompok": "tunas-kabil"
+   },
+   {
+    "nama": "Polsek Nongsa",
+    "kelompok": "polsek-nongsa"
+   },
+   {
+    "nama": "Pasar Top One",
+    "kelompok": "pasar-top-one"
+   },
+   {
+    "nama": "Bumi Perkemahan",
+    "kelompok": "bumi-perkemahan"
+   },
+   {
+    "nama": "Kaliban",
+    "kelompok": "kaliban"
+   },
+   {
+    "nama": "Simpang PTK",
+    "kelompok": "simpang-ptk"
+   },
+   {
+    "nama": "Purna Yudha Indah",
+    "kelompok": "purna-yudha-indah"
+   },
+   {
+    "nama": "Kabil Raya",
+    "kelompok": "kabil-raya"
+   },
+   {
+    "nama": "Simpang Taiwan",
+    "kelompok": "simpang-taiwan"
+   },
+   {
+    "nama": "Rusun Kabil",
+    "kelompok": "rusun-kabil"
+   },
+   {
+    "nama": "Kawasan Kabil",
+    "kelompok": "kawasan-kabil"
+   },
+   {
+    "nama": "RS Soedarsono",
+    "kelompok": "rs-soedarsono"
+   },
+   {
+    "nama": "SDN 010 Nongsa",
+    "kelompok": "sdn-010-nongsa"
+   },
+   {
+    "nama": "KUA Nongsa",
+    "kelompok": "kua-nongsa"
+   },
+   {
+    "nama": "Miftahul Hasanah",
+    "kelompok": "miftahul-hasanah"
+   },
+   {
+    "nama": "Pasar Tuah",
+    "kelompok": "pasar-tuah"
+   },
+   {
+    "nama": "Simpang Besar",
+    "kelompok": "simpang-besar"
+   },
+   {
+    "nama": "Al Munawaroh",
+    "kelompok": "al-munawaroh"
+   },
+   {
+    "nama": "BRI Batu Besar",
+    "kelompok": "bri-batu-besar"
+   },
+   {
+    "nama": "Kampung Tengah",
+    "kelompok": "kampung-tengah"
+   },
+   {
+    "nama": "Kampung Mangga",
+    "kelompok": "kampung-mangga"
+   },
+   {
+    "nama": "Citra Mas",
+    "kelompok": "citra-mas"
+   },
+   {
+    "nama": "Bandoeng Resto",
+    "kelompok": "bandoeng-resto"
+   },
+   {
+    "nama": "Polda Kepri",
+    "kelompok": "polda-kepri"
+   },
+   {
+    "nama": "Kampung Sambau",
+    "kelompok": "kampung-sambau"
+   }
+  ],
+  "K9_pergi__balik": [
+   {
+    "nama": "Kampung Sambau",
+    "kelompok": "kampung-sambau"
+   },
+   {
+    "nama": "Polda Kepri",
+    "kelompok": "polda-kepri"
+   },
+   {
+    "nama": "Bandoeng Resto",
+    "kelompok": "bandoeng-resto"
+   },
+   {
+    "nama": "Citra Mas",
+    "kelompok": "citra-mas"
+   },
+   {
+    "nama": "Kampung Mangga",
+    "kelompok": "kampung-mangga"
+   },
+   {
+    "nama": "Kampung Tengah",
+    "kelompok": "kampung-tengah"
+   },
+   {
+    "nama": "BRI Batu Besar",
+    "kelompok": "bri-batu-besar"
+   },
+   {
+    "nama": "Al Munawaroh",
+    "kelompok": "al-munawaroh"
+   },
+   {
+    "nama": "Simpang Besar",
+    "kelompok": "simpang-besar"
+   },
+   {
+    "nama": "Pasar Tuah",
+    "kelompok": "pasar-tuah"
+   },
+   {
+    "nama": "Miftahul Hasanah",
+    "kelompok": "miftahul-hasanah"
+   },
+   {
+    "nama": "KUA Nongsa",
+    "kelompok": "kua-nongsa"
+   },
+   {
+    "nama": "SDN 010 Nongsa",
+    "kelompok": "sdn-010-nongsa"
+   },
+   {
+    "nama": "RS Soedarsono",
+    "kelompok": "rs-soedarsono"
+   },
+   {
+    "nama": "Kawasan Kabil",
+    "kelompok": "kawasan-kabil"
+   },
+   {
+    "nama": "Rusun Kabil",
+    "kelompok": "rusun-kabil"
+   },
+   {
+    "nama": "Simpang Taiwan",
+    "kelompok": "simpang-taiwan"
+   },
+   {
+    "nama": "Kabil Raya",
+    "kelompok": "kabil-raya"
+   },
+   {
+    "nama": "Purna Yudha Indah",
+    "kelompok": "purna-yudha-indah"
+   },
+   {
+    "nama": "Simpang PTK",
+    "kelompok": "simpang-ptk"
+   },
+   {
+    "nama": "Kaliban",
+    "kelompok": "kaliban"
+   },
+   {
+    "nama": "Taman Jasinta",
+    "kelompok": "taman-jasinta"
+   },
+   {
+    "nama": "Pasar Top One",
+    "kelompok": "pasar-top-one"
+   },
+   {
+    "nama": "Polsek Nongsa",
+    "kelompok": "polsek-nongsa"
+   },
+   {
+    "nama": "Tunas Kabil",
+    "kelompok": "tunas-kabil"
+   },
+   {
+    "nama": "TPA",
+    "kelompok": "tpa"
+   },
+   {
+    "nama": "PLTU Tanjung Kasam",
+    "kelompok": "pltu-tanjung-kasam"
+   },
+   {
+    "nama": "Teluk Nipah",
+    "kelompok": "teluk-nipah"
+   },
+   {
+    "nama": "Transferpoint Punggur",
+    "kelompok": "tp-punggur"
+   }
+  ],
+  "K2_ke_tanjung_uncang": [
+   {
+    "nama": "Transferpoint Batam Center",
+    "kelompok": "tp-batam-center"
+   },
+   {
+    "nama": "Kantor Pos",
+    "kelompok": "kantor-pos"
+   },
+   {
+    "nama": "Harmoni One",
+    "kelompok": "harmoni-one"
+   },
+   {
+    "nama": "Ikan Daun",
+    "kelompok": "ikan-daun"
+   },
+   {
+    "nama": "INKO",
+    "kelompok": "inko"
+   },
+   {
+    "nama": "Masjid Agung",
+    "kelompok": "masjid-agung"
+   },
+   {
+    "nama": "Centro Coffee",
+    "kelompok": "centro-coffee"
+   },
+   {
+    "nama": "Politeknik",
+    "kelompok": "politeknik"
+   },
+   {
+    "nama": "Simpang Frangky",
+    "kelompok": "simpang-frangky"
+   },
+   {
+    "nama": "Anggrek Sari",
+    "kelompok": "anggrek-sari"
+   },
+   {
+    "nama": "Simpang Kara",
+    "kelompok": "simpang-kara"
+   },
+   {
+    "nama": "Plamo",
+    "kelompok": "plamo"
+   },
+   {
+    "nama": "Kepri Mall",
+    "kelompok": "kepri-mall"
+   },
+   {
+    "nama": "Taman Niaga",
+    "kelompok": "taman-niaga"
+   },
+   {
+    "nama": "Damkar",
+    "kelompok": "damkar-temenggung"
+   },
+   {
+    "nama": "Stadion Temenggung",
+    "kelompok": "stadion-temenggung"
+   },
+   {
+    "nama": "Best Western Panbil",
+    "kelompok": "best-western-panbil"
+   },
+   {
+    "nama": "Panbil Mukakuning / Kawasan Industri Panbil",
+    "kelompok": "panbil"
+   },
+   {
+    "nama": "Batamindo",
+    "kelompok": "batamindo"
+   },
+   {
+    "nama": "Rusun Muka Kuning",
+    "kelompok": "rusun-muka-kuning"
+   },
+   {
+    "nama": "Cipta Buana",
+    "kelompok": "cipta-buana"
+   },
+   {
+    "nama": "Tembesi Sayur",
+    "kelompok": "tembesi-sayur"
+   },
+   {
+    "nama": "Sei Kasam",
+    "kelompok": "sei-kasam"
+   },
+   {
+    "nama": "Top 100 Batuaji",
+    "kelompok": "top-100-batuaji"
+   },
+   {
+    "nama": "Simpang Tembesi",
+    "kelompok": "simpang-tembesi"
+   },
+   {
+    "nama": "Villa Mukakuning",
+    "kelompok": "villa-mukakuning"
+   },
+   {
+    "nama": "Putri Tujuh",
+    "kelompok": "putri-tujuh"
+   },
+   {
+    "nama": "JPO Plaza SP",
+    "kelompok": "jpo-plaza-sp"
+   },
+   {
+    "nama": "Putri Hijau",
+    "kelompok": "putri-hijau"
+   },
+   {
+    "nama": "Pandawa",
+    "kelompok": "pandawa"
+   },
+   {
+    "nama": "Kavling Baru",
+    "kelompok": "kavling-baru"
+   },
+   {
+    "nama": "Planet Futsal",
+    "kelompok": "planet-futsal"
+   },
+   {
+    "nama": "Buana Raya",
+    "kelompok": "buana-raya"
+   },
+   {
+    "nama": "Classic",
+    "kelompok": "classic"
+   },
+   {
+    "nama": "Kavling Lama",
+    "kelompok": "kavling-lama"
+   },
+   {
+    "nama": "GOR Batuaji",
+    "kelompok": "gor-batuaji"
+   },
+   {
+    "nama": "Base Camp",
+    "kelompok": "basecamp"
+   },
+   {
+    "nama": "SMPN 9 Batam",
+    "kelompok": "smpn-9-batam"
+   },
+   {
+    "nama": "Taman Carina",
+    "kelompok": "taman-carina"
+   },
+   {
+    "nama": "JPO PJB",
+    "kelompok": "jpo-pjb"
+   },
+   {
+    "nama": "MTs",
+    "kelompok": "mts"
+   },
+   {
+    "nama": "Top 100 Regency",
+    "kelompok": "top-100-regency"
+   },
+   {
+    "nama": "Tunas",
+    "kelompok": "tunas"
+   },
+   {
+    "nama": "Hidayatullah",
+    "kelompok": "hidayatullah"
+   }
+  ],
+  "K4_ke_sekupang": [
+   {
+    "nama": "Pelabuhan Sagulung",
+    "kelompok": "pelabuhan-sagulung"
+   },
+   {
+    "nama": "Latrade",
+    "kelompok": "latrade"
+   },
+   {
+    "nama": "Hidayatullah",
+    "kelompok": "hidayatullah"
+   },
+   {
+    "nama": "Masjid Agung Sultan Riayat Syah",
+    "kelompok": "masjid-agung-sultan-riayat-syah"
+   },
+   {
+    "nama": "TP Tanjung Uncang",
+    "kelompok": "tanjung-uncang-tp"
+   },
+   {
+    "nama": "Fanindo",
+    "kelompok": "fanindo"
+   },
+   {
+    "nama": "JPO PJB",
+    "kelompok": "jpo-pjb"
+   },
+   {
+    "nama": "Taman Carina",
+    "kelompok": "taman-carina"
+   },
+   {
+    "nama": "SMPN 9 Batam",
+    "kelompok": "smpn-9-batam"
+   },
+   {
+    "nama": "Base Camp",
+    "kelompok": "basecamp"
+   },
+   {
+    "nama": "SMPN 47",
+    "kelompok": "smpn-47"
+   },
+   {
+    "nama": "D Merlion Hotel",
+    "kelompok": "d-merlion-hotel"
+   },
+   {
+    "nama": "Prima Garden",
+    "kelompok": "prima-garden"
+   },
+   {
+    "nama": "Permata Laguna",
+    "kelompok": "permata-laguna"
+   },
+   {
+    "nama": "Jupiter",
+    "kelompok": "jupiter"
+   },
+   {
+    "nama": "Mitra Marina Mas",
+    "kelompok": "mitra-marina-mas"
+   },
+   {
+    "nama": "Pratama Residence",
+    "kelompok": "pratama-residence"
+   },
+   {
+    "nama": "Balai Pelatihan Kesehatan",
+    "kelompok": "balai-pelatihan-kesehatan"
+   },
+   {
+    "nama": "Marina Waterfront",
+    "kelompok": "marina-waterfront"
+   },
+   {
+    "nama": "Harris Resort",
+    "kelompok": "harris-resort"
+   },
+   {
+    "nama": "Jambu Marina",
+    "kelompok": "jambu-marina"
+   },
+   {
+    "nama": "Subdit Agribisnis",
+    "kelompok": "subdit-agribisnis"
+   },
+   {
+    "nama": "Tanjung Riau",
+    "kelompok": "tanjung-riau"
+   },
+   {
+    "nama": "Baitul Hikmah",
+    "kelompok": "baitul-hikmah"
+   },
+   {
+    "nama": "SMAN 24",
+    "kelompok": "sman-24"
+   },
+   {
+    "nama": "SDN 008",
+    "kelompok": "sdn-008"
+   },
+   {
+    "nama": "Sunbread",
+    "kelompok": "sunbread"
+   },
+   {
+    "nama": "Sei Harapan",
+    "kelompok": "sei-harapan"
+   },
+   {
+    "nama": "Kartini",
+    "kelompok": "kartini"
+   },
+   {
+    "nama": "PCI",
+    "kelompok": "pci"
+   },
+   {
+    "nama": "Lampu Merah Patam Lestari",
+    "kelompok": "lampu-merah-patam-lestari"
+   },
+   {
+    "nama": "Shangrila",
+    "kelompok": "shangrila"
+   },
+   {
+    "nama": "Telkom Sekupang",
+    "kelompok": "telkom-sekupang"
+   },
+   {
+    "nama": "Bandar Victory",
+    "kelompok": "bandar-victory"
+   },
+   {
+    "nama": "Taman Palapa",
+    "kelompok": "taman-palapa"
+   },
+   {
+    "nama": "Transferpoint Sekupang",
+    "kelompok": "tp-sekupang"
+   }
+  ],
+  "K4_ke_sekupang__balik": [
+   {
+    "nama": "Transferpoint Sekupang",
+    "kelompok": "tp-sekupang"
+   },
+   {
+    "nama": "Taman Palapa",
+    "kelompok": "taman-palapa"
+   },
+   {
+    "nama": "Bandar Victory",
+    "kelompok": "bandar-victory"
+   },
+   {
+    "nama": "Telkom Sekupang",
+    "kelompok": "telkom-sekupang"
+   },
+   {
+    "nama": "Shangrila",
+    "kelompok": "shangrila"
+   },
+   {
+    "nama": "Lampu Merah Patam Lestari",
+    "kelompok": "lampu-merah-patam-lestari"
+   },
+   {
+    "nama": "PCI",
+    "kelompok": "pci"
+   },
+   {
+    "nama": "Kartini",
+    "kelompok": "kartini"
+   },
+   {
+    "nama": "Sei Harapan",
+    "kelompok": "sei-harapan"
+   },
+   {
+    "nama": "Sunbread",
+    "kelompok": "sunbread"
+   },
+   {
+    "nama": "SDN 008",
+    "kelompok": "sdn-008"
+   },
+   {
+    "nama": "SMAN 24",
+    "kelompok": "sman-24"
+   },
+   {
+    "nama": "Baitul Hikmah",
+    "kelompok": "baitul-hikmah"
+   },
+   {
+    "nama": "Tanjung Riau",
+    "kelompok": "tanjung-riau"
+   },
+   {
+    "nama": "Subdit Agribisnis",
+    "kelompok": "subdit-agribisnis"
+   },
+   {
+    "nama": "Jambu Marina",
+    "kelompok": "jambu-marina"
+   },
+   {
+    "nama": "Harris Resort",
+    "kelompok": "harris-resort"
+   },
+   {
+    "nama": "Marina Waterfront",
+    "kelompok": "marina-waterfront"
+   },
+   {
+    "nama": "Balai Pelatihan Kesehatan",
+    "kelompok": "balai-pelatihan-kesehatan"
+   },
+   {
+    "nama": "Pratama Residence",
+    "kelompok": "pratama-residence"
+   },
+   {
+    "nama": "Mitra Marina Mas",
+    "kelompok": "mitra-marina-mas"
+   },
+   {
+    "nama": "Jupiter",
+    "kelompok": "jupiter"
+   },
+   {
+    "nama": "Permata Laguna",
+    "kelompok": "permata-laguna"
+   },
+   {
+    "nama": "Prima Garden",
+    "kelompok": "prima-garden"
+   },
+   {
+    "nama": "D Merlion Hotel",
+    "kelompok": "d-merlion-hotel"
+   },
+   {
+    "nama": "SMPN 47",
+    "kelompok": "smpn-47"
+   },
+   {
+    "nama": "Base Camp",
+    "kelompok": "basecamp"
+   },
+   {
+    "nama": "SMPN 9 Batam",
+    "kelompok": "smpn-9-batam"
+   },
+   {
+    "nama": "Taman Carina",
+    "kelompok": "taman-carina"
+   },
+   {
+    "nama": "JPO PJB",
+    "kelompok": "jpo-pjb"
+   },
+   {
+    "nama": "MTs",
+    "kelompok": "mts"
+   },
+   {
+    "nama": "Top 100 Regency",
+    "kelompok": "top-100-regency"
+   },
+   {
+    "nama": "Tunas B",
+    "kelompok": "tunas-b"
+   },
+   {
+    "nama": "Tunas",
+    "kelompok": "tunas"
+   },
+   {
+    "nama": "Hidayatullah",
+    "kelompok": "hidayatullah"
+   },
+   {
+    "nama": "Latrade",
+    "kelompok": "latrade"
+   },
+   {
+    "nama": "Pelabuhan Sagulung",
+    "kelompok": "pelabuhan-sagulung"
+   }
+  ],
+  "K3_pergi": [
+   {
+    "nama": "Transferpoint Sekupang",
+    "kelompok": "tp-sekupang"
+   },
+   {
+    "nama": "Taman Palapa",
+    "kelompok": "taman-palapa"
+   },
+   {
+    "nama": "Telkom Sekupang",
+    "kelompok": "telkom-sekupang"
+   },
+   {
+    "nama": "Shangrila",
+    "kelompok": "shangrila"
+   },
+   {
+    "nama": "Lampu Merah Patam Lestari",
+    "kelompok": "lampu-merah-patam-lestari"
+   },
+   {
+    "nama": "PCI",
+    "kelompok": "pci"
+   },
+   {
+    "nama": "Kartini",
+    "kelompok": "kartini"
+   },
+   {
+    "nama": "Sei Harapan",
+    "kelompok": "sei-harapan"
+   },
+   {
+    "nama": "STC",
+    "kelompok": "stc"
+   },
+   {
+    "nama": "GOR Sekupang",
+    "kelompok": "gor-sekupang"
+   },
+   {
+    "nama": "Mutiara View",
+    "kelompok": "mutiara-view"
+   },
+   {
+    "nama": "Tiban III",
+    "kelompok": "tiban-iii"
+   },
+   {
+    "nama": "Tiban Raya",
+    "kelompok": "tiban-raya"
+   },
+   {
+    "nama": "Taman Sari",
+    "kelompok": "taman-sari"
+   },
+   {
+    "nama": "Tiban Center",
+    "kelompok": "tiban-center"
+   },
+   {
+    "nama": "Tiban Ayu",
+    "kelompok": "tiban-ayu"
+   },
+   {
+    "nama": "Tiban Kampung",
+    "kelompok": "tiban-kampung"
+   },
+   {
+    "nama": "UIB",
+    "kelompok": "uib"
+   },
+   {
+    "nama": "Taman Kota",
+    "kelompok": "taman-kota"
+   },
+   {
+    "nama": "Pantai Permata",
+    "kelompok": "pantai-permata"
+   },
+   {
+    "nama": "Baloi Mas",
+    "kelompok": "baloi-mas"
+   },
+   {
+    "nama": "Grand Mall",
+    "kelompok": "grand-mall"
+   },
+   {
+    "nama": "Pantai Harapan",
+    "kelompok": "pantai-harapan"
+   },
+   {
+    "nama": "Harmoni Suites",
+    "kelompok": "harmoni-suites"
+   },
+   {
+    "nama": "Nagoya Hill",
+    "kelompok": "nagoya-hill"
+   },
+   {
+    "nama": "BRI Nagoya",
+    "kelompok": "bri-nagoya"
+   },
+   {
+    "nama": "Dana Graha",
+    "kelompok": "dana-graha"
+   },
+   {
+    "nama": "Hotel Harmoni",
+    "kelompok": "hotel-harmoni"
+   },
+   {
+    "nama": "BCA Jodoh",
+    "kelompok": "bca-jodoh"
+   },
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "kelompok": "tp-jodoh"
+   }
+  ],
+  "K3_balik": [
+   {
+    "nama": "Transferpoint Terminal Jodoh",
+    "kelompok": "tp-jodoh"
+   },
+   {
+    "nama": "Top 100 Jodoh",
+    "kelompok": "top-100-jodoh"
+   },
+   {
+    "nama": "Pasar Angkasa",
+    "kelompok": "pasar-angkasa"
+   },
+   {
+    "nama": "DC Mall",
+    "kelompok": "dc-mall"
+   },
+   {
+    "nama": "Tanjunguma",
+    "kelompok": "tanjunguma"
+   },
+   {
+    "nama": "DC Mall SW",
+    "kelompok": "dc-mall-sw"
+   },
+   {
+    "nama": "Pasar Induk",
+    "kelompok": "pasar-induk"
+   },
+   {
+    "nama": "Pacific Hotel",
+    "kelompok": "pacific-hotel"
+   },
+   {
+    "nama": "BRI Jodoh",
+    "kelompok": "bri-jodoh"
+   },
+   {
+    "nama": "BPJS Ketenagakerjaan",
+    "kelompok": "bpjs-ketenagakerjaan"
+   },
+   {
+    "nama": "Dana Graha",
+    "kelompok": "dana-graha"
+   },
+   {
+    "nama": "Bank Mandiri",
+    "kelompok": "bank-mandiri"
+   },
+   {
+    "nama": "Windsor",
+    "kelompok": "windsor"
+   },
+   {
+    "nama": "Vihara",
+    "kelompok": "vihara"
+   },
+   {
+    "nama": "Penuin",
+    "kelompok": "penuin"
+   },
+   {
+    "nama": "UIB",
+    "kelompok": "uib"
+   },
+   {
+    "nama": "Tiban Kampung",
+    "kelompok": "tiban-kampung"
+   },
+   {
+    "nama": "Mekar Sari",
+    "kelompok": "mekar-sari"
+   },
+   {
+    "nama": "Tiban Mas",
+    "kelompok": "tiban-mas"
+   },
+   {
+    "nama": "Tiban Raya",
+    "kelompok": "tiban-raya"
+   },
+   {
+    "nama": "Cipta Puri",
+    "kelompok": "cipta-puri"
+   },
+   {
+    "nama": "GOR Sekupang",
+    "kelompok": "gor-sekupang"
+   },
+   {
+    "nama": "STC",
+    "kelompok": "stc"
+   },
+   {
+    "nama": "Sei Harapan",
+    "kelompok": "sei-harapan"
+   },
+   {
+    "nama": "Kartini",
+    "kelompok": "kartini"
+   },
+   {
+    "nama": "PCI",
+    "kelompok": "pci"
+   },
+   {
+    "nama": "Lampu Merah Patam Lestari",
+    "kelompok": "lampu-merah-patam-lestari"
+   },
+   {
+    "nama": "Shangrila",
+    "kelompok": "shangrila"
+   },
+   {
+    "nama": "Telkom Sekupang",
+    "kelompok": "telkom-sekupang"
+   },
+   {
+    "nama": "Taman Palapa",
+    "kelompok": "taman-palapa"
+   },
+   {
+    "nama": "Transferpoint Sekupang",
+    "kelompok": "tp-sekupang"
+   }
+  ]
+ }
+}

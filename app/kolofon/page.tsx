@@ -56,7 +56,7 @@ export default function Kolofon() {
         <p>
           Garis rute Trans Batam di Jelajahi Peta: Koridor 1 dari relasi rute OpenStreetMap. Koridor lain masih draf,
           ditarik mengikuti jalan besar di OpenStreetMap; letak haltenya dari OpenStreetMap, penanda halte di Google
-          Maps, dan pengecekan sendiri.
+          Maps, dan pengecekan sendiri. Urutan halte per arah dari Peta Bus Batam karya Farhan S. Fadhillah (CC BY 4.0).
         </p>
 
         <h2>Data</h2>

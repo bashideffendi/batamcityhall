@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { gabungNomor, muatRute } from "@/components/site/lapisanTempat";
+import { gabungNomor, muatRute, titikLajur } from "@/components/site/lapisanTempat";
 import data from "@/data/peta/trans-batam-rute.json";
 import urutan from "@/data/trans_batam/urutan-rute.json";
 import { PETA_SAMPUL } from "@/lib/peta-sampul";
@@ -96,10 +96,32 @@ describe("lapisan rute di peta", () => {
     expect(Object.values(d.kategori)).toEqual(data.koridor.map((k) => `Koridor ${k.nomor}`));
     expect(new Set(Object.values(d.grup))).toEqual(new Set(["bus"]));
     expect(d.bawaanSembunyi).toEqual([]);
-    expect(d.draf.map((k) => d.kategori[k])).toEqual(data.koridor.filter((k) => k.draf).map((k) => `Koridor ${k.nomor}`));
+    expect(d.draf.map((k) => d.kategori[k])).toEqual(
+      data.koridor.filter((k) => k.draf).map((k) => `Koridor ${k.nomor}`),
+    );
     expect(Object.values(d.garis).flat()).toHaveLength(garis.length);
     expect(d.halte).toHaveLength(dataHalte.length);
     for (const k of Object.keys(d.kategori)) expect(d.warna[k]).toMatch(/^#[0-9A-Fa-f]{6}$/);
+  });
+
+  it("koridor yang berbagi jalan digambar sejajar, tidak saling menutupi", async () => {
+    const d = await muatRute();
+    // Ruas Koridor 2 di depan Transferpoint Batam Center juga dilewati Koridor 1, 5, 6, dan 7.
+    const g = d.garis["bus-k2"].find((x) => x.teks === "Mega Mall → Transferpoint Batam Center")!;
+    expect(g.lajur.some((l) => l.sama.length > 1 && l.sama.includes("bus-k2"))).toBe(true);
+    expect(titikLajur(g, new Set(), 4)).not.toEqual(g.titik);
+    // Koridor lain dimatikan: garisnya kembali tepat di jalan.
+    const lain = new Set(Object.keys(d.kategori).filter((k) => k !== "bus-k2"));
+    expect(titikLajur(g, lain, 4)).toEqual(g.titik);
+    // Dua koridor searah di jalan lurus berjarak tepat satu langkah.
+    const buat = (k: string) => ({
+      ...g,
+      k,
+      titik: [0, 0, 100, 0, 200, 0],
+      lajur: [{ dari: 0, sama: ["a", "b"], tanda: 1 }],
+    });
+    const [a, b] = [titikLajur(buat("a"), new Set(), 4), titikLajur(buat("b"), new Set(), 4)];
+    expect(a.map((v, i) => b[i] - v)).toEqual([0, 4, 0, 4, 0, 4]);
   });
 
   it("nomor koridor berurutan diringkas", () => {
