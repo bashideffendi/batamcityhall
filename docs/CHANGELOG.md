@@ -1,8 +1,8 @@
 # CHANGELOG
 
-## 2026-12-29 · Rancang ulang "Editorial Clean" (cabang, belum tayang)
+## 2026-12-29 · Rancang ulang "Editorial Clean"
 
-- Fase F0 sampai F5 dari brief pemilik (28 Des 2026), di cabang `redesign/editorial-clean`. Aturannya di PEDOMAN, blok Rancang ulang; angka sebelum dan sesudah di `docs/AUDIT-RANCANG-ULANG.md`.
+- Fase F0 sampai F5 dari brief pemilik (28 Des 2026), dikerjakan di cabang `redesign/editorial-clean` dan ditayangkan 29 Des 2026 setelah pemilik setuju. Aturannya di PEDOMAN, blok Rancang ulang; angka sebelum dan sesudah di `docs/AUDIT-RANCANG-ULANG.md`.
 - Beranda disusun ulang: peta separuh layar, menu enam kelompok yang tetap di puncak layar, Hari Ini di Batam di layar pertama, Makan Sekarang (baru), lalu bacaan. Halaman ponsel lebih pendek dan unduhan awalnya di bawah 1 MB.
 - Ukuran huruf, jarak, dan warna dipusatkan di `styles/tokens.css`. Teks tidak lagi rata kanan-kiri. IBM Plex Mono dihapus.
 - Submenu hanya memuat isi bagian yang sedang dibuka. Tinggi peta cuaca disesuaikan dengan kepala halaman yang baru.

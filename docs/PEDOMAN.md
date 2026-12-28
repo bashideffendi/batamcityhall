@@ -91,7 +91,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 7. **Petunjuk pasang di iPhone** di peta cuaca menjadi pita selebar peta bergaris tinta, bukan kotak sempit di tengah yang membuat teksnya patah per dua kata.
 > 8. **Baris darurat di ponsel memuat nama tiap nomor** (pemilik: "org gatau itu nomer apa"): nomor di atas, namanya kecil di bawah (Darurat, Polisi, Damkar, SAR, Ambulans), lima nomor dibagi rata selebar baris, tiap nomor setinggi 44 px. Di bawah 360 px tanda Darurat cukup ikonnya.
 
-> **Rancang ulang "Editorial Clean", 28 Des 2026 (brief dari pemilik; di cabang `redesign/editorial-clean`, belum tayang). Selama cabang ini belum disetujui, keputusan lama yang diubah di bawah masih berlaku di situs yang tayang.**
+> **Rancang ulang "Editorial Clean", 28 Des 2026 (brief dari pemilik, disetujui dan ditayangkan 29 Des 2026). Menang atas isi di bawah dan atas blok sebelumnya bila bertentangan.**
 >
 > 1. **Token satu tempat:** `styles/tokens.css` memuat sembilan ukuran huruf, jarak, warna terang dan gelap, tinggi menu, dan tinggi peta sampul. `--bch-*` tinggal nama lama yang menunjuk ke sana. Ukuran huruf baru tidak ditulis langsung di CSS halaman. Tidak ada teks di bawah 12 px, dan beranda memakai paling banyak sembilan ukuran (dijaga tes). Ini menggantikan tabel ukuran di 4.3.
 > 2. **Dua huruf:** Newsreader dan Plus Jakarta Sans. IBM Plex Mono dihapus; angka memakai `tabular-nums`.

@@ -122,4 +122,4 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Beranda bergaya media di bawah sampul (9 Des 2026): susunan baru, bukan fitur baru; feri terakhir tetap di kotak Hari Ini, jadwal lengkap di /jalan/feri — e2e
 - Tempat untuk Dilihat di Jelajahi Peta (11 Des 2026): tambahan, tidak ada di situs lama; kartu tempat kecil diganti panel info yang sama untuk semua penanda — unit dan e2e
 - Garis rute Trans Batam di Jelajahi Peta (11 Des 2026): tambahan di peta isometrik; Peta Bus di /jalan tidak berubah; Koridor 2—9 masih draf — unit dan e2e
-- Rancang ulang "Editorial Clean" (29 Des 2026): susunan beranda dan menu berubah, tidak ada halaman atau alamat yang hilang; Makan Sekarang tambahan — unit dan e2e, di cabang, belum tayang
+- Rancang ulang "Editorial Clean" (29 Des 2026): susunan beranda dan menu berubah, tidak ada halaman atau alamat yang hilang; Makan Sekarang tambahan — unit dan e2e, tayang 29 Des 2026
