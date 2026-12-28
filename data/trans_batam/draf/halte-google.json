@@ -1805,12 +1805,12 @@
   ],
   "harmoni-suites": [
    {
-    "nama": "Harmoni Suites (hotel)",
+    "nama": "Harmoni Suites",
     "xy": [
-     104.012384,
-     1.143212
+     104.012085,
+     1.142377
     ],
-    "sumber": "perkiraan"
+    "sumber": "pemilik"
    }
   ],
   "pacific-hotel": [
@@ -1835,12 +1835,12 @@
   ],
   "tanjung-piayu-laut": [
    {
-    "nama": "Pelantar Biru Piayu Laut",
+    "nama": "Piayu Laut (tempat, bukan penanda halte)",
     "xy": [
-     104.087985,
-     1.000985
+     104.097133,
+     0.985041
     ],
-    "sumber": "perkiraan"
+    "sumber": "pemilik"
    }
   ],
   "kebun-raya-batam": [
@@ -2129,16 +2129,6 @@
     "xy": [
      104.129099,
      1.045356
-    ],
-    "sumber": "google"
-   }
-  ],
-  "bcs-sdn-007": [
-   {
-    "nama": "SDN 007",
-    "xy": [
-     104.014005,
-     1.132847
     ],
     "sumber": "google"
    }
@@ -3309,6 +3299,210 @@
      1.048787
     ],
     "sumber": "osm"
+   }
+  ],
+  "rsbp": [
+   {
+    "nama": "RS. Bp",
+    "xy": [
+     103.932141,
+     1.129266
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "nagoya-hill": [
+   {
+    "nama": "Nagoya Hill",
+    "xy": [
+     104.011626,
+     1.144919
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "tanjunguma": [
+   {
+    "nama": "Tg. Uma",
+    "xy": [
+     104.000606,
+     1.139129
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "bank-mandiri": [
+   {
+    "nama": "Bank Mandiri",
+    "xy": [
+     104.010441,
+     1.14694
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "baloi-persero": [
+   {
+    "nama": "rambu bus stop depan Indomaret",
+    "xy": [
+     104.014288,
+     1.132548
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "bcs": [
+   {
+    "nama": "BCS",
+    "xy": [
+     104.01068,
+     1.131565
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "BCS",
+    "xy": [
+     104.010463,
+     1.131807
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sdn-007": [
+   {
+    "nama": "SDN 007",
+    "xy": [
+     104.014005,
+     1.132847
+    ],
+    "sumber": "google"
+   }
+  ],
+  "anggrek-mas": [
+   {
+    "nama": "tulisan bus stop dekat gerbang Anggrek Mas",
+    "xy": [
+     104.028029,
+     1.110844
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "bkn": [
+   {
+    "nama": "BKN B",
+    "xy": [
+     104.058008,
+     1.125147
+    ],
+    "sumber": "google"
+   }
+  ],
+  "graha-kepri": [
+   {
+    "nama": "Graha Kepri",
+    "xy": [
+     104.057366,
+     1.123795
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "al-munawaroh": [
+   {
+    "nama": "bus stop di Batu Besar",
+    "xy": [
+     104.1296,
+     1.153459
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "simp-batu-besar": [
+   {
+    "nama": "Simp.Batu Besar A",
+    "xy": [
+     104.131476,
+     1.148145
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simp.Batu Besar B",
+    "xy": [
+     104.130768,
+     1.147994
+    ],
+    "sumber": "google"
+   }
+  ],
+  "tering-bay": [
+   {
+    "nama": "gerbang Tering Bay (tidak ada rambu)",
+    "xy": [
+     104.08247,
+     1.167687
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "smpn-8-sambau": [
+   {
+    "nama": "SMPN 8 Sambau",
+    "xy": [
+     104.094568,
+     1.16225
+    ],
+    "sumber": "google"
+   }
+  ],
+  "montigo": [
+   {
+    "nama": "Montigo/MAN IC",
+    "xy": [
+     104.077557,
+     1.178839
+    ],
+    "sumber": "pemilik"
+   }
+  ],
+  "simpang-taiwan": [
+   {
+    "nama": "Simp. Taiwan",
+    "xy": [
+     104.123236,
+     1.101807
+    ],
+    "sumber": "google"
+   },
+   {
+    "nama": "Simp. Taiwan",
+    "xy": [
+     104.123,
+     1.102342
+    ],
+    "sumber": "google"
+   }
+  ],
+  "sdn-010-nongsa": [
+   {
+    "nama": "Halte SDN 10 Nogsa",
+    "xy": [
+     104.14042,
+     1.127294
+    ],
+    "sumber": "google"
+   }
+  ],
+  "grand-mas": [
+   {
+    "nama": "Grand Niaga Mas",
+    "xy": [
+     104.058616,
+     1.116758
+    ],
+    "sumber": "google"
    }
   ]
  }

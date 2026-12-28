@@ -5,7 +5,9 @@
 - Koridor yang berbagi jalan digambar sejajar, tidak saling menutupi (pemilik: "jangan tertutup", "buat bersandingan"). `trans_batam_rute.py` mencatat ruas yang dipakai bersama; `titikLajur()` menggesernya di layar. Koridor yang dimatikan tidak memakan tempat.
 - Urutan halte per arah untuk Koridor 2—9 dari Peta Bus Batam (Farhan S. Fadhillah, CC BY 4.0, Oktober 2024; `draf/urutan-peta-bus.json`): putaran Engku Putri, putaran Nongsa Koridor 7, Batu Ampar Koridor 5 dua arah, Kepri Mall Koridor 8, putaran Punggur. Koridor 7 masuk Bandara Hang Nadim sejak 2 Juli 2026 (lebih baru dari peta itu).
 - Titik halte dicek ulang ke penanda Google Maps; OSM dipakai hanya bila penandanya tidak ada.
-- Ruas putus-putus kini hanya yang haltenya masih perkiraan.
+- Titik halte yang tadinya perkiraan kini dari penanda Google Maps atau kiriman pemilik (`draf/koreksi-pemilik.json`), jadi tidak ada lagi ruas putus-putus dan catatannya dihapus. Dua titik bukan rambu halte: gerbang Tering Bay dan Piayu Laut.
+- Koridor 8: Sukajadi hanya arah Jodoh, Anggrek Mas hanya arah Punggur; BCS dan SDN 007 dipisah. Koridor 7: BPK/PGN menjadi BKN (ke Nongsa) dan Graha Kepri (ke Batam Center), Batam View menjadi Montigo/MAN IC. Koridor 6 sampai Piayu Laut, pulang lewat jalan yang sama.
+- Al Munawaroh memakai rambu yang dilihat pemilik; nama halte itu belum dipastikan sumber. Garis kini selalu sampai ke halte ujung rute.
 
 ## 2026-12-28 · Jalur Trans Batam mengikuti jalan besar, dua arah
 

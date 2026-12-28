@@ -193,6 +193,10 @@
     "kelompok": "dc-mall-sw"
    },
    {
+    "nama": "Tanjunguma",
+    "kelompok": "tanjunguma"
+   },
+   {
     "nama": "Pasar Angkasa",
     "kelompok": "pasar-angkasa"
    },
@@ -535,6 +539,10 @@
     "kelompok": "nuvasa-bay"
    },
    {
+    "nama": "Montigo/MAN IC",
+    "kelompok": "montigo"
+   },
+   {
     "nama": "Pura Jaya Resort",
     "kelompok": "pura-jaya-resort"
    },
@@ -545,6 +553,14 @@
    {
     "nama": "Kebun Raya Batam",
     "kelompok": "kebun-raya-batam"
+   },
+   {
+    "nama": "Tering Bay",
+    "kelompok": "tering-bay"
+   },
+   {
+    "nama": "SMPN 8 Sambau",
+    "kelompok": "smpn-8-sambau"
    },
    {
     "nama": "Kampung Sambau",
@@ -567,20 +583,20 @@
     "kelompok": "kampung-mangga"
    },
    {
-    "nama": "Kampung Tengah",
-    "kelompok": "kampung-tengah"
-   },
-   {
-    "nama": "BRI Batu Besar",
-    "kelompok": "bri-batu-besar"
-   },
-   {
     "nama": "Al Munawaroh",
     "kelompok": "al-munawaroh"
    },
    {
+    "nama": "Kampung Tengah",
+    "kelompok": "kampung-tengah"
+   },
+   {
     "nama": "Simpang Ojek",
     "kelompok": "simpang-ojek"
+   },
+   {
+    "nama": "Simp. Batu Besar",
+    "kelompok": "simp-batu-besar"
    },
    {
     "nama": "Darul Falah",
@@ -647,10 +663,6 @@
     "kelompok": "kda"
    },
    {
-    "nama": "Tunas",
-    "kelompok": "tunas-b"
-   },
-   {
     "nama": "Puri Legenda",
     "kelompok": "puri-legenda"
    },
@@ -667,8 +679,8 @@
     "kelompok": "gedung-lam"
    },
    {
-    "nama": "BPK/PGN",
-    "kelompok": "bpk-pgn"
+    "nama": "Graha Kepri",
+    "kelompok": "graha-kepri"
    },
    {
     "nama": "Mega Mall",
@@ -693,8 +705,8 @@
     "kelompok": "imigrasi"
    },
    {
-    "nama": "BPK/PGN",
-    "kelompok": "bpk-pgn"
+    "nama": "BKN",
+    "kelompok": "bkn"
    },
    {
     "nama": "Gedung LAM",
@@ -711,10 +723,6 @@
    {
     "nama": "Puri Legenda",
     "kelompok": "puri-legenda"
-   },
-   {
-    "nama": "Tunas",
-    "kelompok": "tunas-b"
    },
    {
     "nama": "KDA",
@@ -781,16 +789,12 @@
     "kelompok": "darul-falah"
    },
    {
+    "nama": "Simp. Batu Besar",
+    "kelompok": "simp-batu-besar"
+   },
+   {
     "nama": "Simpang Ojek",
     "kelompok": "simpang-ojek"
-   },
-   {
-    "nama": "Al Munawaroh",
-    "kelompok": "al-munawaroh"
-   },
-   {
-    "nama": "BRI Batu Besar",
-    "kelompok": "bri-batu-besar"
    },
    {
     "nama": "Kampung Tengah",
@@ -899,12 +903,12 @@
     "kelompok": "mega-legenda"
    },
    {
-    "nama": "Legenda Bali",
-    "kelompok": "legenda-bali"
-   },
-   {
     "nama": "Legenda Malaka",
     "kelompok": "legenda-malaka"
+   },
+   {
+    "nama": "Legenda Bali",
+    "kelompok": "legenda-bali"
    },
    {
     "nama": "Dutamas",
@@ -917,10 +921,6 @@
    {
     "nama": "Kepri Mall Pintu 2",
     "kelompok": "kepri-mall-pintu-2"
-   },
-   {
-    "nama": "Anggrek Mas",
-    "kelompok": "anggrek-mas"
    },
    {
     "nama": "Sukajadi",
@@ -955,8 +955,8 @@
     "kelompok": "baloi-persero"
    },
    {
-    "nama": "BCS SDN 007",
-    "kelompok": "bcs-sdn-007"
+    "nama": "BCS",
+    "kelompok": "bcs"
    },
    {
     "nama": "Baloi Centre",
@@ -1033,16 +1033,12 @@
     "kelompok": "baloi-centre"
    },
    {
-    "nama": "BCS SDN 007",
-    "kelompok": "bcs-sdn-007"
+    "nama": "BCS",
+    "kelompok": "bcs"
    },
    {
-    "nama": "Baloi Persero",
-    "kelompok": "baloi-persero"
-   },
-   {
-    "nama": "Polsek Lubuk Baja",
-    "kelompok": "polsek-lubuk-baja"
+    "nama": "SDN 007",
+    "kelompok": "sdn-007"
    },
    {
     "nama": "Indomobil",
@@ -1057,10 +1053,6 @@
     "kelompok": "imperium"
    },
    {
-    "nama": "Sukajadi",
-    "kelompok": "sukajadi"
-   },
-   {
     "nama": "Anggrek Mas",
     "kelompok": "anggrek-mas"
    },
@@ -1073,12 +1065,12 @@
     "kelompok": "dutamas"
    },
    {
-    "nama": "Legenda Malaka",
-    "kelompok": "legenda-malaka"
-   },
-   {
     "nama": "Legenda Bali",
     "kelompok": "legenda-bali"
+   },
+   {
+    "nama": "Legenda Malaka",
+    "kelompok": "legenda-malaka"
    },
    {
     "nama": "Mega Legenda",
@@ -1247,12 +1239,8 @@
     "kelompok": "simpang-besar"
    },
    {
-    "nama": "Al Munawaroh",
-    "kelompok": "al-munawaroh"
-   },
-   {
-    "nama": "BRI Batu Besar",
-    "kelompok": "bri-batu-besar"
+    "nama": "Simpang Ojek",
+    "kelompok": "simpang-ojek"
    },
    {
     "nama": "Kampung Tengah",
@@ -1301,20 +1289,16 @@
     "kelompok": "kampung-mangga"
    },
    {
-    "nama": "Kampung Tengah",
-    "kelompok": "kampung-tengah"
-   },
-   {
-    "nama": "BRI Batu Besar",
-    "kelompok": "bri-batu-besar"
-   },
-   {
     "nama": "Al Munawaroh",
     "kelompok": "al-munawaroh"
    },
    {
-    "nama": "Simpang Besar",
-    "kelompok": "simpang-besar"
+    "nama": "Kampung Tengah",
+    "kelompok": "kampung-tengah"
+   },
+   {
+    "nama": "Simpang Ojek",
+    "kelompok": "simpang-ojek"
    },
    {
     "nama": "Pasar Tuah",
@@ -1717,6 +1701,10 @@
     "kelompok": "taman-palapa"
    },
    {
+    "nama": "RS BP Batam",
+    "kelompok": "rsbp"
+   },
+   {
     "nama": "Transferpoint Sekupang",
     "kelompok": "tp-sekupang"
    }
@@ -2041,6 +2029,10 @@
    {
     "nama": "Bank Mandiri",
     "kelompok": "bank-mandiri"
+   },
+   {
+    "nama": "Nagoya Hill",
+    "kelompok": "nagoya-hill"
    },
    {
     "nama": "Windsor",

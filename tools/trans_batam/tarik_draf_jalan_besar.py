@@ -1,6 +1,6 @@
 # Draf rute Trans Batam di jalan besar (28 Des 2026, pemilik: "biasanya cuma jalan jalan besar", "cuma masuk bandara").
 # Mencocokkan urutan halte ke jaringan jalan OSM sendiri, bukan OSRM: gang, perumahan, dan parkiran dibuat mahal, titik
-# halte boleh menempel ke jalan besar di dekatnya, putar balik didenda. Halte tampil bila paling jauh 60 m dari garis.
+# halte boleh menempel ke jalan besar di dekatnya, putar balik didenda. Halte tampil bila paling jauh 130 m dari garis.
 # Titik halte: draf/halte-google.json (penanda Google Maps + titik pemilik), lalu OSM di draf/cocok.json.
 # Pemakaian (dari akar repo): python -X utf8 tools/trans_batam/tarik_draf_jalan_besar.py <jalan.json> [pola ...]
 # Urutan per arah: draf/urutan-peta-bus.json (Peta Bus Batam, Farhan S. Fadhillah, CC BY 4.0); arah yang tidak ada di
@@ -22,7 +22,7 @@ LEKAT = {"tertiary": 10, "unclassified": 120, "residential": 250, "living_street
 DIMASUKI = ("tp-", "bandara-", "pelabuhan-")
 KX, KY = 111320 * math.cos(math.radians(1.1)), 110574
 RADIUS, DEKAT, LEWAT = 130, 60, 1500
-KETAT = ("K3_balik", "K5_")                                                  # putar balik di Jodoh: jangan berbalik sebelum haltenya
+KETAT = ("K3_", "K5_")                                                  # putar balik di Jodoh: jangan berbalik sebelum haltenya
 
 
 def xy(p):
@@ -84,7 +84,8 @@ def belok(i, j):
 
 
 def cari(halte, lewat_biasa, ketat):
-    lapis = [lekat([k["xy"] for k in b["k"]], ketat) for b in halte]
+    ujung = (0, len(halte) - 1)
+    lapis = [lekat([k["xy"] for k in b["k"]], ketat or n in ujung) for n, b in enumerate(halte)]   # ujung rute selalu sampai
     kini = {i: (w, None) for i, w in lapis[0].items()}                       # ruas -> (biaya, jejak)
     jejak = lambda i, s: (i, s)
     kini = {i: (w, (i, None)) for i, (w, _) in kini.items()}
@@ -153,7 +154,7 @@ def tarik(pola, baris):
             p, dekat = xy(k["xy"]), []
             for s in range(len(X) - 1):
                 d, t, sisi = jarak(p, X[s], X[s + 1])
-                if d <= (150 if n in (0, len(halte) - 1) or b["kelompok"].startswith(DIMASUKI) else DEKAT):
+                if d <= (150 if n in (0, len(halte) - 1) or b["kelompok"].startswith(DIMASUKI) else RADIUS):   # sampai jalur lambat di samping jalan besar
                     dekat.append((cum[s] + t * (cum[s + 1] - cum[s]), d + (15 if sisi < 0 else 0), s, t))
             while dekat:                                                     # satu calon per lintasan
                 m = min(dekat, key=lambda q: q[1])

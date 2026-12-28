@@ -667,7 +667,7 @@ export default function PetaSampul() {
                       ))}
                       {draf.length > 0 && (
                         <p className="bch-poi-catatan">
-                          {gabungNomor(draf)} masih draf dan belum dicek. Ruas putus-putus belum pasti.
+                          {gabungNomor(draf)} masih draf dan belum dicek.
                         </p>
                       )}
                     </div>

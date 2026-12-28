@@ -1,5 +1,5 @@
 {
-  "catatan": "Koordinat halte dari pemilik lewat chat (lat, lon). Belum diterapkan ke rute.",
+  "catatan": "Koordinat halte dari pemilik lewat chat (lat, lon). Diterapkan lewat halte-google.json.",
   "titik": [
     {"nomor": 1, "nama": "Teluk Mata Ikan", "koridor": ["K7"], "lat": 1.1870569134651927, "lon": 104.10856704805694, "tanggal": "2026-12-28"},
     {"nomor": 2, "nama": "Pelabuhan Nongsa", "koridor": ["K7"], "lat": 1.1870636034550646, "lon": 104.09381729347955, "tanggal": "2026-12-28"},
@@ -11,6 +11,18 @@
     {"nomor": 8, "nama": "Mustafa Plaza", "koridor": ["K7"], "lat": 1.10628, "lon": 104.082229, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Mustafa Plaza A"},
     {"nomor": 9, "nama": "Classic", "koridor": ["K2"], "lat": 1.045881, "lon": 103.960769, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Klasik B"},
     {"nomor": 10, "nama": "SMPN 9 Batam", "koridor": ["K2", "K4"], "lat": 1.049493, "lon": 103.945935, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: SMP 9 B"},
-    {"nomor": 11, "nama": "Top 100 Regency", "koridor": ["K2", "K4"], "lat": 1.047103, "lon": 103.937209, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Top 100 Regency"}
+    {"nomor": 11, "nama": "Top 100 Regency", "koridor": ["K2", "K4"], "lat": 1.047103, "lon": 103.937209, "tanggal": "2026-12-28", "ket": "tautan Google Maps dari pemilik: Top 100 Regency"},
+    {"nomor": 12, "nama": "RS BP Batam", "koridor": ["K4"], "lat": 1.129266, "lon": 103.932141, "tanggal": "2026-12-28", "ket": "tautan Google Maps: RS. Bp"},
+    {"nomor": 13, "nama": "Nagoya Hill", "koridor": ["K3", "K5"], "lat": 1.144919, "lon": 104.011626, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Nagoya Hill"},
+    {"nomor": 14, "nama": "Harmoni Suites", "koridor": ["K3"], "lat": 1.142377, "lon": 104.012085, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Harmoni Suites"},
+    {"nomor": 15, "nama": "Tanjunguma", "koridor": ["K3", "K5", "K8"], "lat": 1.139129, "lon": 104.000606, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Tg. Uma"},
+    {"nomor": 16, "nama": "Bank Mandiri", "koridor": ["K3", "K5"], "lat": 1.14694, "lon": 104.010441, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Bank Mandiri"},
+    {"nomor": 17, "nama": "Baloi Persero", "koridor": ["K8"], "lat": 1.132548, "lon": 104.014288, "tanggal": "2026-12-28", "ket": "rambu bus stop depan Indomaret, dilihat pemilik; tidak ada di Google Maps"},
+    {"nomor": 18, "nama": "Anggrek Mas", "koridor": ["K8"], "lat": 1.110844, "lon": 104.028029, "tanggal": "2026-12-28", "ket": "tulisan bus stop dekat gerbang, dilihat pemilik"},
+    {"nomor": 19, "nama": "Graha Kepri", "koridor": ["K7"], "lat": 1.123795, "lon": 104.057366, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Graha Kepri; samping gedung BPK, arah ke Batam Center"},
+    {"nomor": 20, "nama": "Al Munawaroh", "koridor": ["K7", "K9"], "lat": 1.153459, "lon": 104.1296, "tanggal": "2026-12-28", "ket": "bus stop dilihat pemilik; dipakai untuk Al Munawaroh atas keputusan pemilik, namanya belum dipastikan sumber"},
+    {"nomor": 21, "nama": "Tering Bay", "koridor": ["K7"], "lat": 1.167687, "lon": 104.08247, "tanggal": "2026-12-28", "ket": "gerbang Tering Bay, tidak ada rambu bus stop"},
+    {"nomor": 22, "nama": "Montigo/MAN IC", "koridor": ["K7"], "lat": 1.178839, "lon": 104.077557, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Montigo/MAN IC; di peta bus: Pantai Batam View"},
+    {"nomor": 23, "nama": "Tanjung Piayu Laut", "koridor": ["K6"], "lat": 0.985041, "lon": 104.097133, "tanggal": "2026-12-28", "ket": "tautan Google Maps: Piayu Laut (tempat, bukan penanda halte)"}
   ]
 }
