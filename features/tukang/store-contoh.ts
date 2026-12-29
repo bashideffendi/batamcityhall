@@ -348,6 +348,8 @@ export function buatStoreContoh(data: DataContoh = dataAwalContoh()): TukangStor
           return;
         case "gabungkan":
           tukangAda(a.id);
+          // Digabung ke dirinya sendiri berarti menghapus entri beserta semua rekomendasinya.
+          if (a.ke === a.id) throw new GalatTidakAda(a.ke);
           tukangAda(a.ke);
           for (const r of data.rekomendasi) if (r.tukangId === a.id) r.tukangId = a.ke;
           for (const l of data.laporan) if (l.tukangId === a.id) l.tukangId = a.ke;

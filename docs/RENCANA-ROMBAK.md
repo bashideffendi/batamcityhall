@@ -57,7 +57,7 @@ Daftar lengkap semua permintaan pemilik. Tanda: ✔ selesai di kode, ◐ sebagia
 | E2 | Artikel rapi: judul, nama penulis, tanggal, rata kanan-kiri | ✔ |
 | E3 | Artikel berupa narasi, bukan poin-poin (contoh Nongsa) | ✔ ditulis ulang dari data terverifikasi |
 | E4 | Berita sama rapinya | ✔ judul, media, tanggal |
-| E5 | Dashboard admin: tulis Jurnal, tambah foto dan data makanan. Mudah, murah, cepat, andal | ◐ kode dan alur teruji di mode contoh, Supabase menunggu G2 |
+| E5 | Dashboard admin: tulis Jurnal, tambah foto dan data makanan. Mudah, murah, cepat, andal | ◐ kode dan penyimpanan PostgreSQL teruji di komputer pengembang, menunggu VPS pemilik |
 
 ## F. Things to Do, peta, koordinat
 
@@ -85,7 +85,7 @@ Daftar lengkap semua permintaan pemilik. Tanda: ✔ selesai di kode, ◐ sebagia
 | No | Hal | Keadaan |
 |---|---|---|
 | G1 | Push dan deploy ke situs tayang | Tidak saya lakukan sampai Anda meminta |
-| G2 | Membuat proyek Supabase di akun Anda untuk dashboard | Kode bisa saya siapkan lebih dulu, proyeknya menunggu kata "boleh" |
+| G2 | Menyiapkan VPS untuk situs dan PostgreSQL. Supabase tidak dipakai (29 Des 2026) | Kodenya siap, cara memasang di `docs/BASISDATA.md` |
 
 ## Keputusan yang saya ambil
 

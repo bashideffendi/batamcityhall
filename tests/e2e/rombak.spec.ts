@@ -1,10 +1,10 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { BUTUH_SANDI, masukLewatForm, SANDI, test } from "./bantu";
 
 // Tes untuk rombak situs, November 2026: menu, pencarian, Food Court, Jurnal, Kartu Pos,
 // dan peta tanpa klaster. Alur admin Jurnal ada di jurnal-admin.spec.ts.
 // Semua /api/* ditiru supaya tidak memanggil MSS, BMKG, atau feed berita.
 
-const SANDI = process.env.ADMIN_MODE_CONTOH ?? "";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", (r) => {
@@ -352,13 +352,12 @@ test.describe("koreksi terakhir", () => {
 });
 
 test.describe("dashboard Info Loker dan Makanan", () => {
-  test.skip(!SANDI, "Butuh ADMIN_MODE_CONTOH");
+  test.skip(!SANDI, BUTUH_SANDI);
 
   test("lowongan dari dashboard tampil di Info Loker", async ({ page }, info) => {
     const posisi = `Operator Uji ${Date.now().toString(36)}${info.project.name}`;
     await page.goto("/admin/loker");
-    await page.getByLabel("Kata sandi").fill(SANDI);
-    await page.getByRole("button", { name: "Masuk" }).click();
+    await masukLewatForm(page);
     await page.getByLabel("Posisi").fill(posisi);
     await page.getByLabel("Perusahaan").fill("PT Contoh Uji");
     await page.getByLabel("Lokasi").fill("Muka Kuning");
@@ -374,8 +373,7 @@ test.describe("dashboard Info Loker dan Makanan", () => {
 
   test("ubah tempat makan: kategori dan food court tersimpan, Terbitkan jujur saat belum tersambung", async ({ page }) => {
     await page.goto("/admin/makanan");
-    await page.getByLabel("Kata sandi").fill(SANDI);
-    await page.getByRole("button", { name: "Masuk" }).click();
+    await masukLewatForm(page);
     await page.getByLabel("Tempat", { exact: true }).selectOption("golden-prawn-933");
     await expect(page.getByLabel("Nama", { exact: true })).toHaveValue("Golden Prawn 933");
     await page.getByLabel("Food Court", { exact: true }).selectOption("a2-food-court");
@@ -392,8 +390,7 @@ test.describe("dashboard Info Loker dan Makanan", () => {
   test("food court baru dari dashboard bisa langsung dipilih tempat makan", async ({ page }, info) => {
     const nama = `Pujasera Uji ${Date.now().toString(36)} ${info.project.name}`;
     await page.goto("/admin/makanan");
-    await page.getByLabel("Kata sandi").fill(SANDI);
-    await page.getByRole("button", { name: "Masuk" }).click();
+    await masukLewatForm(page);
 
     const fc = page.getByRole("form", { name: "Tambah atau Ubah Food Court" });
     await fc.getByLabel("Daftar Food Court").selectOption("nagoya-food-court");
@@ -480,13 +477,12 @@ test.describe("masukan 7 November", () => {
 });
 
 test.describe("dashboard Infografik dan Newsletter", () => {
-  test.skip(!SANDI, "Butuh ADMIN_MODE_CONTOH");
+  test.skip(!SANDI, BUTUH_SANDI);
 
   test("infografik unggahan tampil di kisi dan punya teks alternatif", async ({ page }, info) => {
     const judul = `Infografik Uji ${Date.now().toString(36)} ${info.project.name}`;
     await page.goto("/admin/infografik");
-    await page.getByLabel("Kata sandi").fill(SANDI);
-    await page.getByRole("button", { name: "Masuk" }).click();
+    await masukLewatForm(page);
     const form = page.getByRole("form", { name: "Infografik Baru" });
     await form.getByLabel("Judul", { exact: true }).fill(judul);
     await form.getByLabel("Rubrik", { exact: true }).fill("Uji");
@@ -515,8 +511,7 @@ test.describe("dashboard Infografik dan Newsletter", () => {
     await form.getByRole("button", { name: "Langganan" }).click();
     await expect(form.getByText("Terima kasih. Alamat email tercatat.")).toBeVisible({ timeout: 20_000 });
     await page.goto("/admin/newsletter");
-    await page.getByLabel("Kata sandi").fill(SANDI);
-    await page.getByRole("button", { name: "Masuk" }).click();
+    await masukLewatForm(page);
     await expect(page.getByText(email)).toBeVisible();
     await expect(page.getByRole("button", { name: "Unduh CSV" })).toBeVisible();
   });

@@ -1,12 +1,13 @@
 // Antarmuka penyimpanan kiriman warga, dengan dua implementasi:
-// - store-supabase.ts: Postgres lewat service role. Hanya di server.
-// - store-contoh.ts: data fiktif di memori. Hanya saat variabel Supabase kosong.
+// - store-basisdata.ts: PostgreSQL. Hanya di server.
+// - store-contoh.ts: data fiktif di memori, untuk dev dan e2e.
 // Mode "mati" tidak punya store sama sekali: lihat modeKiriman().
+import { ambilBasisData } from "@/lib/basisdata";
 import type { HasilSyarat, StatusModerasi, TukangPublik } from "./aturan";
 import { modeKiriman, type Env } from "./mode";
 import type { AksiModerasi, InputFoto, InputKoreksi, InputRekomendasi } from "./skema";
+import { storeTukangBasisData } from "./store-basisdata";
 import { storeContoh } from "./store-contoh";
-import { buatStoreSupabaseDariEnv } from "./store-supabase";
 
 export { GalatTidakAda } from "./galat";
 
@@ -75,7 +76,7 @@ export type Antrean = {
 };
 
 export interface TukangStore {
-  readonly jenis: "supabase" | "contoh";
+  readonly jenis: "basisdata" | "contoh";
   daftarPublik(): Promise<TukangPublik[]>;
   kirimRekomendasi(input: InputRekomendasi): Promise<void>;
   kirimSinyal(tukangId: string, jenis: "masih_buka" | "sudah_pindah"): Promise<void>;
@@ -95,8 +96,7 @@ export type Pelanggan = { email: string; dibuatAt: string };
 
 /** null = mode mati, yang berarti belum menerima kiriman. */
 export function ambilStore(env: Env = process.env): TukangStore | null {
-  const mode = modeKiriman(env);
-  if (mode === "supabase") return buatStoreSupabaseDariEnv(env);
-  if (mode === "contoh") return storeContoh();
-  return null;
+  if (modeKiriman(env) === "contoh") return storeContoh();
+  const db = ambilBasisData(env);
+  return db && storeTukangBasisData(db);
 }

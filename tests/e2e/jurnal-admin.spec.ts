@@ -1,15 +1,15 @@
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type Page } from "@playwright/test";
 import sharp from "sharp";
+import { BUTUH_SANDI, ISI_MASUK, SANDI, test } from "./bantu";
 
 // Dashboard redaksi di /admin/jurnal: menulis, jadwal, versi, pratinjau, dan pemeriksaan sebelum terbit. Isinya
-// sintetis dan hanya ada di memori server uji. API lain ditiru supaya tidak memanggil situs luar.
+// sintetis dan hanya ada di server uji. API lain ditiru supaya tidak memanggil situs luar.
 
-const SANDI = process.env.ADMIN_MODE_CONTOH ?? "";
 const API = "/api/admin/jurnal";
 
-test.skip(!SANDI, "Butuh ADMIN_MODE_CONTOH");
+test.skip(!SANDI, BUTUH_SANDI);
 
 const kepala = (baseURL?: string) => ({ Origin: new URL(baseURL ?? "http://localhost:3100").origin });
 
@@ -17,7 +17,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.route("**/api/**", (r) =>
     /^\/api\/(admin|konten\/gambar)\//.test(new URL(r.request().url()).pathname) ? r.fallback() : r.fulfill({ status: 503, json: {} }),
   );
-  const r = await page.request.post("/api/admin/masuk", { headers: kepala(baseURL), data: { kata_sandi: SANDI } });
+  const r = await page.request.post("/api/admin/masuk", { headers: kepala(baseURL), data: ISI_MASUK });
   expect(r.ok()).toBe(true);
 });
 
@@ -121,7 +121,7 @@ test("menulis dari kosong sampai terbit, lalu mengubah dan menarik", async ({ pa
   await alamat.fill("contoh.test/aturan");
   await alamat.press("Enter");
   await expect(editor(page).locator('a[href="https://contoh.test/aturan"]')).toHaveText("Baca aturannya");
-  await page.keyboard.press("End");
+  // Tanpa memindahkan kursor: teks yang baru ditautkan tidak boleh hilang oleh ketikan berikutnya.
   await page.keyboard.press("Enter");
   await alat.locator('input[type="file"]').setInputFiles({ name: "isi.png", mimeType: "image/png", buffer: await sharp(await foto(700, 500, "#b14e37")).png().toBuffer() });
   const diIsi = editor(page).locator("figure");
@@ -143,7 +143,10 @@ test("menulis dari kosong sampai terbit, lalu mengubah dan menarik", async ({ pa
 
   await terbitkan.click();
   await expect(panel(page).locator(".jr-status")).toContainText(/^Terbit\d+ \S+ \d{4} pukul/);
-  expect(await tampakPublik(page.request, slug)).toEqual({ halaman: 200, kartu: 200, rss: true, peta: true, jurnal: true, beranda: expect.any(Boolean) });
+  // Halaman yang sedang dirender saat tulisan terbit disegarkan ulang beberapa detik kemudian.
+  await expect
+    .poll(() => tampakPublik(page.request, slug), { timeout: 10_000 })
+    .toEqual({ halaman: 200, kartu: 200, rss: true, peta: true, jurnal: true, beranda: expect.any(Boolean) });
   await expect(page.getByLabel("Alamat", { exact: true })).toBeDisabled();
 
   const publik = await page.context().newPage();
@@ -178,7 +181,7 @@ test("menulis dari kosong sampai terbit, lalu mengubah dan menarik", async ({ pa
   page.once("dialog", (d) => void d.accept());
   await panel(page).getByRole("button", { name: "Tarik Tulisan" }).click();
   await expect(panel(page).locator(".jr-status")).toHaveText("Ditarik");
-  // Halaman yang sedang dirender saat tulisan ditarik disegarkan ulang beberapa detik kemudian.
+  // Sama seperti saat terbit.
   await expect.poll(() => tampakPublik(page.request, slug), { timeout: 10_000 }).toEqual(TERSEMBUNYI);
 });
 

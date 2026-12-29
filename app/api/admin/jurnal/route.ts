@@ -53,9 +53,11 @@ function segarkanHalaman(slug: (string | undefined)[]) {
 }
 
 export async function POST(req: Request) {
-  if (!asalSama(req) || (await aksesAdmin()) !== "masuk") return tolak(403, TOLAK_MASUK);
-  const store = await ambilKonten();
-  if (!store) return tolak(503, "Basis data belum tersambung.");
+  const akses = await aksesAdmin();
+  if (!asalSama(req) || akses === "perlu_masuk") return tolak(403, TOLAK_MASUK);
+  const store = akses === "masuk" ? await ambilKonten() : null;
+  // Bukan 403: layar sunting mencoba menyimpan lagi sendiri sampai basis datanya kembali.
+  if (!store) return tolak(503, "Basis data sedang tidak tersambung. Jangan tutup tab ini, lalu coba lagi.");
 
   let badan: unknown;
   try {
@@ -96,7 +98,7 @@ export async function POST(req: Request) {
     if (!lama) return tolak(404, HILANG);
 
     if (a.aksi === "kembalikan") {
-      const versi = (await store.versiJurnal(lama.id)).find((v) => v.id === a.versi);
+      const versi = await store.satuVersi(lama.id, a.versi);
       if (!versi) return tolak(404, "Versi ini sudah tidak ada.");
       const b = simpanIsi(lama, versi.isi, kini);
       await simpan(b, "kembali");
@@ -125,9 +127,10 @@ export async function POST(req: Request) {
 
 /** Riwayat versi satu tulisan, terbaru lebih dulu, tanpa isinya. */
 export async function GET(req: Request) {
-  if ((await aksesAdmin()) !== "masuk") return tolak(403, TOLAK_MASUK);
-  const store = await ambilKonten();
-  if (!store) return tolak(503, "Basis data belum tersambung.");
+  const akses = await aksesAdmin();
+  if (akses === "perlu_masuk") return tolak(403, TOLAK_MASUK);
+  const store = akses === "masuk" ? await ambilKonten() : null;
+  if (!store) return tolak(503, "Basis data sedang tidak tersambung.");
   const hasil = id.safeParse(new URL(req.url).searchParams.get("id"));
   if (!hasil.success) return tolak(400, "Tulisan tidak dikenal.");
   try {

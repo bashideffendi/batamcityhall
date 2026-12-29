@@ -1,13 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { BUTUH_SANDI, ISI_MASUK, masukLewatForm, SANDI, test } from "./bantu";
 
 // Spek ini memilih sendiri berdasarkan server yang diuji:
-// - mode contoh: alur penuh. Server harus jalan dengan NEXT_PUBLIC_MODE_CONTOH=1 dan ADMIN_MODE_CONTOH, dan
-//   nilai ADMIN_MODE_CONTOH yang sama diberikan ke proses Playwright.
-// - mode mati (build produksi tanpa Supabase): kejujuran formulir dan admin tertutup.
-// Data fiktif hidup di memori server. Tiap tes memakai nama unik, jadi tidak bergantung pada urutan.
-
-const SANDI = process.env.ADMIN_MODE_CONTOH ?? "";
+// - mode contoh atau basis data uji: alur penuh. Cara masuk adminnya di bantu.ts.
+// - mode mati (build produksi tanpa DATABASE_URL): kejujuran formulir dan admin tertutup.
+// Tiap tes memakai nama unik, jadi tidak bergantung pada urutan.
 
 async function modeServer(request: APIRequestContext): Promise<string | null> {
   const html = await (await request.get("/tukang")).text();
@@ -54,8 +52,7 @@ async function kirimLewatApi(request: APIRequestContext, nama: string, kontak: s
 
 async function masukAdmin(page: Page) {
   await page.goto("/admin");
-  await page.getByLabel("Kata sandi").fill(SANDI);
-  await page.getByRole("button", { name: "Masuk" }).click();
+  await masukLewatForm(page);
   await expect(page.locator("[data-admin-masuk]")).toBeVisible();
 }
 
@@ -92,9 +89,11 @@ async function axeDuaTema(page: Page, url: string, tunggu?: (p: Page) => Promise
   }
 }
 
-test.describe("mode contoh", () => {
+test.describe("alur penuh", () => {
+  let mode: string | null = null;
   test.beforeAll(async ({ request }) => {
-    test.skip((await modeServer(request)) !== "contoh" || !SANDI, "Butuh server mode contoh dan ADMIN_MODE_CONTOH");
+    mode = await modeServer(request);
+    test.skip(mode === "mati" || !SANDI, BUTUH_SANDI);
   });
 
   test("alur kirim, moderasi, tampil lewat formulir sungguhan, dengan kontak tidak pernah bocor", async ({
@@ -126,7 +125,8 @@ test.describe("mode contoh", () => {
     const kartuPublik = page.locator("article", { hasText: nama });
     await expect(kartuPublik).toBeVisible();
     await expect(kartuPublik).toContainText("Direkomendasikan 2 warga");
-    await expect(kartuPublik).toContainText("Contoh fiktif");
+    if (mode === "contoh") await expect(kartuPublik).toContainText("Contoh fiktif");
+    else await expect(kartuPublik).not.toContainText("Contoh fiktif");
     await expect(kartuPublik).toContainText("Rapi");
     await expect(kartuPublik).toContainText(/Terakhir diperiksa \w+ \d{4}/);
     // Izin dicatat tanpa izin kontak, jadi kontak tukang juga tidak tampil.
@@ -176,7 +176,7 @@ test.describe("mode contoh", () => {
     await expect(kartu.getByRole("alert")).toContainText("Tulis masalahnya");
     await kartu.getByLabel("Apa masalahnya?").fill("Rekaan untuk menguji laporan.");
     await kartu.getByRole("button", { name: "Kirim laporan" }).click();
-    await expect(page.getByText("Entri ini disembunyikan sementara")).toBeVisible();
+    await expect(page.getByText("Laporan masuk. Entri ini disembunyikan sementara")).toBeVisible();
 
     await page.reload();
     await expect(page.getByText(nama)).toHaveCount(0);
@@ -225,12 +225,12 @@ test.describe("mode contoh", () => {
 
   test("permintaan hapus data menghapus rekomendasi pengirim", async ({ page, request }) => {
     const nama = unik("Hapus Uji");
-    const kontak = `hapus-${Date.now()}@contoh.invalid`;
+    const kontak = `${nama.toLowerCase().replaceAll(" ", "-")}@contoh.invalid`;
     await kirimLewatApi(request, nama, kontak);
 
     await page.goto("/koreksi?jenis=hapus_data");
     await expect(page.getByLabel("Jenis Koreksi")).toHaveValue("hapus_data");
-    await page.getByLabel("Yang Perlu Diperbaiki").fill("Tolong hapus semua rekomendasi saya, rekaan.");
+    await page.getByLabel("Yang Perlu Diperbaiki").fill(`Tolong hapus semua rekomendasi saya, rekaan. ${nama}`);
     await page.getByRole("button", { name: "Kirim Koreksi" }).click();
     await expect(page.getByText("Permintaan tentang data pribadi memerlukan kontak")).toBeVisible();
     await page.getByLabel("Nomor ponsel atau surel (boleh dikosongkan)").fill(kontak);
@@ -239,7 +239,7 @@ test.describe("mode contoh", () => {
     await expect(page.getByRole("status")).toContainText("koreksinya masuk");
 
     await masukAdmin(page);
-    const k = page.locator("[data-koreksi]", { hasText: "Tolong hapus semua" }).last();
+    const k = page.locator("[data-koreksi]", { hasText: nama });
     await expect(k).toContainText("Rekomendasi dari kontak yang sama: 1");
     expect(await page.content()).not.toContain(kontak);
     page.once("dialog", (d) => d.accept());
@@ -267,6 +267,7 @@ test.describe("mode contoh", () => {
     await expect(page.locator("[data-admin-masuk]")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
 
+    if (mode === "basisdata") await page.getByLabel("Surel").fill("bukan-admin@contoh.invalid");
     await page.getByLabel("Kata sandi").fill("kata sandi salah");
     await page.getByRole("button", { name: "Masuk" }).click();
     await expect(page.locator(".bch-tk-galat")).toContainText("Gagal masuk");
@@ -284,7 +285,7 @@ test.describe("mode contoh", () => {
     expect(tanpaKuki.status()).toBe(403);
     const asalLain = await page.request.post("/api/admin/masuk", {
       headers: { origin: "http://jahat.invalid" },
-      data: { kata_sandi: SANDI },
+      data: ISI_MASUK,
     });
     expect(asalLain.status()).toBe(403);
   });
@@ -428,14 +429,14 @@ test.describe("mode contoh", () => {
   });
 });
 
-test.describe("build produksi tanpa Supabase", () => {
+test.describe("build produksi tanpa basis data", () => {
   test.beforeAll(async ({ request }) => {
     test.skip((await modeServer(request)) !== "mati", "Hanya untuk server mode mati");
   });
 
   test("/tukang jujur kosong, tanpa data fiktif", async ({ page }) => {
     await page.goto("/tukang");
-    await expect(page.locator("[data-kosong-tukang]")).toContainText("Belum ada nama di daftar ini");
+    await expect(page.locator("[data-kosong-tukang]")).toContainText("Daftar sedang dikumpulkan");
     await expect(page.getByText("Contoh fiktif")).toHaveCount(0);
     await expect(page.locator("article")).toHaveCount(0);
   });
@@ -466,6 +467,7 @@ test.describe("build produksi tanpa Supabase", () => {
   });
 
   test("admin tidak masuk sitemap", async ({ request }) => {
-    expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/admin");
+    // Ada alamat dataset yang berawalan "administrasi", jadi yang dicari /admin sebagai bagian utuh.
+    expect(await (await request.get("/sitemap.xml")).text()).not.toMatch(/\/admin(?![a-z])/);
   });
 });

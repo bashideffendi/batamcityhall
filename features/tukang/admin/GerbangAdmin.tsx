@@ -10,10 +10,10 @@ export default function GerbangAdmin({ akses }: { akses: Exclude<AksesAdmin, "ma
       <h1 className="mt-2">{akses === "tertutup" ? "Admin tertutup" : "Masuk"}</h1>
       {akses === "tertutup" ? (
         <p className="bch-lede" data-admin-tertutup>
-          Halaman ini tertutup. Basis datanya belum tersambung.
+          Halaman ini tertutup. Basis datanya sedang tidak tersambung.
         </p>
       ) : (
-        <MasukAdmin pakaiEmail={modeKiriman() === "supabase"} />
+        <MasukAdmin pakaiEmail={modeKiriman() === "basisdata"} />
       )}
     </div>
   );

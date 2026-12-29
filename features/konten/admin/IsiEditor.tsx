@@ -81,7 +81,14 @@ function BilahAlat({ editor, gagal, unggah }: { editor: Editor; gagal: (pesan: s
     const href = hrefAman(lengkapi(alamat ?? ""));
     if (!href) return gagal("Tautan harus diawali https:// atau / untuk halaman di situs ini.");
     gagal("");
-    editor.chain().focus().extendMarkRange("link").setLink({ href }).run();
+    // Kursor pindah ke ujung tautan. Bila teksnya dibiarkan terpilih, ketikan berikutnya menghapusnya.
+    editor
+      .chain()
+      .focus()
+      .extendMarkRange("link")
+      .setLink({ href })
+      .command(({ tr, commands }) => commands.setTextSelection(tr.selection.to))
+      .run();
     setAlamat(null);
   };
 

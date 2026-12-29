@@ -1,22 +1,12 @@
-// Menerapkan ubahan data makanan dan food court dari admin ke data/makan/, saat build di Railway saja.
+// Menerapkan ubahan data makanan dan food court dari admin ke data/makan/, saat build di server situs saja.
 // Berkas di repo tidak berubah. Bila basis data bermasalah, build tetap jalan memakai data repo.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { terapkanUbahan, terapkanUbahanFoodCourt, type BarisUbahan, type BarisUbahanFoodCourt } from "../features/konten/ubahan";
 import type { FoodCourt } from "../features/makan/lib/foodcourt";
 import type { Place } from "../features/makan/lib/types";
+import { ambilBasisData } from "../lib/basisdata";
 import { foodCourtSchema } from "../lib/data/schema";
-
-const URL_DB = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KUNCI = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-async function ambil<T>(tabel: string, kolom: string): Promise<T[]> {
-  const r = await fetch(`${URL_DB}/rest/v1/${tabel}?select=${kolom}`, {
-    headers: { apikey: KUNCI as string, Authorization: `Bearer ${KUNCI}` },
-  });
-  if (!r.ok) throw new Error(`${tabel}: status ${r.status}`);
-  return (await r.json()) as T[];
-}
 
 const lewati = (bagian: string) => (e: unknown) => {
   console.warn(`ubahan-makan: ${bagian} dilewati,`, e instanceof Error ? e.message : "galat tidak dikenal");
@@ -24,11 +14,13 @@ const lewati = (bagian: string) => (e: unknown) => {
 };
 
 async function main() {
-  // Jangan pernah menulis berkas di komputer pengembang, walau variabel Supabase terisi.
-  if (!process.env.RAILWAY_ENVIRONMENT_ID || !URL_DB || !KUNCI) return;
+  // Jangan pernah menulis berkas di komputer pengembang, walau DATABASE_URL terisi.
+  const diServer = process.env.RAILWAY_ENVIRONMENT_ID || process.env.TERAPKAN_UBAHAN === "1";
+  const db = diServer ? ambilBasisData() : null;
+  if (!db) return;
   const [ubahan, ubahanFc] = await Promise.all([
-    ambil<BarisUbahan>("makan_ubahan", "tempat_id,baru,data").catch(lewati("tempat makan")),
-    ambil<BarisUbahanFoodCourt>("foodcourt_ubahan", "foodcourt_id,baru,data").catch(lewati("food court")),
+    db.q<BarisUbahan>("select tempat_id, baru, data from makan_ubahan order by diubah").catch(lewati("tempat makan")),
+    db.q<BarisUbahanFoodCourt>("select foodcourt_id, baru, data from foodcourt_ubahan order by diubah").catch(lewati("food court")),
   ]);
 
   const jalurFc = join(process.cwd(), "data", "makan", "foodcourt.json");

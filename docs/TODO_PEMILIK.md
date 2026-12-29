@@ -9,12 +9,12 @@ Tayang di https://batam.masbash.id (Railway, cabang `fase-1-fondasi`). Selama `S
 ## Rombak menu: yang perlu Anda lakukan
 
 1. **Isi koordinat.** File: `data/koordinat_perlu_diisi.xlsx`, 1.145 lokasi urut prioritas (dibuat ulang 8 Nov, tanpa titik yang sudah Anda isi), termasuk 75 halte Trans Batam baru dari Peta Bus Batam. Food court, CCTV, dan terminal luar Batam sudah lengkap. Isi kolom kuning saja, boleh bertahap, lalu kirim kembali. Saya masukkan dengan `tools/impor_lembar_koordinat.py`. Untuk pulau, kampung, atau kawasan: satu titik di tempat orang datang (dermaga, masjid kampung, pintu masuk), dan tulis area di Catatan Anda.
-2. **Sambungkan dashboard.** Kode `/admin` untuk Jurnal, foto, data makanan, food court, agenda, dan Info Loker sudah ada, tetapi baru teruji di mode contoh. Yang dibutuhkan: izin membuat proyek Supabase (paket gratis cukup), lalu tiga variabel di Railway, satu akun admin, dan migrasi di `supabase/migrations/`. Tukang Langganan ikut aktif dengan proyek yang sama.
+2. **Sambungkan dashboard.** Kode `/admin` untuk Jurnal, foto, data makanan, food court, agenda, dan Info Loker sudah ada, lengkap dengan penyimpanan PostgreSQL dan login sendiri, dan teruji di komputer pengembang. Yang dibutuhkan: VPS dari Anda. Sesudah itu beri tahu saya, dan saya yang memasangnya (`docs/BASISDATA.md`). Tukang Langganan ikut aktif.
 3. **Tombol Terbitkan Perubahan** di Data Makanan butuh `RAILWAY_API_TOKEN` di Railway. Foto, Jurnal, dan agenda tidak butuh tombol ini: langsung tampil. Tombol ini belum pernah diuji melawan Railway.
 4. **Food Court:** 12 tempat dihimpun dari media dan panduan perjalanan, belum didatangi, semuanya bertitik dari Anda (8 Nov). Lima di antaranya bertanda Alamat Perlu Dicek karena hanya tercatat di daftar pihak ketiga. Pujasera 28 (tutup), Pujasera A1, Pujasera Sindo Happy, dan Newton Food Court (tidak ditemukan di Google Maps) sudah dihapus. Tambahkan atau koreksi kalau ada yang Anda tahu.
 5. **Data ganda:** `RS BP Batam (RS Otorita)` dan `RS Badan Pengusahaan Batam` tampaknya rumah sakit yang sama. Belum saya gabung, karena alamat keduanya berbeda tingkat kepastian. Mohon konfirmasi.
-6. **Newsletter:** formulir di kaki situs sudah ada dan menyimpan email setelah Supabase tersambung. Pengiriman newsletter butuh layanan email terpisah (misalnya Buttondown atau Resend), lalu unggah CSV dari dashboard Newsletter. Mohon baca paragraf Pelanggan Newsletter di Privasi sebelum dibuka.
-7. **Info Loker:** menu dan halamannya sudah ada, diisi dari dashboard. Menunya muncul setelah Supabase tersambung, supaya pengunjung tidak mendarat di halaman kosong.
+6. **Newsletter:** formulir di kaki situs sudah ada dan menyimpan email setelah basis data tersambung. Pengiriman newsletter butuh layanan email terpisah (misalnya Buttondown atau Resend), lalu unggah CSV dari dashboard Newsletter. Mohon baca paragraf Pelanggan Newsletter di Privasi sebelum dibuka.
+7. **Info Loker:** menu dan halamannya sudah ada, diisi dari dashboard. Menunya muncul setelah basis data tersambung, supaya pengunjung tidak mendarat di halaman kosong.
 8. **Konser dan event bertanggal** belum ada datanya. Seksi Agenda Mendatang muncul otomatis setelah Anda mengisi acara pertama. Saya tidak mengarang acara.
 
 ## Keputusan baru (desain ulang Makan, November 2026)
@@ -57,11 +57,11 @@ Tayang di https://batam.masbash.id (Railway, cabang `fase-1-fondasi`). Selama `S
 
 ## Supaya formulir jalan
 
-Tanpa Supabase, semua formulir (rekomendasi tukang, koreksi, foto lama) jujur menyatakan belum menerima kiriman.
+Tanpa basis data, semua formulir (rekomendasi tukang, koreksi, foto lama) jujur menyatakan belum menerima kiriman.
 
-1. Buat proyek Supabase dan jalankan `supabase/migrations/`. **Migrasi ini belum pernah dijalankan di Postgres sungguhan**, baru diuji dengan klien tiruan. Perkirakan ada yang perlu dibetulkan.
-2. Matikan pendaftaran terbuka, buat akun moderator, isi `app_metadata.peran="moderator"`.
-3. Isi tiga variabel Supabase di Vercel. Jangan isi sebagian: situs akan menutup formulir.
+1. Siapkan VPS dengan PostgreSQL. Pemasangannya di `docs/BASISDATA.md`; tabelnya dibuat sendiri oleh situs.
+2. Tentukan email untuk akun admin. Kata sandinya diketik sendiri oleh pemilik akun.
+3. Baca dan setujui teks persetujuan di formulir dan halaman Privasi. Versinya masih `2026-11-draf`.
 4. Isi tukang dari rekomendasi warga. Sengaja tidak ada data awal.
 
 ## Keputusan yang saya ambil dan bisa Anda ubah

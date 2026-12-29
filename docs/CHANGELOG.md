@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-29 · Penyimpanan tetap dan login admin (belum ditayangkan)
+
+Permintaan pemilik sesudah layar dashboard disetujui. Dibuat dan diuji di komputer pengembang dengan data sintetis; belum terpasang di server mana pun. Cara memasang: `docs/BASISDATA.md`.
+
+- **PostgreSQL** menyimpan tulisan Jurnal dan riwayat versinya, agenda, lowongan, infografik, foto, gambar unggahan, ubahan data makanan, kiriman warga, dan pelanggan newsletter. Skemanya di `basisdata/` dan disiapkan sendiri saat server mulai. Menyimpan tulisan dan versinya satu transaksi, dengan syarat nomor revisi di pernyataan yang sama, jadi dua simpanan bersamaan tidak saling menimpa.
+- **Login admin** dengan email dan kata sandi milik situs sendiri: hash scrypt, sesi 8 jam di basis data, kuki yang tidak terbaca skrip, 10 percobaan per 10 menit. Akun dibuat lewat `npm run admin`.
+- **Basis data mati** tidak menghilangkan tulisan: halaman publik memakai isi terakhir, dashboard tertutup sementara, dan tulisan yang sedang disunting disimpan lagi sendiri sesudah basis datanya kembali.
+- **Supabase dilepas:** dua paketnya, folder `supabase/`, dan dua store-nya dihapus. Pengganti variabelnya satu: `DATABASE_URL`.
+- Dashboard menjawab sedang tidak tersambung, bukan sesi habis, bila basis datanya mati. Menggabungkan entri tukang dengan dirinya sendiri ditolak; sebelumnya menghapus entri itu.
+- Sesudah memasang tautan di editor, kursor pindah ke ujung tautan. Sebelumnya teksnya tetap terpilih dan bisa terhapus oleh ketikan berikutnya.
+- Tes baru `tests/unit/basisdata.test.ts` menjalankan aturan yang sama di penyimpanan mode contoh dan PostgreSQL. Tes e2e bisa memakai server dengan basis data (`tests/e2e/bantu.ts`).
+
 ## 2026-12-29 · Dashboard redaksi Jurnal (belum ditayangkan)
 
 Permintaan pemilik: menulis dan menerbitkan tulisan dari `/admin/jurnal`. Dikerjakan dan diuji di mode contoh; penyimpanannya masih di memori, jadi isinya hilang saat server mati.
@@ -14,7 +26,7 @@ Permintaan pemilik: menulis dan menerbitkan tulisan dari `/admin/jurnal`. Dikerj
 - **Gambar unggahan** disimpan dalam tiga lebar (480, 960, 1600 px). Hanya JPG, PNG, WebP, dan AVIF sampai 12 MB. Gambar dari situs lain ditolak karena bisa menjadi pelacak.
 - Kode editor tidak termuat di halaman publik, dijaga tes. Skrip yang diminta halaman tidak bertambah: `/jurnal` 159.064 → 159.061 byte, tulisan 152.680 → 152.677, beranda 182.756 → 182.753. CSS halaman tulisan bertambah 121 byte untuk kutipan, tautan, dan gambar di dalam isi.
 - Tulisan yang ditarik tepat saat halaman sedang dirender tidak lagi bertahan di daftar: halaman publik disegarkan sekali lagi 2,5 detik kemudian.
-- Layarnya disetujui pemilik 29 Des 2026. Belum dibuat: penyimpanan PostgreSQL di balik `KontenStore`, pengganti login admin yang bergantung pada Supabase, dan dampaknya ke Tukang Langganan. Rinciannya di `docs/LANJUTKAN.md`.
+- Layarnya disetujui pemilik 29 Des 2026.
 - Tes baru: `tests/unit/jurnal.test.ts`, `tests/e2e/jurnal-admin.spec.ts`.
 
 ## 2026-12-29 · Ubin berwarna

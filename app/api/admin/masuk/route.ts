@@ -2,18 +2,19 @@ import { cookies } from "next/headers";
 import {
   asalSama,
   diRailway,
-  klienAuth,
+  KUKI_ADMIN,
   KUKI_CONTOH,
   nilaiKukiContoh,
-  peranModerator,
+  opsiKukiAdmin,
   sandiContoh,
   sandiContohBenar,
-  SESI_ADMIN_DETIK,
 } from "@/features/tukang/admin-auth";
+import { keluarAkun, masukAkun } from "@/features/tukang/akun-admin";
 import { buatBatasLaju, ipDari } from "@/features/tukang/batas-laju";
 import { bacaJsonTerbatas, jawab, tolak } from "@/features/tukang/http";
 import { modeKiriman } from "@/features/tukang/mode";
 import { SkemaMasuk } from "@/features/tukang/skema";
+import { ambilBasisData } from "@/lib/basisdata";
 
 const batas = buatBatasLaju(10, 10 * 60 * 1000);
 // Longgar hanya untuk dev dan e2e. Di Railway mode contoh tetap memakai batas ketat.
@@ -27,40 +28,37 @@ export async function POST(req: Request) {
 
   const hasil = SkemaMasuk.safeParse(await bacaJsonTerbatas(req, 4096));
   if (!hasil.success) return tolak(400, GAGAL);
+  const { email, kata_sandi } = hasil.data;
 
-  if (mode === "contoh") {
+  const db = ambilBasisData();
+  if (!db) {
     if (!sandiContoh()) return tolak(403, "Admin tertutup.");
-    if (!sandiContohBenar(hasil.data.kata_sandi)) return tolak(401, GAGAL);
-    const kuki = await cookies();
-    kuki.set(KUKI_CONTOH, nilaiKukiContoh(), {
-      httpOnly: true,
-      sameSite: "strict",
-      secure: new URL(req.url).protocol === "https:",
-      path: "/",
-      maxAge: SESI_ADMIN_DETIK,
-    });
+    if (!sandiContohBenar(kata_sandi)) return tolak(401, GAGAL);
+    (await cookies()).set(KUKI_CONTOH, nilaiKukiContoh(), opsiKukiAdmin(req));
     return jawab(200, { ok: true });
   }
 
-  if (!hasil.data.email) return tolak(400, GAGAL);
-  const auth = await klienAuth();
-  const { data, error } = await auth.auth.signInWithPassword({
-    email: hasil.data.email,
-    password: hasil.data.kata_sandi,
-  });
-  if (error) return tolak(401, GAGAL);
-  if (!peranModerator(data.user)) {
-    await auth.auth.signOut();
-    return tolak(403, GAGAL);
+  if (!email) return tolak(400, GAGAL);
+  try {
+    const token = await masukAkun(db, email, kata_sandi);
+    if (!token) return tolak(401, GAGAL);
+    (await cookies()).set(KUKI_ADMIN, token, opsiKukiAdmin(req));
+  } catch (e) {
+    console.error("Masuk admin gagal:", e instanceof Error ? e.message : "galat tidak dikenal");
+    return tolak(503, "Basis data sedang tidak tersambung. Coba lagi nanti.");
   }
   return jawab(200, { ok: true });
 }
 
 export async function DELETE(req: Request) {
   if (!asalSama(req)) return tolak(403, "Ditolak.");
-  const mode = modeKiriman();
-  if (mode === "contoh") (await cookies()).delete(KUKI_CONTOH);
-  if (mode === "supabase") await (await klienAuth()).auth.signOut();
+  const kuki = await cookies();
+  const token = kuki.get(KUKI_ADMIN)?.value;
+  kuki.delete(KUKI_CONTOH);
+  kuki.delete(KUKI_ADMIN);
+  const db = ambilBasisData();
+  // Kukinya tetap terhapus walau basis data mati. Sesinya sendiri berakhir paling lama 8 jam kemudian.
+  if (db) await keluarAkun(db, token).catch((e) => console.error("Sesi admin gagal dihapus:", e instanceof Error ? e.message : "galat tidak dikenal"));
   // Salinan halaman admin di cache HTTP peramban ikut dihapus.
   return Response.json({ ok: true }, { headers: { "Clear-Site-Data": '"cache"' } });
 }

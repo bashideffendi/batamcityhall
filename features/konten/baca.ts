@@ -1,20 +1,34 @@
-// Pembacaan konten untuk halaman publik. Hanya di server. Bila basis data bermasalah, situs tetap tampil dari
-// berkas repo: daftar dari basis data dianggap kosong dan galatnya dicatat.
+// Pembacaan konten untuk halaman publik. Hanya di server. Bila basis data bermasalah, situs tetap tampil: lihat aman().
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
 import { KET_ILUSTRASI, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import type { Foto } from "@/features/makan/lib/foto";
 import { ketDanKredit, teksDok } from "@/features/jurnal/dok";
 import { sudahTayang, tanggalWib, type BarisJurnal, type IsiJurnal } from "./jurnal";
-import { ambilKonten, AWALAN_BERKAS, type BarisAgenda, type BarisInfografik, type BarisLoker } from "./store";
+import { ambilKonten, AWALAN_BERKAS, type BarisAgenda, type BarisInfografik, type BarisLoker, type KontenStore } from "./store";
 
 const GAMBAR_JURNAL = "/grafis/bagian/jurnal.webp";
 
-async function aman<T>(ambil: () => Promise<T>, cadangan: T): Promise<T> {
+type GlobalBacaan = typeof globalThis & { __bchBacaan?: Map<string, unknown> };
+const bacaanTerakhir = () => ((globalThis as GlobalBacaan).__bchBacaan ??= new Map());
+
+/**
+ * Basis data yang putus sebentar tidak boleh membuat tulisan hilang dari situs. Urutannya: bacaan terakhir yang
+ * berhasil, lalu galat, supaya Next terus menyajikan halaman yang sudah jadi dan tidak menyimpan halaman kosong.
+ * Saat build belum ada halaman yang jadi, jadi dianggap kosong dan situs dibangun dari berkas repo saja.
+ */
+export async function aman<T>(kunci: string, ambil: (s: KontenStore) => Promise<T[]>): Promise<T[]> {
+  const simpanan = bacaanTerakhir();
   try {
-    return await ambil();
+    const store = await ambilKonten();
+    if (!store) return [];
+    const hasil = await ambil(store);
+    simpanan.set(kunci, hasil);
+    return hasil;
   } catch (e) {
-    console.error("Konten tidak terbaca:", e instanceof Error ? e.message : "galat tidak dikenal");
-    return cadangan;
+    console.error(`Konten tidak terbaca (${kunci}):`, e instanceof Error ? e.message : "galat tidak dikenal");
+    if (simpanan.has(kunci)) return simpanan.get(kunci) as T[];
+    if (process.env.NEXT_PHASE === "phase-production-build") return [];
+    throw e;
   }
 }
 
@@ -51,14 +65,14 @@ export function gabungTulisan(repo: Tulisan[], db: Tulisan[]): Tulisan[] {
 }
 
 export async function semuaTulisan(): Promise<Tulisan[]> {
-  const db = await aman(async () => (await (await ambilKonten())?.jurnal()) ?? [], [] as BarisJurnal[]);
+  const db = await aman("jurnal", (s) => s.jurnal());
   return gabungTulisan(TULISAN, tulisanTayang(db, new Date()));
 }
 
 /** Gambar untuk kartu bagikan. Unggahan yang disajikan situs ini sendiri dibaca langsung dari penyimpanannya. */
 export async function sumberGambar(src: string): Promise<string | Buffer> {
   if (!src.startsWith(AWALAN_BERKAS)) return src;
-  return aman(async () => (await (await ambilKonten())?.berkas(src.slice(AWALAN_BERKAS.length)))?.isi ?? src, src);
+  return (await (await ambilKonten())?.berkas(src.slice(AWALAN_BERKAS.length)))?.isi ?? src;
 }
 
 /** Acara yang belum lewat, menurut tanggal WIB. Terdekat lebih dulu. */
@@ -74,7 +88,7 @@ const hariIniWib = () =>
   }).format(new Date());
 
 export async function agendaMendatang(): Promise<BarisAgenda[]> {
-  const semua = await aman(async () => (await (await ambilKonten())?.agenda(false)) ?? [], [] as BarisAgenda[]);
+  const semua = await aman("agenda", (s) => s.agenda(false));
   return agendaBelumLewat(semua, hariIniWib());
 }
 
@@ -83,7 +97,7 @@ export const lokerBelumLewat = (daftar: BarisLoker[], hariIni: string) =>
   daftar.filter((l) => !l.batas || l.batas >= hariIni).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 
 export async function lokerAktif(): Promise<BarisLoker[]> {
-  const semua = await aman(async () => (await (await ambilKonten())?.loker(false)) ?? [], [] as BarisLoker[]);
+  const semua = await aman("loker", (s) => s.loker(false));
   return lokerBelumLewat(semua, hariIniWib());
 }
 
@@ -92,7 +106,7 @@ export async function lokerAktif(): Promise<BarisLoker[]> {
 export const KUNCI_CACHE_FOTO = "konten-foto";
 
 export async function petaFoto(): Promise<Record<string, Foto[]>> {
-  const semua = await aman(async () => (await (await ambilKonten())?.foto()) ?? [], []);
+  const semua = await aman("foto", (s) => s.foto());
   const peta: Record<string, Foto[]> = {};
   for (const f of semua) {
     (peta[f.tempat_id] ??= []).push({
@@ -123,6 +137,6 @@ export function gabungInfografik(repo: Infografik[], db: Infografik[]): Infograf
 }
 
 export async function semuaInfografik(): Promise<Infografik[]> {
-  const db = await aman(async () => (await (await ambilKonten())?.infografik(false)) ?? [], [] as BarisInfografik[]);
+  const db = await aman("infografik", (s) => s.infografik(false));
   return gabungInfografik(INFOGRAFIK_REPO, db.map(infografikDariBaris));
 }

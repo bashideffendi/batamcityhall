@@ -1,7 +1,8 @@
 // Penyimpanan konten admin. Hanya di server. Mengikuti modeKiriman, sama dengan Tukang Langganan:
-// supabase = basis data sungguhan, contoh = memori (dev dan e2e), mati = tidak ada (situs memakai berkas repo saja).
+// basisdata = PostgreSQL, contoh = memori (dev dan e2e), mati = tidak ada (situs memakai berkas repo saja).
 import { randomUUID } from "node:crypto";
 import { modeKiriman, type Env } from "@/features/tukang/mode";
+import { ambilBasisData } from "@/lib/basisdata";
 import type { BarisJurnal, VersiJurnal } from "./jurnal";
 import type { InputAgenda, InputFoto, InputInfografik, InputLoker, InputUbahanFoodCourt, InputUbahanMakan } from "./skema";
 import type { BarisUbahan, BarisUbahanFoodCourt } from "./ubahan";
@@ -22,6 +23,7 @@ export interface KontenStore {
   simpanJurnal(b: BarisJurnal, dasar: number | null, versi: VersiJurnal | null): Promise<void>;
   /** Terbaru lebih dulu. */
   versiJurnal(id: string, batas?: number): Promise<VersiJurnal[]>;
+  satuVersi(jurnalId: string, versiId: string): Promise<VersiJurnal | null>;
   /** Tulisan beserta semua versinya. */
   hapusJurnal(id: string): Promise<void>;
   foto(): Promise<BarisFoto[]>;
@@ -106,6 +108,7 @@ export function storeContoh(m: Memori = memori()): KontenStore {
         .filter((v) => v.jurnal_id === id)
         .reverse()
         .slice(0, batas),
+    satuVersi: async (jurnalId, versiId) => m.versi.find((v) => v.jurnal_id === jurnalId && v.id === versiId) ?? null,
     hapusJurnal: async (id) => {
       m.jurnal = m.jurnal.filter((j) => j.id !== id);
       m.versi = m.versi.filter((v) => v.jurnal_id !== id);
@@ -160,9 +163,9 @@ export class GalatRevisi extends Error {
 }
 
 export async function ambilKonten(env: Env = process.env): Promise<KontenStore | null> {
-  const mode = modeKiriman(env);
-  if (mode === "contoh") return storeContoh();
-  if (mode === "mati") return null;
-  const { storeSupabase } = await import("./store-supabase");
-  return storeSupabase(env);
+  if (modeKiriman(env) === "contoh") return storeContoh();
+  const db = ambilBasisData(env);
+  if (!db) return null;
+  const { storeBasisData } = await import("./store-basisdata");
+  return storeBasisData(db);
 }

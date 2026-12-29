@@ -62,7 +62,7 @@ export function jumlahPerekomendasi(rekomendasi: readonly Rek[]): number {
 
 export type HasilSyarat = { boleh: boolean; jumlah: number; kurang: string[] };
 
-/** Syarat tampil publik. Harus sama dengan view tukang_publik di supabase/migrations. */
+/** Syarat tampil publik. Harus sama dengan view tukang_publik di basisdata/001_awal.sql. */
 export function syaratTampil(
   t: Pick<TukangBaris, "statusModerasi" | "izinTukangAt" | "disembunyikan">,
   rekomendasi: readonly Rek[],

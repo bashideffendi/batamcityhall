@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { alamatBasisData } from "./lib/basisdata-alamat";
 
 // Header keamanan dibawa dari hujandibatam (next.config.ts). Beda satu hal:
 // geolocation=(self), karena tombol "Di sekitarku" di peta memintanya dari situs ini sendiri.
@@ -26,6 +27,8 @@ const CACHE_GLYPH = [{ key: "Cache-Control", value: "public, max-age=604800" }];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Peramban hanya perlu tahu apakah basis data terpasang, bukan alamatnya. Dibaca saat build.
+  env: { NEXT_PUBLIC_BASIS_DATA: alamatBasisData() ? "1" : "" },
   // Dari hujandibatam: cache build Turbopack pernah menghasilkan CSS basi di produksi
   // (deploy 006ab42, 29 Sep 2026). Build bersih sedikit lebih lama, hasilnya selalu sesuai kode.
   experimental: {

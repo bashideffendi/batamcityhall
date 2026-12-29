@@ -1,7 +1,7 @@
 import { LABEL_CONTOH } from "./aturan";
 import { PESAN_MATI, type ModeKiriman } from "./mode";
 
-/** Pemberitahuan jujur soal keadaan penyimpanan. Mode supabase tidak butuh catatan. */
+/** Pemberitahuan jujur soal keadaan penyimpanan. Mode basisdata tidak butuh catatan. */
 export default function CatatanMode({ mode, pesanMati = PESAN_MATI }: { mode: ModeKiriman; pesanMati?: string }) {
   if (mode === "contoh") {
     return (

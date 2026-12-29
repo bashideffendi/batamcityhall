@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const KEADAAN = {
-  supabase: "Formulir kiriman sedang aktif dan isinya tersimpan di basis data kami di Supabase.",
+  basisdata: "Formulir kiriman sedang aktif dan isinya tersimpan di basis data kami.",
   contoh: "Situs ini sedang memakai data contoh. Kiriman hanya disimpan sementara di memori server.",
   mati: "Formulir kiriman belum aktif. Saat ini kami belum menyimpan kiriman apa pun.",
 } as const;

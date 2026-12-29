@@ -4,7 +4,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { fotoTempat, type Foto } from "@/features/makan/lib/foto";
 
 // Foto dari admin dimuat sekali per kunjungan. Selama basis data belum tersambung tidak ada permintaan sama sekali.
-const AKTIF = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) || process.env.NEXT_PUBLIC_MODE_CONTOH === "1";
+const AKTIF = process.env.NEXT_PUBLIC_BASIS_DATA === "1" || process.env.NEXT_PUBLIC_MODE_CONTOH === "1";
 const KOSONG: Record<string, Foto[]> = {};
 
 let peta = KOSONG;

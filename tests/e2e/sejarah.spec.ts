@@ -119,7 +119,7 @@ test.describe("Batam Dulu", () => {
     await expect(page.locator("main img")).toHaveCount(0);
     await expect(page.locator("main")).toContainText("Belum ada foto lama");
     // Formulir hanya menerima keterangan foto, bukan berkas foto, baik saat terbuka maupun tertutup.
-    // Mode formulir mengikuti server: tanpa Supabase di produksi, formulir tampil tertutup dan tidak bisa diisi.
+    // Mode formulir mengikuti server: tanpa basis data di produksi, formulir tampil tertutup dan tidak bisa diisi.
     if ((await page.locator("[data-form-tutup]").count()) > 0) {
       await expect(page.getByRole("button", { name: "Belum bisa dikirim" })).toBeDisabled();
       await expect(page.getByLabel("Judul atau isi foto")).toBeDisabled();

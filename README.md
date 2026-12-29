@@ -61,12 +61,12 @@ Tes e2e juga bisa diarahkan ke server yang sudah jalan: `E2E_URL=http://localhos
 
 Saat build, `scripts/siapkan-peta.mjs` mengunduh `batam.pmtiles` (46 MB) dari cabang `aset-peta` dan mencocokkan checksum di `deploy/peta-dasar.json`. Kalau peta sudah di R2, isi `NEXT_PUBLIC_PMTILES_URL` dan langkah itu dilewati. Memperbarui peta: jalankan `extract-basemap.mjs`, ganti file di cabang `aset-peta`, lalu perbarui `deploy/peta-dasar.json`.
 
-Tanpa variabel Supabase, formulir tertutup dengan jujur. Sumber MSS, NEA, dan BMKG menjawab dari server Railway (dicek 5 Nov 2026). Railway tidak punya CDN bawaan, jadi route realtime menyimpan jawabannya di memori server (`lib/cache-respons.ts`).
+Tanpa `DATABASE_URL`, formulir tertutup dengan jujur. Sumber MSS, NEA, dan BMKG menjawab dari server Railway (dicek 5 Nov 2026). Railway tidak punya CDN bawaan, jadi route realtime menyimpan jawabannya di memori server (`lib/cache-respons.ts`).
 
 ## Formulir dan admin
 
-Tanpa Supabase, formulir jujur menyatakan belum menerima kiriman. `NEXT_PUBLIC_MODE_CONTOH=1` memakai data fiktif berlabel di memori server, untuk dev dan e2e saja. Skema ada di `supabase/migrations/`.
+Data dashboard dan kiriman warga disimpan di PostgreSQL (`DATABASE_URL`). Cara memasang, membuat akun admin, dan mencadangkan: `docs/BASISDATA.md`. Tanpa basis data, formulir jujur menyatakan belum menerima kiriman. `NEXT_PUBLIC_MODE_CONTOH=1` memakai data fiktif berlabel di memori server, untuk dev dan e2e saja.
 
 ## Dokumen
 
-`docs/TODO_PEMILIK.md`, `docs/LANJUTKAN.md`, `docs/PLAN.md`, `docs/COVERAGE.md`, `docs/PARITAS.md`, `docs/DATA_DECISIONS.md`, `docs/KONFLIK_DATA.md`, `docs/CHANGELOG.md`, `docs/MURAL.md`, `docs/SUMBER_BERITA.md`, `deploy/situs-lama/README.md`. Isi paket data: `docs/PAKET_HANDOFF.md`.
+`docs/TODO_PEMILIK.md`, `docs/LANJUTKAN.md`, `docs/PLAN.md`, `docs/COVERAGE.md`, `docs/PARITAS.md`, `docs/DATA_DECISIONS.md`, `docs/KONFLIK_DATA.md`, `docs/BASISDATA.md`, `docs/CHANGELOG.md`, `docs/MURAL.md`, `docs/SUMBER_BERITA.md`, `deploy/situs-lama/README.md`. Isi paket data: `docs/PAKET_HANDOFF.md`.

@@ -1,12 +1,11 @@
 import { readFileSync } from "node:fs";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import taksonomi from "@/data/taksonomi/taksonomi.json";
 import {
   sandiContohBenar,
   kukiContohBenar,
   nilaiKukiContoh,
-  peranModerator,
+  opsiKukiAdmin,
   asalSama,
 } from "@/features/tukang/admin-auth";
 import {
@@ -46,11 +45,9 @@ import {
   SkemaKoreksi,
   SkemaLaporan,
   SkemaRekomendasi,
-  type InputRekomendasi,
 } from "@/features/tukang/skema";
 import { ambilStore } from "@/features/tukang/store";
 import { buatStoreContoh, dataAwalContoh, type DataContoh } from "@/features/tukang/store-contoh";
-import { buatStoreSupabase } from "@/features/tukang/store-supabase";
 import { daftarTitik } from "@/features/tukang/titik-admin";
 import { POST as postKoreksi } from "@/app/api/koreksi/route";
 import { POST as postFoto } from "@/app/api/kiriman-foto/route";
@@ -277,9 +274,9 @@ describe("validasi kiriman", () => {
 });
 
 describe("mode", () => {
-  const penuh = { NEXT_PUBLIC_SUPABASE_URL: "u", NEXT_PUBLIC_SUPABASE_ANON_KEY: "a", SUPABASE_SERVICE_ROLE_KEY: "s" };
+  const DATABASE_URL = "postgresql://uji:uji@basisdata.invalid/uji";
 
-  it("produksi tanpa Supabase = mati, data fiktif tidak tampil", () => {
+  it("produksi tanpa basis data = mati, data fiktif tidak tampil", () => {
     expect(modeKiriman({ NODE_ENV: "production" })).toBe("mati");
     expect(ambilStore({ NODE_ENV: "production" })).toBeNull();
   });
@@ -287,17 +284,18 @@ describe("mode", () => {
     expect(modeKiriman({ NODE_ENV: "production", NEXT_PUBLIC_MODE_CONTOH: "1" })).toBe("contoh");
     expect(modeKiriman({ NODE_ENV: "production", NEXT_PUBLIC_MODE_CONTOH: "0" })).toBe("mati");
   });
-  it("dev tanpa Supabase = contoh", () => {
+  it("dev tanpa basis data = contoh", () => {
     expect(modeKiriman({ NODE_ENV: "development" })).toBe("contoh");
   });
-  it("Supabase menang atas contoh", () => {
-    expect(modeKiriman({ ...penuh, NODE_ENV: "production", NEXT_PUBLIC_MODE_CONTOH: "1" })).toBe("supabase");
+  it("basis data menang atas contoh", () => {
+    expect(modeKiriman({ DATABASE_URL, NODE_ENV: "production", NEXT_PUBLIC_MODE_CONTOH: "1" })).toBe("basisdata");
+    expect(ambilStore({ DATABASE_URL, NODE_ENV: "production" })?.jenis).toBe("basisdata");
   });
-  it("Supabase terisi sebagian = mati, tidak jatuh ke data fiktif", () => {
-    expect(modeKiriman({ NODE_ENV: "development", NEXT_PUBLIC_SUPABASE_URL: "u" })).toBe("mati");
-    expect(modeKiriman({ NODE_ENV: "production", NEXT_PUBLIC_SUPABASE_URL: "u", NEXT_PUBLIC_MODE_CONTOH: "1" })).toBe(
-      "mati",
-    );
+  it("alamat basis data yang salah tulis = mati, tidak jatuh ke data fiktif", () => {
+    const salah = { DATABASE_URL: "basisdata.invalid:5432" };
+    expect(modeKiriman({ ...salah, NODE_ENV: "development" })).toBe("mati");
+    expect(modeKiriman({ ...salah, NODE_ENV: "production", NEXT_PUBLIC_MODE_CONTOH: "1" })).toBe("mati");
+    expect(ambilStore({ ...salah, NODE_ENV: "development" })).toBeNull();
   });
 });
 
@@ -420,212 +418,10 @@ describe("store contoh", () => {
   });
 });
 
-// Klien tiruan yang meniru rantai query supabase-js. Hanya membuktikan store memanggil tabel, view, dan kolom yang
-// benar. Tidak membuktikan migrasi, RLS, atau Supabase sungguhan.
-type Panggilan = { tabel: string; op: string; isi?: unknown; kolom?: string; saring: [string, unknown][] };
-
-function klienTiruan(baris: Record<string, unknown[]> = {}, galat: Record<string, string> = {}) {
-  const log: Panggilan[] = [];
-  const from = (tabel: string) => {
-    const p: Panggilan = { tabel, op: "select", saring: [] };
-    log.push(p);
-    const hasil = (satu: boolean) => {
-      const pesan = galat[`${tabel}:${p.op}`];
-      if (pesan) return { data: null, error: { message: pesan } };
-      const isi = p.op === "insert" ? [{ id: `${tabel}-baru` }] : (baris[tabel] ?? []);
-      return { data: satu ? (isi[0] ?? null) : isi, error: null };
-    };
-    const rantai = {
-      select: (kolom?: string) => {
-        p.kolom = kolom;
-        return rantai;
-      },
-      insert: (isi: unknown) => {
-        p.op = "insert";
-        p.isi = isi;
-        return rantai;
-      },
-      update: (isi: unknown) => {
-        p.op = "update";
-        p.isi = isi;
-        return rantai;
-      },
-      delete: () => {
-        p.op = "delete";
-        return rantai;
-      },
-      eq: (k: string, v: unknown) => {
-        p.saring.push([k, v]);
-        return rantai;
-      },
-      neq: () => rantai,
-      in: () => rantai,
-      order: () => rantai,
-      maybeSingle: async () => hasil(true),
-      single: async () => hasil(true),
-      then: (ok: (v: unknown) => unknown, gagal?: (e: unknown) => unknown) =>
-        Promise.resolve(hasil(false)).then(ok, gagal),
-    };
-    return rantai;
-  };
-  return { klien: { from } as unknown as SupabaseClient, log };
-}
-
-describe("store Supabase dengan klien tiruan", () => {
-  const BARIS_PUBLIK = {
-    id: ID_A,
-    nama: "Penjahit Uji",
-    jasa: "jahit-permak",
-    area_kecamatan: ["Sekupang"],
-    area_catatan: null,
-    panggilan: false,
-    cara_hubungi: null,
-    terakhir_dicek: "2026-11-01",
-    jumlah_rekomendasi: 2,
-    masih_buka: 1,
-    sudah_pindah: 0,
-  };
-
-  it("daftar publik hanya lewat kunci anon dan hanya membaca view", async () => {
-    const publik = klienTiruan({
-      tukang_publik: [BARIS_PUBLIK],
-      rekomendasi_publik: [{ tukang_id: ID_A, cerita: "Cerita uji", tag: ["rapi"], kapan_dipakai: "2026-10" }],
-    });
-    const layanan = klienTiruan();
-    const hasil = await buatStoreSupabase(publik.klien, layanan.klien).daftarPublik();
-    expect(publik.log.map((p) => p.tabel)).toEqual(["tukang_publik", "rekomendasi_publik"]);
-    expect(layanan.log).toEqual([]);
-    expect(publik.log.map((p) => p.kolom).join()).not.toMatch(/kontak/);
-    expect(hasil[0]).toMatchObject({
-      id: ID_A,
-      jumlahRekomendasi: 2,
-      masihBuka: 1,
-      tag: [{ teks: "rapi", jumlah: 1 }],
-    });
-  });
-
-  it("kiriman masuk lewat service role, kontak hanya di tabel rekomendasi, dan persetujuan dicatat", async () => {
-    const publik = klienTiruan();
-    const layanan = klienTiruan();
-    await buatStoreSupabase(publik.klien, layanan.klien).kirimRekomendasi(input() as InputRekomendasi);
-    expect(publik.log).toEqual([]);
-    const sisip = layanan.log.filter((p) => p.op === "insert");
-    expect(sisip.map((p) => p.tabel)).toEqual(["tukang", "rekomendasi", "consent_log"]);
-    expect(JSON.stringify(sisip[0].isi)).not.toContain("warga-a");
-    expect(JSON.stringify(sisip[2].isi)).not.toContain("warga-a");
-    expect(sisip[1].isi).toMatchObject({
-      kontak_perekomendasi: "warga-a@contoh.invalid",
-      kontak_hash: hashKontak("warga-a@contoh.invalid"),
-    });
-    expect(sisip[2].isi).toMatchObject({ subjek: "perekomendasi", aksi: "setuju", rekomendasi_id: "rekomendasi-baru" });
-  });
-
-  it("kalau log persetujuan gagal, rekomendasinya dibatalkan", async () => {
-    const layanan = klienTiruan({}, { "consent_log:insert": "gagal" });
-    const store = buatStoreSupabase(klienTiruan().klien, layanan.klien);
-    await expect(store.kirimRekomendasi(input())).rejects.toThrow(/gagal/);
-    expect(layanan.log.at(-1)).toMatchObject({ tabel: "rekomendasi", op: "delete" });
-  });
-
-  it("tombol publik menolak entri yang tidak ada di view", async () => {
-    const store = buatStoreSupabase(klienTiruan().klien, klienTiruan().klien);
-    await expect(store.kirimSinyal(ID_A, "masih_buka")).rejects.toBeInstanceOf(GalatTidakAda);
-    await expect(store.laporkanMasalah(ID_A, "Alasan uji")).rejects.toBeInstanceOf(GalatTidakAda);
-  });
-
-  it("laporan masalah menandai tersembunyi", async () => {
-    const layanan = klienTiruan();
-    const store = buatStoreSupabase(klienTiruan({ tukang_publik: [{ id: ID_A }] }).klien, layanan.klien);
-    await store.laporkanMasalah(ID_A, "Alasan uji");
-    expect(layanan.log.map((p) => [p.tabel, p.op])).toEqual([
-      ["laporan", "insert"],
-      ["tukang", "update"],
-    ]);
-    expect(layanan.log[1].isi).toEqual({ disembunyikan: true });
-  });
-
-  it("antrean admin menyamarkan kontak", async () => {
-    const layanan = klienTiruan({
-      tukang: [
-        {
-          id: ID_A,
-          nama: "Uji",
-          jasa: "laundry",
-          area_kecamatan: ["Sekupang"],
-          area_catatan: null,
-          panggilan: false,
-          cara_hubungi: "Kios",
-          status_moderasi: "menunggu",
-          izin_tukang_at: null,
-          kontak_boleh_tampil: false,
-          disembunyikan: false,
-          terakhir_dicek: null,
-        },
-      ],
-      rekomendasi: [
-        {
-          id: "r1",
-          tukang_id: ID_A,
-          cerita: "c",
-          tag: [],
-          kapan_dipakai: "2026-10",
-          kontak_perekomendasi: "rahasia@contoh.invalid",
-          kontak_hash: "h",
-          status_moderasi: "disetujui",
-        },
-      ],
-    });
-    const a = await buatStoreSupabase(klienTiruan().klien, layanan.klien).antrean();
-    expect(a.tukang[0].syarat.jumlah).toBe(1);
-    expect(a.tukang[0].rekomendasi[0].kontakSamaran).toBe("r***@contoh.invalid");
-    expect(JSON.stringify(a)).not.toContain("rahasia@");
-  });
-
-  it("galat Supabase dilempar, tidak ditelan", async () => {
-    const publik = klienTiruan({}, { "tukang_publik:select": "putus" });
-    await expect(buatStoreSupabase(publik.klien, klienTiruan().klien).daftarPublik()).rejects.toThrow(/putus/);
-  });
-});
-
-describe("migrasi SQL", () => {
-  const sql = readFileSync("supabase/migrations/20261105000000_tukang_langganan.sql", "utf8")
-    .split("\n")
-    .filter((b) => !b.trim().startsWith("--"))
-    .join("\n");
-  const TABEL = ["tukang", "rekomendasi", "consent_log", "laporan", "koreksi_data", "kiriman_foto"];
-  const view = (nama: string) => new RegExp(`create view public\\.${nama}[\\s\\S]*?;`).exec(sql)?.[0] ?? "";
-
-  it("semua tabel memakai RLS dan tanpa policy", () => {
-    for (const t of TABEL) expect(sql).toContain(`alter table public.${t} enable row level security`);
-    expect(sql).not.toMatch(/create policy/i);
-  });
-
-  it("anon hanya mendapat select pada view publik", () => {
-    expect(sql.match(/grant [^;]+;/gi)).toEqual([
-      "grant select on public.tukang_publik, public.rekomendasi_publik to anon, authenticated;",
-    ]);
-  });
-
-  it("view publik tidak menyebut kontak perekomendasi", () => {
-    for (const v of [view("tukang_publik"), view("rekomendasi_publik")]) {
-      expect(v.length).toBeGreaterThan(50);
-      expect(v).not.toMatch(/kontak_perekomendasi|select\s+\*|r\.\*|t\.\*/);
-    }
-    expect(view("rekomendasi_publik")).not.toContain("kontak_hash");
-  });
-
-  it("syarat di view sama dengan syaratTampil", () => {
-    const v = view("tukang_publik");
-    expect(v).toContain("r.jumlah >= 2");
-    expect(v).toContain("count(distinct x.kontak_hash)");
-    expect(v).toContain("t.status_moderasi = 'disetujui'");
-    expect(v).toContain("t.izin_tukang_at is not null");
-    expect(v).toContain("not t.disembunyikan");
-    expect(v).toContain("when t.kontak_boleh_tampil then t.cara_hubungi");
-  });
-
+describe("skema basis data", () => {
+  // Isi skemanya diuji dengan menjalankannya: tests/unit/basisdata.test.ts.
   it("tidak ada kolom rating atau listing berbayar", () => {
-    expect(sql).not.toMatch(/rating|bintang|sponsor|berbayar|featured/i);
+    expect(readFileSync("basisdata/001_awal.sql", "utf8")).not.toMatch(/rating|bintang|sponsor|berbayar|featured/i);
   });
 });
 
@@ -642,7 +438,7 @@ describe("route handler", () => {
     delete (globalThis as Record<symbol, unknown>)[Symbol.for("bch.tukang.storeContoh")];
   });
 
-  describe("produksi tanpa Supabase", () => {
+  describe("produksi tanpa basis data", () => {
     beforeEach(() => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("NEXT_PUBLIC_MODE_CONTOH", "");
@@ -732,11 +528,9 @@ describe("route handler", () => {
   });
 
   it("batas laju menjawab 429 di luar mode contoh", async () => {
-    // Klien tiruan tidak dipakai: 429 harus keluar sebelum menyentuh penyimpanan, jadi kunci palsu tidak ditelepon
-    // selama batasnya belum terlampaui oleh kiriman tidak sah (400 tidak butuh jaringan).
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://supabase.invalid");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon-palsu");
-    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "layanan-palsu");
+    // 429 keluar sebelum menyentuh penyimpanan, dan kiriman tidak sah dijawab 400 tanpa membukanya, jadi alamat palsu
+    // ini tidak pernah dihubungi.
+    vi.stubEnv("DATABASE_URL", "postgresql://uji:uji@basisdata.invalid/uji");
     const kode: number[] = [];
     for (let i = 0; i < 6; i++) kode.push((await postKoreksi(permintaan({ jenis: "x" }, "192.0.2.77"))).status);
     expect(kode).toEqual([400, 400, 400, 400, 400, 429]);
@@ -817,10 +611,12 @@ describe("gerbang admin", () => {
     expect(sandiContohBenar("sandi-uji-yang-cukup-panjang", panjang)).toBe(true);
   });
 
-  it("pengguna Supabase biasa bukan moderator", () => {
-    expect(peranModerator({ app_metadata: { peran: "moderator" } })).toBe(true);
-    expect(peranModerator({ app_metadata: {} })).toBe(false);
-    expect(peranModerator(null)).toBe(false);
+  it("kuki admin hanya lewat HTTPS, kecuali di komputer sendiri", () => {
+    const opsi = (host: string, origin = `http://${host}`) => opsiKukiAdmin(new Request("http://x/", { headers: { host, origin } }));
+    expect(opsi("barelang.co")).toMatchObject({ httpOnly: true, sameSite: "strict", secure: true, maxAge: 8 * 3600 });
+    expect(opsi("localhost.jahat.invalid").secure).toBe(true);
+    expect(opsi("localhost:3000", "https://barelang.co").secure).toBe(true);
+    expect([opsi("localhost:3217").secure, opsi("127.0.0.1").secure]).toEqual([false, false]);
   });
 
   it("menolak permintaan tulis dari situs lain", () => {

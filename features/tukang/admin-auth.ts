@@ -1,19 +1,17 @@
 // Gerbang admin. Hanya di server. Tiga keadaan:
-// - supabase: Supabase Auth, dan penggunanya harus berperan moderator di app_metadata. Pengguna biasa tidak
-//   cukup, karena app_metadata hanya bisa diubah lewat service role.
+// - basisdata: akun email dan kata sandi di PostgreSQL (akun-admin.ts).
 // - contoh: kata sandi dari ADMIN_MODE_CONTOH. Kosong = tertutup.
 // - mati: selalu tertutup.
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { ambilBasisData } from "@/lib/basisdata";
+import { SESI_ADMIN_DETIK, sesiSah } from "./akun-admin";
 import { modeKiriman, type Env } from "./mode";
 
 export type AksesAdmin = "tertutup" | "perlu_masuk" | "masuk";
 
 export const KUKI_CONTOH = "bch_admin_contoh";
-export const PERAN_MODERATOR = "moderator";
-/** Sesi admin berakhir 8 jam setelah masuk, di kedua mode. */
-export const SESI_ADMIN_DETIK = 8 * 3600;
+export const KUKI_ADMIN = "bch_admin";
 
 const tandaContoh = (sandi: string, isi = "bch-admin-contoh") => createHmac("sha256", sandi).update(isi).digest("hex");
 
@@ -56,45 +54,23 @@ export function nilaiKukiContoh(env: Env = process.env, sekarang = Date.now()): 
   return `${sampai}.${tandaContoh(sandiContoh(env) as string, `bch-admin-contoh:${sampai}`)}`;
 }
 
-export const peranModerator = (u: { app_metadata?: Record<string, unknown> } | null | undefined) =>
-  u?.app_metadata?.peran === PERAN_MODERATOR;
-
-/**
- * Klien Supabase Auth berbasis kuki. Di Server Component kuki tidak bisa ditulis, dan itu tidak apa-apa.
- * Sesi hanya dibaca di server, jadi kukinya httpOnly. Supabase selalu memasang umur 400 hari; di sini dipotong.
- */
-export async function klienAuth(env: Env = process.env) {
-  const kuki = await cookies();
-  return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL as string, env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string, {
-    cookieOptions: { httpOnly: true, sameSite: "strict", secure: env.NODE_ENV === "production", path: "/" },
-    cookies: {
-      getAll: () => kuki.getAll(),
-      setAll: (daftar) => {
-        try {
-          for (const { name, value, options } of daftar) {
-            const umur = options.maxAge === undefined ? undefined : Math.min(options.maxAge, SESI_ADMIN_DETIK);
-            kuki.set(name, value, { ...options, maxAge: umur });
-          }
-        } catch {
-          // Dipanggil dari Server Component. Sesi disegarkan pada permintaan route handler berikutnya.
-        }
-      },
-    },
-  });
-}
-
 /** Wajib dipanggil di tiap halaman dan route admin, bukan hanya di layout. */
 export async function aksesAdmin(env: Env = process.env): Promise<AksesAdmin> {
   const mode = modeKiriman(env);
-  if (mode === "mati") return "tertutup";
   if (mode === "contoh") {
     if (!sandiContoh(env)) return "tertutup";
     const kuki = await cookies();
     return kukiContohBenar(kuki.get(KUKI_CONTOH)?.value, env) ? "masuk" : "perlu_masuk";
   }
-  const auth = await klienAuth(env);
-  const { data, error } = await auth.auth.getUser();
-  return !error && peranModerator(data.user) ? "masuk" : "perlu_masuk";
+  const db = ambilBasisData(env);
+  if (!db) return "tertutup";
+  const token = (await cookies()).get(KUKI_ADMIN)?.value;
+  try {
+    return (await sesiSah(db, token)) ? "masuk" : "perlu_masuk";
+  } catch (e) {
+    console.error("Sesi admin gagal diperiksa:", e instanceof Error ? e.message : "galat tidak dikenal");
+    return "tertutup";
+  }
 }
 
 /** Permintaan tulis admin harus datang dari situs ini sendiri. Kuki sameSite adalah lapis pertama. */
@@ -108,3 +84,17 @@ export function asalSama(req: Request): boolean {
     return false;
   }
 }
+
+const HOST_LOKAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
+
+/**
+ * Kuki admin hanya dikirim lewat HTTPS, kecuali di komputer sendiri. Alamat permintaan tidak dipakai: di balik proxy,
+ * server menerima http, kadang dengan host localhost, walau pembaca memakai https.
+ */
+export const opsiKukiAdmin = (req: Request) => ({
+  httpOnly: true,
+  sameSite: "strict" as const,
+  secure: req.headers.get("origin")?.startsWith("https://") || !HOST_LOKAL.test(req.headers.get("host") ?? ""),
+  path: "/",
+  maxAge: SESI_ADMIN_DETIK,
+});

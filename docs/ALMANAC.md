@@ -20,7 +20,7 @@ Bila dokumen Almanac bertentangan dengan PEDOMAN atau `research/00-keputusan-per
 | Tes data pajak di keluaran publik | `scripts/cek-keluaran.mjs` (`npm run check:rules`, juga `postbuild`): HTML, RSC, sitemap, RSS, bundel JS, dan JSON-LD |
 | Tautan semua kebijakan di kaki situs | Kaki situs: Privasi, Syarat, Standar Redaksi, Log Koreksi, Aksesibilitas |
 
-Sudah ada sebelumnya: Tentang, Kolofon (kredit data teks biasa), Kirim Koreksi dan tautan koreksi per tempat (aktif setelah Supabase), Privasi, Syarat, header keamanan, tanpa pelacak, uji axe, `prefers-reduced-motion` dan tombol Animasi, validasi data pajak dan koordinat (`validate-data`), permalink dengan pengalihan 301 di `next.config.ts`.
+Sudah ada sebelumnya: Tentang, Kolofon (kredit data teks biasa), Kirim Koreksi dan tautan koreksi per tempat (aktif setelah basis data tersambung), Privasi, Syarat, header keamanan, tanpa pelacak, uji axe, `prefers-reduced-motion` dan tombol Animasi, validasi data pajak dan koordinat (`validate-data`), permalink dengan pengalihan 301 di `next.config.ts`.
 
 ## Menunggu pemilik
 

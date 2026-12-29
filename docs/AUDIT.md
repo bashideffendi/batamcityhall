@@ -20,7 +20,7 @@ Audit mesin pada build produksi terakhir, 130 halaman di dua lebar: nol tautan r
 **Menunggu data atau keputusan pemilik:**
 - Nomor telepon rumah sakit tidak ada di data, dan banyak tempat tanpa titik. Lihat lembar koordinat.
 - `RS BP Batam (RS Otorita)` dan `RS Badan Pengusahaan Batam` tampaknya rumah sakit yang sama.
-- Formulir warga aktif setelah Supabase tersambung.
+- Formulir warga aktif setelah basis data tersambung.
 - Narasi Kampung Asal Hari Jadi Batam di detail Nongsa masih per butir dengan label status. Narasi utuhnya ada di Jurnal.
 
 ## Temuan: Tukang sampai Halaman Pendukung
