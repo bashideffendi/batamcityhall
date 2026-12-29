@@ -14,7 +14,7 @@ Permintaan pemilik: menulis dan menerbitkan tulisan dari `/admin/jurnal`. Dikerj
 - **Gambar unggahan** disimpan dalam tiga lebar (480, 960, 1600 px). Hanya JPG, PNG, WebP, dan AVIF sampai 12 MB. Gambar dari situs lain ditolak karena bisa menjadi pelacak.
 - Kode editor tidak termuat di halaman publik, dijaga tes. Skrip yang diminta halaman tidak bertambah: `/jurnal` 159.064 → 159.061 byte, tulisan 152.680 → 152.677, beranda 182.756 → 182.753. CSS halaman tulisan bertambah 121 byte untuk kutipan, tautan, dan gambar di dalam isi.
 - Tulisan yang ditarik tepat saat halaman sedang dirender tidak lagi bertahan di daftar: halaman publik disegarkan sekali lagi 2,5 detik kemudian.
-- Belum dibuat, menunggu pemilik: penyimpanan PostgreSQL di balik `KontenStore`, pengganti login admin yang bergantung pada Supabase, dan dampaknya ke Tukang Langganan. Rinciannya di `docs/LANJUTKAN.md`.
+- Layarnya disetujui pemilik 29 Des 2026. Belum dibuat: penyimpanan PostgreSQL di balik `KontenStore`, pengganti login admin yang bergantung pada Supabase, dan dampaknya ke Tukang Langganan. Rinciannya di `docs/LANJUTKAN.md`.
 - Tes baru: `tests/unit/jurnal.test.ts`, `tests/e2e/jurnal-admin.spec.ts`.
 
 ## 2026-12-29 · Ubin berwarna

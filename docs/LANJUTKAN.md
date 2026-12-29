@@ -47,7 +47,7 @@ Rencana dan statusnya: `docs/RENCANA-ROMBAK.md`. Temuan audit: `docs/AUDIT.md`. 
 Yang tersisa:
 
 1. **Koordinat.** Pemilik mengisi `data/koordinat_perlu_diisi.xlsx`. Masukkan dengan `python tools/impor_lembar_koordinat.py <berkas>`, butuh `pip install openpyxl`. Coba dulu dengan `--coba`. Buat ulang lembarnya dengan `tools/buat_lembar_koordinat.py`, butuh `xlsxwriter`.
-2. **Dashboard.** Kode `/admin` teruji di mode contoh, termasuk dashboard redaksi Jurnal (29 Des 2026). Supabase tidak jadi dipakai (keputusan pemilik 29 Des 2026): rencananya PostgreSQL dan Next.js di satu VPS, foto dan cadangan di Cloudflare R2. Yang belum dibuat, menunggu pemilik cocok dengan layarnya:
+2. **Dashboard.** Kode `/admin` teruji di mode contoh, termasuk dashboard redaksi Jurnal (29 Des 2026). Supabase tidak jadi dipakai (keputusan pemilik 29 Des 2026): rencananya PostgreSQL dan Next.js di satu VPS, foto dan cadangan di Cloudflare R2. Layar dashboard Jurnal disetujui pemilik 29 Des 2026. Yang belum dibuat:
    - penyimpanan PostgreSQL di balik `KontenStore` (`features/konten/store.ts`). Aturan status, jadwal, dan versi ada di `features/konten/alur-jurnal.ts` dan tidak perlu diubah. `simpanJurnal` harus menyimpan baris dan versinya dalam satu transaksi, dengan syarat nomor revisi, dan `tayang.slug` harus unik;
    - pengganti login admin yang bergantung pada Supabase (`features/tukang/admin-auth.ts`);
    - dampaknya ke Tukang Langganan (`features/tukang/store-supabase.ts`), yang memakai basis data dan login yang sama.
