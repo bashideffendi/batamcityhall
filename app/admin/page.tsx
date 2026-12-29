@@ -2,16 +2,30 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { teksBulan, teksTerakhirDicek } from "@/features/tukang/aturan";
 import { aksesAdmin } from "@/features/tukang/admin-auth";
-import { FormGabung, FormIzin, TombolAksi } from "@/features/tukang/admin/AksiAdmin";
+import { FormGabung, FormIzin, TombolAksi, TombolKontak } from "@/features/tukang/admin/AksiAdmin";
 import GerbangAdmin from "@/features/tukang/admin/GerbangAdmin";
 import NavAdmin from "@/features/tukang/admin/NavAdmin";
 import CatatanMode from "@/features/tukang/CatatanMode";
 import { JENIS_KOREKSI, namaJasa } from "@/features/tukang/kategori";
 import { modeKiriman } from "@/features/tukang/mode";
-import { ambilStore, type TukangAdmin } from "@/features/tukang/store";
+import { ambilStore, type SeKontak, type TukangAdmin } from "@/features/tukang/store";
 
 const NAMA_STATUS = { menunggu: "Menunggu", disetujui: "Disetujui", ditolak: "Ditolak" } as const;
 const NADA_STATUS = { menunggu: "caution", disetujui: "ok", ditolak: "danger" } as const;
+const TANYA_SELESAI = "Tandai selesai? Kontak pengirimnya ikut dihapus.";
+const teksSeKontak = (s: SeKontak) =>
+  [
+    s.rekomendasi && `${s.rekomendasi} rekomendasi`,
+    s.koreksi && `${s.koreksi} koreksi lain`,
+    s.foto && `${s.foto} kiriman foto`,
+    s.newsletter && "langganan newsletter",
+  ]
+    .filter(Boolean)
+    .join(", ") || "tidak ada";
+const tanyaHapus = (s: SeKontak) =>
+  `Hapus permintaan ini dan data lain dari kontak yang sama (${teksSeKontak(s)})? Tidak bisa dibatalkan.${
+    s.foto ? " Foto yang sudah tampil di situs diturunkan terpisah." : ""
+  }`;
 const namaKoreksi = (j: string) => JENIS_KOREKSI.find((x) => x.nilai === j)?.nama ?? j;
 
 function KartuAntrean({ t, semua }: { t: TukangAdmin; semua: TukangAdmin[] }) {
@@ -178,15 +192,22 @@ export default async function Admin() {
               {k.tukangId && <p className="m-0">Entri tukang: {k.tukangId}</p>}
               <p className="m-0">{k.isi}</p>
               <p className="bch-card-meta m-0">
-                Kontak: {k.kontakSamaran ?? "tidak ada"}. Rekomendasi dari kontak yang sama: {k.cocokRekomendasi}.
+                {k.kontakSamaran
+                  ? `Kontak: ${k.kontakSamaran}. Data lain dari kontak yang sama: ${teksSeKontak(k.seKontak)}.`
+                  : "Kontak: tidak ada."}
               </p>
               <div className="bch-adm-aksi">
-                <TombolAksi aksi={{ aksi: "selesai_koreksi", id: k.id }} label="Selesai" />
+                {k.kontakSamaran && <TombolKontak jenis="koreksi" id={k.id} />}
+                <TombolAksi
+                  aksi={{ aksi: "selesai_koreksi", id: k.id }}
+                  label="Selesai"
+                  tanya={k.kontakSamaran ? TANYA_SELESAI : undefined}
+                />
                 {k.kontakSamaran && (
                   <TombolAksi
                     aksi={{ aksi: "hapus_data_pengirim", id: k.id }}
                     label="Hapus data pengirim"
-                    tanya="Hapus semua rekomendasi dari kontak ini, lalu hapus kontaknya dari permintaan ini?"
+                    tanya={tanyaHapus(k.seKontak)}
                   />
                 )}
               </div>
@@ -201,7 +222,7 @@ export default async function Admin() {
       {antrean?.foto.length ? (
         <ul className="bch-adm-daftar">
           {antrean.foto.map((f) => (
-            <li key={f.id} className="bch-card">
+            <li key={f.id} className="bch-card" data-foto={f.id}>
               <p className="m-0">
                 <strong>{f.judul}</strong>, {f.lokasi}, {f.perkiraanTahun}
               </p>
@@ -210,7 +231,8 @@ export default async function Admin() {
                 Kredit: {f.kredit}. Kontak: {f.kontakSamaran}. Berkas belum diterima lewat situs.
               </p>
               <div className="bch-adm-aksi">
-                <TombolAksi aksi={{ aksi: "selesai_foto", id: f.id }} label="Selesai" />
+                <TombolKontak jenis="foto" id={f.id} />
+                <TombolAksi aksi={{ aksi: "selesai_foto", id: f.id }} label="Selesai" tanya={TANYA_SELESAI} />
               </div>
             </li>
           ))}

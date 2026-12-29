@@ -125,9 +125,10 @@ export const SkemaFoto = z.object({
   perkiraan_tahun: teks(2, 40, "Tulis perkiraan tahun, misalnya “sekitar 1990-an”."),
   cerita: opsional(800),
   kredit: teks(2, 80, "Tulis nama untuk kredit foto."),
-  kontak: kontakWarga("Isi nomor ponsel atau surel yang benar. Kontak ini tidak pernah ditampilkan."),
+  kontak: kontakWarga("Isi nomor ponsel atau surel yang benar. Kontak ini tidak ditampilkan ke publik."),
   punya_hak: benar("Centang bila foto ini milikmu atau kamu berhak membagikannya."),
   izin_tampil: benar("Centang izin tampil untuk mengirim."),
+  setuju: benar(PESAN_PERSETUJUAN),
 });
 export type InputFoto = z.output<typeof SkemaFoto>;
 
@@ -156,6 +157,9 @@ export const SkemaAksi = z.discriminatedUnion("aksi", [
   z.object({ aksi: z.literal("selesai_foto"), id }),
 ]);
 export type AksiModerasi = z.output<typeof SkemaAksi>;
+
+export const SkemaKontak = z.object({ jenis: z.enum(["koreksi", "foto"]), id });
+export type InputKontak = z.output<typeof SkemaKontak>;
 
 export const SkemaMasuk = z.object({
   email: z.string().trim().max(200).optional(),

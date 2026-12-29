@@ -5,7 +5,7 @@
 import { ambilBasisData } from "@/lib/basisdata";
 import type { HasilSyarat, StatusModerasi, TukangPublik } from "./aturan";
 import { modeKiriman, type Env } from "./mode";
-import type { AksiModerasi, InputFoto, InputKoreksi, InputRekomendasi } from "./skema";
+import type { AksiModerasi, InputFoto, InputKontak, InputKoreksi, InputRekomendasi } from "./skema";
 import { storeTukangBasisData } from "./store-basisdata";
 import { storeContoh } from "./store-contoh";
 
@@ -52,10 +52,12 @@ export type KoreksiAdmin = {
   tukangId: string | null;
   isi: string;
   kontakSamaran: string | null;
-  /** Jumlah rekomendasi yang kontaknya sama dengan pengirim koreksi. */
-  cocokRekomendasi: number;
+  /** Data lain dari kontak yang sama, yang ikut terhapus lewat hapus_data_pengirim. */
+  seKontak: SeKontak;
   dibuatAt: string;
 };
+
+export type SeKontak = { rekomendasi: number; koreksi: number; foto: number; newsletter: boolean };
 
 export type FotoAdmin = {
   id: string;
@@ -86,6 +88,8 @@ export interface TukangStore {
   kirimFoto(input: InputFoto): Promise<void>;
   antrean(): Promise<Antrean>;
   moderasi(aksi: AksiModerasi): Promise<void>;
+  /** Kontak lengkap satu pengirim koreksi atau foto, untuk menghubunginya. Kontak perekomendasi tidak bisa dibuka. */
+  bacaKontak(jenis: InputKontak["jenis"], id: string): Promise<string>;
   /** Alamat yang sudah tercatat diterima diam-diam: tidak membocorkan siapa yang berlangganan. */
   langganan(email: string): Promise<void>;
   pelanggan(): Promise<Pelanggan[]>;

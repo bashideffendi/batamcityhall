@@ -3,7 +3,7 @@ import { tulisTanggal } from "@/lib/rapi-teks";
 
 export const MIN_PEREKOMENDASI = 2;
 export const LABEL_CONTOH = "Contoh fiktif";
-export const VERSI_PERSETUJUAN = "2026-11-draf";
+export const VERSI_PERSETUJUAN = "2026-12-draf";
 
 export type StatusModerasi = "menunggu" | "disetujui" | "ditolak";
 
@@ -158,7 +158,7 @@ export function kunciTukang(i: { jasa: string; nama: string; caraHubungi: string
   return `${i.jasa}|nama|${kataNama(i.nama)}|${[...i.areaKecamatan].sort()[0] ?? ""}`;
 }
 
-/** Layar admin hanya menerima versi ini. Kontak lengkap hanya bisa dibaca langsung di basis data. */
+/** Antrean admin hanya memuat versi ini. Kontak lengkap pengirim koreksi dan foto dibuka satu per satu (bacaKontak). */
 export function samarkanKontak(kontak: string | null | undefined): string | null {
   if (!kontak) return null;
   const k = kontak.trim();

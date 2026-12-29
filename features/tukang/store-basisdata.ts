@@ -4,6 +4,7 @@ import { idSah, type BasisData, type Kueri } from "@/lib/basisdata";
 import {
   hariIni,
   kunciTukang,
+  normalKontak,
   ringkasTag,
   samarkanKontak,
   syaratTampil,
@@ -13,7 +14,7 @@ import {
 import { GalatTidakAda } from "./galat";
 import { hashKontak } from "./hash";
 import type { AksiModerasi, InputFoto, InputKoreksi, InputRekomendasi } from "./skema";
-import type { Antrean, TukangStore } from "./store";
+import type { Antrean, SeKontak, TukangStore } from "./store";
 
 type BarisTukang = {
   id: string;
@@ -63,9 +64,8 @@ type BarisKoreksi = {
   tukang_id: string | null;
   isi: string;
   kontak: string | null;
-  kontak_hash: string | null;
   dibuat_at: Date;
-};
+} & SeKontak;
 type BarisFoto = {
   id: string;
   judul: string;
@@ -73,7 +73,7 @@ type BarisFoto = {
   perkiraan_tahun: string;
   cerita: string | null;
   kredit: string;
-  kontak: string;
+  kontak: string | null;
   dibuat_at: Date;
 };
 
@@ -96,6 +96,14 @@ async function ubahSatu<T = { id: string }>(q: Kueri, id: string, teks: string, 
   if (!baris) throw new GalatTidakAda(id);
   return baris;
 }
+
+const TABEL_KONTAK = { koreksi: "koreksi_data", foto: "kiriman_foto" } as const;
+/** Tempat data yang dicocokkan lewat sidik kontak, beserta subjeknya di log persetujuan. */
+const TABEL_PENGIRIM = [
+  ["rekomendasi", "perekomendasi"],
+  ["kiriman_foto", "pengirim_foto"],
+  ["koreksi_data", "pengirim_koreksi"],
+] as const;
 
 /** Entri harus sedang tampil, supaya tombol publik tidak bisa menyentuh yang belum lolos moderasi. */
 const pastikanTampil = (q: Kueri, id: string) => ubahSatu(q, id, "select id from tukang_publik where id = $1");
@@ -159,21 +167,23 @@ async function jalankan(q: Kueri, a: AksiModerasi): Promise<void> {
       return;
     }
     case "selesai_koreksi":
-      await satu("update koreksi_data set ditinjau = true where id = $1 returning id");
+      await satu(
+        "update koreksi_data set ditinjau = true, kontak = null, kontak_hash = null where id = $1 returning id",
+      );
       return;
     case "hapus_data_pengirim": {
-      const { kontak_hash } = await satu<{ kontak_hash: string | null }>(
-        "select kontak_hash from koreksi_data where id = $1 for update",
+      const { kontak } = await satu<{ kontak: string }>(
+        "select kontak from koreksi_data where id = $1 and kontak is not null for update",
       );
-      if (kontak_hash) {
-        await q("delete from rekomendasi where kontak_hash = $1", [kontak_hash]);
-        await catat(q, { subjek: "perekomendasi", aksi: "hapus" });
+      for (const [tabel, subjek] of TABEL_PENGIRIM) {
+        const terhapus = await q(`delete from ${tabel} where kontak_hash = $1 returning id`, [hashKontak(kontak)]);
+        if (terhapus.length) await catat(q, { subjek, aksi: "hapus" });
       }
-      await q("update koreksi_data set ditinjau = true, kontak = null, kontak_hash = null where id = $1", [a.id]);
+      await q("delete from newsletter where email = $1", [normalKontak(kontak)]);
       return;
     }
     case "selesai_foto":
-      await satu("update kiriman_foto set ditinjau = true where id = $1 returning id");
+      await satu("update kiriman_foto set ditinjau = true, kontak = null where id = $1 returning id");
       return;
   }
 }
@@ -265,9 +275,19 @@ export function storeTukangBasisData(db: BasisData): TukangStore {
     kirimFoto: (i: InputFoto) =>
       db.transaksi(async (q) => {
         await q(
-          `insert into kiriman_foto (judul, lokasi, perkiraan_tahun, cerita, kredit, kontak, punya_hak, izin_tampil)
-           values ($1, $2, $3, $4, $5, $6, $7, $8)`,
-          [i.judul, i.lokasi, i.perkiraan_tahun, i.cerita, i.kredit, i.kontak, i.punya_hak, i.izin_tampil],
+          `insert into kiriman_foto (judul, lokasi, perkiraan_tahun, cerita, kredit, kontak, kontak_hash, punya_hak, izin_tampil)
+           values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+          [
+            i.judul,
+            i.lokasi,
+            i.perkiraan_tahun,
+            i.cerita,
+            i.kredit,
+            i.kontak,
+            hashKontak(i.kontak),
+            i.punya_hak,
+            i.izin_tampil,
+          ],
         );
         await catat(q, { subjek: "pengirim_foto", aksi: "setuju" });
       }),
@@ -300,7 +320,12 @@ export function storeTukangBasisData(db: BasisData): TukangStore {
            where not l.ditinjau and l.jenis <> 'masih_buka' order by l.dibuat_at`,
         ),
         db.q<BarisKoreksi>(
-          "select id, jenis, tempat_id, tukang_id, isi, kontak, kontak_hash, dibuat_at from koreksi_data where not ditinjau order by dibuat_at",
+          `select k.id, k.jenis, k.tempat_id, k.tukang_id, k.isi, k.kontak, k.dibuat_at,
+             (select count(*)::int from rekomendasi r where r.kontak_hash = k.kontak_hash) as rekomendasi,
+             (select count(*)::int from koreksi_data l where l.kontak_hash = k.kontak_hash and l.id <> k.id) as koreksi,
+             (select count(*)::int from kiriman_foto f where f.kontak_hash = k.kontak_hash) as foto,
+             exists (select 1 from newsletter n where n.email = lower(k.kontak)) as newsletter
+           from koreksi_data k where not k.ditinjau order by k.dibuat_at`,
         ),
         db.q<BarisFoto>(
           "select id, judul, lokasi, perkiraan_tahun, cerita, kredit, kontak, dibuat_at from kiriman_foto where not ditinjau order by dibuat_at",
@@ -353,7 +378,7 @@ export function storeTukangBasisData(db: BasisData): TukangStore {
           tukangId: k.tukang_id,
           isi: k.isi,
           kontakSamaran: samarkanKontak(k.kontak),
-          cocokRekomendasi: k.kontak_hash ? rek.filter((r) => r.kontak_hash === k.kontak_hash).length : 0,
+          seKontak: { rekomendasi: k.rekomendasi, koreksi: k.koreksi, foto: k.foto, newsletter: k.newsletter },
           dibuatAt: k.dibuat_at.toISOString(),
         })),
         foto: foto.map((f) => ({
@@ -370,5 +395,10 @@ export function storeTukangBasisData(db: BasisData): TukangStore {
     },
 
     moderasi: (a) => db.transaksi((q) => jalankan(q, a)),
+
+    async bacaKontak(jenis, id) {
+      const teks = `select kontak from ${TABEL_KONTAK[jenis]} where id = $1 and kontak is not null`;
+      return (await ubahSatu<{ kontak: string }>(db.q, id, teks)).kontak;
+    },
   };
 }

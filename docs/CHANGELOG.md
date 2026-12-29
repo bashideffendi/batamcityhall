@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-30 · Persetujuan dan penghapusan data warga (belum ditayangkan)
+
+Teks persetujuan dicocokkan dengan kerja situsnya atas permintaan pemilik. Versi teksnya `2026-12-draf`, menunggu persetujuan pemilik.
+
+- **Hapus data pengirim** kini membuang rekomendasi, koreksi, keterangan foto lama, dan langganan newsletter dari kontak yang sama. Sebelumnya hanya rekomendasi. Antrean menyebut apa saja yang ikut terhapus.
+- **Kontak pengirim** koreksi dan foto dihapus begitu ditandai selesai. Keterangan foto menyimpan sidik kontaknya, supaya permintaan hapus sesudah itu masih bisa dicocokkan.
+- **Lihat kontak** di antrean membuka kontak lengkap satu pengirim koreksi atau foto, supaya moderator bisa menghubunginya. Kontak perekomendasi tetap tidak bisa dibuka.
+- **Formulir foto lama:** lisensi CC BY 4.0 dan artinya masuk ke kalimat yang dicentang, dan ada persetujuan sendiri untuk menyimpan kontak.
+- **Privasi:** menyebut apa yang dihapus dan yang tersisa, tombol di kartu tukang, serta cadangan paling lama 30 hari.
+
 ## 2026-12-29 · Penyimpanan tetap dan login admin (belum ditayangkan)
 
 Permintaan pemilik sesudah layar dashboard disetujui. Dibuat dan diuji di komputer pengembang dengan data sintetis; belum terpasang di server mana pun. Cara memasang: `docs/BASISDATA.md`.

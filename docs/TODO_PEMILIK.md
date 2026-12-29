@@ -61,7 +61,7 @@ Tanpa basis data, semua formulir (rekomendasi tukang, koreksi, foto lama) jujur 
 
 1. Siapkan VPS dengan PostgreSQL. Pemasangannya di `docs/BASISDATA.md`; tabelnya dibuat sendiri oleh situs.
 2. Tentukan email untuk akun admin. Kata sandinya diketik sendiri oleh pemilik akun.
-3. Baca dan setujui teks persetujuan di formulir dan halaman Privasi. Versinya masih `2026-11-draf`.
+3. Baca dan setujui teks persetujuan di formulir dan halaman Privasi. Versinya masih `2026-12-draf`.
 4. Isi tukang dari rekomendasi warga. Sengaja tidak ada data awal.
 
 ## Keputusan yang saya ambil dan bisa Anda ubah

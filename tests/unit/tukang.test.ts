@@ -262,10 +262,12 @@ describe("validasi kiriman", () => {
       kontak: "a@b.invalid",
       punya_hak: true,
       izin_tampil: true,
+      setuju: true,
     };
     expect(SkemaFoto.safeParse(dasar).success).toBe(true);
     expect(SkemaFoto.safeParse({ ...dasar, izin_tampil: false }).success).toBe(false);
     expect(SkemaFoto.safeParse({ ...dasar, punya_hak: false }).success).toBe(false);
+    expect(SkemaFoto.safeParse({ ...dasar, setuju: false }).success).toBe(false);
   });
 
   it("laporan butuh id entri yang sah", () => {
@@ -402,11 +404,14 @@ describe("store contoh", () => {
       }),
     );
     const { koreksi } = await store.antrean();
-    expect(koreksi[0].cocokRekomendasi).toBe(1);
+    expect(koreksi[0].seKontak.rekomendasi).toBe(1);
     await store.moderasi({ aksi: "hapus_data_pengirim", id: koreksi[0].id });
     expect(data.rekomendasi.some((r) => r.kontakPerekomendasi === "warga-a@contoh.invalid")).toBe(false);
     expect(JSON.stringify(data)).not.toMatch(/warga-a@/i);
-    expect(data.consent.at(-1)).toMatchObject({ subjek: "perekomendasi", aksi: "hapus" });
+    expect(data.consent.slice(-2)).toMatchObject([
+      { subjek: "perekomendasi", aksi: "hapus" },
+      { subjek: "pengirim_koreksi", aksi: "hapus" },
+    ]);
     expect((await store.antrean()).koreksi).toEqual([]);
   });
 
@@ -519,6 +524,7 @@ describe("route handler", () => {
           kontak: "foto@contoh.invalid",
           punya_hak: true,
           izin_tampil: true,
+          setuju: true,
         }),
       );
       expect(r.status).toBe(200);

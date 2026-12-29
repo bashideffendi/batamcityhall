@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { kirimJson } from "../Kolom";
-import type { AksiModerasi } from "../skema";
+import type { AksiModerasi, InputKontak } from "../skema";
 
 function useAksi() {
   const router = useRouter();
@@ -43,6 +43,38 @@ export function TombolAksi({
         }}
       >
         {label}
+      </button>
+      {galat && (
+        <span className="bch-tk-galat" role="alert">
+          {galat}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** Antrean hanya memuat kontak tersamar. Yang lengkap diambil saat tombol ini ditekan. */
+export function TombolKontak({ jenis, id }: InputKontak) {
+  const [kontak, setKontak] = useState("");
+  const [galat, setGalat] = useState("");
+  const [sibuk, mulai] = useTransition();
+  if (kontak) return <span role="status">{kontak}</span>;
+  return (
+    <>
+      <button
+        type="button"
+        className="bch-btn"
+        data-variant="ghost"
+        disabled={sibuk}
+        onClick={() =>
+          mulai(async () => {
+            const j = await kirimJson<{ kontak: string }>("/api/admin/kontak", { jenis, id });
+            setKontak(j.kontak ?? "");
+            setGalat(j.ok ? "" : (j.pesan ?? "Kontak gagal dibaca."));
+          })
+        }
+      >
+        Lihat kontak
       </button>
       {galat && (
         <span className="bch-tk-galat" role="alert">

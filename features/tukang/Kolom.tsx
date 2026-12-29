@@ -4,16 +4,21 @@ import type { ReactNode } from "react";
 
 export type JawabanKirim = { ok: boolean; pesan?: string; galat?: Record<string, string> };
 
-export async function kirimJson(url: string, isi: unknown, method = "POST"): Promise<JawabanKirim> {
+export async function kirimJson<T = unknown>(
+  url: string,
+  isi: unknown,
+  method = "POST",
+): Promise<JawabanKirim & Partial<T>> {
   try {
     const r = await fetch(url, {
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(isi),
     });
-    return (await r.json()) as JawabanKirim;
+    return (await r.json()) as JawabanKirim & Partial<T>;
   } catch {
-    return { ok: false, pesan: "Kiriman belum masuk karena jaringan bermasalah. Coba lagi." };
+    return { ok: false, pesan: "Kiriman belum masuk karena jaringan bermasalah. Coba lagi." } as JawabanKirim &
+      Partial<T>;
   }
 }
 

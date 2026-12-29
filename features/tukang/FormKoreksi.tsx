@@ -75,14 +75,15 @@ export default function FormKoreksi({
       <Kolom
         nama="kontak"
         label="Nomor ponsel atau surel (boleh dikosongkan)"
-        petunjuk="Tidak pernah ditampilkan. Wajib untuk permintaan data pribadi supaya kami dapat memastikan pemiliknya."
+        petunjuk="Tidak ditampilkan ke publik. Wajib untuk permintaan data pribadi supaya kami dapat memastikan pemiliknya."
         galat={galat.kontak}
       >
         {(a) => <input {...a} className="bch-input" name="kontak" maxLength={120} autoComplete="off" />}
       </Kolom>
 
       <CekPersetujuan nama="setuju" galat={galat.setuju} required={false}>
-        Kalau saya meninggalkan kontak, saya setuju kontak itu disimpan untuk menindaklanjuti koreksi ini.
+        Kalau saya meninggalkan kontak, saya setuju kontak itu disimpan untuk menindaklanjuti koreksi ini, lalu dihapus
+        setelah selesai ditangani.
       </CekPersetujuan>
 
       <div>

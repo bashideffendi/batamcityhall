@@ -27,7 +27,7 @@ Skemanya di `basisdata/`, satu berkas per perubahan, dijalankan berurutan dan se
 
 - Tulisan Jurnal beserta riwayat versinya, agenda, lowongan, infografik, foto tempat, serta ubahan data makanan dan food court.
 - Gambar unggahan, di tabel `berkas`. Alamatnya di tulisan selalu `/api/konten/gambar/…`, jadi nanti bisa dipindah ke Cloudflare R2 tanpa mengubah tulisan.
-- Kiriman warga. Halaman publik hanya membaca view `tukang_publik` dan `rekomendasi_publik`, yang tidak memuat kontak pengirim.
+- Kiriman warga. Halaman publik hanya membaca view `tukang_publik` dan `rekomendasi_publik`, yang tidak memuat kontak pengirim. Kontak di koreksi dan keterangan foto dikosongkan begitu ditandai selesai.
 - Akun admin (kata sandi sebagai hash scrypt) dan sesi masuk (8 jam, hanya sidik kukinya).
 
 ## Bila basis data mati
@@ -47,7 +47,7 @@ pg_dump --format=custom --file=barelang.dump "$DATABASE_URL"
 pg_restore --clean --if-exists --no-owner --dbname="$DATABASE_URL" barelang.dump
 ```
 
-Jadwal cadangan harian ke R2 dipasang bersama VPS-nya. Kedua perintah ini belum pernah dicoba di repo ini: coba pulihkan sekali ke basis data kosong sebelum situsnya dipakai sungguhan.
+Jadwal cadangan harian ke R2 dipasang bersama VPS-nya. Halaman Privasi menjanjikan cadangan disimpan **paling lama 30 hari**, jadi penghapusan cadangan lama dipasang sekaligus. Memulihkan cadangan juga mengembalikan data yang sudah dihapus atas permintaan warga: hapus lagi data dari permintaan yang masuk sesudah cadangan itu dibuat. Kedua perintah ini belum pernah dicoba di repo ini: coba pulihkan sekali ke basis data kosong sebelum situsnya dipakai sungguhan.
 
 ## Mencoba di komputer sendiri
 

@@ -27,7 +27,7 @@ import {
 } from "@/features/tukang/akun-admin";
 import { hariIni, syaratTampil, type StatusModerasi } from "@/features/tukang/aturan";
 import { GalatTidakAda } from "@/features/tukang/galat";
-import { SkemaKoreksi, SkemaRekomendasi } from "@/features/tukang/skema";
+import { SkemaFoto, SkemaKoreksi, SkemaRekomendasi } from "@/features/tukang/skema";
 import type { TukangStore } from "@/features/tukang/store";
 import { storeTukangBasisData } from "@/features/tukang/store-basisdata";
 import { buatStoreContoh } from "@/features/tukang/store-contoh";
@@ -321,6 +321,20 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
   });
 });
 
+const koreksi = (ubah: Record<string, unknown> = {}) =>
+  SkemaKoreksi.parse({ jenis: "tutup_pindah", isi: "Kantornya sudah pindah.", setuju: true, ...ubah });
+const foto = (ubah: Record<string, unknown> = {}) =>
+  SkemaFoto.parse({
+    judul: "Pelabuhan lama",
+    lokasi: "Sekupang",
+    perkiraan_tahun: "1990-an",
+    kredit: "Warga Uji",
+    kontak: "foto@contoh.invalid",
+    punya_hak: true,
+    izin_tampil: true,
+    setuju: true,
+    ...ubah,
+  });
 const rekomendasi = (ubah: Record<string, unknown> = {}) =>
   SkemaRekomendasi.parse({
     nama_tukang: "Penjahit Uji",
@@ -433,11 +447,67 @@ describe.each(["contoh", "basisdata"] as const)("kiriman warga: %s", (jenis) => 
     );
     const a = await s.antrean();
     expect(JSON.stringify(a)).not.toMatch(/warga-a@/i);
-    expect(a.koreksi[0]).toMatchObject({ jenis: "hapus_data", cocokRekomendasi: 1, tempatId: null, tukangId: null });
+    expect(a.koreksi[0]).toMatchObject({
+      jenis: "hapus_data",
+      seKontak: { rekomendasi: 1, koreksi: 0, foto: 0, newsletter: false },
+      tempatId: null,
+      tukangId: null,
+    });
     await s.moderasi({ aksi: "hapus_data_pengirim", id: a.koreksi[0].id });
     const b = await s.antrean();
     expect(b.koreksi).toEqual([]);
     expect(b.tukang[0].rekomendasi).toEqual([]);
+  });
+
+  it("permintaan hapus membuang semua data dari kontak itu, dan tidak menyentuh milik orang lain", async () => {
+    const A = "warga-a@contoh.invalid";
+    const B = "warga-b@contoh.invalid";
+    for (const kontak of [A, B]) {
+      await s.kirimRekomendasi(rekomendasi({ kontak_perekomendasi: kontak }));
+      await s.kirimFoto(foto({ kontak, judul: `Selesai ${kontak[6]}` }));
+      await s.kirimFoto(foto({ kontak, judul: `Baru ${kontak[6]}` }));
+      await s.kirimKoreksi(koreksi({ kontak, isi: `Jam bukanya keliru, kata ${kontak[6]}.` }));
+      await s.langganan(kontak);
+    }
+    await s.kirimKoreksi(koreksi({ isi: "Koreksi tanpa kontak sama sekali." }));
+    await s.kirimKoreksi(koreksi({ jenis: "hapus_data", kontak: " Warga-A@Contoh.invalid ", isi: "Hapus data saya." }));
+    // Foto yang sudah selesai tidak lagi menyimpan kontak, tetapi tetap harus ikut terhapus.
+    for (const f of (await s.antrean()).foto.filter((x) => x.judul.startsWith("Selesai")))
+      await s.moderasi({ aksi: "selesai_foto", id: f.id });
+
+    const minta = (await s.antrean()).koreksi.find((k) => k.jenis === "hapus_data")!;
+    expect(minta.seKontak).toEqual({ rekomendasi: 1, koreksi: 1, foto: 2, newsletter: true });
+    await s.moderasi({ aksi: "hapus_data_pengirim", id: minta.id });
+
+    const sisa = await s.antrean();
+    expect(sisa.tukang[0].rekomendasi).toHaveLength(1);
+    expect(sisa.foto.map((f) => f.judul)).toEqual(["Baru b"]);
+    expect(sisa.koreksi.map((k) => k.isi)).toEqual([
+      "Jam bukanya keliru, kata b.",
+      "Koreksi tanpa kontak sama sekali.",
+    ]);
+    expect(sisa.koreksi.map((k) => k.seKontak)).toEqual([
+      { rekomendasi: 1, koreksi: 0, foto: 2, newsletter: true },
+      { rekomendasi: 0, koreksi: 0, foto: 0, newsletter: false },
+    ]);
+    expect((await s.pelanggan()).map((p) => p.email)).toEqual([B]);
+    await expect(s.moderasi({ aksi: "hapus_data_pengirim", id: minta.id })).rejects.toBeInstanceOf(GalatTidakAda);
+  });
+
+  it("kontak lengkap terbuka untuk koreksi dan foto, lalu hilang setelah selesai", async () => {
+    await s.kirimKoreksi(koreksi({ kontak: "0812-0000-1111" }));
+    await s.kirimFoto(foto({ kontak: "foto@contoh.invalid" }));
+    const a = await s.antrean();
+    const [k, f] = [a.koreksi[0].id, a.foto[0].id];
+    expect(await s.bacaKontak("koreksi", k)).toBe("0812-0000-1111");
+    expect(await s.bacaKontak("foto", f)).toBe("foto@contoh.invalid");
+    await expect(s.bacaKontak("foto", k)).rejects.toBeInstanceOf(GalatTidakAda);
+    await s.moderasi({ aksi: "selesai_koreksi", id: k });
+    await s.moderasi({ aksi: "selesai_foto", id: f });
+    await expect(s.bacaKontak("koreksi", k)).rejects.toBeInstanceOf(GalatTidakAda);
+    await expect(s.bacaKontak("foto", f)).rejects.toBeInstanceOf(GalatTidakAda);
+    // Tanpa kontak tidak ada yang bisa dicocokkan, jadi tidak boleh tampak berhasil.
+    await expect(s.moderasi({ aksi: "hapus_data_pengirim", id: k })).rejects.toBeInstanceOf(GalatTidakAda);
   });
 
   it("menggabungkan dua entri, tetapi tidak dengan dirinya sendiri", async () => {
@@ -473,6 +543,8 @@ describe.each(["contoh", "basisdata"] as const)("kiriman warga: %s", (jenis) => 
         await expect(s.moderasi({ aksi, id }), `${aksi} ${id}`).rejects.toBeInstanceOf(GalatTidakAda);
       }
       await expect(s.laporkanMasalah(id, "Alasan uji")).rejects.toBeInstanceOf(GalatTidakAda);
+      await expect(s.bacaKontak("koreksi", id)).rejects.toBeInstanceOf(GalatTidakAda);
+      await expect(s.bacaKontak("foto", id)).rejects.toBeInstanceOf(GalatTidakAda);
     }
   });
 
@@ -483,19 +555,10 @@ describe.each(["contoh", "basisdata"] as const)("kiriman warga: %s", (jenis) => 
     await s.moderasi({ aksi: "hapus_tukang", id });
     await expect(s.moderasi({ aksi: "tandai_dicek", id })).rejects.toBeInstanceOf(GalatTidakAda);
 
-    await s.kirimFoto({
-      judul: "Pelabuhan lama",
-      lokasi: "Sekupang",
-      perkiraan_tahun: "1990-an",
-      cerita: null,
-      kredit: "Warga Uji",
-      kontak: "foto@contoh.invalid",
-      punya_hak: true,
-      izin_tampil: true,
-    });
-    const { foto } = await s.antrean();
-    expect(foto[0]).toMatchObject({ judul: "Pelabuhan lama", cerita: null, kontakSamaran: "f***@contoh.invalid" });
-    await s.moderasi({ aksi: "selesai_foto", id: foto[0].id });
+    await s.kirimFoto(foto());
+    const [f] = (await s.antrean()).foto;
+    expect(f).toMatchObject({ judul: "Pelabuhan lama", cerita: null, kontakSamaran: "f***@contoh.invalid" });
+    await s.moderasi({ aksi: "selesai_foto", id: f.id });
     expect((await s.antrean()).foto).toEqual([]);
 
     await s.langganan("a@contoh.invalid");
@@ -526,6 +589,41 @@ describe("kiriman warga, khusus PostgreSQL", () => {
       { subjek: "perekomendasi", aksi: "setuju", tukang_id: null, rekomendasi_id: null, catatan: null },
       { subjek: "tukang", aksi: "hapus", tukang_id: null, rekomendasi_id: null, catatan: null },
     ]);
+  });
+
+  it("sesudah selesai dan sesudah dihapus, tidak ada kontak yang tertinggal di tabel mana pun", async () => {
+    const s = storeTukangBasisData(db);
+    const kontak = "warga-a@contoh.invalid";
+    await s.kirimFoto(foto({ kontak }));
+    await s.kirimKoreksi(koreksi({ kontak }));
+    const a = await s.antrean();
+    await s.moderasi({ aksi: "selesai_foto", id: a.foto[0].id });
+    await s.moderasi({ aksi: "selesai_koreksi", id: a.koreksi[0].id });
+    expect(await db.q("select kontak, kontak_hash from koreksi_data")).toEqual([{ kontak: null, kontak_hash: null }]);
+    expect(await db.q("select kontak, kontak_hash is not null as sidik from kiriman_foto")).toEqual([
+      { kontak: null, sidik: true },
+    ]);
+
+    await s.kirimKoreksi(koreksi({ jenis: "hapus_data", kontak }));
+    await s.moderasi({ aksi: "hapus_data_pengirim", id: (await s.antrean()).koreksi[0].id });
+    expect(await db.q("select id from kiriman_foto")).toEqual([]);
+    expect(await db.q("select kontak from koreksi_data")).toEqual([{ kontak: null }]);
+    expect(await db.q("select subjek from log_persetujuan where aksi = 'hapus' order by id")).toEqual([
+      { subjek: "pengirim_foto" },
+      { subjek: "pengirim_koreksi" },
+    ]);
+  });
+
+  it("permintaan hapus batal seluruhnya bila satu langkahnya gagal", async () => {
+    const s = storeTukangBasisData(db);
+    const kontak = "warga-a@contoh.invalid";
+    await s.kirimRekomendasi(rekomendasi({ kontak_perekomendasi: kontak }));
+    await s.kirimKoreksi(koreksi({ jenis: "hapus_data", kontak }));
+    const { id } = (await s.antrean()).koreksi[0];
+    await db.q("alter table log_persetujuan add constraint uji_gagal check (false) not valid");
+    await expect(s.moderasi({ aksi: "hapus_data_pengirim", id })).rejects.toThrow();
+    await db.q("alter table log_persetujuan drop constraint uji_gagal");
+    expect((await s.antrean()).koreksi[0].seKontak.rekomendasi).toBe(1);
   });
 
   it("view publik dan syaratTampil sepakat untuk semua kombinasi", async () => {

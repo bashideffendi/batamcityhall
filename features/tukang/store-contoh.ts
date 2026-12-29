@@ -6,6 +6,7 @@ import {
   kePublik,
   kunciTukang,
   LABEL_CONTOH,
+  normalKontak,
   samarkanKontak,
   syaratTampil,
   VERSI_PERSETUJUAN,
@@ -26,7 +27,13 @@ type Laporan = {
   dibuatAt: string;
 };
 type Koreksi = InputKoreksi & { id: string; kontakHash: string | null; status: "baru" | "ditinjau"; dibuatAt: string };
-type Foto = InputFoto & { id: string; status: "baru" | "ditinjau"; dibuatAt: string };
+type Foto = Omit<InputFoto, "kontak"> & {
+  kontak: string | null;
+  kontakHash: string;
+  id: string;
+  status: "baru" | "ditinjau";
+  dibuatAt: string;
+};
 
 export type DataContoh = {
   tukang: TukangBaris[];
@@ -123,6 +130,16 @@ export function buatStoreContoh(data: DataContoh = dataAwalContoh()): TukangStor
   };
   const catat = (subjek: string, aksi: string, tukangId: string | null) =>
     data.consent.push({ subjek, aksi, tukangId, versi: VERSI_PERSETUJUAN, dicatatAt: new Date().toISOString() });
+  const seKontak = (k: Koreksi) => {
+    const jumlah = (baris: { kontakHash: string | null }[]) =>
+      k.kontakHash ? baris.filter((b) => b.kontakHash === k.kontakHash).length : 0;
+    return {
+      rekomendasi: jumlah(data.rekomendasi),
+      koreksi: jumlah(data.koreksi.filter((x) => x !== k)),
+      foto: jumlah(data.foto),
+      newsletter: !!k.kontak && (data.newsletter ?? []).some((p) => p.email === normalKontak(k.kontak ?? "")),
+    };
+  };
   const sedangTampil = (id: string) => {
     const t = tukangAda(id);
     if (!syaratTampil(t, rekDari(id)).boleh) throw new GalatTidakAda(id);
@@ -211,7 +228,8 @@ export function buatStoreContoh(data: DataContoh = dataAwalContoh()): TukangStor
 
     async langganan(email: string) {
       data.newsletter ??= [];
-      if (!data.newsletter.some((p) => p.email === email)) data.newsletter.push({ email, dibuatAt: new Date().toISOString() });
+      if (!data.newsletter.some((p) => p.email === email))
+        data.newsletter.push({ email, dibuatAt: new Date().toISOString() });
     },
 
     async pelanggan() {
@@ -223,7 +241,13 @@ export function buatStoreContoh(data: DataContoh = dataAwalContoh()): TukangStor
     },
 
     async kirimFoto(i: InputFoto) {
-      data.foto.push({ ...i, id: randomUUID(), status: "baru", dibuatAt: new Date().toISOString() });
+      data.foto.push({
+        ...i,
+        kontakHash: hashKontak(i.kontak),
+        id: randomUUID(),
+        status: "baru",
+        dibuatAt: new Date().toISOString(),
+      });
       catat("pengirim_foto", "setuju", null);
     },
 
@@ -277,7 +301,7 @@ export function buatStoreContoh(data: DataContoh = dataAwalContoh()): TukangStor
             tukangId: k.tukang_id,
             isi: k.isi,
             kontakSamaran: samarkanKontak(k.kontak),
-            cocokRekomendasi: k.kontakHash ? data.rekomendasi.filter((r) => r.kontakHash === k.kontakHash).length : 0,
+            seKontak: seKontak(k),
             dibuatAt: k.dibuatAt,
           })),
         foto: data.foto
@@ -371,27 +395,41 @@ export function buatStoreContoh(data: DataContoh = dataAwalContoh()): TukangStor
           const k = data.koreksi.find((x) => x.id === a.id);
           if (!k) throw new GalatTidakAda(a.id);
           k.status = "ditinjau";
+          k.kontak = null;
+          k.kontakHash = null;
           return;
         }
         case "hapus_data_pengirim": {
           const k = data.koreksi.find((x) => x.id === a.id);
-          if (!k) throw new GalatTidakAda(a.id);
-          if (k.kontakHash) {
-            data.rekomendasi = data.rekomendasi.filter((r) => r.kontakHash !== k.kontakHash);
-            catat("perekomendasi", "hapus", null);
-          }
-          k.status = "ditinjau";
-          k.kontak = null;
-          k.kontakHash = null;
+          if (!k?.kontak) throw new GalatTidakAda(a.id);
+          const { kontakHash } = k;
+          const email = normalKontak(k.kontak);
+          const milikLain = (b: { kontakHash: string | null }) => b.kontakHash !== kontakHash;
+          const ada = seKontak(k);
+          data.rekomendasi = data.rekomendasi.filter(milikLain);
+          data.foto = data.foto.filter(milikLain);
+          data.koreksi = data.koreksi.filter(milikLain);
+          data.newsletter = (data.newsletter ?? []).filter((p) => p.email !== email);
+          if (ada.rekomendasi) catat("perekomendasi", "hapus", null);
+          if (ada.foto) catat("pengirim_foto", "hapus", null);
+          catat("pengirim_koreksi", "hapus", null);
           return;
         }
         case "selesai_foto": {
           const f = data.foto.find((x) => x.id === a.id);
           if (!f) throw new GalatTidakAda(a.id);
           f.status = "ditinjau";
+          f.kontak = null;
           return;
         }
       }
+    },
+
+    async bacaKontak(jenis, id) {
+      const baris: { id: string; kontak: string | null }[] = data[jenis];
+      const kontak = baris.find((x) => x.id === id)?.kontak;
+      if (!kontak) throw new GalatTidakAda(id);
+      return kontak;
     },
   };
 }

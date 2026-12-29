@@ -210,6 +210,7 @@ create table koreksi_data (
   tempat_id text,
   tukang_id uuid references tukang (id) on delete set null,
   isi text not null,
+  -- Keduanya dikosongkan setelah koreksinya selesai ditangani.
   kontak text,
   kontak_hash text,
   ditinjau boolean not null default false,
@@ -224,7 +225,9 @@ create table kiriman_foto (
   perkiraan_tahun text not null,
   cerita text,
   kredit text not null,
-  kontak text not null,
+  -- Kontak dikosongkan setelah selesai ditangani. Sidiknya tetap, untuk mencocokkan permintaan hapus dari pengirimnya.
+  kontak text,
+  kontak_hash text not null,
   punya_hak boolean not null check (punya_hak),
   izin_tampil boolean not null check (izin_tampil),
   ditinjau boolean not null default false,

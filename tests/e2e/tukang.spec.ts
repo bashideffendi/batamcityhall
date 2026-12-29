@@ -15,6 +15,17 @@ async function modeServer(request: APIRequestContext): Promise<string | null> {
 let nomor = 0;
 const unik = (dasar: string) => `${dasar} ${Date.now().toString(36)}${(nomor += 1)}${Math.floor(Math.random() * 1e4)}`;
 
+const FOTO = {
+  judul: "Pelabuhan rekaan",
+  lokasi: "Sekupang",
+  perkiraan_tahun: "1990-an",
+  kredit: "Warga Rekaan",
+  kontak: "foto@contoh.invalid",
+  punya_hak: true,
+  izin_tampil: true,
+  setuju: true,
+};
+
 /** Isi lewat formulir sungguhan. */
 async function kirimLewatForm(page: Page, nama: string, kontak: string) {
   await page.goto("/tukang/rekomendasi");
@@ -227,6 +238,9 @@ test.describe("alur penuh", () => {
     const nama = unik("Hapus Uji");
     const kontak = `${nama.toLowerCase().replaceAll(" ", "-")}@contoh.invalid`;
     await kirimLewatApi(request, nama, kontak);
+    const foto = { ...FOTO, judul: `Foto ${nama}`, kontak };
+    expect((await request.post("/api/kiriman-foto", { data: foto })).status()).toBe(200);
+    expect((await request.post("/api/newsletter", { data: { email: kontak } })).status()).toBe(200);
 
     await page.goto("/koreksi?jenis=hapus_data");
     await expect(page.getByLabel("Jenis Koreksi")).toHaveValue("hapus_data");
@@ -240,25 +254,57 @@ test.describe("alur penuh", () => {
 
     await masukAdmin(page);
     const k = page.locator("[data-koreksi]", { hasText: nama });
-    await expect(k).toContainText("Rekomendasi dari kontak yang sama: 1");
+    await expect(k).toContainText(
+      "Data lain dari kontak yang sama: 1 rekomendasi, 1 kiriman foto, langganan newsletter.",
+    );
+    const f = page.locator("[data-foto]", { hasText: foto.judul });
+    await expect(f).toBeVisible();
     expect(await page.content()).not.toContain(kontak);
     page.once("dialog", (d) => d.accept());
     await k.getByRole("button", { name: "Hapus data pengirim" }).click();
     await expect(kartuAntrean(page, nama).locator("[data-rekomendasi]")).toHaveCount(0);
+    await expect(k).toHaveCount(0);
+    await expect(f).toHaveCount(0);
+    await page.goto("/admin/newsletter");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByText(kontak)).toHaveCount(0);
+  });
+
+  test("keterangan foto lama: kontak pengirim terbuka hanya saat diminta, lalu hilang setelah selesai", async ({
+    page,
+  }) => {
+    const judul = unik("Pelabuhan rekaan");
+    const kontak = `${judul.toLowerCase().replaceAll(" ", "-")}@contoh.invalid`;
+    await page.goto("/cerita/dulu");
+    await page.getByLabel("Judul atau isi foto").fill(judul);
+    await page.getByLabel("Lokasi foto").fill("Sekupang");
+    await page.getByLabel("Tahun atau perkiraan tahun").fill("1990-an");
+    await page.getByLabel("Nama untuk kredit foto").fill("Warga Rekaan");
+    await page.getByLabel("Nomor ponsel atau surel").fill(kontak);
+    await page.getByRole("checkbox", { name: /Foto ini milik saya/ }).check();
+    await page.getByRole("checkbox", { name: /lisensi CC BY 4\.0/ }).check();
+    // Persetujuan menyimpan kontak wajib: peramban menahan formulirnya sampai dicentang.
+    await page.getByRole("button", { name: "Kirim keterangan foto" }).click();
+    await expect(page.getByText("Moderator akan menghubungi kontakmu")).toHaveCount(0);
+    await page.getByRole("checkbox", { name: /Saya setuju kontak saya disimpan/ }).check();
+    await page.getByRole("button", { name: "Kirim keterangan foto" }).click();
+    await expect(page.getByText("Moderator akan menghubungi kontakmu")).toBeVisible();
+
+    await masukAdmin(page);
+    const f = page.locator("[data-foto]", { hasText: judul });
+    await expect(f).toBeVisible();
+    expect(await page.content()).not.toContain(kontak);
+    await f.getByRole("button", { name: "Lihat kontak" }).click();
+    await expect(f.getByText(kontak, { exact: true })).toBeVisible();
+    page.once("dialog", (d) => d.accept());
+    await f.getByRole("button", { name: "Selesai" }).click();
+    await expect(f).toHaveCount(0);
   });
 
   test("kiriman foto hanya menerima metadata dan izin", async ({ request }) => {
-    const data = {
-      judul: "Pelabuhan rekaan",
-      lokasi: "Sekupang",
-      perkiraan_tahun: "1990-an",
-      kredit: "Warga Rekaan",
-      kontak: "foto@contoh.invalid",
-      punya_hak: true,
-      izin_tampil: true,
-    };
-    expect((await request.post("/api/kiriman-foto", { data })).status()).toBe(200);
-    expect((await request.post("/api/kiriman-foto", { data: { ...data, izin_tampil: false } })).status()).toBe(400);
+    expect((await request.post("/api/kiriman-foto", { data: FOTO })).status()).toBe(200);
+    for (const izin of ["punya_hak", "izin_tampil", "setuju"])
+      expect((await request.post("/api/kiriman-foto", { data: { ...FOTO, [izin]: false } })).status()).toBe(400);
   });
 
   test("admin menolak yang belum masuk, dan API moderasi juga", async ({ page, request }) => {
@@ -283,6 +329,11 @@ test.describe("alur penuh", () => {
       data: { aksi: "tandai_dicek", id: "00000000-0000-4000-8000-000000000001" },
     });
     expect(tanpaKuki.status()).toBe(403);
+    const kontakTanpaKuki = await request.post("/api/admin/kontak", {
+      headers: { origin: asal },
+      data: { jenis: "foto", id: "00000000-0000-4000-8000-000000000001" },
+    });
+    expect(kontakTanpaKuki.status()).toBe(403);
     const asalLain = await page.request.post("/api/admin/masuk", {
       headers: { origin: "http://jahat.invalid" },
       data: ISI_MASUK,

@@ -35,7 +35,8 @@ export default async function Privasi() {
             dikirim ke server kami.
           </li>
           <li>
-            Penyedia <em>hosting</em> dapat mencatat log teknis, seperti alamat IP, untuk menjalankan situs.
+            Server yang menjalankan situs ini dapat mencatat log teknis, seperti alamat IP, untuk menjalankan dan
+            mengamankan situs.
           </li>
         </ul>
 
@@ -59,12 +60,25 @@ export default async function Privasi() {
           <li>Kamu dapat mencabut izin atau meminta entri dihapus kapan saja.</li>
         </ul>
 
-        <h2>Pengirim Koreksi atau Foto Lama</h2>
+        <h2>Pengirim Koreksi, Laporan, atau Foto Lama</h2>
         <ul>
           <li>Koreksi boleh dikirim tanpa kontak, kecuali permintaan tentang data pribadimu sendiri.</li>
           <li>
+            Kontakmu hanya dipakai untuk menghubungimu tentang kiriman itu. Moderator dapat membukanya, publik tidak.
+            Setelah kirimannya selesai ditangani, kontaknya dihapus.
+          </li>
+          <li>
             Kiriman foto lama menyimpan judul, lokasi, perkiraan tahun, cerita, nama untuk kredit, kontakmu, dan izin
-            yang kamu berikan. Berkas fotonya belum diterima lewat situs ini.
+            yang kamu berikan. Berkas fotonya belum diterima lewat situs ini, jadi moderator menghubungimu untuk
+            memintanya.
+          </li>
+          <li>
+            Setelah kontakmu dihapus, keterangan foto dan izinnya tetap disimpan bersama sebuah kode dari kontakmu. Kode
+            itu hanya dipakai untuk mencocokkan permintaan hapus darimu.
+          </li>
+          <li>
+            Tombol “Masih buka?” dan “Laporkan” di Tukang Langganan hanya menyimpan pilihan atau alasan yang kamu tulis,
+            tanpa identitasmu.
           </li>
         </ul>
 
@@ -81,15 +95,28 @@ export default async function Privasi() {
         <h2>Menghapus atau Mengoreksi Data</h2>
         <p>
           Kirim permintaan lewat <Link href="/koreksi?jenis=hapus_data">halaman koreksi</Link> dan tulis kontak yang
-          dulu kamu pakai supaya kami dapat memastikan data itu milikmu. Moderator mengerjakannya secara manual sehingga
-          permintaan tidak langsung selesai. Setelah data dihapus, yang tersisa hanya catatan bahwa pernah ada persetujuan
-          dan penghapusan, tanpa kontak.
+          dulu kamu pakai supaya kami dapat memastikan data itu milikmu. Bila memakai lebih dari satu kontak, kirim satu
+          permintaan untuk tiap kontak. Moderator mengerjakannya secara manual sehingga permintaan tidak langsung
+          selesai.
+        </p>
+        <p>
+          Yang dihapus adalah rekomendasi, koreksi yang belum selesai, keterangan foto, dan langganan newsletter dari
+          kontak itu. Yang tersisa hanya koreksi lama yang sudah tanpa kontak, serta catatan bahwa pernah ada
+          persetujuan dan penghapusan.
+        </p>
+        <p>
+          Foto yang sudah tampil diturunkan dari situs. Salinan yang sudah dipakai orang lain dengan lisensi CC BY 4.0
+          tidak dapat kami tarik.
         </p>
 
         <h2>Lama Penyimpanan</h2>
         <p>
           Data disimpan selama entrinya masih ada atau sampai kamu meminta penghapusan. Kami belum memiliki jadwal
           penghapusan otomatis. Tidak ada data yang dijual atau dibagikan untuk iklan.
+        </p>
+        <p>
+          Cadangan basis data disimpan paling lama 30 hari. Data yang sudah dihapus baru hilang dari cadangan setelah
+          masa itu lewat.
         </p>
 
         <p>Halaman ini akan diperbarui bila cara kerjanya berubah.</p>
