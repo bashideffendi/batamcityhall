@@ -43,8 +43,10 @@ export type AcaraPublik = {
   /** Aturan penanggalan: kalender Hijriah, Saka, Imlek. Bukan tanggal. */
   pola: string | null;
   tanggalTidakPasti: boolean;
-  /** Tanggal per edisi, disalin apa adanya dari data. */
-  edisi: { judul: string | null; tanggal: string; lokasi: string | null }[];
+  /** Tanggal per edisi, disalin apa adanya dari data. Isi kurung (jumlah peserta, nomor edisi) dipisah ke `rinci`. */
+  edisi: { judul: string | null; tanggal: string; rinci: string | null; lokasi: string | null }[];
+  /** Hari terakhir di bulan kartu ini menurut edisi yang tercatat. Null bila tanggalnya bergeser tiap tahun. */
+  sampaiHari: number | null;
   catatan: string[];
   tempat: { id: string; nama: string }[];
 };
@@ -77,7 +79,15 @@ export type KataPublik = {
   konteks: string | null;
 };
 
+const angkaWib = (waktu: Date, bagian: "month" | "day") =>
+  Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jakarta", [bagian]: "numeric" }).format(waktu));
+
 /** Bulan sekarang (1-12) di zona WIB, apa pun zona waktu pembacanya. */
-export function bulanWib(waktu: Date): number {
-  return Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jakarta", month: "numeric" }).format(waktu));
-}
+export const bulanWib = (waktu: Date) => angkaWib(waktu, "month");
+
+/** Tanggal sekarang (1-31) di zona WIB. */
+export const hariWib = (waktu: Date) => angkaWib(waktu, "day");
+
+/** Acara bulan berjalan yang hari biasanya sudah lewat. Yang tanggalnya bergeser tiap tahun tidak pernah dianggap lewat. */
+export const sudahLewat = (a: Pick<AcaraPublik, "sampaiHari">, hari: number) =>
+  a.sampaiHari !== null && a.sampaiHari < hari;

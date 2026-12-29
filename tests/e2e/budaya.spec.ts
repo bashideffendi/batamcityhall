@@ -280,6 +280,36 @@ test.describe("Tempat dan Kegiatan: daftar bertahap", () => {
     expect(await bulan.count()).toBeGreaterThan(3);
   });
 
+  test("acara bulan ini yang sudah lewat pindah ke ujung daftar", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-29T05:00:00Z"));
+    await page.goto("/things-to-do");
+    await expect(page.locator(".bud-kontrol")).toBeVisible();
+    const bulan = page.locator("section[id^='bulan-'] h3.bud-judul-bulan");
+    await expect(bulan).toHaveCount(3);
+    await expect(bulan).toContainText(["Desember", "Januari", "Februari"]);
+    samaDengan(await idTampil(page, "data-acara").then((t) => t.slice(0, 1)), [{ id: "ev-030" }]);
+    await expect(page.locator("#bulan-12 [data-acara]")).toHaveCount(1);
+    await bukaSemuaBulan(page);
+    const lewat = page.locator("#bulan-12-lewat");
+    await expect(lewat.locator("h3")).toContainText("Sudah Lewat");
+    samaDengan(
+      await lewat.locator("[data-acara]").evaluateAll((el) => el.map((e) => e.getAttribute("data-acara") ?? "")),
+      ["ev-027", "ev-028", "ev-029", "ev-t04"].map((id) => ({ id })),
+    );
+    await expect(page.locator("[data-acara]")).toHaveCount(acara.length);
+  });
+
+  test("Rincian tertutup dulu, lalu memuat penyelenggara dan catatan", async ({ page }) => {
+    await page.goto("/things-to-do");
+    await bukaSemuaBulan(page);
+    const pawai = page.locator('[data-acara="ev-029"]');
+    await expect(pawai).toContainText("Pawai lintas paguyuban dengan ribuan peserta.");
+    await expect(pawai.getByText("Pemko Batam dan paguyuban")).toBeHidden();
+    await pawai.locator("summary").click();
+    await expect(pawai.getByText("Pemko Batam dan paguyuban")).toBeVisible();
+    await expect(pawai.getByText("Jumlah peserta 2025 dilaporkan berbeda")).toBeVisible();
+  });
+
   test("acara berbaris (bud-baris), kartu lama tidak ada", async ({ page }) => {
     await page.goto("/things-to-do");
     await expect(page.locator(".bud-baris").first()).toBeVisible();

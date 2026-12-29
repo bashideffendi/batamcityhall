@@ -99,12 +99,6 @@ export const radarUrl = (ts: string) => `${MSS_FILE_BASE}/dpsri_240km_${ts}0000d
 // Versi URL memisahkan cache peramban dari citra lama (biru); kebijakan cache proxy tetap sama.
 export const radarCitra = (ts: string) => `/api/radar-citra/${ts}?v=halus`;
 
-// Tema default berdasar jam WIB (06.00–18.00 = terang). Dipakai client-side saja.
-export function timeBasedTheme(): ThemeMode {
-  const wibHour = (new Date().getUTCHours() + 7) % 24;
-  return wibHour >= 6 && wibHour < 18 ? "light" : "dark";
-}
-
 // "YYYYMMDDHHMM" (SGT) → instant UTC (ms). SGT = UTC+8.
 export function tsToInstant(ts: string): number | null {
   const m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(ts);

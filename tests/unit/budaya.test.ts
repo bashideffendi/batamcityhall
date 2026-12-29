@@ -19,10 +19,20 @@ import {
   adaKonteksKata,
   kanalKomunitas,
   PENGANTAR_BUDAYA,
+  pisahKurung,
   statusAcara,
   tanggalTidakPasti,
 } from "@/features/budaya/data";
-import { BULAN, bulanWib, KELOMPOK_ACARA, KELOMPOK_KATA, LABEL_STATUS, STATUS_ACARA } from "@/features/budaya/label";
+import {
+  BULAN,
+  bulanWib,
+  hariWib,
+  KELOMPOK_ACARA,
+  KELOMPOK_KATA,
+  LABEL_STATUS,
+  STATUS_ACARA,
+  sudahLewat,
+} from "@/features/budaya/label";
 import { rapiTeks } from "@/features/sejarah/rapi";
 
 const baca = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
@@ -59,13 +69,44 @@ describe("kalender acara", () => {
   it("tanggal per edisi sama dengan data, hanya penulisannya yang dirapikan", () => {
     for (const a of daftar) {
       const mentah = acara.find((x) => x.id === a.id);
-      expect(a.edisi.map((e) => e.tanggal)).toEqual(mentah?.tabel.map((t) => rapiTeks(t.tanggal)));
+      expect(a.edisi.map((e) => (e.rinci ? `${e.tanggal} (${e.rinci})` : e.tanggal))).toEqual(
+        mentah?.tabel.map((t) => rapiTeks(t.tanggal)),
+      );
     }
     const ksm = daftar.find((a) => a.id === "ev-011");
-    expect(ksm?.edisi.map((e) => e.tanggal)).toEqual([
-      "16—18 Mei 2025",
-      "2—5 Juli 2026 (pembukaan 3 Juli, Didik Nini Thowok tampil)",
+    expect(ksm?.edisi.map((e) => [e.tanggal, e.rinci])).toEqual([
+      ["16—18 Mei 2025", null],
+      ["2—5 Juli 2026", "pembukaan 3 Juli, Didik Nini Thowok tampil"],
     ]);
+  });
+
+  it("isi kurung dipisah hanya bila satu dan di ujung", () => {
+    expect(pisahKurung("31 Desember 2025")).toEqual({ tanggal: "31 Desember 2025", rinci: null });
+    expect(pisahKurung("24 Mei 2025 (40 stand)")).toEqual({ tanggal: "24 Mei 2025", rinci: "40 stand" });
+    const dua = "27 Februari 2026 (PSMTI); 7 Maret 2026 (PERWAKAB)";
+    expect(pisahKurung(dua)).toEqual({ tanggal: dua, rinci: null });
+  });
+
+  it("hari terakhir di bulan kartu dibaca dari edisi yang tercatat; yang bergeser tiap tahun kosong", () => {
+    const sampai = (id: string) => daftar.find((a) => a.id === id)?.sampaiHari;
+    expect(sampai("ev-027")).toBe(14);
+    expect(sampai("ev-028")).toBe(18);
+    expect(sampai("ev-t04")).toBe(25);
+    expect(sampai("ev-030")).toBe(31);
+    // Edisi Juli 2025 tidak dihitung untuk kartu September.
+    expect(sampai("ev-018")).toBe(20);
+    // Rentang: hari akhirnya, bukan hari awalnya.
+    expect(sampai("ev-011")).toBe(5);
+    for (const id of ["ev-005", "ev-006", "ev-007", "ev-010", "ev-014", "ev-t02"]) expect(sampai(id), id).toBeNull();
+  });
+
+  it("29 Desember: Hari Jadi Batam dan Natal sudah lewat, Kenduri Akhir Tahun belum", () => {
+    const hari = hariWib(new Date("2026-12-28T17:30:00Z"));
+    expect(hari).toBe(29);
+    const desember = daftar.filter((a) => a.bulan === 12);
+    expect(desember.filter((a) => !sudahLewat(a, hari)).map((a) => a.id)).toEqual(["ev-030"]);
+    expect(sudahLewat({ sampaiHari: 29 }, 29)).toBe(false);
+    expect(sudahLewat({ sampaiHari: null }, 29)).toBe(false);
   });
 
   it("acara tanpa hari dan bulan Masehi ditandai tidak pasti", () => {
@@ -118,10 +159,15 @@ describe("kalender acara", () => {
     expect(daftar.some((a) => "tabel" in a || "catatan_laporan" in a || "asal_data" in a)).toBe(false);
   });
 
-  it("setiap acara bercatatan laporan punya catatan publik", () => {
+  it("setiap catatan laporan sudah dibaca, dan perbandingan antarsumber tidak tampil", () => {
     for (const a of acara) {
       if (a.catatan_laporan?.length) expect(adaCatatanPublik(a.id), a.id).toBe(true);
     }
+    expect(JSON.stringify(daftar)).not.toMatch(
+      /InfoPublik|Indonesia\.travel|Tempo menulis|terbukti rutin|Kartu ini|di kartu ini/i,
+    );
+    // Jumlah peserta yang dilaporkan berbeda tetap disebut berbeda, tidak dipilih salah satu.
+    expect(daftar.find((a) => a.id === "ev-029")?.catatan.join(" ")).toMatch(/±5\.000 dan >8\.000/);
   });
 
   it("angka umat Hindu tampil sebagai perkiraan pengurus, bukan data resmi", () => {

@@ -27,7 +27,8 @@
   gap: 28px;
   width: 100%;
   max-width: var(--bch-wrap);
-  height: clamp(480px, calc(100dvh - 210px), 760px);
+  /* Kepala halaman 175 px, 134 px mulai 1024 px (diukur 29 Des 2026), ditambah jarak atas dan bawah. */
+  height: clamp(480px, calc(100dvh - 199px), 760px);
   margin: var(--bch-space-4) auto var(--bch-space-5);
   padding-inline: var(--bch-gutter);
   box-sizing: border-box;
@@ -397,12 +398,11 @@
     max-width: none;
     margin: 0;
     padding: 0;
-    /* Tinggi kepala (darurat, nama situs, menu, submenu) diukur 29 Des 2026: 205 px di layar lebar dan tablet, 200 px
-       di ponsel. Lembar bawah tertutup dan judulnya tetap di layar pertama. Memakai svh
-       (layar terkecil), bukan dvh: tinggi peta tidak ikut berubah saat bilah Safari menciut, jadi kanvas peta
-       tidak digambar ulang tiap menggulir. */
-    height: calc(100vh - 205px);
-    height: calc(100svh - 205px);
+    /* Tinggi kepala (darurat, nama situs, menu, submenu) diukur 29 Des 2026: 175 px di tablet, 184 px di ponsel.
+       Lembar bawah tertutup dan judulnya tetap di layar pertama. Memakai svh (layar terkecil), bukan dvh: tinggi peta
+       tidak ikut berubah saat bilah Safari menciut, jadi kanvas peta tidak digambar ulang tiap menggulir. */
+    height: calc(100vh - 175px);
+    height: calc(100svh - 175px);
     min-height: 30rem;
     border-bottom: 0;
   }
@@ -517,8 +517,13 @@ main .cu-panel p {
 }
 @media (max-width: 700px) {
   .cu-kerja {
-    height: calc(100vh - 200px);
-    height: calc(100svh - 200px);
+    height: calc(100vh - 184px);
+    height: calc(100svh - 184px);
+  }
+}
+@media (min-width: 1024px) {
+  .cu-kerja {
+    height: clamp(480px, calc(100dvh - 158px), 760px);
   }
 }
 

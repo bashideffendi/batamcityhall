@@ -34,7 +34,7 @@
   --hairline: 1px solid var(--c-line);
 
   --nav-h: 48px;
-  --hero-h: min(52svh, 440px);
+  --hero-h: min(45svh, 380px);
   --tap-min: 44px;
 
   --c-paper: #ffffff;
@@ -60,7 +60,7 @@
     --fs-display: 3.25rem; /* 52 */
     --section-gap: var(--sp-8);
     --nav-h: 52px;
-    --hero-h: clamp(380px, 56vh, 560px);
+    --hero-h: clamp(340px, 49vh, 500px);
   }
 }
 

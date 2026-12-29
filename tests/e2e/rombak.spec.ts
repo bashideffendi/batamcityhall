@@ -132,11 +132,84 @@ test.describe("menu", () => {
     }
   });
 
-  test("ikon cari di kepala menuju /cari", async ({ page }) => {
+  test("layar lebar: nama situs, menu, satu ikon cari, dan tema dalam satu baris", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "di ponsel nama situs satu baris di atas menu");
+    // Tablet: nama situs di atas menu, tetapi ikon carinya tetap satu.
+    for (const w of [720, 820]) {
+      await page.setViewportSize({ width: w, height: 1000 });
+      await page.goto("/tentang");
+      await expect(page.locator("header.bch-kepala").getByRole("link", { name: "Cari", exact: true })).toHaveCount(1);
+    }
+    for (const [w, h] of [
+      [1024, 768],
+      [1366, 850],
+    ]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/tentang");
+      const kepala = page.locator("header.bch-kepala");
+      await expect(kepala.getByRole("link", { name: "Cari", exact: true })).toHaveCount(1);
+      const tengah = await kepala
+        .locator(".bch-wordmark, .bch-menu-butir > a, .bch-menu-cari, .bch-nav-tools button")
+        .evaluateAll((el) =>
+          el.map((e) => {
+            const k = e.getBoundingClientRect();
+            return k.top + k.height / 2;
+          }),
+        );
+      expect(Math.max(...tengah) - Math.min(...tengah), `${w}`).toBeLessThanOrEqual(2);
+      // Tidak ada bagian yang bertumpuk: menu muat di antara nama situs dan tombol tema.
+      const tepi = await kepala
+        .locator(".bch-wordmark, .bch-menu-beranda, .bch-menu-cari, .bch-nav-tools button")
+        .evaluateAll((el) =>
+          el.map((e) => {
+            const k = e.getBoundingClientRect();
+            return [k.left, k.right];
+          }),
+        );
+      for (let i = 1; i < tepi.length; i++) expect(tepi[i][0], `${w}`).toBeGreaterThanOrEqual(tepi[i - 1][1] - 1);
+      // Darurat, kepala, submenu: judul halaman mulai jauh lebih atas daripada 250 px sebelumnya.
+      await page.goto("/jurnal");
+      expect((await page.getByRole("heading", { level: 1 }).boundingBox())?.y ?? 999, `${w}`).toBeLessThanOrEqual(190);
+    }
+  });
+
+  test("ikon cari di kepala menuju /cari", async ({ page }, info) => {
     await page.goto("/tentang");
-    await page.locator("header.bch-kepala").getByRole("link", { name: "Cari", exact: true }).click();
+    const wadah = page.locator(info.project.name === "hp" ? ".bch-nav-tools" : "header.bch-kepala");
+    await wadah.getByRole("link", { name: "Cari", exact: true }).click();
     await expect(page).toHaveURL(/\/cari$/);
     await expect(page.getByRole("searchbox", { name: "Cari di Barelang.co" })).toBeFocused();
+  });
+});
+
+test.describe("kotak cari di beranda", () => {
+  test("satu-satunya kotak cari ada di antara menu dan Hari Ini, dan membuka hasilnya", async ({ page }) => {
+    await page.goto("/");
+    const kotak = page.getByRole("searchbox", { name: "Cari tempat, makanan, atau layanan" });
+    await expect(kotak).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".bch-sampul").getByRole("link", { name: "Cari", exact: true })).toHaveCount(0);
+    const y = async (sel: string) => (await page.locator(sel).boundingBox())?.y ?? 0;
+    expect(await y(".mx-cari")).toBeGreaterThan(await y(".bch-pita-menu"));
+    expect(await y(".mx-cari")).toBeLessThan(await y(".br-ringkas"));
+    await kotak.fill("masjid agung");
+    await kotak.press("Enter");
+    await expect(page).toHaveURL(/\/cari\?q=masjid(\+|%20)agung$/);
+    await expect(page.getByRole("searchbox", { name: "Cari di Barelang.co" })).toHaveValue("masjid agung");
+    await expect(page.locator(".bch-cari-hasil")).toContainText(/Masjid Agung/, { timeout: 15_000 });
+  });
+
+  test("tombol Cari juga bekerja, dan tanpa JavaScript formulirnya menuju /cari", async ({ page, browser }) => {
+    await page.goto("/");
+    await page.getByRole("searchbox", { name: "Cari tempat, makanan, atau layanan" }).fill("feri");
+    await page.locator(".mx-cari").getByRole("button", { name: "Cari" }).click();
+    await expect(page).toHaveURL(/\/cari\?q=feri$/);
+    const tanpaJs = await browser.newContext({ javaScriptEnabled: false });
+    const p = await tanpaJs.newPage();
+    await p.goto("/");
+    await p.locator(".mx-cari input").fill("feri");
+    await p.locator(".mx-cari button").click();
+    await expect(p).toHaveURL(/\/cari\?q=feri$/);
+    await tanpaJs.close();
   });
 });
 

@@ -7,10 +7,12 @@ import {
   BULAN,
   BULAN_TIDAK_TETAP,
   bulanWib,
+  hariWib,
   KELOMPOK_ACARA,
   LABEL_STATUS,
   namaKelompokAcara,
   STATUS_ACARA,
+  sudahLewat,
   type AcaraPublik,
 } from "./label";
 import { useParamUrl } from "./useParamUrl";
@@ -18,31 +20,51 @@ import { useParamUrl } from "./useParamUrl";
 const KODE_TIDAK_TETAP = "lain";
 const BULAN_AWAL = 3;
 
+type Bagian = { bulan: number | null; lewat: boolean; isi: AcaraPublik[] };
+
+/** Lokasi acara. Bagian yang ada di direktori menjadi tautan; bila namanya berbeda, tautannya di baris sendiri. */
+function Lokasi({ a }: { a: AcaraPublik }) {
+  const satu = a.tempat.length === 1 ? a.tempat[0] : null;
+  const letak = satu ? a.lokasi.indexOf(satu.nama) : -1;
+  if (satu && letak >= 0) {
+    return (
+      <p className="bud-bidang bud-lokasi">
+        {a.lokasi.slice(0, letak)}
+        <Link href={`/info/tempat/${satu.id}`} prefetch={false}>
+          {satu.nama}
+        </Link>
+        {a.lokasi.slice(letak + satu.nama.length)}
+      </p>
+    );
+  }
+  return (
+    <>
+      {a.lokasi && <p className="bud-bidang">{a.lokasi}</p>}
+      {a.tempat.length > 0 && (
+        <p className="bud-tempat">
+          {a.tempat.map((t) => (
+            <Link key={t.id} href={`/info/tempat/${t.id}`} prefetch={false}>
+              {t.nama}
+            </Link>
+          ))}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** Satu acara: yang perlu untuk memilih tampil langsung, sisanya di Rincian (29 Des 2026). */
 function BarisAcara({ a }: { a: AcaraPublik }) {
   const status = LABEL_STATUS[a.status];
   const adaTahun = a.edisi.some((e) => /20\d\d/.test(e.tanggal));
+  const rinciEdisi = a.edisi.filter((e) => e.rinci || e.lokasi);
   return (
-    <article id={a.id} data-acara={a.id} className="bud-baris">
+    <article id={a.id} data-acara={a.id} className="bud-baris bud-acara">
       <div>
         <p className="bud-bidang bud-kelompok">{namaKelompokAcara(a.kelompok)}</p>
         <h4 className="bud-nama">{kaidahJudul(a.nama)}</h4>
-        {a.lokasi && <p className="bud-bidang">{a.lokasi}</p>}
+        <Lokasi a={a} />
         {a.deskripsi && <p className="bud-uraian">{a.deskripsi}</p>}
-        {a.statusRinci && <p className="bud-rinci">{a.statusRinci}</p>}
-        {a.catatan.map((c) => (
-          <p key={c} className="bud-rinci">
-            {c}
-          </p>
-        ))}
-        {a.tempat.length > 0 && (
-          <p className="bud-tempat">
-            {a.tempat.map((t) => (
-              <Link key={t.id} href={`/info/tempat/${t.id}`} prefetch={false}>
-                {t.nama}
-              </Link>
-            ))}
-          </p>
-        )}
       </div>
       <div className="bud-samping">
         <dl className="bud-fakta">
@@ -51,26 +73,45 @@ function BarisAcara({ a }: { a: AcaraPublik }) {
             <dd>
               {a.edisi.map((e) => (
                 <span key={`${e.judul}-${e.tanggal}`} className="bud-edisi" data-tanggal>
-                  {e.judul && <span className="bud-edisi-judul">{e.judul}</span>}
-                  <span className="bch-data">{e.tanggal}</span>
-                  {e.lokasi && <span className="bch-sel-kecil">{e.lokasi}</span>}
+                  {e.tanggal}
                 </span>
               ))}
-              {a.pola && <span className="bch-sel-kecil">{a.pola}</span>}
               {a.tanggalTidakPasti && a.status !== "belum pasti" && (
                 <span className="bch-sel-kecil">Tanggal belum pasti</span>
               )}
             </dd>
-          </div>
-          <div>
-            <dt>Penyelenggara</dt>
-            <dd>{a.penyelenggara}</dd>
           </div>
         </dl>
         <span className="bch-badge" data-tone={status.nada}>
           {status.teks}
         </span>
       </div>
+      <details className="bud-rincian">
+        <summary aria-label={`Rincian ${kaidahJudul(a.nama)}`}>Rincian</summary>
+        <dl className="bud-fakta">
+          <div>
+            <dt>Penyelenggara</dt>
+            <dd>{a.penyelenggara}</dd>
+          </div>
+          {rinciEdisi.map((e) => (
+            <div key={`${e.judul}-${e.tanggal}`}>
+              <dt>{e.judul ? `${e.judul}, ${e.tanggal}` : e.tanggal}</dt>
+              <dd>
+                {e.lokasi && <span className="bud-edisi">{e.lokasi}</span>}
+                {e.rinci && <span className="bud-edisi">{e.rinci}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {[a.pola, a.statusRinci, ...a.catatan].map(
+          (c) =>
+            c && (
+              <p key={c} className="bud-rinci">
+                {c}
+              </p>
+            ),
+        )}
+      </details>
     </article>
   );
 }
@@ -117,11 +158,28 @@ export default function Kalender({ acara }: { acara: AcaraPublik[] }) {
   const urutBulan: (number | null)[] = [...BULAN.map((_, i) => i + 1), ...(adaTanpaBulan ? [null] : [])];
   // Daftar mulai dari bulan berjalan, supaya yang terdekat tampil lebih dulu. Tanpa JS tetap mulai Januari.
   const mulai = bulanIni ? bulanIni - 1 : 0;
-  const urutDaftar = [...urutBulan.slice(mulai, 12), ...urutBulan.slice(0, mulai), ...urutBulan.slice(12)].filter((b) => kelompokBulan.get(b)?.length);
+  const urutDaftar = [...urutBulan.slice(mulai, 12), ...urutBulan.slice(0, mulai), ...urutBulan.slice(12)];
+  // Acara bulan ini yang hari biasanya sudah lewat pindah ke ujung putaran, sesudah bulan-bulan lain.
+  const hariIni = siap ? hariWib(new Date()) : 0;
+  const bagian: Bagian[] = urutDaftar
+    .map((b) => {
+      const isi = kelompokBulan.get(b) ?? [];
+      return {
+        bulan: b,
+        lewat: false,
+        isi: b !== null && b === bulanIni ? isi.filter((a) => !sudahLewat(a, hariIni)) : isi,
+      };
+    })
+    .concat({
+      bulan: bulanIni,
+      lewat: true,
+      isi: (kelompokBulan.get(bulanIni) ?? []).filter((a) => sudahLewat(a, hariIni)),
+    })
+    .filter((g) => g.isi.length);
   // Tiga bulan terdekat lebih dulu. Tanpa JS, dengan saringan, atau lewat tautan ke satu acara, semua tampil.
   const [semuaBulan, setSemuaBulan] = useState(() => typeof window !== "undefined" && Boolean(window.location.hash));
-  const dipotong = siap && !semuaBulan && !adaFilter && urutDaftar.length > BULAN_AWAL;
-  const bulanTampil = dipotong ? urutDaftar.slice(0, BULAN_AWAL) : urutDaftar;
+  const dipotong = siap && !semuaBulan && !adaFilter && bagian.length > BULAN_AWAL;
+  const bagianTampil = dipotong ? bagian.slice(0, BULAN_AWAL) : bagian;
   useEffect(() => {
     if (siap && window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView();
   }, [siap]);
@@ -220,23 +278,34 @@ export default function Kalender({ acara }: { acara: AcaraPublik[] }) {
         </>
       ) : (
         <>
-        {bulanTampil.map((b) => (
-            <section key={kodeBulan(b)} id={`bulan-${kodeBulan(b)}`}>
+          {bagianTampil.map(({ bulan: b, lewat, isi }) => (
+            <section
+              key={`${kodeBulan(b)}${lewat ? "-lewat" : ""}`}
+              id={`bulan-${kodeBulan(b)}${lewat ? "-lewat" : ""}`}
+            >
               <h3 className="bud-judul-bulan">
                 {judulBulan(b)}
-                {b !== null && b === bulanIni && <span className="bud-bulan-tag">Bulan Ini</span>}
+                {b !== null && b === bulanIni && (
+                  <span className="bud-bulan-tag">{lewat ? "Sudah Lewat" : "Bulan Ini"}</span>
+                )}
               </h3>
               {b === null && <p className="bch-measure">Acara yang bulannya bergeser setiap tahun.</p>}
-              <Daftar isi={kelompokBulan.get(b) ?? []} />
+              <Daftar isi={isi} />
             </section>
-        ))}
-        {dipotong && (
-          <p className="mt-5">
-            <button type="button" className="bch-btn" data-variant="ghost" data-semua-bulan onClick={() => setSemuaBulan(true)}>
-              Tampilkan Semua Bulan
-            </button>
-          </p>
-        )}
+          ))}
+          {dipotong && (
+            <p className="mt-5">
+              <button
+                type="button"
+                className="bch-btn"
+                data-variant="ghost"
+                data-semua-bulan
+                onClick={() => setSemuaBulan(true)}
+              >
+                Tampilkan Semua Bulan
+              </button>
+            </p>
+          )}
         </>
       )}
     </>

@@ -92,7 +92,9 @@ function Submenu({ path }: { path: string }) {
 /**
  * Kepala situs. Beranda tidak memakainya: di sana peta sampul ada paling atas, lalu menu tepat di bawahnya
  * (components/site/SampulBeranda.tsx), dan nomor darurat menjadi tombol merah di pojok peta. Halaman lain memakai baris
- * darurat, nama situs di tengah, lalu menu yang sama. Tidak ada tombol burger (pemilik 12 Nov 2026).
+ * darurat, lalu satu baris berisi nama situs, menu yang sama, dan tombol tema (29 Des 2026). Di layar sempit nama situs
+ * dan alatnya satu baris di atas menu; saat digulir hanya menunya yang menempel. Tidak ada tombol burger (pemilik
+ * 12 Nov 2026).
  */
 export default function SiteNav() {
   const path = usePathname();
@@ -129,12 +131,15 @@ export default function SiteNav() {
           <BarisDarurat />
           <header className="bch-kepala">
             <div className="bch-kepala-utama">
-              <span aria-hidden="true" />
               <Link href="/" className="bch-wordmark">
                 {SITE_LOGO}
               </Link>
+              <div className="bch-pita-menu">
+                <MenuBagian path={path} />
+              </div>
               <div className="bch-nav-tools">
-                <Link href="/cari" prefetch={false} className="bch-icon-btn" aria-label="Cari">
+                {/* Hanya di layar sempit: di sana Cari di ujung menu berada di luar layar. */}
+                <Link href="/cari" prefetch={false} className="bch-icon-btn bch-kepala-cari" aria-label="Cari">
                   <Icon d={CARI} />
                 </Link>
                 <button
@@ -148,9 +153,6 @@ export default function SiteNav() {
               </div>
             </div>
           </header>
-          <div className="bch-pita-menu">
-            <MenuBagian path={path} />
-          </div>
           <Submenu path={path} />
         </>
       )}

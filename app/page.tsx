@@ -1,5 +1,6 @@
 import { salinanKecil } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
+import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
@@ -73,6 +74,22 @@ export default async function Beranda() {
       <SampulBeranda />
       <div id="isi-beranda" tabIndex={-1} className="br-halaman mx">
         <JsonLd data={grafLd(organisasi(), situsWeb())} />
+        {/* Tanpa JavaScript tetap jalan: formulir biasa menuju /cari?q=. */}
+        <Form action="/cari" prefetch={false} role="search" className="mx-cari">
+          <input
+            className="bch-input"
+            type="search"
+            name="q"
+            enterKeyHint="search"
+            autoComplete="off"
+            placeholder="Cari tempat atau makanan"
+            aria-label="Cari tempat, makanan, atau layanan"
+          />
+          <button type="submit" className="bch-btn">
+            Cari
+          </button>
+        </Form>
+
         <HariIniMuat ringkas />
 
         {utama && (

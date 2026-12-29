@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-29 · Tahap 1 perbaikan tampilan
+
+Usulan Claude yang disetujui pemilik ("Tahap 1 dulu"). Belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 20 sampai 23.
+
+- **Kotak cari di beranda**, tepat di bawah menu, menuju halaman Cari. Peta sampul sedikit lebih pendek supaya Hari Ini di Batam tetap di layar pertama. Ikon cari di pojok peta dihapus.
+- **Kepala halaman lebih pendek:** nama situs, menu, cari, dan tema satu baris di laptop, dengan satu ikon cari. Di ponsel baris nama situs dirapatkan. Peta cuaca dan CCTV ikut lebih tinggi.
+- **Tempat dan Kegiatan:** acara dimulai dari hari ini, yang sudah lewat bulan ini pindah ke ujung. Baris acara ringkas dengan Rincian yang bisa dibuka. Perbandingan antarsumber (InfoPublik, Tempo, Indonesia.travel, katalog Karisma Event Nusantara) tidak lagi tampil. Pawai Budaya Nusantara tidak lagi menyebut satu angka peserta karena laporannya berbeda.
+- **Halaman peta ikut tema situs.** Radar Hujan, Tinggi Gelombang, dan CCTV tidak lagi mendadak gelap setelah pukul 18.00 (`useThemeMode` dan `timeBasedTheme` dihapus).
+- Tes baru di `tests/unit/budaya.test.ts`, `tests/e2e/budaya.spec.ts`, `tests/e2e/rombak.spec.ts`, dan `tests/e2e/langit-laut.spec.ts`.
+
 ## 2026-12-29 · Ubin berwarna
 
 Permintaan pemilik: situs terlalu hitam putih. Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 19.
