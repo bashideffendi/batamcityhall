@@ -2,18 +2,27 @@
 // supabase = basis data sungguhan, contoh = memori (dev dan e2e), mati = tidak ada (situs memakai berkas repo saja).
 import { randomUUID } from "node:crypto";
 import { modeKiriman, type Env } from "@/features/tukang/mode";
-import type { InputAgenda, InputFoto, InputInfografik, InputJurnal, InputLoker, InputUbahanFoodCourt, InputUbahanMakan } from "./skema";
+import type { BarisJurnal, VersiJurnal } from "./jurnal";
+import type { InputAgenda, InputFoto, InputInfografik, InputLoker, InputUbahanFoodCourt, InputUbahanMakan } from "./skema";
 import type { BarisUbahan, BarisUbahanFoodCourt } from "./ubahan";
 
-export type BarisJurnal = InputJurnal & { id: string };
 export type BarisFoto = InputFoto & { id: string };
 export type BarisAgenda = InputAgenda & { id: string };
 export type BarisLoker = InputLoker & { id: string };
 export type BarisInfografik = InputInfografik & { id: string };
 
 export interface KontenStore {
-  jurnal(semua: boolean): Promise<BarisJurnal[]>;
-  simpanJurnal(d: InputJurnal): Promise<void>;
+  /** Semua tulisan apa pun statusnya. Yang boleh dibaca publik ditentukan sudahTayang() di jurnal.ts. */
+  jurnal(): Promise<BarisJurnal[]>;
+  satuJurnal(id: string): Promise<BarisJurnal | null>;
+  /**
+   * Menyimpan baris dan versinya sekaligus. `dasar` adalah revisi yang dibaca sebelum diubah, atau null untuk tulisan
+   * baru. Bila barisnya sudah berubah sejak itu, GalatRevisi. Versi dengan id yang sudah ada diperbarui.
+   */
+  simpanJurnal(b: BarisJurnal, dasar: number | null, versi: VersiJurnal | null): Promise<void>;
+  /** Terbaru lebih dulu. */
+  versiJurnal(id: string, batas?: number): Promise<VersiJurnal[]>;
+  /** Tulisan beserta semua versinya. */
   hapusJurnal(id: string): Promise<void>;
   foto(): Promise<BarisFoto[]>;
   tambahFoto(d: InputFoto): Promise<void>;
@@ -35,10 +44,16 @@ export interface KontenStore {
   hapusInfografik(id: string): Promise<void>;
   /** Mengembalikan alamat publik berkas. */
   unggah(nama: string, isi: Buffer, tipe: string): Promise<string>;
+  /** Isi berkas unggahan, untuk penyimpanan yang tidak punya alamat publik sendiri. Selain itu null. */
+  berkas(nama: string): Promise<Berkas | null>;
 }
 
-type Memori = {
+type Berkas = { isi: Buffer; tipe: string };
+
+export type Memori = {
   jurnal: BarisJurnal[];
+  versi: VersiJurnal[];
+  berkas: Map<string, Berkas>;
   foto: BarisFoto[];
   agenda: BarisAgenda[];
   loker: BarisLoker[];
@@ -47,14 +62,25 @@ type Memori = {
   infografik: BarisInfografik[];
 };
 
+export const memoriKosong = (): Memori => ({
+  jurnal: [],
+  versi: [],
+  berkas: new Map(),
+  foto: [],
+  agenda: [],
+  loker: [],
+  makan: [],
+  foodcourt: [],
+  infografik: [],
+});
+
 function memori(): Memori {
   const g = globalThis as unknown as { __bchKonten?: Memori };
-  g.__bchKonten ??= { jurnal: [], foto: [], agenda: [], loker: [], makan: [], foodcourt: [], infografik: [] };
-  // Memori dari versi sebelumnya saat dev belum punya kolom ini.
-  g.__bchKonten.foodcourt ??= [];
-  g.__bchKonten.infografik ??= [];
-  return g.__bchKonten;
+  return (g.__bchKonten ??= memoriKosong());
 }
+
+/** Alamat berkas unggahan yang disajikan situs ini sendiri (app/api/konten/gambar). */
+export const AWALAN_BERKAS = "/api/konten/gambar/";
 
 const pasang = <T extends { id: string }>(daftar: T[], baris: T) => {
   const i = daftar.findIndex((x) => x.id === baris.id);
@@ -64,12 +90,26 @@ const pasang = <T extends { id: string }>(daftar: T[], baris: T) => {
 
 export function storeContoh(m: Memori = memori()): KontenStore {
   return {
-    jurnal: async (semua) => m.jurnal.filter((j) => semua || j.terbit).sort((a, b) => b.tanggal.localeCompare(a.tanggal)),
-    simpanJurnal: async (d) => {
-      if (m.jurnal.some((j) => j.slug === d.slug && j.id !== d.id)) throw new GalatSlugGanda();
-      pasang(m.jurnal, { ...d, id: d.id ?? randomUUID() });
+    jurnal: async () => [...m.jurnal],
+    satuJurnal: async (id) => m.jurnal.find((j) => j.id === id) ?? null,
+    simpanJurnal: async (b, dasar, versi) => {
+      const kini = m.jurnal.find((j) => j.id === b.id);
+      if ((kini?.revisi ?? null) !== dasar) throw new GalatRevisi(kini?.revisi ?? 0);
+      // Draf boleh beralamat sama. Yang harus unik adalah alamat yang dibaca atau akan dibaca publik.
+      if (b.tayang && m.jurnal.some((j) => j.id !== b.id && j.tayang?.slug === b.tayang?.slug)) throw new GalatSlugGanda();
+      pasang(m.jurnal, b);
+      if (versi) pasang(m.versi, versi);
     },
-    hapusJurnal: async (id) => void (m.jurnal = m.jurnal.filter((j) => j.id !== id)),
+    // Versi baru selalu ditambahkan di akhir.
+    versiJurnal: async (id, batas = Infinity) =>
+      m.versi
+        .filter((v) => v.jurnal_id === id)
+        .reverse()
+        .slice(0, batas),
+    hapusJurnal: async (id) => {
+      m.jurnal = m.jurnal.filter((j) => j.id !== id);
+      m.versi = m.versi.filter((v) => v.jurnal_id !== id);
+    },
     foto: async () => [...m.foto],
     tambahFoto: async (d) => void m.foto.push({ ...d, id: randomUUID() }),
     hapusFoto: async (id) => void (m.foto = m.foto.filter((f) => f.id !== id)),
@@ -97,14 +137,25 @@ export function storeContoh(m: Memori = memori()): KontenStore {
       pasang(m.infografik, { ...d, id: d.id ?? randomUUID() });
     },
     hapusInfografik: async (id) => void (m.infografik = m.infografik.filter((i) => i.id !== id)),
-    // Tidak ada penyimpanan berkas di mode contoh: gambar dibawa langsung di alamatnya.
-    unggah: async (_nama, isi, tipe) => `data:${tipe};base64,${isi.toString("base64")}`,
+    // Tidak ada penyimpanan berkas di mode contoh: gambarnya di memori dan disajikan situs ini sendiri.
+    unggah: async (nama, isi, tipe) => {
+      m.berkas.set(nama, { isi, tipe });
+      return AWALAN_BERKAS + nama;
+    },
+    berkas: async (nama) => m.berkas.get(nama) ?? null,
   };
 }
 
 export class GalatSlugGanda extends Error {
   constructor() {
     super("Alamat tulisan sudah dipakai.");
+  }
+}
+
+/** Tulisan sudah berubah sejak dibaca, misalnya disunting di tab lain. */
+export class GalatRevisi extends Error {
+  constructor(readonly revisi: number) {
+    super("Tulisan ini diubah di tab atau perangkat lain. Yang di sini belum disimpan.");
   }
 }
 

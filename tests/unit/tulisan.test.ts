@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { angkaKe, sorotanPoster, tabelPoster } from "@/features/infografik/sorotan";
 import { bacaJuga, TULISAN, type Tulisan } from "@/features/jurnal/data";
-import { pecahParagraf, pisahRujukan } from "@/features/konten/skema";
 import { artikel, kumpulanData, remahLd } from "@/lib/data-terstruktur";
 
 const T: Tulisan = {
@@ -21,24 +20,6 @@ describe("tulisan Jurnal di repo", () => {
     expect(t.rujukan?.length).toBeGreaterThan(0);
     for (const r of t.rujukan ?? []) expect(r, "rujukan berupa teks tanpa tautan").not.toMatch(/https?:|www\./);
     expect(t.ketGambar).toBeTruthy();
-  });
-});
-
-describe("rujukan dari dashboard", () => {
-  it("memisahkan bagian Rujukan di akhir tulisan dan membuang penomoran", () => {
-    const { isi, rujukan } = pisahRujukan("Paragraf satu.\n\nParagraf dua.\n\nRujukan\n1. Perda 4/2009\n- Buku B, 1999\n\n");
-    expect(pecahParagraf(isi)).toEqual(["Paragraf satu.", "Paragraf dua."]);
-    expect(rujukan).toEqual(["Perda 4/2009", "Buku B, 1999"]);
-  });
-
-  it("menerima baris Windows dan titik dua", () => {
-    expect(pisahRujukan("Isi.\r\n\r\nRUJUKAN:\r\nDokumen A").rujukan).toEqual(["Dokumen A"]);
-  });
-
-  it("tidak salah memotong kata rujukan di tengah kalimat atau tanpa isi", () => {
-    for (const isi of ["RSUD menjadi rujukan\nbagi warga.", "Isi.\n\nRujukan\n", "Rujukan\nDokumen A"]) {
-      expect(pisahRujukan(isi)).toEqual({ isi, rujukan: [] });
-    }
   });
 });
 
@@ -61,6 +42,15 @@ describe("Baca Juga", () => {
   it("mengisi sisanya dengan infografik dan tidak mengulang alamat", () => {
     const ganda = { judul: "A", href: "/infografik/a", jenis: "Infografik" };
     expect(bacaJuga({ ...T, terkait: [ganda] }, [T], info).map((b) => b.href)).toEqual(["/infografik/a", "/infografik/b"]);
+  });
+
+  it("pilihan yang sudah ditarik tidak tampil, dan yang berganti judul memakai judul terbaru", () => {
+    const pilihan = [
+      { judul: "Sudah Ditarik", href: "/jurnal/hilang", jenis: "Sejarah" },
+      { judul: "Judul Lama", href: "/jurnal/dua", jenis: "Sejarah" },
+    ];
+    const semua = [T, { ...T, slug: "dua", judul: "Judul Baru" }];
+    expect(bacaJuga({ ...T, terkait: pilihan }, semua, []).map((b) => b.judul)).toEqual(["Judul Baru"]);
   });
 });
 

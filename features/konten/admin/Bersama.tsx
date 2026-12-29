@@ -50,6 +50,9 @@ export function KolomTeks({
   petunjuk,
   tipe = "text",
   wajib,
+  mati,
+  maks,
+  saran,
 }: {
   nama: string;
   label: string;
@@ -57,21 +60,37 @@ export function KolomTeks({
   ubah: (v: string) => void;
   galat?: string;
   petunjuk?: string;
-  tipe?: "text" | "date" | "url" | "number";
+  tipe?: "text" | "date" | "time" | "url" | "number";
   wajib?: boolean;
+  mati?: boolean;
+  maks?: number;
+  /** Isian yang pernah dipakai, ditawarkan saat mengetik. */
+  saran?: string[];
 }) {
   return (
     <Kolom nama={nama} label={label} galat={galat} petunjuk={petunjuk}>
       {(a11y) => (
-        <input
-          {...a11y}
-          className="bch-input"
-          type={tipe}
-          step={tipe === "number" ? "any" : undefined}
-          value={nilai}
-          required={wajib}
-          onChange={(e) => ubah(e.target.value)}
-        />
+        <>
+          <input
+            {...a11y}
+            className="bch-input"
+            type={tipe}
+            step={tipe === "number" ? "any" : undefined}
+            value={nilai}
+            required={wajib}
+            disabled={mati}
+            maxLength={maks}
+            list={saran && `${a11y.id}-saran`}
+            onChange={(e) => ubah(e.target.value)}
+          />
+          {saran && (
+            <datalist id={`${a11y.id}-saran`}>
+              {saran.map((s) => (
+                <option key={s} value={s} />
+              ))}
+            </datalist>
+          )}
+        </>
       )}
     </Kolom>
   );
@@ -86,6 +105,7 @@ export function KolomArea({
   petunjuk,
   baris = 3,
   wajib,
+  maks,
 }: {
   nama: string;
   label: string;
@@ -95,10 +115,11 @@ export function KolomArea({
   petunjuk?: string;
   baris?: number;
   wajib?: boolean;
+  maks?: number;
 }) {
   return (
     <Kolom nama={nama} label={label} galat={galat} petunjuk={petunjuk}>
-      {(a11y) => <textarea {...a11y} className="bch-textarea" rows={baris} value={nilai} required={wajib} onChange={(e) => ubah(e.target.value)} />}
+      {(a11y) => <textarea {...a11y} className="bch-textarea" rows={baris} value={nilai} required={wajib} maxLength={maks} onChange={(e) => ubah(e.target.value)} />}
     </Kolom>
   );
 }
@@ -136,14 +157,29 @@ export function KolomPilih({
   );
 }
 
+type Folder = "jurnal" | "makan" | "infografik";
+
 /** Mengunggah satu foto ke server. Server yang memperkecil dan mengubah ke WebP. */
+export async function unggahBerkas(berkas: File, folder: Folder): Promise<{ hasil?: HasilUnggah; pesan?: string }> {
+  const form = new FormData();
+  form.append("berkas", berkas);
+  form.append("folder", folder);
+  try {
+    const r = await fetch("/api/admin/unggah", { method: "POST", body: form });
+    const j = (await r.json()) as Partial<HasilUnggah> & { ok: boolean; pesan?: string };
+    return j.ok && j.src && j.w && j.h ? { hasil: { src: j.src, w: j.w, h: j.h } } : { pesan: j.pesan ?? "Foto gagal diunggah." };
+  } catch {
+    return { pesan: "Foto gagal diunggah. Periksa jaringan." };
+  }
+}
+
 export function TombolUnggah({
   folder,
   label,
   hasil,
   children,
 }: {
-  folder: "jurnal" | "makan" | "infografik";
+  folder: Folder;
   label: string;
   hasil: (h: HasilUnggah) => void;
   children?: ReactNode;
@@ -157,21 +193,9 @@ export function TombolUnggah({
     if (!berkas) return;
     setSibuk(true);
     setStatus("Mengunggah…");
-    const form = new FormData();
-    form.append("berkas", berkas);
-    form.append("folder", folder);
-    try {
-      const r = await fetch("/api/admin/unggah", { method: "POST", body: form });
-      const j = (await r.json()) as Partial<HasilUnggah> & { ok: boolean; pesan?: string };
-      if (j.ok && j.src && j.w && j.h) {
-        hasil({ src: j.src, w: j.w, h: j.h });
-        setStatus("");
-      } else {
-        setStatus(j.pesan ?? "Foto gagal diunggah.");
-      }
-    } catch {
-      setStatus("Foto gagal diunggah. Periksa jaringan.");
-    }
+    const j = await unggahBerkas(berkas, folder);
+    if (j.hasil) hasil(j.hasil);
+    setStatus(j.pesan ?? "");
     setSibuk(false);
     if (masukan.current) masukan.current.value = "";
   }

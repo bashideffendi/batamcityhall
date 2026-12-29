@@ -2,7 +2,7 @@
 // teruji hanya mode contoh. Memakai service role, jadi hanya boleh dipanggil dari server.
 import { createClient } from "@supabase/supabase-js";
 import type { Env } from "@/features/tukang/mode";
-import { GalatSlugGanda, type BarisAgenda, type BarisFoto, type BarisInfografik, type BarisJurnal, type BarisLoker, type KontenStore } from "./store";
+import { GalatSlugGanda, type BarisAgenda, type BarisFoto, type BarisInfografik, type BarisLoker, type KontenStore } from "./store";
 import type { BarisUbahan, BarisUbahanFoodCourt } from "./ubahan";
 
 type Hasil = { data: unknown; error: { message: string; code?: string } | null };
@@ -16,6 +16,12 @@ function pastikan<T = unknown>(h: Hasil): T {
   return h.data as T;
 }
 
+// Tabel jurnal yang lama tidak punya status, jadwal, dan versi. Penyimpanan aslinya nanti PostgreSQL di VPS, bukan
+// Supabase (keputusan pemilik, 29 Desember 2026), jadi alur barunya hanya dibuat untuk mode contoh.
+const belumAda = async (): Promise<never> => {
+  throw new Error("Jurnal belum punya penyimpanan di Supabase");
+};
+
 export function storeSupabase(env: Env): KontenStore {
   const db = createClient(env.NEXT_PUBLIC_SUPABASE_URL as string, env.SUPABASE_SERVICE_ROLE_KEY as string, {
     auth: { persistSession: false },
@@ -23,18 +29,11 @@ export function storeSupabase(env: Env): KontenStore {
   const sekarang = () => new Date().toISOString();
 
   return {
-    async jurnal(semua) {
-      let q = db.from("jurnal").select("*").order("tanggal", { ascending: false });
-      if (!semua) q = q.eq("terbit", true);
-      return pastikan<BarisJurnal[]>(await q);
-    },
-    async simpanJurnal({ id, ...d }) {
-      const isi = { ...d, diubah: sekarang() };
-      pastikan(id ? await db.from("jurnal").update(isi).eq("id", id) : await db.from("jurnal").insert(isi));
-    },
-    async hapusJurnal(id) {
-      pastikan(await db.from("jurnal").delete().eq("id", id));
-    },
+    jurnal: belumAda,
+    satuJurnal: belumAda,
+    simpanJurnal: belumAda,
+    versiJurnal: belumAda,
+    hapusJurnal: belumAda,
     async foto() {
       return pastikan<BarisFoto[]>(await db.from("foto_tempat").select("*").order("dibuat"));
     },
@@ -105,5 +104,6 @@ export function storeSupabase(env: Env): KontenStore {
       if (error) throw new Error(`Supabase: ${error.message}`);
       return db.storage.from("konten").getPublicUrl(nama).data.publicUrl;
     },
+    berkas: async () => null,
   };
 }

@@ -109,6 +109,7 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Peta Bus Trans Batam di `/jalan/trans-batam` dan halaman koridor: geser, perbesar, layar penuh, sorot koridor — e2e dan unit, tayang 8 Nov 2026
 - Info Loker di `/loker`: menu tampil setelah basis data tersambung — e2e mode contoh, halaman tayang 6 Nov 2026 tanpa menu
 - Dashboard Makanan, Jurnal, agenda, dan Info Loker di `/admin` — e2e mode contoh, belum diuji dengan Supabase sungguhan
+- Dashboard redaksi Jurnal (29 Des 2026): status, jadwal, editor, riwayat versi, pratinjau, dan pemeriksaan sebelum terbit. Tambahan, tidak ada di situs lama — unit dan e2e mode contoh, belum tayang
 - Tambah dan ubah food court di `/admin/makanan` — e2e mode contoh, tayang 7 Nov 2026
 - Infografik di `/infografik` dan kaki situs dengan newsletter — e2e, tayang 7 Nov 2026
 - Perbaikan audit 8 Nov 2026 (keamanan route, service worker, peta beranda dimuat lambat, versi kecil gambar): tidak mengubah fitur yang dibandingkan dengan situs lama — unit dan e2e, tayang 8 Nov 2026

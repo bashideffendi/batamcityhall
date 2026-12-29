@@ -12,6 +12,12 @@ const SECURITY_HEADERS = [
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
 ];
 
+// Pratinjau tulisan dibuka di dalam bingkai oleh dashboard, jadi hanya halaman itu yang boleh dibingkai, oleh situs ini.
+const HEADER_PRATINJAU = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+];
+
 // Berkas di public/ tidak bernama-hash, jadi Next memasang max-age=0. Gambar boleh dipakai sejam lalu disegarkan di
 // latar, supaya foto yang diganti tetap muncul paling lambat sehari kemudian. Glyph peta tidak pernah berubah.
 // /tiles sengaja tidak disentuh: ETag-nya lemah, jadi PMTiles tidak bisa mendeteksi arsip lama di cache peramban.
@@ -75,6 +81,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: SECURITY_HEADERS },
+      { source: "/admin/jurnal/:id/pratinjau", headers: HEADER_PRATINJAU },
       ...["grafis", "kartu-pos", "foto", "mural", "logo"].map((d) => ({ source: `/${d}/:path*`, headers: CACHE_GAMBAR })),
       { source: "/glyphs/:path*", headers: CACHE_GLYPH },
       {

@@ -22,7 +22,7 @@ export default function NavAdmin() {
   return (
     <nav aria-label="Menu admin" className="bch-adm-nav">
       {MENU.map((m) => (
-        <Link key={m.href} href={m.href} prefetch={false} aria-current={lokasi === m.href ? "page" : undefined}>
+        <Link key={m.href} href={m.href} prefetch={false} aria-current={lokasi === m.href || (m.href !== "/admin" && lokasi.startsWith(`${m.href}/`)) ? "page" : undefined}>
           {m.label}
         </Link>
       ))}

@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026-12-29 · Dashboard redaksi Jurnal (belum ditayangkan)
+
+Permintaan pemilik: menulis dan menerbitkan tulisan dari `/admin/jurnal`. Dikerjakan dan diuji di mode contoh; penyimpanannya masih di memori, jadi isinya hilang saat server mati.
+
+- **Status:** Draf, Siap Tinjau, Terjadwal, Terbit, dan Ditarik, dengan tanggal dan jam terbit WIB. Tulisan yang belum waktunya tidak terbaca di halaman mana pun, `/rss.xml`, sitemap, atau gambar bagikan. Yang terjadwal terbit sendiri tanpa cron, begitu simpanan halaman (5 menit) disegarkan oleh kunjungan berikutnya; dalam uji sungguhan 190 detik sesudah jamnya. Penentunya satu fungsi: `sudahTayang()` di `features/konten/jurnal.ts`.
+- **Menyunting tidak mengubah yang sedang dibaca orang.** Simpan otomatis hanya mengubah salinan kerja; pembaca melihatnya setelah Terbitkan Perubahan. Alamat tulisan terkunci sesudah pernah terbit. Dua tab yang membuka tulisan yang sama tidak saling menimpa.
+- **Editor** Tiptap 3.35.3, hanya paket inti berlisensi MIT: subjudul, tebal, miring, kutipan, tautan, dan gambar. Isi disimpan sebagai pohon JSON, dibersihkan dan divalidasi Zod di server (`features/jurnal/dok.ts`), lalu dirender tanpa Tiptap.
+- **Riwayat versi** buatan sendiri: simpanan otomatis dalam 10 menit digabung, kecuali bila teksnya mendadak jauh lebih pendek. Versi lama bisa dilihat dan dikembalikan.
+- **Pratinjau** ponsel dan laptop memakai komponen halaman tulisan yang sama (`features/jurnal/TulisanLengkap.tsx`).
+- **Pemeriksaan sebelum terbit** ditegakkan di server: ringkasan, penulis, rubrik, gambar, teks alternatif, kredit, dan rujukan.
+- **Rujukan dan Baca Juga** punya isian sendiri dan selalu tampil sesudah isi.
+- **Gambar unggahan** disimpan dalam tiga lebar (480, 960, 1600 px). Hanya JPG, PNG, WebP, dan AVIF sampai 12 MB. Gambar dari situs lain ditolak karena bisa menjadi pelacak.
+- Kode editor tidak termuat di halaman publik, dijaga tes. Skrip yang diminta halaman tidak bertambah: `/jurnal` 159.064 → 159.061 byte, tulisan 152.680 → 152.677, beranda 182.756 → 182.753. CSS halaman tulisan bertambah 121 byte untuk kutipan, tautan, dan gambar di dalam isi.
+- Tulisan yang ditarik tepat saat halaman sedang dirender tidak lagi bertahan di daftar: halaman publik disegarkan sekali lagi 2,5 detik kemudian.
+- Belum dibuat, menunggu pemilik: penyimpanan PostgreSQL di balik `KontenStore`, pengganti login admin yang bergantung pada Supabase, dan dampaknya ke Tukang Langganan. Rinciannya di `docs/LANJUTKAN.md`.
+- Tes baru: `tests/unit/jurnal.test.ts`, `tests/e2e/jurnal-admin.spec.ts`.
+
 ## 2026-12-29 · Ubin berwarna
 
 Permintaan pemilik: situs terlalu hitam putih. Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 19.

@@ -1,4 +1,5 @@
 import tulisanRaw from "@/data/jurnal/tulisan.json";
+import type { Dok } from "./dok";
 
 export type Tulisan = {
   slug: string;
@@ -11,7 +12,15 @@ export type Tulisan = {
   gambar: string;
   /** Keterangan di bawah gambar: kredit, dan disebut terang bila dibuat dengan AI. */
   ketGambar?: string;
+  /** Isi gambar dalam teks. Kosong untuk ilustrasi yang hanya menghias. */
+  altGambar?: string;
+  /** Ukuran gambar unggahan. Gambar di repo semuanya 1200 x 800. */
+  ukuranGambar?: { w: number; h: number };
   isi: string[];
+  /** Isi lengkap dengan subjudul, kutipan, tautan, dan gambar. Hanya tulisan dari dashboard. */
+  dok?: Dok;
+  /** Waktu terbit lengkap dengan zona. Hanya tulisan dari dashboard. */
+  waktu?: string;
   /** Tanggal perubahan isi yang berarti (YYYY-MM-DD). Kosong bila belum pernah berubah. */
   diperbarui?: string;
   /** Dokumen dan tulisan yang dipakai, sebagai teks tanpa tautan. Wajib untuk tulisan di repo. */
@@ -37,8 +46,7 @@ export function bacaJuga(
   jumlah = 3,
 ): BacaJuga[] {
   const lain = semua.filter((x) => x.slug !== t.slug);
-  const daftar: BacaJuga[] = [
-    ...(t.terkait ?? []),
+  const otomatis: BacaJuga[] = [
     ...[...lain.filter((x) => x.rubrik === t.rubrik), ...lain.filter((x) => x.rubrik !== t.rubrik)].map((x) => ({
       judul: x.judul,
       href: `/jurnal/${x.slug}`,
@@ -46,7 +54,10 @@ export function bacaJuga(
     })),
     ...infografik.map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })),
   ];
-  return [...new Map(daftar.map((b) => [b.href, b])).values()].slice(0, jumlah);
+  // Tulisan dan infografik pilihan bisa ditarik atau berganti judul sesudah dipilih, jadi dicocokkan dengan yang tayang.
+  const tayang = new Map(otomatis.map((b) => [b.href, b]));
+  const pilihan = (t.terkait ?? []).flatMap((b) => (/^\/(jurnal|infografik)\//.test(b.href) ? (tayang.get(b.href) ?? []) : b));
+  return [...new Map([...pilihan, ...otomatis].map((b) => [b.href, b])).values()].slice(0, jumlah);
 }
 
 export const tanggalTulisan = (iso: string) =>

@@ -6,7 +6,7 @@ import foodCourtMakan from "@/data/makan/foodcourt.json";
 import { KECAMATAN } from "@/lib/data/schema";
 
 const TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
-const POLA_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+export const POLA_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const wajib = (max: number, pesan: string) =>
   z
@@ -47,51 +47,18 @@ export const buatSlug = (judul: string) =>
     .slice(0, 80)
     .replace(/-+$/, "");
 
-/** Paragraf dipisah baris kosong. Baris tunggal di dalam paragraf disambung. */
-export const pecahParagraf = (isi: string) =>
-  isi
-    .replace(/\r\n/g, "\n")
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
-    .filter(Boolean);
-
-/** Tulisan dari dashboard boleh diakhiri baris "Rujukan" lalu satu rujukan per baris. Bagian itu tampil sebagai kotak. */
-export function pisahRujukan(isi: string): { isi: string; rujukan: string[] } {
-  const m = /^([\s\S]*\n)[ \t]*rujukan[ \t]*:?[ \t]*\n([\s\S]*)$/i.exec(isi.replace(/\r\n/g, "\n"));
-  if (!m || !m[1].trim()) return { isi, rujukan: [] };
-  const rujukan = m[2]
-    .split("\n")
-    .map((b) => b.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, "").trim())
-    .filter(Boolean);
-  return rujukan.length ? { isi: m[1], rujukan } : { isi, rujukan: [] };
-}
-
-/** Alamat gambar hasil unggah. Di mode contoh gambarnya ikut di alamat, jadi batasnya longgar. */
+/** Alamat gambar hasil unggah. */
 const gambar = z
   .string()
   .trim()
-  .max(1_500_000)
-  .refine((s) => !s || /^https:\/\//.test(s) || s.startsWith("/") || s.startsWith("data:image/"), { error: "Alamat gambar tidak dikenal." })
+  .max(1000)
+  .refine((s) => !s || /^https:\/\//.test(s) || s.startsWith("/"), { error: "Alamat gambar tidak dikenal." })
   .nullish()
   .transform((v) => v || null);
 
-export const SkemaJurnal = z.object({
-  id: z.uuid().nullish(),
-  slug: z.string({ error: "Alamat wajib diisi." }).regex(POLA_SLUG, { error: "Hanya huruf kecil, angka, dan tanda hubung." }).max(80),
-  judul: wajib(160, "Judul wajib diisi."),
-  penulis: wajib(80, "Nama penulis wajib diisi."),
-  tanggal: tanggal("Tanggal wajib diisi."),
-  rubrik: wajib(40, "Rubrik wajib diisi."),
-  ringkasan: wajib(300, "Ringkasan wajib diisi."),
-  gambar,
-  isi: wajib(60000, "Isi tulisan wajib diisi."),
-  terbit: z.boolean(),
-});
-export type InputJurnal = z.output<typeof SkemaJurnal>;
-
 export const SkemaFoto = z.object({
   tempat_id: wajib(80, "Pilih tempatnya."),
-  src: wajib(1_500_000, "Foto belum diunggah."),
+  src: wajib(1000, "Foto belum diunggah."),
   w: z.number().int().positive(),
   h: z.number().int().positive(),
   alt: opsional(200),
@@ -275,8 +242,6 @@ export type InputUbahanFoodCourt = z.output<typeof SkemaUbahanFoodCourt>;
 const id = z.uuid({ error: "Entri tidak dikenal." });
 
 export const SkemaAksiKonten = z.discriminatedUnion("aksi", [
-  z.object({ aksi: z.literal("simpan_jurnal"), data: SkemaJurnal }),
-  z.object({ aksi: z.literal("hapus_jurnal"), id }),
   z.object({ aksi: z.literal("tambah_foto"), data: SkemaFoto }),
   z.object({ aksi: z.literal("hapus_foto"), id }),
   z.object({ aksi: z.literal("simpan_agenda"), data: SkemaAgenda }),

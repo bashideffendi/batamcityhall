@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Tes untuk rombak situs, November 2026: menu, pencarian, Food Court, Jurnal, Kartu Pos,
-// peta tanpa klaster, dan alur admin Jurnal. Semua /api/* ditiru supaya tidak memanggil MSS, BMKG, atau feed berita.
+// dan peta tanpa klaster. Alur admin Jurnal ada di jurnal-admin.spec.ts.
+// Semua /api/* ditiru supaya tidak memanggil MSS, BMKG, atau feed berita.
 
 const SANDI = process.env.ADMIN_MODE_CONTOH ?? "";
 
@@ -291,37 +292,6 @@ test.describe("alamat lama dialihkan", () => {
         expect(t.url(), h).not.toMatch(/vibe|singapura/);
       }
     }
-  });
-});
-
-test.describe("admin Jurnal", () => {
-  test.skip(!SANDI, "Butuh ADMIN_MODE_CONTOH");
-
-  test("masuk, buat tulisan, terbitkan, tampil di /jurnal/<alamat>", async ({ page }, info) => {
-    const akhiran = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}${info.project.name}`;
-    const slug = `uji-e2e-${akhiran}`;
-    const judul = `Tulisan Uji ${akhiran}`;
-    const kalimat = `Paragraf pertama untuk ${akhiran}.`;
-
-    await page.goto("/admin/jurnal");
-    await page.getByLabel("Kata sandi").fill(SANDI);
-    await page.getByRole("button", { name: "Masuk" }).click();
-    await expect(page.locator("[data-admin-masuk]")).toBeVisible();
-
-    await page.getByLabel("Judul", { exact: true }).fill(judul);
-    await page.getByLabel("Alamat", { exact: true }).fill(slug);
-    await page.getByLabel("Rubrik").fill("Uji");
-    await page.getByLabel("Ringkasan").fill("Ringkasan uji otomatis.");
-    await page.getByLabel("Isi", { exact: true }).fill(`${kalimat}\n\nParagraf kedua.`);
-    await page.getByLabel("Terbitkan").check();
-    await page.getByRole("button", { name: "Simpan dan Terbitkan" }).click();
-    await expect(page.getByText("Tulisan terbit.")).toBeVisible({ timeout: 20_000 });
-
-    await page.goto(`/jurnal/${slug}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(judul);
-    await expect(page.locator(".bch-tulisan-isi")).toContainText(kalimat);
-    await page.goto("/jurnal");
-    await expect(page.getByText(judul)).toBeVisible();
   });
 });
 

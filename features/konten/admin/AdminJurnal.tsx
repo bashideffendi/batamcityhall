@@ -1,164 +1,90 @@
 "use client";
 
-import { useState } from "react";
-import { buatSlug, pecahParagraf, pisahRujukan } from "../skema";
-import type { BarisJurnal } from "../store";
-import { KolomArea, KolomTeks, Pesan, TombolUnggah, useKirim } from "./Bersama";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { kirimJson } from "@/features/tukang/Kolom";
+import { NAMA_STATUS, STATUS_JURNAL, teksWaktu, type RingkasJurnal, type StatusJurnal } from "../jurnal";
+import { Pesan } from "./Bersama";
+import "./jurnal.css";
 
-type Isian = Omit<BarisJurnal, "id" | "gambar"> & { id: string | null; gambar: string };
+const keterangan = (b: RingkasJurnal) =>
+  [
+    NAMA_STATUS[b.status],
+    b.terbit_pada && (b.status === "terbit" || b.status === "terjadwal") ? teksWaktu(b.terbit_pada) : `Diubah ${teksWaktu(b.diubah)}`,
+    b.status === "terbit" && b.ada_perubahan ? "ada perubahan belum terbit" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
-const kosong = (tanggal: string, penulis: string): Isian => ({
-  id: null,
-  slug: "",
-  judul: "",
-  penulis,
-  tanggal,
-  rubrik: "",
-  ringkasan: "",
-  gambar: "",
-  isi: "",
-  terbit: false,
-});
+/** Daftar tulisan dari dashboard. Menulis dan menerbitkan ada di EditorJurnal. */
+export default function AdminJurnal({ baris }: { baris: RingkasJurnal[] }) {
+  const router = useRouter();
+  const [status, setStatus] = useState<StatusJurnal | null>(null);
+  const [pesan, setPesan] = useState<{ teks: string; nada: "ok" | "gagal" } | null>(null);
+  const [sibuk, mulai] = useTransition();
+  const jumlah = (s: StatusJurnal) => baris.filter((b) => b.status === s).length;
+  // Status yang tulisannya habis (misalnya sesudah dihapus) tidak punya tombol lagi, jadi kembali ke semua.
+  const aktif = status && jumlah(status) ? status : null;
+  const tampil = baris.filter((b) => !aktif || b.status === aktif);
 
-export default function AdminJurnal({ baris, tanggal, penulis }: { baris: BarisJurnal[]; tanggal: string; penulis: string }) {
-  const [f, setF] = useState<Isian>(() => kosong(tanggal, penulis));
-  const [slugManual, setSlugManual] = useState(false);
-  const { galat, pesan, sibuk, kirim } = useKirim();
-  const atur = (kunci: Partial<Isian>) => setF((x) => ({ ...x, ...kunci }));
-  const bagian = pisahRujukan(f.isi);
-  const jumlahParagraf = pecahParagraf(bagian.isi).length;
+  const hapus = (b: RingkasJurnal) => {
+    const judul = b.judul || "Tanpa Judul";
+    if (!window.confirm(`Hapus "${judul}" beserta riwayatnya? Tidak bisa dibatalkan.`)) return;
+    mulai(async () => {
+      const j = await kirimJson("/api/admin/jurnal", { aksi: "hapus", id: b.id });
+      setPesan(j.ok ? { teks: "Tulisan dihapus.", nada: "ok" } : { teks: j.pesan ?? "Gagal dihapus.", nada: "gagal" });
+      router.refresh();
+    });
+  };
 
   return (
-    <>
-      <form
-        className="bch-adm-lembar"
-        onSubmit={(e) => {
-          e.preventDefault();
-          kirim(
-            { aksi: "simpan_jurnal", data: { ...f, gambar: f.gambar || null } },
-            f.terbit ? "Tulisan terbit." : "Draf tersimpan.",
-            () => {
-              setF(kosong(tanggal, penulis));
-              setSlugManual(false);
-            },
-          );
-        }}
-      >
-        <h2 className="bch-judul-seksi">{f.id ? "Ubah Tulisan" : "Tulisan Baru"}</h2>
-        <KolomTeks
-          nama="judul"
-          label="Judul"
-          nilai={f.judul}
-          wajib
-          galat={galat.judul}
-          ubah={(v) => atur(slugManual || f.id ? { judul: v } : { judul: v, slug: buatSlug(v) })}
-        />
-        <div className="bch-adm-dua">
-          <KolomTeks nama="penulis" label="Penulis" nilai={f.penulis} wajib galat={galat.penulis} ubah={(v) => atur({ penulis: v })} />
-          <KolomTeks nama="tanggal" label="Tanggal" tipe="date" nilai={f.tanggal} wajib galat={galat.tanggal} ubah={(v) => atur({ tanggal: v })} />
-          <KolomTeks nama="rubrik" label="Rubrik" nilai={f.rubrik} wajib petunjuk="Misalnya Sejarah atau Kuliner" galat={galat.rubrik} ubah={(v) => atur({ rubrik: v })} />
-          <KolomTeks
-            nama="slug"
-            label="Alamat"
-            nilai={f.slug}
-            wajib
-            petunjuk={`/jurnal/${f.slug || "…"}`}
-            galat={galat.slug}
-            ubah={(v) => {
-              setSlugManual(true);
-              atur({ slug: v });
-            }}
-          />
-        </div>
-        <KolomArea nama="ringkasan" label="Ringkasan" nilai={f.ringkasan} baris={2} wajib petunjuk="Satu atau dua kalimat di bawah judul" galat={galat.ringkasan} ubah={(v) => atur({ ringkasan: v })} />
-        <KolomArea
-          nama="isi"
-          label="Isi"
-          nilai={f.isi}
-          baris={14}
-          wajib
-          petunjuk={`Pisahkan paragraf dengan satu baris kosong. Untuk rujukan, tulis baris "Rujukan" di akhir, lalu satu rujukan per baris. Sekarang ${jumlahParagraf} paragraf dan ${bagian.rujukan.length} rujukan.`}
-          galat={galat.isi}
-          ubah={(v) => atur({ isi: v })}
-        />
-        <TombolUnggah folder="jurnal" label={f.gambar ? "Ganti Gambar" : "Unggah Gambar"} hasil={(h) => atur({ gambar: h.src })}>
-          {f.gambar && (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="bch-adm-pratinjau" src={f.gambar} alt="" />
-              <button type="button" className="bch-tk-tautan" onClick={() => atur({ gambar: "" })}>
-                Hapus Gambar
-              </button>
-            </>
-          )}
-        </TombolUnggah>
-        {galat.gambar && <p className="bch-tk-galat">{galat.gambar}</p>}
-        <label className="bch-adm-cek">
-          <input type="checkbox" checked={f.terbit} onChange={(e) => atur({ terbit: e.target.checked })} />
-          Terbitkan
-        </label>
-        <div className="bch-adm-aksi">
-          <button type="submit" className="bch-btn" disabled={sibuk}>
-            {f.terbit ? "Simpan dan Terbitkan" : "Simpan Draf"}
+    <section aria-labelledby="jr-semua">
+      <div className="jr-daftar-kepala">
+        <h2 id="jr-semua" className="bch-judul-seksi">
+          Semua Tulisan
+        </h2>
+        <Link className="bch-btn" href="/admin/jurnal/baru" prefetch={false}>
+          Tulisan Baru
+        </Link>
+      </div>
+      {baris.length > 0 && (
+        <div className="jr-saring" role="group" aria-label="Saring Status">
+          <button type="button" aria-pressed={!aktif} onClick={() => setStatus(null)}>
+            Semua {baris.length}
           </button>
-          {f.id && (
-            <button
-              type="button"
-              className="bch-btn"
-              data-variant="ghost"
-              onClick={() => {
-                setF(kosong(tanggal, penulis));
-                setSlugManual(false);
-              }}
-            >
-              Batal
+          {STATUS_JURNAL.filter(jumlah).map((s) => (
+            <button key={s} type="button" aria-pressed={aktif === s} onClick={() => setStatus(s)}>
+              {NAMA_STATUS[s]} {jumlah(s)}
             </button>
-          )}
-        </div>
-        <Pesan pesan={pesan} />
-      </form>
-
-      <section className="bch-seksi-rapat">
-        <h2 className="bch-judul-seksi">Semua Tulisan</h2>
-        {baris.length === 0 && <p>Belum ada tulisan dari dashboard.</p>}
-        <ul className="bch-adm-baris">
-          {baris.map((b) => (
-            <li key={b.id}>
-              <div>
-                <strong>{b.judul}</strong>
-                <span className="bch-data">
-                  {b.penulis} · {b.tanggal} · {b.terbit ? "Terbit" : "Draf"}
-                </span>
-              </div>
-              <div className="bch-adm-aksi">
-                <button
-                  type="button"
-                  className="bch-btn"
-                  data-variant="ghost"
-                  onClick={() => {
-                    setF({ ...b, gambar: b.gambar ?? "" });
-                    setSlugManual(true);
-                    window.scrollTo({ top: 0 });
-                  }}
-                >
-                  Ubah
-                </button>
-                <button
-                  type="button"
-                  className="bch-btn"
-                  data-variant="ghost"
-                  disabled={sibuk}
-                  onClick={() => {
-                    if (window.confirm(`Hapus "${b.judul}"? Tidak bisa dibatalkan.`)) kirim({ aksi: "hapus_jurnal", id: b.id }, "Tulisan dihapus.");
-                  }}
-                >
-                  Hapus
-                </button>
-              </div>
-            </li>
           ))}
-        </ul>
-      </section>
-    </>
+        </div>
+      )}
+      <Pesan pesan={pesan} />
+      {baris.length === 0 && <p>Belum ada tulisan dari dashboard.</p>}
+      <ul className="bch-adm-baris">
+        {tampil.map((b) => (
+          <li key={b.id} data-status={b.status}>
+            <div>
+              <strong>{b.judul || "Tanpa Judul"}</strong>
+              <span>{keterangan(b)}</span>
+            </div>
+            <div className="bch-adm-aksi">
+              {b.status === "terbit" && b.slug_tayang && (
+                <Link className="bch-btn" data-variant="ghost" href={`/jurnal/${b.slug_tayang}`} prefetch={false}>
+                  Lihat
+                </Link>
+              )}
+              <Link className="bch-btn" data-variant="ghost" href={`/admin/jurnal/${b.id}`} prefetch={false}>
+                Ubah
+              </Link>
+              <button type="button" className="bch-btn" data-variant="ghost" disabled={sibuk} onClick={() => hapus(b)}>
+                Hapus
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

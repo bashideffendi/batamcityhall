@@ -3,7 +3,7 @@ import koridorData from "@/data/trans_batam/koridor.json";
 import { DATASET, TEMA as TEMA_DATASET } from "@/features/dataset/data";
 import { DAFTAR_KATEGORI, punyaHalaman, slugKategori, slugKecamatan, TEMPAT } from "@/features/direktori/data";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
-import { TULISAN } from "@/features/jurnal/data";
+import { semuaTulisan } from "@/features/konten/baca";
 import { categoryCounts, kawasanBerisi, places } from "@/features/makan/lib/data";
 import { semuaSlugHidangan } from "@/features/makan/lib/hidangan";
 import { panduan } from "@/features/makan/lib/panduan";
@@ -12,8 +12,12 @@ import { BAGIAN, KIRIMAN_AKTIF, SITE_URL } from "@/lib/site";
 
 type Ubah = "hourly" | "weekly" | "monthly";
 
+// Tulisan dari dashboard masuk begitu waktunya terbit, sama dengan halaman Jurnal dan RSS.
+export const revalidate = 300;
+
 /** Menu dan submenu sumber utamanya, jadi alamat baru tidak perlu ditulis dua kali. */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const tulisan = await semuaTulisan();
   const baris = (daftar: string[], changeFrequency: Ubah, priority: number) =>
     daftar.map((alamat) => ({ url: `${SITE_URL}${alamat}`, changeFrequency, priority }));
 
@@ -31,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...baris(KECAMATAN.map((k) => `/info/kecamatan/${slugKecamatan(k)}`), "monthly", 0.5),
     ...baris(TEMPAT.filter(punyaHalaman).map((p) => `/info/tempat/${p.id}`), "monthly", 0.4),
     ...baris(koridorData.koridor.map((k) => `/jalan/trans-batam/${k.id.toLowerCase()}`), "weekly", 0.5),
-    ...baris(TULISAN.map((t) => `/jurnal/${t.slug}`), "monthly", 0.6),
+    ...baris(tulisan.map((t) => `/jurnal/${t.slug}`), "monthly", 0.6),
     ...baris(INFOGRAFIK_REPO.map((i) => `/infografik/${i.slug}`), "monthly", 0.6),
     ...baris(TEMA_DATASET.map((t) => `/dataset/tema/${t.id}`), "monthly", 0.5),
     ...baris(DATASET.map((d) => `/dataset/${d.slug}`), "monthly", 0.4),

@@ -63,7 +63,35 @@
 .bch-tulisan-isi p {
   margin: 0 0 1.1em;
 }
-.bch-tulisan-isi p:first-child::first-letter {
+.bch-tulisan-isi h2 {
+  margin: 1.6em 0 0.5em;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+.bch-tulisan-isi blockquote {
+  margin: 1.4em 0;
+  padding: 0 0 0 var(--sp-5);
+  border-left: 3px solid var(--c-accent);
+}
+.bch-tulisan-isi :is(blockquote, em) {
+  font-family: var(--bch-font-miring);
+  font-style: italic;
+}
+.bch-tulisan-isi blockquote p:last-child {
+  margin-bottom: 0;
+}
+.bch-tulisan-isi a {
+  color: var(--bch-link);
+  text-decoration: underline;
+}
+.bch-tulisan-isi .bch-tulisan-gambar {
+  margin-block: 1.6em;
+}
+.bch-tulisan-isi .bch-tulisan-gambar figcaption {
+  font-family: var(--bch-font-body);
+}
+.bch-tulisan-isi > p:first-child::first-letter {
   float: left;
   margin: 0.08em 0.1em 0 0;
   font-size: 3.4em;

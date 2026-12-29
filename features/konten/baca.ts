@@ -3,8 +3,9 @@
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
 import { KET_ILUSTRASI, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import type { Foto } from "@/features/makan/lib/foto";
-import { pecahParagraf, pisahRujukan } from "./skema";
-import { ambilKonten, type BarisAgenda, type BarisInfografik, type BarisJurnal, type BarisLoker } from "./store";
+import { ketDanKredit, teksDok } from "@/features/jurnal/dok";
+import { sudahTayang, tanggalWib, type BarisJurnal, type IsiJurnal } from "./jurnal";
+import { ambilKonten, AWALAN_BERKAS, type BarisAgenda, type BarisInfografik, type BarisLoker } from "./store";
 
 const GAMBAR_JURNAL = "/grafis/bagian/jurnal.webp";
 
@@ -17,32 +18,47 @@ async function aman<T>(ambil: () => Promise<T>, cadangan: T): Promise<T> {
   }
 }
 
-export const tulisanDariBaris = (b: BarisJurnal): Tulisan => {
-  const { isi, rujukan } = pisahRujukan(b.isi);
-  return {
-    slug: b.slug,
-    judul: b.judul,
-    penulis: b.penulis,
-    tanggal: b.tanggal,
-    rubrik: b.rubrik,
-    ringkasan: b.ringkasan,
-    gambar: b.gambar ?? GAMBAR_JURNAL,
-    // Asal gambar unggahan tidak tercatat, jadi tidak diberi keterangan.
-    ...(b.gambar ? {} : { ketGambar: KET_ILUSTRASI }),
-    isi: pecahParagraf(isi),
-    ...(rujukan.length ? { rujukan } : {}),
-  };
-};
+/** `waktu` adalah waktu terbit WIB. */
+export const tulisanDariIsi = (isi: IsiJurnal, waktu: string, diperbarui: string | null): Tulisan => ({
+  slug: isi.slug,
+  judul: isi.judul,
+  penulis: isi.penulis,
+  tanggal: tanggalWib(waktu),
+  waktu,
+  rubrik: isi.rubrik,
+  ringkasan: isi.ringkasan,
+  // Draf di pratinjau boleh belum punya gambar. Tulisan yang terbit selalu punya.
+  ...(isi.gambar
+    ? { gambar: isi.gambar.src, ketGambar: ketDanKredit(isi.gambar), altGambar: isi.gambar.alt, ukuranGambar: { w: isi.gambar.w, h: isi.gambar.h } }
+    : { gambar: GAMBAR_JURNAL, ketGambar: KET_ILUSTRASI }),
+  isi: teksDok(isi.dok),
+  dok: isi.dok,
+  ...(diperbarui ? { diperbarui } : {}),
+  ...(isi.rujukan.length ? { rujukan: isi.rujukan } : {}),
+  ...(isi.terkait.length ? { terkait: isi.terkait } : {}),
+});
+
+/** Hanya tulisan yang sudah waktunya terbit, dengan isi yang diterbitkan, bukan yang sedang disunting. */
+export const tulisanTayang = (baris: BarisJurnal[], kini: Date): Tulisan[] =>
+  baris.flatMap((b) => (sudahTayang(b, kini) && b.tayang && b.terbit_pada ? [tulisanDariIsi(b.tayang, b.terbit_pada, b.diperbarui)] : []));
+
+const waktuTerbit = (t: Tulisan) => t.waktu ?? t.tanggal;
 
 /** Tulisan di basis data menang bila alamatnya sama dengan tulisan di repo. Terbaru lebih dulu. */
 export function gabungTulisan(repo: Tulisan[], db: Tulisan[]): Tulisan[] {
   const slugDb = new Set(db.map((t) => t.slug));
-  return [...db, ...repo.filter((t) => !slugDb.has(t.slug))].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+  return [...db, ...repo.filter((t) => !slugDb.has(t.slug))].sort((a, b) => waktuTerbit(b).localeCompare(waktuTerbit(a)));
 }
 
 export async function semuaTulisan(): Promise<Tulisan[]> {
-  const db = await aman(async () => (await (await ambilKonten())?.jurnal(false)) ?? [], [] as BarisJurnal[]);
-  return gabungTulisan(TULISAN, db.map(tulisanDariBaris));
+  const db = await aman(async () => (await (await ambilKonten())?.jurnal()) ?? [], [] as BarisJurnal[]);
+  return gabungTulisan(TULISAN, tulisanTayang(db, new Date()));
+}
+
+/** Gambar untuk kartu bagikan. Unggahan yang disajikan situs ini sendiri dibaca langsung dari penyimpanannya. */
+export async function sumberGambar(src: string): Promise<string | Buffer> {
+  if (!src.startsWith(AWALAN_BERKAS)) return src;
+  return aman(async () => (await (await ambilKonten())?.berkas(src.slice(AWALAN_BERKAS.length)))?.isi ?? src, src);
 }
 
 /** Acara yang belum lewat, menurut tanggal WIB. Terdekat lebih dulu. */

@@ -1,5 +1,5 @@
 import { TULISAN } from "@/features/jurnal/data";
-import { semuaTulisan } from "@/features/konten/baca";
+import { semuaTulisan, sumberGambar } from "@/features/konten/baca";
 import { kartuBagikan, UKURAN_BAGIKAN } from "@/lib/kartu-bagikan";
 
 export const alt = "Judul dan ilustrasi tulisan";
@@ -13,5 +13,5 @@ export default async function Gambar({ params }: { params: Promise<{ slug: strin
   const { slug } = await params;
   const t = (await semuaTulisan()).find((x) => x.slug === slug);
   if (!t) return new Response("Tidak ditemukan", { status: 404 });
-  return kartuBagikan({ kicker: `Jurnal · ${t.rubrik}`, judul: t.judul, gambar: t.gambar });
+  return kartuBagikan({ kicker: `Jurnal · ${t.rubrik}`, judul: t.judul, gambar: await sumberGambar(t.gambar) });
 }

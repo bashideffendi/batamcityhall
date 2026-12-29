@@ -14,9 +14,9 @@ const PUBLIK = join(process.cwd(), "public");
 const huruf = (paket: string, berkas: string) =>
   readFile(join(process.cwd(), "node_modules/@fontsource", paket, "files", berkas));
 
-/** Berkas di public/, unggahan (https), atau data: dari mode contoh. Alamat lain diabaikan. */
-async function isiGambar(src: string): Promise<Buffer | null> {
-  if (src.startsWith("data:image/")) return Buffer.from(src.slice(src.indexOf(",") + 1), "base64");
+/** Berkas di public/, unggahan (https), atau isinya langsung. Alamat lain diabaikan. */
+async function isiGambar(src: string | Buffer): Promise<Buffer | null> {
+  if (typeof src !== "string") return src;
   if (src.startsWith("https://")) {
     const r = await fetch(src, { signal: AbortSignal.timeout(6000) });
     return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
@@ -26,7 +26,7 @@ async function isiGambar(src: string): Promise<Buffer | null> {
 }
 
 /** Potongan gambar sebagai data URI JPEG. Satori tidak membaca WebP. Gagal: kartu tetap jadi, tanpa gambar. */
-async function potongan(src: string | null | undefined, w: number, h: number, posisi: "top" | "left" | "centre") {
+async function potongan(src: string | Buffer | null | undefined, w: number, h: number, posisi: "top" | "left" | "centre") {
   if (!src) return null;
   try {
     const isi = await isiGambar(src);
@@ -50,7 +50,7 @@ export const ukuranJudul = (judul: string) =>
 export async function kartuBagikan(k: {
   kicker: string;
   judul: string;
-  gambar?: string | null;
+  gambar?: string | Buffer | null;
   /** Bagian gambar yang dipertahankan saat dipotong. */
   posisi?: "top" | "left" | "centre";
   /** Angka kunci infografik bawaan, menggantikan gambar. */

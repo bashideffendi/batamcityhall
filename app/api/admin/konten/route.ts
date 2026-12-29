@@ -14,12 +14,6 @@ const MAKS_BYTE = 2_000_000;
 
 async function jalankan(store: KontenStore, a: AksiKonten) {
   switch (a.aksi) {
-    case "simpan_jurnal":
-      await store.simpanJurnal(a.data);
-      return ["/", "/jurnal", `/jurnal/${a.data.slug}`];
-    case "hapus_jurnal":
-      await store.hapusJurnal(a.id);
-      return ["/", "/jurnal"];
     case "tambah_foto":
       await store.tambahFoto(a.data);
       lupakanCacheRespons(KUNCI_CACHE_FOTO);

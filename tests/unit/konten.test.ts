@@ -1,56 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { agendaBelumLewat, gabungInfografik, gabungTulisan, infografikDariBaris, lokerBelumLewat, tulisanDariBaris } from "@/features/konten/baca";
+import { agendaBelumLewat, gabungInfografik, infografikDariBaris, lokerBelumLewat } from "@/features/konten/baca";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { faktaInfografik } from "@/features/sejarah/angka";
 import { SkemaNewsletter } from "@/features/tukang/skema";
-import { buatSlug, pecahParagraf, SkemaAgenda, SkemaAksiKonten, SkemaInfografik, SkemaJurnal, SkemaLoker, SkemaUbahanFoodCourt, SkemaUbahanMakan } from "@/features/konten/skema";
-import { GalatSlugGanda, storeContoh, type BarisAgenda, type BarisLoker } from "@/features/konten/store";
+import { buatSlug, SkemaAgenda, SkemaAksiKonten, SkemaInfografik, SkemaLoker, SkemaUbahanFoodCourt, SkemaUbahanMakan } from "@/features/konten/skema";
+import { memoriKosong, storeContoh, type BarisAgenda, type BarisLoker } from "@/features/konten/store";
 import { terapkanUbahan, terapkanUbahanFoodCourt } from "@/features/konten/ubahan";
 import type { FoodCourt } from "@/features/makan/lib/foodcourt";
 import { modeKiriman } from "@/features/tukang/mode";
 import type { Place } from "@/features/makan/lib/types";
-import { TULISAN } from "@/features/jurnal/data";
 
-const jurnal = {
-  slug: "nongsa-baru",
-  judul: "Nongsa Baru",
-  penulis: "Redaksi",
-  tanggal: "2026-11-06",
-  rubrik: "Sejarah",
-  ringkasan: "Ringkas.",
-  gambar: null,
-  isi: "Paragraf satu.\n\nParagraf dua.",
-  terbit: true,
-};
-const memoriKosong = () => ({ jurnal: [], foto: [], agenda: [], loker: [], makan: [], foodcourt: [], infografik: [] });
-
-describe("isian Jurnal", () => {
-  it("alamat dibuat dari judul", () => {
+describe("alamat dari judul", () => {
+  it("huruf kecil, tanpa aksen dan tanda baca", () => {
     expect(buatSlug("Nongsa dan Mandat 18 Desember 1829")).toBe("nongsa-dan-mandat-18-desember-1829");
     expect(buatSlug("  Kopi, Roti & Sejarah!  ")).toBe("kopi-roti-sejarah");
     expect(buatSlug("Café Tepi Laut")).toBe("cafe-tepi-laut");
-  });
-
-  it("paragraf dipisah baris kosong, baris tunggal disambung", () => {
-    expect(pecahParagraf("Satu\nlanjutan.\r\n\r\nDua.\n\n\n")).toEqual(["Satu lanjutan.", "Dua."]);
-  });
-
-  it("judul, penulis, dan tanggal wajib", () => {
-    expect(SkemaJurnal.safeParse(jurnal).success).toBe(true);
-    expect(SkemaJurnal.safeParse({ ...jurnal, penulis: " " }).success).toBe(false);
-    expect(SkemaJurnal.safeParse({ ...jurnal, tanggal: "6 Nov" }).success).toBe(false);
-    expect(SkemaJurnal.safeParse({ ...jurnal, slug: "Bukan Slug" }).success).toBe(false);
-    expect(SkemaJurnal.safeParse({ ...jurnal, gambar: "javascript:alert(1)" }).success).toBe(false);
-  });
-
-  it("tulisan basis data menang bila alamatnya sama, urut terbaru", () => {
-    const baru = tulisanDariBaris({ ...jurnal, id: "x" });
-    const sama = { ...baru, slug: TULISAN[0].slug, judul: "Versi Baru" };
-    const hasil = gabungTulisan(TULISAN, [baru, sama]);
-    expect(hasil.filter((t) => t.slug === TULISAN[0].slug).map((t) => t.judul)).toEqual(["Versi Baru"]);
-    expect(hasil.map((t) => t.tanggal)).toEqual([...hasil.map((t) => t.tanggal)].sort().reverse());
-    expect(baru.isi).toEqual(["Paragraf satu.", "Paragraf dua."]);
-    expect(baru.gambar).toBe("/grafis/bagian/jurnal.webp");
   });
 });
 
@@ -161,22 +125,9 @@ describe("data makanan", () => {
 });
 
 describe("penyimpanan contoh", () => {
-  it("tulisan draf tidak terbaca publik, alamat tidak boleh ganda", async () => {
-    const s = storeContoh(memoriKosong());
-    await s.simpanJurnal({ ...jurnal, terbit: false, id: undefined });
-    expect(await s.jurnal(false)).toEqual([]);
-    expect(await s.jurnal(true)).toHaveLength(1);
-    await expect(s.simpanJurnal({ ...jurnal, id: undefined })).rejects.toBeInstanceOf(GalatSlugGanda);
-    const [b] = await s.jurnal(true);
-    await s.simpanJurnal({ ...b, terbit: true });
-    expect(await s.jurnal(false)).toHaveLength(1);
-    await s.hapusJurnal(b.id);
-    expect(await s.jurnal(true)).toEqual([]);
-  });
-
   it("aksi tak dikenal ditolak", () => {
     expect(SkemaAksiKonten.safeParse({ aksi: "hapus_semua" }).success).toBe(false);
-    expect(SkemaAksiKonten.safeParse({ aksi: "hapus_jurnal", id: "bukan-uuid" }).success).toBe(false);
+    expect(SkemaAksiKonten.safeParse({ aksi: "hapus_loker", id: "bukan-uuid" }).success).toBe(false);
   });
 
   it("tanpa basis data, situs tidak mencoba menyimpan apa pun di produksi", () => {

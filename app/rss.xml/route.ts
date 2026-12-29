@@ -17,6 +17,7 @@ export async function GET() {
         judul: t.judul,
         ringkasan: t.ringkasan,
         tanggal: t.tanggal,
+        waktu: t.waktu,
         alamat: `/jurnal/${t.slug}`,
         rubrik: t.rubrik,
       })),
