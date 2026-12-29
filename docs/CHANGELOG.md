@@ -2,7 +2,7 @@
 
 ## 2026-12-29 · Tahap 1 perbaikan tampilan
 
-Usulan Claude yang disetujui pemilik ("Tahap 1 dulu"). Belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 20 sampai 23.
+Usulan Claude yang disetujui pemilik ("Tahap 1 dulu"). Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 20 sampai 23.
 
 - **Kotak cari di beranda**, tepat di bawah menu, menuju halaman Cari. Peta sampul sedikit lebih pendek supaya Hari Ini di Batam tetap di layar pertama. Ikon cari di pojok peta dihapus.
 - **Kepala halaman lebih pendek:** nama situs, menu, cari, dan tema satu baris di laptop, dengan satu ikon cari. Di ponsel baris nama situs dirapatkan. Peta cuaca dan CCTV ikut lebih tinggi.
