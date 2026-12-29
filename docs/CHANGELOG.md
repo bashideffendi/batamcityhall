@@ -2,7 +2,7 @@
 
 ## 2026-12-29 · Pencarian mengenali nama masakan
 
-Disetujui pemilik, belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 24.
+Disetujui pemilik. Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 24.
 
 - Halaman Cari dan Direktori mencari juga di menu andalan 117 tempat makan pilihan. "Mie lendir" dulu tanpa hasil, sekarang 4 tempat; "gonggong" dari 1 menjadi 7; "nasi padang" dari 2 menjadi 10. Baris hasil di halaman Cari menyebut menu yang cocok.
 - Mi dan mie, sup dan sop, kafe dan cafe, feri dan ferry dianggap sama di halaman Cari, Direktori, dan daftar Makan. "Mi ayam" tidak lagi ikut menemukan nama yang hanya memuat huruf "mi".
