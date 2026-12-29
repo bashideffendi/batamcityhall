@@ -32,21 +32,16 @@ import "@/features/infografik/infografik.css";
 // Jumlah dihitung dari data saat build (PEDOMAN 5.3).
 const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;
 
-// Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026. Gambarnya salinan 256 px dari
-// tools/grafis/kecil.py: ikon ini tampil selebar 84 sampai 128 px.
+// Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026. Ikonnya ubin berwarna dari
+// tools/grafis/ubin.py, 320 px dengan latar yang sudah menyatu.
 const JELAJAHI = [
-  { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", gambar: "/grafis/kecil/jelajahi-radar.webp" },
-  {
-    href: "/cuaca/gelombang",
-    nama: "Tinggi Gelombang",
-    ket: "Perairan Batam",
-    gambar: "/grafis/kecil/jelajahi-gelombang.webp",
-  },
-  { href: "/cctv", nama: "CCTV", ket: `${MAPPED_CAMS.length} Kamera`, gambar: "/grafis/kecil/cctv.webp" },
-  { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", gambar: "/grafis/kecil/loket-transportasi.webp" },
-  { href: "/makan", nama: "Makanan", ket: `${places.length} Tempat`, gambar: "/grafis/kecil/loket-makan.webp" },
-  { href: "/things-to-do", nama: "Kegiatan", ket: "Acara dan Tempat", gambar: "/grafis/kecil/agenda.webp" },
-  { href: "/info", nama: "Layanan Warga", ket: "Direktori", gambar: "/grafis/kecil/loket-informasi.webp" },
+  { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", ikon: "radar" },
+  { href: "/cuaca/gelombang", nama: "Tinggi Gelombang", ket: "Perairan Batam", ikon: "gelombang" },
+  { href: "/cctv", nama: "CCTV", ket: `${MAPPED_CAMS.length} Kamera`, ikon: "cctv" },
+  { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", ikon: "transportasi" },
+  { href: "/makan", nama: "Makanan", ket: `${places.length} Tempat`, ikon: "makanan" },
+  { href: "/things-to-do", nama: "Kegiatan", ket: "Acara dan Tempat", ikon: "kegiatan" },
+  { href: "/info", nama: "Layanan Warga", ket: "Direktori", ikon: "layanan" },
 ];
 
 const SERI = ESAI.slice(0, 5);
@@ -123,8 +118,7 @@ export default async function Beranda() {
               <li key={j.href}>
                 <Link href={j.href} prefetch={false}>
                   <Image
-                    className="bch-grafis"
-                    src={j.gambar}
+                    src={`/grafis/ubin/${j.ikon}.webp`}
                     alt=""
                     width={320}
                     height={320}

@@ -38,6 +38,18 @@ describe("kontras teks di design_tokens.css", () => {
   });
 });
 
+// Teks di kartu Seri Sejarah terbaca di atas warna ubinnya (PEDOMAN 4.2).
+it.each([
+  ["bata", "#ffffff"],
+  ["nila", "#ffffff"],
+  ["hutan", "#ffffff"],
+  ["arang", "#ffffff"],
+  ["pasir", "#161616"],
+])("teks di kartu Seri Sejarah warna %s minimal 4,5 : 1", (warna, teks) => {
+  const css = readFileSync(join(process.cwd(), "styles", "tokens.css"), "utf8");
+  expect(kontras(teks, css.match(new RegExp(`--ubin-${warna}:\\s*(#[0-9a-f]{6})`))?.[1] ?? "")).toBeGreaterThanOrEqual(4.5);
+});
+
 const ORIGIN = "http://localhost:3000";
 const TEMA: MapTheme[] = ["light", "dark"];
 

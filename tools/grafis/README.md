@@ -69,3 +69,5 @@ GAYA_FILE=tools/grafis/codex/gaya-sketsa.txt node tools/grafis/codex/gambar-code
 ```
 
 Hasil mentah PNG disimpan di luar repo. Set 61 grafis di `public/grafis/` diganti pada 2 Desember 2026. Simpan ilustrasi hidangan tanpa bingkai dan pertahankan latar transparan pada varian kecilnya. Pastikan kartu Radar Hujan dan Tinggi Gelombang memakai ukuran, bingkai, dan geometri Batam yang sama. Ambil bentuk pulau dari geometri proyek. Gunakan contoh citra asli untuk lapisan hujan. Kredit ilustrasi AI dan citra radar ada di Kolofon.
+
+`ubin.py` memotong lembar ikon Codex (`codex/manifes-ubin.json`, gaya `codex/gaya-ubin.txt`) menjadi ubin berwarna untuk beranda (`public/grafis/ubin/`).

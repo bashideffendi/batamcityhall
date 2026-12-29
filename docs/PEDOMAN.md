@@ -114,6 +114,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 16. **Gambar bagikan** 1200 × 630 dibuat `lib/kartu-bagikan.tsx`: satu untuk situs, satu per tulisan, dan satu per infografik. Halaman yang menulis `openGraph` sendiri memakai `bagikan()` di `lib/bagikan.ts` supaya gambarnya tidak hilang.
 > 17. **Kecepatan:** gambar tulisan memakai salinan 768 px bila ada (`lib/gambar-kecil.ts`, dibuat `tools/grafis/kecil.py`). Data lapisan Jelajahi baru diunduh saat peta dibuka. Newsreader miring satu berkas kecil terpisah: elemen serif yang miring memakai `--bch-font-miring`.
 > 18. **Papan ketik dan ukuran:** elemen yang difokus tidak boleh tertutup menu lengket (`scroll-padding-top` di `html`, jadi `scroll-margin-top` tidak perlu menghitung tinggi menu lagi). Teks di diagram dan peta paling kecil 12 px di layar; di Peta Bus nama halte biasa baru tampil saat cukup besar untuk dibaca. Pengecualian: gambar kartu pos dan nomor koridor di lencana Peta Bus.
+> 19. **Ubin berwarna** (pemilik, 29 Desember 2026: hitam putih saja terlalu monoton, tetapi tetap bersih; bukan pastel; hanya di tempat yang perlu). Tujuh warna redup yang berisi (`--ubin-*` di `styles/tokens.css`) dipakai di beranda saja: ubin Jelajahi Batam dan kartu Seri Sejarah. Gambar kategori makanan, di beranda dan di halaman Makanan, tetap lukisan cat air tanpa ubin (keputusan pemilik). Ubin bersudut tajam dan berisi **satu benda kecil** bergaris tangan tipis dengan satu atau dua warna isian; sisanya warna polos. Lukisan cat air tidak dipasang di atas ubin karena warnanya mengalahkan warna ubin. Peta, infografik, tulisan, dan halaman lain tetap seperti semula. Jangan menipiskan warnanya menjadi pastel dan jangan memakainya untuk teks. Ikon baru dibuat dari `tools/grafis/codex/gaya-ubin.txt` lalu dipotong `tools/grafis/ubin.py`.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -1163,6 +1164,7 @@ Token ada di `data/design/design_tokens.css` dari paket tampilan, termasuk token
 | Tinta Riso | `--bch-riso-blue`, `--bch-riso-red`, `--bch-riso-yellow` | #0078BF, #F15060, #FFB511 | Hanya untuk grafis, nomor loket besar (biru), garis menu aktif (biru), rute feri (merah), dan pita kaki halaman (biru) |
 | Status | `--bch-status-ok`, `-caution`, `-danger` | #1E7A4F, #9A6400, #B42318 | Titik 7 px di depan teks status |
 | Kategori tempat | `--bch-kat-*` | lihat 5.4 | Hanya untuk ikon kategori dan penanda peta |
+| Ubin | `--ubin-bata`, `-kunyit`, `-daun`, `-hutan`, `-nila`, `-pasir`, `-arang` | #B14E37, #D9A441, #7F9A72, #2C5E50, #2F4D80, #C7AB84, #3B3833 | Hanya ubin ikon di beranda dan kartu Seri Sejarah (blok Rancang ulang butir 19) |
 
 - Teks berwarna kategori memakai versi teks: makan `#B5461A`, cerita `#914E72`.
 - Semua warna teks di atas sudah memenuhi kontras 4,5 : 1 di atas putih. Warna penanda peta memenuhi 3 : 1 terhadap ikon putihnya.

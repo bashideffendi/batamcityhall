@@ -1,8 +1,16 @@
 # CHANGELOG
 
+## 2026-12-29 · Ubin berwarna
+
+Permintaan pemilik: situs terlalu hitam putih. Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 19.
+
+- Jelajahi Batam di beranda memakai ubin berwarna bersudut tajam dengan ikon garis sederhana, dibuat dengan Codex. Kartu Seri Sejarah berwarna, lima warna berurutan. Gambar kategori makanan dan halaman lain tidak berubah.
+- Tujuh ikon di `public/grafis/ubin/`, dipotong `tools/grafis/ubin.py` dari lembar `tools/grafis/codex/manifes-ubin.json`. Tujuh ikon cat air kecil di `public/grafis/kecil/` tidak dipakai lagi dan dihapus; gambar aslinya tetap ada.
+- Dua percobaan sebelumnya tidak dipakai: warna pucat di seluruh situs (terlalu pastel), lalu lukisan cat air di atas ubin (warna gambarnya mengalahkan warna ubin).
+
 ## 2026-12-29 · Rancang ulang "Editorial Clean" F6 sampai F10
 
-Dikerjakan di cabang `redesign/editorial-clean`, belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 12 sampai 18; ukurannya di `docs/AUDIT-RANCANG-ULANG.md`.
+Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 12 sampai 18; ukurannya di `docs/AUDIT-RANCANG-ULANG.md`.
 
 - **Dari Media Lain** dikelompokkan per topik, di halaman dan di beranda, dengan saringan topik dan media. Topik ditentukan dari kata di judul, tanpa AI.
 - **Tulisan Jurnal** punya keterangan gambar, tanggal terbit, kotak Rujukan, ajakan mengoreksi, dan Baca Juga. Tulisan "Nongsa dan Mandat 18 Desember 1829" diperiksa ulang ke tiga dokumen yang kini tercantum di Rujukan. Dashboard menerima rujukan di akhir isi.

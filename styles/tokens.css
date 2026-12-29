@@ -75,3 +75,15 @@
   --c-warn-bg: #3a2f0b;
   --c-warn-ink: #f5d77a;
 }
+
+/* Warna ubin (pemilik, 29 Desember 2026): warna redup tetapi berisi, bukan pastel. Hanya untuk ubin ikon di beranda
+   (tools/grafis/ubin.py memakai nilai yang sama) dan kartu Seri Sejarah. Sama di dua tema. */
+:root {
+  --ubin-bata: #b14e37;
+  --ubin-kunyit: #d9a441;
+  --ubin-daun: #7f9a72;
+  --ubin-hutan: #2c5e50;
+  --ubin-nila: #2f4d80;
+  --ubin-pasir: #c7ab84;
+  --ubin-arang: #3b3833;
+}

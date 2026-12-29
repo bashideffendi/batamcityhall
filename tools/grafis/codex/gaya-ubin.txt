@@ -1,0 +1,4 @@
+Style: a tiny, naive, hand-drawn editorial icon. ONE simple object per tile, drawn with a single thin, slightly wobbly pen line of even weight (about 1.5 percent of the tile width), as if drawn quickly by hand in a few strokes. One or two flat colour fills, deliberately misregistered: each flat fill is shifted a little away from its outline, like a cheap two-colour screen print. Very few lines, almost no detail, childlike but elegant, mid-century modern feeling.
+The object is small: it occupies only about 50 percent of the tile width, exactly centred, with a lot of empty flat colour around it. All objects in the sheet have the same visual size, the same line weight, and the same level of simplicity.
+Every tile background is ONE perfectly flat, solid colour. No gradient, no texture, no paper grain, no shadow, no vignette, no highlight, no 3D, no hatching, no shading.
+Strictly no text, no letters, no numbers, no watermark, no logo, no flag, no people, no faces.

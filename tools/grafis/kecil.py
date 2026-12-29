@@ -1,8 +1,8 @@
-"""Salinan kecil gambar beranda, supaya HP tidak mengunduh ukuran penuh untuk ikon selebar 84 px.
+"""Salinan kecil gambar beranda, supaya HP tidak mengunduh ukuran penuh. Ubin berwarna dibuat tools/grafis/ubin.py.
 
 Pakai: python tools/grafis/kecil.py
-Ikon Jelajahi Batam 256 px, gambar tulisan 768 px, Peta Hari Ini 768 px (tampil 384 px di layar lebar). Hasil di
-public/grafis/kecil/, dibaca app/page.tsx, lib/gambar-kecil.ts, dan features/hari-ini/peta-dasar.ts.
+Gambar tulisan 768 px, Peta Hari Ini 768 px (tampil 384 px di layar lebar). Hasil di
+public/grafis/kecil/, dibaca lib/gambar-kecil.ts dan features/hari-ini/peta-dasar.ts.
 Jalankan lagi bila gambar asalnya diganti.
 """
 from pathlib import Path
@@ -10,11 +10,10 @@ from pathlib import Path
 from PIL import Image
 
 GRAFIS = Path(__file__).resolve().parents[2] / "public" / "grafis"
-IKON = ["jelajahi-radar", "jelajahi-gelombang", "bagian/cctv", "loket-transportasi", "loket-makan", "bagian/agenda", "loket-informasi"]
 SAMPUL = ["cerita-nongsa"]
 PETA = ["peta-hari-ini-dasar", "peta-hari-ini-garis"]
 
-for nama, lebar, mutu in [(n, 256, 82) for n in IKON] + [(n, 768, 76) for n in SAMPUL] + [(n, 768, 80) for n in PETA]:
+for nama, lebar, mutu in [(n, 768, 76) for n in SAMPUL] + [(n, 768, 80) for n in PETA]:
     im = Image.open(GRAFIS / f"{nama}.webp")
     kecil = im.resize((lebar, round(im.height * lebar / im.width)), Image.LANCZOS)
     tujuan = GRAFIS / "kecil" / f"{Path(nama).name}.webp"

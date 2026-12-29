@@ -34,6 +34,7 @@ Aturan:
 - [x] app/infografik, features/infografik/Cuplikan.tsx, sorotan.ts · Rancang ulang F8: poster terbaca di ponsel, angka dalam tabel, daftar berketerangan
 - [x] lib/gambar-kecil.ts, tools/grafis/kecil.py, components/site/PetaSampul.tsx, app/layout.tsx · Rancang ulang F9: gambar kecil, data lapisan peta saat dibuka, huruf miring terpisah
 - [x] app/globals.css, features/jalan/peta-bus, features/langit-laut, tests/e2e/tulisan.spec.ts · Rancang ulang F10: fokus tidak tertutup menu, teks paling kecil 12 px, kontras, tautan dalam situs
+- [x] styles/tokens.css (`--ubin-*`), tools/grafis/ubin.py, tools/grafis/codex/manifes-ubin.json, features/hari-ini/media.css · Ubin berwarna dan ikon garis di beranda
 
 ## 00-keputusan-percakapan.md
 
