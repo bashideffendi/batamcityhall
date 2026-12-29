@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-29 · Pencarian mengenali nama masakan
+
+Disetujui pemilik, belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 24.
+
+- Halaman Cari dan Direktori mencari juga di menu andalan 117 tempat makan pilihan. "Mie lendir" dulu tanpa hasil, sekarang 4 tempat; "gonggong" dari 1 menjadi 7; "nasi padang" dari 2 menjadi 10. Baris hasil di halaman Cari menyebut menu yang cocok.
+- Mi dan mie, sup dan sop, kafe dan cafe, feri dan ferry dianggap sama di halaman Cari, Direktori, dan daftar Makan. "Mi ayam" tidak lagi ikut menemukan nama yang hanya memuat huruf "mi".
+- Contoh isian di halaman Cari menjadi "Tempat, makanan, atau halaman", karena yang lama terpotong di ponsel.
+- Tes baru di `tests/unit/site.test.ts`, `tests/unit/direktori.test.ts`, `tests/unit/makan.test.ts`, dan `tests/e2e/rombak.spec.ts`.
+
 ## 2026-12-29 · Tahap 1 perbaikan tampilan
 
 Usulan Claude yang disetujui pemilik ("Tahap 1 dulu"). Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 20 sampai 23.

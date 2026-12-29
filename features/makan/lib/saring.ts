@@ -1,4 +1,5 @@
 // Logika saringan dan urutan Makan, tanpa React supaya bisa dites langsung.
+import { PASANGAN_EJAAN } from "@/lib/ejaan";
 import { categoryMap, dalamKategori, haversineKm } from "./data";
 import { bukaLarut, bukaPagi, hargaTertinggi, isOpenNow, menitTutup } from "./format";
 import { kategoriDariSlug, slugHidangan } from "./hidangan";
@@ -51,14 +52,10 @@ export const RADIUS_FERI_KM = 6;
 /** Batas saringan "di bawah Rp50 ribu". */
 export const BATAS_MURAH = 50_000;
 
-/** Ejaan lama yang masih lazim diketik. Data memakai bentuk baku (pedoman 2.8), pencarian menerima keduanya. */
-const EJAAN_LAMA: [RegExp, string][] = [
-  [/\bmie\b/g, "mi"],
-  [/\bsop\b/g, "sup"],
-  [/\bseafood\b/g, "makanan laut"],
-  [/\bcafe\b/g, "kafe"],
-  [/\bferry\b/g, "feri"],
-];
+/** Ejaan lama disamakan ke bentuk baku, di kata yang dicari dan di datanya, jadi keduanya selalu bertemu. */
+const EJAAN_LAMA = [...PASANGAN_EJAAN, ["seafood", "makanan laut"] as const].map(
+  ([lama, baku]) => [new RegExp(`\\b${lama}\\b`, "g"), baku] as const,
+);
 const bentukBaku = (q: string) => EJAAN_LAMA.reduce((s, [lama, baku]) => s.replace(lama, baku), q);
 
 /** `sekarang` null berarti waktu belum diketahui (render server): saringan buka sekarang dilewati. */
@@ -98,7 +95,7 @@ export function cocok(p: PlaceWithGeo, s: FilterState, sekarang: number | null):
     ]
       .join(" ")
       .toLowerCase();
-    if (!hay.includes(q) && !hay.includes(bentukBaku(q))) return false;
+    if (!hay.includes(q) && !bentukBaku(hay).includes(bentukBaku(q))) return false;
   }
   return true;
 }

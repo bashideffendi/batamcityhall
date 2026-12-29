@@ -667,9 +667,18 @@ function kataKunci(p: Place): string {
     Object.hasOwn(KATA_KATEGORI, p.kategori) ? KATA_KATEGORI[p.kategori] : "",
     ...dariSub,
     p.atribut.igd_24jam === true ? "igd ugd ambulans gawat darurat" : "",
+    ...(Array.isArray(p.atribut.subcategory) ? p.atribut.subcategory : []),
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+/** Menu andalan tempat makan pilihan, satu per satu: "Mi lendir, nasi kari" → ["Mi Lendir", "Nasi Kari"]. */
+function menuAndalan(p: Place): string[] | undefined {
+  const { signature } = p.atribut;
+  if (typeof signature !== "string") return undefined;
+  const menu = signature.split(/,\s*/).filter(Boolean).map((m) => kaidahJudul(m));
+  return menu.length ? menu : undefined;
 }
 
 /** Baris ringkas untuk pencarian di browser. Tidak memuat atribut, jadi rating tidak ikut terkirim. */
@@ -694,6 +703,8 @@ export function barisIndeks(p: Place) {
     h: punyaHalaman(p),
     /** Kata pencarian tambahan. */
     kk: kataKunci(p),
+    /** Menu andalan, hanya tempat makan pilihan. Supaya nama masakan bisa dicari. */
+    m: menuAndalan(p),
   };
 }
 export type BarisIndeks = ReturnType<typeof barisIndeks>;

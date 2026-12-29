@@ -331,6 +331,8 @@ describe("filter", () => {
     expect(ids("mie tarempa")).toContain("mie-terempak");
     expect(ids("mi tarempa")).toContain("mie-terempak");
     expect(ids("sop ikan")).toContain("yong-kee-istimewa");
+    expect(ids("mie lendir")).toEqual(ids("mi lendir"));
+    expect(ids("mie ayam").sort()).toEqual(ids("mi ayam").sort());
     expect(ids("seafood")).toContain("golden-prawn-933");
     expect(ids("makanan laut")).toContain("golden-prawn-933");
     expect(ids("Coffee Shop")).toContain("anchor-cafe-roastery");

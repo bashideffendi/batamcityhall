@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { cariDi, halamanSitus } from "@/features/cari/cocok";
+import { cariDi, halamanSitus, menuCocok } from "@/features/cari/cocok";
 import { placeSchema, statsSchema } from "@/lib/data/schema";
 import { KATA_TUGAS_EN, kaidahJudul } from "@/lib/judul";
 import { BAGIAN, bagianDiAlamat, KAKI_KETERANGAN, MENU, menuDiAlamat } from "@/lib/site";
@@ -106,6 +106,27 @@ describe("pencarian situs", () => {
     expect(cariDi(d, "raya", (x) => [x.n]).map((x) => x.n)).toEqual(["Raya Bakso", "Masjid Raya"]);
     expect(cariDi(d, "bakso raya", (x) => [x.n]).map((x) => x.n)).toEqual(["Raya Bakso"]);
     expect(cariDi(d, "   ", (x) => [x.n])).toEqual([]);
+  });
+
+  it("ejaan mi dan mie, sop dan sup, dianggap sama", () => {
+    const d = [{ n: "Kedai Mi Lendir" }, { n: "Mie Tarempa Asli" }, { n: "Ayam Minang" }, { n: "Sop Ikan Aliang" }];
+    const cari = (q: string) => cariDi(d, q, (x) => [x.n]).map((x) => x.n);
+    expect(cari("mie lendir")).toEqual(["Kedai Mi Lendir"]);
+    expect(cari("mi lendir")).toEqual(["Kedai Mi Lendir"]);
+    expect(cari("mi tarempa")).toEqual(["Mie Tarempa Asli"]);
+    expect(cari("sup ikan")).toEqual(["Sop Ikan Aliang"]);
+    // "mi" yang diikuti kata lain adalah kata utuh. Kata yang masih diketik tetap boleh separuh.
+    expect(cari("mi ayam")).toEqual([]);
+    expect(cari("ayam mi")).toEqual(["Ayam Minang"]);
+  });
+
+  it("baris hasil menyebut menu yang membuatnya ditemukan", () => {
+    const menu = ["Mi Lendir", "Nasi Kari", "Kopi Tarik"];
+    expect(menuCocok("mie lendir", "Kedai Kopi Harum Manis", menu)).toBe("Mi Lendir");
+    expect(menuCocok("nasi kari lubuk baja", "Kedai Kopi Harum Manis", menu)).toBe("Nasi Kari");
+    // Nama yang sudah memuat katanya tidak perlu penjelasan.
+    expect(menuCocok("kopi", "Kedai Kopi Harum Manis", menu)).toBeUndefined();
+    expect(menuCocok("apotek", "Apotek Sehat")).toBeUndefined();
   });
 });
 

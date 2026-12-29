@@ -229,6 +229,21 @@ test.describe("pencarian /cari", () => {
     await expect(hasil.locator("a").first()).toBeVisible();
   });
 
+  test('"mie lendir" menemukan tempat makannya, dan barisnya menyebut menunya', async ({ page }) => {
+    const hasil = await cari(page, "mie lendir");
+    const baris = hasil.locator('a[href="/info/tempat/kedai-kopi-harum-manis"]');
+    await expect(baris).toContainText("Mi Lendir", { timeout: 15_000 });
+    // Ejaan yang satunya memberi daftar yang sama.
+    const jumlah = await hasil.locator('section[aria-label="Tempat"] li').count();
+    await page.getByRole("searchbox", { name: "Cari di Barelang.co" }).fill("mi lendir");
+    await expect(hasil.locator('section[aria-label="Tempat"] li')).toHaveCount(jumlah);
+  });
+
+  test("Direktori juga mengenali nama masakan", async ({ page }) => {
+    await page.goto("/info/direktori?q=mie+lendir");
+    await expect(page.locator('#isi a[href="/info/tempat/kedai-kopi-harum-manis"]')).toBeVisible({ timeout: 15_000 });
+  });
+
   test('"pujasera" menemukan Food Court', async ({ page }) => {
     const hasil = await cari(page, "pujasera");
     await expect(hasil.locator('a[href="/makan/food-court"]')).toBeVisible();

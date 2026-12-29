@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { isOpenNow } from "@/features/makan/lib/format";
 import { useSekarang } from "@/features/makan/lib/waktu";
 import { KECAMATAN } from "@/lib/data/konstanta";
+import { ejaanLain } from "@/lib/ejaan";
 import type { BarisIndeks } from "./data";
 
 const LANGKAH = 40;
@@ -79,9 +80,21 @@ export default function Penjelajah({ kategori, kepala, ilustrasi, children }: Pr
   const mesin = useMemo(() => {
     if (!baris) return null;
     const m = new MiniSearch<BarisIndeks>({
-      fields: ["nama", "alt", "sl", "c", "l", "kk"],
+      fields: ["nama", "alt", "sl", "c", "l", "kk", "m"],
       storeFields: [],
-      searchOptions: { prefix: true, fuzzy: 0.15, combineWith: "AND", boost: { nama: 3, alt: 2 } },
+      // Kata yang punya dua ejaan (mi dan mie) dicatat dengan keduanya. Kata yang diketik dibiarkan apa adanya.
+      processTerm: (kata) => {
+        const k = kata.toLowerCase();
+        const lain = ejaanLain(k);
+        return lain ? [k, lain] : k;
+      },
+      searchOptions: {
+        prefix: true,
+        fuzzy: 0.15,
+        combineWith: "AND",
+        boost: { nama: 3, alt: 2 },
+        processTerm: (kata) => kata.toLowerCase(),
+      },
       extractField: (doc, field) => {
         const v = doc[field as keyof BarisIndeks];
         return Array.isArray(v) ? v.join(" ") : String(v ?? "");
