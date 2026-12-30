@@ -2,12 +2,19 @@
 
 ## 2026-12-31 · Bintik kecil di radar tidak lagi disebut hujan
 
-Rumusan disetujui pemilik dan ditayangkan 31 Desember 2026. Aturan dan hasil ujinya di PEDOMAN, blok Tampilan media dan rubrik butir 34.
+Rumusan disetujui pemilik dan ditayangkan 31 Desember 2026. Aturan dan hasil ujinya di PEDOMAN, blok Tampilan media dan rubrik butir 35.
 
 - **Gumpalan radar di bawah 10 km² tidak dihitung hujan dan tidak digambar** (`features/langit-laut/lib/gumpalan.ts`). Sebelumnya dua bintik lepas sudah cukup untuk menyebut satu kecamatan hujan.
 - **Hujan di sebagian kecamatan ditulis "di sebagian"**, di kalimat, daftar, label peta, beranda, halaman tempat, dan mural. Kecamatan baru berwarna merah muda bila setengah daratannya atau lebih kena hujan; legendanya ikut diganti.
 - Catatan di bawah peta hujan sekarang menyebut pantulan kecil tidak ditampilkan.
 - Tes baru di `tests/unit/hujan-kecamatan.test.ts`; tes radar dan beranda disesuaikan.
+
+## 2026-12-31 · Aturan robot dan batas kecepatan direktori
+
+Permintaan pemilik lewat sesi Kliping. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 34.
+
+- **`robots.txt`** mengizinkan mesin pencari dan menolak tujuh robot yang mengumpulkan bahan latih AI, ditambah baris `Content-Signal: search=yes, ai-train=no`. Selama `SITE_PRATINJAU=1`, seluruh situs tetap tertutup.
+- **Halaman direktori dibatasi** 300 halaman per 5 menit per alamat (`proxy.ts`). Yang lewat batas dijawab 429 dengan `Retry-After`. Robot Google yang asli dikenali lewat DNS dua arah dan tidak ikut dibatasi.
 
 ## 2026-12-31 · Komunitas dan menu Infografik
 
