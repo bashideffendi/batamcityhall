@@ -13,9 +13,15 @@ Atas permintaan pemilik (9 November 2026): telusuri enam portal data, ambil semu
 | HANG JEBAT Geoportal | Disperkimtan Kota Batam | Perumahan (728 poligon), rusunawa dan tarif, PSU, PJU, proyek APBD (jalan lingkungan, drainase, batu miring, gedung), Kebun Raya | Berkas GeoJSON statis | robots.txt mengizinkan semua | Tidak dinyatakan; Syarat & Ketentuan tidak ada | 18 layer GeoJSON tanpa data pribadi |
 | DataKita (angkabatam.id) | BPS Kota Batam | Dasbor butuh login; datanya milik BPS | WebAPI BPS butuh kunci pemilik | Content-Signal: `ai-train=no`, `search=yes` | Syarat BPS: boleh dipakai ulang dengan atribusi dan tautan | Belum (butuh kunci API) |
 
-## Menu Dataset (tayang sejak `76b7e86`, 9 Nov 2026)
+## Menu Dataset (tayang sejak `76b7e86`, 9 Nov 2026; disusun ulang 31 Des 2026)
 
-Keputusan pemilik 9 Nov 2026 (pilihan a): penyedia disebut sebagai teks biasa tanpa tautan. `/dataset` memuat 938 dataset dalam 12 tema dengan pratinjau paling banyak 50 baris. Data yang diterbitkan ada di `data/dataset/` (ikut repo), disusun `node scripts/dataset/terbitkan.mjs` dari arsip lokal. Berkas mentah tidak ditawarkan untuk diunduh sampai penyedia menyatakan izin.
+Keputusan pemilik 9 Nov 2026 (pilihan a): penyedia disebut sebagai teks biasa tanpa tautan. `/dataset` memuat 791 dataset dalam 12 tema dengan pratinjau paling banyak 50 baris. Data yang diterbitkan ada di `data/dataset/` (ikut repo), disusun `node scripts/dataset/terbitkan.mjs` dari arsip lokal. Berkas mentah tidak ditawarkan untuk diunduh sampai penyedia menyatakan izin.
+
+- **Dataset kembar:** penyedia menerbitkan sebagian dataset dua kali atau lebih. Yang penyedia, judul, kolom, dan seluruh barisnya sama persis ditampilkan sekali (147 dilepas, dari 938 menjadi 791). Alamat lamanya ada di `alihan.json` dan dialihkan di `next.config.ts`. Tiga pasang "(Bagian 2)" tetap tampil karena isinya berbeda.
+- **Tema:** ditentukan dari kata di judul. Daftar `PRIORITAS` di `terbitkan.mjs` diperiksa lebih dulu supaya judul seperti "produksi padi" tidak masuk tema yang salah.
+- **Diagram:** `features/dataset/diagram.ts` memilih tabel yang layak digambar (107 dari 528 tabel Satu Data Kota Batam). Dataset yang angkanya bertentangan dengan tahun lain ada di daftar `TANPA_DIAGRAM` beserta alasannya.
+- **Pencarian:** `public/dataset/indeks.json` dibuat `scripts/data-direktori.ts` sebelum build dan tidak ikut repo. Istilah sehari-hari (sekolah, feri, turis, bus) dipasangkan dengan istilah kantor di `features/dataset/indeks.ts`.
+- Dari worktree, tunjuk arsipnya dengan `DATASET_ARSIP=<folder arsip> node scripts/dataset/terbitkan.mjs`.
 
 ## Arsip lokal
 

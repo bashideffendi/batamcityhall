@@ -85,7 +85,7 @@ describe("Feri ke Singapura di beranda", () => {
 
 describe("Dataset", () => {
   it("jumlah dataset untuk tautan Dataset", () => {
-    expect(DATASET.length).toBeGreaterThan(900);
+    expect(DATASET.length).toBeGreaterThan(750);
   });
 });
 

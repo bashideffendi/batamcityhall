@@ -1656,7 +1656,7 @@ Aturan:
 ## 17-portal-data (riset 9 Nov 2026)
 
 - [x] research/17-portal-data/, docs/DATASET.md, scripts/dataset/ · Riset enam portal data Batam dan arsip lokal dataset-arsip/ (345 berkas, tidak ikut repo). Ringkasan, aturan, dan keputusan pemilik di docs/DATASET.md
-- [x] /dataset, /dataset/tema/[tema], /dataset/[slug], data/dataset/, scripts/dataset/terbitkan.mjs · Menu Dataset: 938 dataset dalam 12 tema, penyedia sebagai teks tanpa tautan, pratinjau 50 baris, tanpa unduhan berkas mentah (9 Nov)
+- [x] /dataset, /dataset/tema/[tema], /dataset/[slug], data/dataset/, scripts/dataset/terbitkan.mjs · Menu Dataset: 791 dataset dalam 12 tema (938 sebelum yang kembar dilepas), penyedia sebagai teks tanpa tautan, pratinjau 50 baris, tanpa unduhan berkas mentah (9 Nov); kotak cari, saringan, dan diagram (31 Des)
 - [-] menunggu pemilik: izin pakai ulang dari penyedia (untuk membuka unduhan berkas), kunci WebAPI BPS, dan pemberitahuan temuan privasi HANG JEBAT (docs/DATASET.md bagian Keputusan) · Unduhan dataset dan data BPS
 - [x] dataset-arsip/satudata-batam/ · Arsip Satu Data Batam: 675 dataset setelah portal pulih (9 Nov)
 

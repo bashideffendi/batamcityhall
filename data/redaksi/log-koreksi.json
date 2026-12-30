@@ -1,5 +1,11 @@
 [
   {
+    "tanggal": "2026-12-31",
+    "halaman": "/dataset",
+    "judul": "Dataset",
+    "uraian": "Jumlah dataset sebelumnya ditulis 938, padahal 147 di antaranya salinan yang judul dan isinya sama persis. Sekarang tiap dataset tampil sekali, jadi jumlahnya 791. Sebanyak 77 dataset yang masuk tema yang keliru juga dipindahkan, misalnya produksi padi yang tadinya ada di Kesehatan."
+  },
+  {
     "tanggal": "2026-12-10",
     "halaman": "/cerita/angka",
     "judul": "Batam dalam Angka",
