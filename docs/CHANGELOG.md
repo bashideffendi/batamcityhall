@@ -9,6 +9,7 @@ Permintaan pemilik: dua belas cerita paling menarik terbit lebih dulu, termasuk 
 - Tiap tulisan memuat ilustrasi, daftar rujukan, dan satu infografik di dalamnya. Teks infografiknya juga bisa dibaca lewat Isi Infografik dalam Teks.
 - **Bagian Infografik di beranda** tampil lagi karena infografiknya sudah lebih dari empat.
 - `tools/grafis/kecil.py` membuat salinan kecil semua `cerita-*.webp` tanpa daftar nama.
+- **Label Istimewa dihapus dari dalam infografik** atas permintaan pemilik. Keterangan itu sekarang hanya ada di bawah gambar.
 
 ## 2026-12-30 · Tulisan teh obeng, infografik utuh, dan infografik lama dihapus
 
