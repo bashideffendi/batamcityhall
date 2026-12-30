@@ -50,6 +50,18 @@ export default function IsiDok({ dok, infografik }: { dok: Dok; infografik: Info
             ))}
           </blockquote>
         );
+      case "daftar": {
+        const Daftar = b.attrs.urut ? "ol" : "ul";
+        return (
+          <Daftar key={i}>
+            {b.content.map((p, n) => (
+              <li key={n}>
+                <Baris isi={p.content} />
+              </li>
+            ))}
+          </Daftar>
+        );
+      }
       case "infografik": {
         const g = infografik.find((x) => x.slug === b.attrs.slug);
         return g && <Sisipan key={i} i={g} />;

@@ -633,6 +633,17 @@ test.describe("masukan 7 November", () => {
     await expect(page.locator("#ig-isi-teks")).toContainText("Teh-o-peng: tanpa susu, pakai es.");
   });
 
+  test("resep: bahan berupa daftar, langkahnya bernomor, dan asal takarannya disebut", async ({ page }) => {
+    await page.goto("/jurnal/resep-roti-kirai");
+    const isi = page.locator(".bch-tulisan-isi");
+    await expect(isi.getByRole("heading", { level: 2 })).toHaveText(["Bahan", "Cara Membuat", "Yang Perlu Diperhatikan", "Asal Takarannya"]);
+    await expect(isi.locator("ul > li")).toHaveCount(9);
+    await expect(isi.locator("ol > li")).toHaveCount(7);
+    await expect(isi).toContainText("Resep ini belum kami coba di dapur.");
+    // Nomor langkahnya tidak terpotong tepi layar.
+    expect((await isi.locator("ol > li").first().boundingBox())!.x).toBeGreaterThanOrEqual(20);
+  });
+
   test("alamat infografik lama yang dihapus membuka halaman yang memuat datanya", async ({ page }) => {
     for (const [lama, baru] of [
       ["penduduk-batam-dari-1965", "/cerita/angka"],

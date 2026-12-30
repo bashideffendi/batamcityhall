@@ -31,6 +31,26 @@ const SERAGAM = { w: 1080, h: 1920 };
 
 export const INFOGRAFIK_REPO: Infografik[] = [
   {
+    slug: "dari-adonan-encer-menjadi-roti-kirai",
+    judul: "Dari Adonan Encer Menjadi Roti Kirai",
+    ringkasan: "Roti berbentuk jaring ini dibuat dari 150 gram tepung terigu, 2 telur, dan 300 ml santan.",
+    topik: "Makanan",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/roti-kirai.webp",
+      ...SERAGAM,
+      deskripsi: `Aduk: sampai licin, lalu saring.
+Diamkan: 30 menit.
+Panaskan wajan: siap bila tetesan adonan langsung memadat.
+Kucurkan: melingkar sampai membentuk jaring.
+Lipat: setelah permukaannya kering dan agak kekuningan.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "RRI Tanjungpinang, 29 September 2026; blog Namakucella, 2017",
+  },
+  {
     slug: "siapa-yang-tinggal-di-rempang-sebelum-kamp-tahanan",
     judul: "Jejak Orang di Rempang yang Disebut Kosong",
     ringkasan: "Tentara Jepang yang ditahan di sana pada 1945–1946 mencatat tanda bahwa pulau itu pernah ditinggali.",

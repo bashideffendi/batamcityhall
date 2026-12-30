@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-30 · Resep roti kirai
+
+Permintaan pemilik. Belum ditayangkan, menunggu izin pemilik.
+
+- **Tulisan resep pertama** di rubrik Kuliner: `/jurnal/resep-roti-kirai`, dengan ilustrasi dan infografik langkahnya. Takarannya dari RRI Tanjungpinang dan belum dicoba di dapur; keduanya disebut di tulisan.
+- **Tulisan di repo bisa memuat subjudul dan daftar.** Bahan tampil sebagai daftar, langkah sebagai daftar bernomor (`features/jurnal/data.ts`, blok `daftar` di `dok.ts`). Editor dashboard belum bisa membuat daftar.
+
 ## 2026-12-30 · Infografik seukuran 9:16
 
 Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 14.

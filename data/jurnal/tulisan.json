@@ -1,5 +1,78 @@
 [
   {
+    "slug": "resep-roti-kirai",
+    "judul": "Resep Roti Kirai, Roti Jala Melayu untuk Kari atau Durian",
+    "penulis": "Redaksi Barelang.co",
+    "tanggal": "2026-12-30",
+    "rubrik": "Kuliner",
+    "topik": "Makanan",
+    "ringkasan": "Adonan cair dikucurkan ke wajan sampai membentuk jaring. Yang gurih dimakan dengan kari, yang manis dengan kuah durian.",
+    "gambar": "/grafis/cerita-roti-kirai.webp",
+    "ketGambar": "Ilustrasi: Istimewa",
+    "isi": [
+      "Roti kirai berlubang-lubang seperti jaring nelayan, karena itu ia juga disebut roti jala. Adonannya encer dan dikucurkan ke wajan panas dengan gerakan melingkar.",
+      "RRI Tanjungpinang membaginya menjadi dua. Yang gurih disajikan dengan kari ayam atau kari daging, yang manis dengan kuah durian, pisang, srikaya, atau cokelat. Roti ini biasa disajikan pada acara adat, pernikahan, dan arisan.",
+      "Hasilnya sekitar 12 lembar, 3 porsi. Waktunya sekitar 1 jam, termasuk mendiamkan adonan.",
+      {
+        "subjudul": "Bahan"
+      },
+      {
+        "daftar": [
+          "150 g tepung terigu",
+          "2 butir telur, dikocok",
+          "300 ml santan",
+          "1 sdm margarin cair",
+          "½ sdt garam",
+          "Minyak untuk mengoles wajan"
+        ]
+      },
+      {
+        "subjudul": "Cara Membuat"
+      },
+      {
+        "daftar": [
+          "Ayak tepung ke dalam mangkuk, lalu campur dengan garam.",
+          "Sisihkan sekitar 50 ml santan. Tuang sisanya ke tepung sedikit demi sedikit sambil diaduk. Masukkan telur dan margarin, aduk sampai licin, lalu saring.",
+          "Diamkan 30 menit. Kalau adonannya sulit mengalir, tambahkan santan yang disisihkan sedikit demi sedikit. Pindahkan ke botol saus berujung kecil.",
+          "Oles tipis wajan antilengket dengan minyak, lalu panaskan di api kecil sampai sedang. Teteskan sedikit adonan. Wajan siap bila tetesannya langsung memadat dan tidak melebar.",
+          "Kocok botolnya, lalu kucurkan adonan dengan gerakan melingkar sampai membentuk jaring.",
+          "Masak tanpa dibalik sampai permukaannya kering dan agak kekuningan. Lipat menjadi segitiga atau gulung.",
+          "Sajikan dengan kari, atau dengan kuah durian untuk versi manis."
+        ],
+        "urut": true
+      },
+      {
+        "infografik": "dari-adonan-encer-menjadi-roti-kirai"
+      },
+      {
+        "subjudul": "Yang Perlu Diperhatikan"
+      },
+      {
+        "daftar": [
+          "Tepungnya mengendap, jadi kocok botolnya setiap kali akan menuang.",
+          "Kalau memakai cetakan roti jala yang berlubang di bawah, biarkan adonannya di mangkuk. Aduk dulu, lalu sendok dengan cetakan setiap kali akan menuang.",
+          "Wajan yang kurang panas membuat garis jaringnya melebar."
+        ]
+      },
+      {
+        "subjudul": "Asal Takarannya"
+      },
+      "Semua takaran mengikuti resep yang dimuat RRI Tanjungpinang. RRI menulis terigunya “kadar kalori rendah”, mungkin maksudnya protein rendah. Lama mendiamkan dan pesan soal panas wajan berasal dari ibu penulis blog Malaysia Namakucella, dan anjuran mengaduk adonan dari blog Yatie Memories. Resep ini belum kami coba di dapur."
+    ],
+    "rujukan": [
+      "Raja Widiyaningsih, “Roti Kirai Melayu yang Tak Selalu Asin, yang Manispun Sangat Menggugah Selera”, RRI Tanjungpinang, 29 September 2026",
+      "Resep roti jala dan kari ayam, blog Namakucella, 27 Januari 2017",
+      "Yatie, resep roti jala dan kari ayam, blog Yatie Memories, 24 Agustus 2013"
+    ],
+    "terkait": [
+      {
+        "judul": "Hidangan Khas Batam",
+        "href": "/makan/hidangan",
+        "jenis": "Tempat Makan"
+      }
+    ]
+  },
+  {
     "slug": "larangan-memetik-mangga-rempang",
     "judul": "Dilarang Memetik Mangga di Pulau yang Disebut Kosong",
     "penulis": "Redaksi Barelang.co",
