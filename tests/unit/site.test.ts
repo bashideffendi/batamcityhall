@@ -5,15 +5,9 @@ import { cariDi, halamanSitus, menuCocok } from "@/features/cari/cocok";
 import { placeSchema, statsSchema } from "@/lib/data/schema";
 import { KATA_TUGAS_EN, kaidahJudul } from "@/lib/judul";
 import { LIPUTAN } from "@/lib/rubrik";
-import { BAGIAN, bagianDiAlamat, KAKI_KETERANGAN, MENU, MENU_INFO, MENU_RUBRIK, menuDiAlamat, submenuDi } from "@/lib/site";
+import { BAGIAN, bagianDiAlamat, MENU, MENU_INFO, MENU_RUBRIK, menuDiAlamat, submenuDi } from "@/lib/site";
 
 const baca = (p: string): unknown => JSON.parse(readFileSync(join(process.cwd(), p), "utf8"));
-
-describe("teks wajib", () => {
-  it("kaki halaman singkat", () => {
-    expect(KAKI_KETERANGAN).toBe("Proyek independen warga Batam. Tanpa iklan.");
-  });
-});
 
 describe("menu", () => {
   it("info kota di baris atas, rubrik di sebelah logo (pemilik, 30 Des 2026)", () => {

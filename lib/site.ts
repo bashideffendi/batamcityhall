@@ -33,9 +33,6 @@ export const SITE_PRATINJAU = process.env.SITE_PRATINJAU === "1";
 export const KIRIMAN_AKTIF =
   process.env.NEXT_PUBLIC_BASIS_DATA === "1" || process.env.NEXT_PUBLIC_MODE_CONTOH === "1" || process.env.NODE_ENV !== "production";
 
-/** Baris kaki halaman. Kredit data ada di Kolofon. */
-export const KAKI_KETERANGAN = "Proyek independen warga Batam. Tanpa iklan.";
-
 export type Bagian = {
   id: string;
   nama: string;

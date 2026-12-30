@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-30 · Kalimat keterangan di kaki situs dihapus
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 29.
+
+- "Proyek independen warga Batam. Tanpa iklan." di bawah logo kaki situs dihapus dari semua halaman. Halaman Tentang dan Syarat Penggunaan tidak berubah.
+- Tes di `tests/unit/site.test.ts`, `tests/e2e/situs.spec.ts`, `langit-laut.spec.ts`, dan `makan.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Isi berita rata kanan-kiri
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 3.
