@@ -136,7 +136,7 @@ Sekitar 1993: Iklan dari Singapura berkurang. Bahasa Indonesia makin banyak dipa
     gambar: {
       src: "/grafis/infografik/tiga-negara-antena.webp",
       w: 1080,
-      h: 3449,
+      h: 3572,
       sampul: "/grafis/infografik/tiga-negara-antena-sampul.webp",
       deskripsi: `12 Indonesia: TVRI, RCTI, SCTV, TPI, Indosiar, Trans TV, ANTV, Metro TV, tvOne, Batam TV, Semenanjung TV, Barelang TV.
 7 Singapura: Channel 5, Channel 8, Channel U, Channel NewsAsia, Suria, Okto, Vasantham.
@@ -147,14 +147,14 @@ Siaran analog berhenti satu per satu
 Singapura: 2 Januari 2019.
 Johor, Melaka, Negeri Sembilan, dan Selangor: 30 September 2019.
 Batam: 2 Desember 2022.
-Dari Oktober 2019 sampai awal Desember 2022, televisi lama di Batam tinggal menangkap siaran Indonesia, kecuali memakai penerima digital. Ini hitungan kami dari tanggal-tanggal itu.
+Dari Oktober 2019 sampai awal Desember 2022, televisi lama di Batam tinggal menangkap siaran Indonesia. Ini hitungan kami dari tanggal-tanggal itu, dan hanya berlaku untuk televisi tanpa penerima digital.
 
-Siaran digital dari seberang, Agustus 2023
-15 siaran dari Singapura.
-6 siaran dari Malaysia.
-Jumlah yang masuk ke Kepulauan Riau menurut dinas komunikasi provinsi.`,
+Singapura menundanya setahun
+Akhir 2017: rencana semula.
+Awal Januari 2019: siaran analog benar-benar berhenti.
+Sejak November 2017, siaran analognya diberi tulisan Analogue di sudut kanan atas layar.`,
     },
-    sumber: "blog Jalan Kemana Gitu (2009), DVB (2019), Digital News Asia (2019), detikInet (2022), dan Bisnis.com (2023)",
+    sumber: "blog Jalan Kemana Gitu (2009), IMDA (2017), DVB (2019), Digital News Asia (2019), dan detikInet (2022)",
   },
   {
     slug: "isi-semangkuk-mi-lendir",
