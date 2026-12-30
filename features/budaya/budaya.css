@@ -301,6 +301,77 @@
 .bud-samping .bud-fakta {
   margin: 0;
 }
+/* Acara: baris ringkas, dengan Rincian yang dibuka bila perlu. */
+.bud-acara {
+  row-gap: var(--sp-2);
+}
+.bud-lokasi a {
+  color: var(--bch-link);
+}
+.bud-acara .bud-tempat {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.bud-rincian {
+  grid-column: 1 / -1;
+}
+.bud-rincian summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-min);
+  color: var(--bch-link);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.bud-rincian summary::-webkit-details-marker {
+  display: none;
+}
+.bud-rincian summary::after {
+  content: "+";
+  font-weight: 500;
+}
+.bud-rincian[open] summary::after {
+  content: "−";
+}
+.bud-rincian summary:hover {
+  text-decoration: underline;
+}
+.bud-rincian .bud-fakta {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.bud-rincian .bud-rinci {
+  max-width: 62ch;
+}
+.bud-rincian[open] {
+  padding-bottom: var(--sp-2);
+}
+@media (max-width: 720px) {
+  /* Kategori dan Status berdampingan, supaya acara pertama lebih cepat terlihat. */
+  .bud-kontrol:has(.bud-pilih-tampilan) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bud-pilih-tampilan {
+    grid-column: 1 / -1;
+  }
+  /* Ponsel: tanggal dan status satu baris, tanpa kata pengantarnya (tetap dibaca pembaca layar). */
+  .bud-acara .bud-samping {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 2px var(--sp-3);
+  }
+  .bud-acara .bud-samping dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .bud-judul-bulan {
   margin: var(--bch-space-6) 0 var(--bch-space-2);
   font: 500 1.5rem/1.2 var(--bch-font-display);

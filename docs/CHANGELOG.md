@@ -52,6 +52,25 @@ Permintaan pemilik: menulis dan menerbitkan tulisan dari `/admin/jurnal`. Dikerj
 - Layarnya disetujui pemilik 29 Des 2026.
 - Tes baru: `tests/unit/jurnal.test.ts`, `tests/e2e/jurnal-admin.spec.ts`.
 
+## 2026-12-29 · Pencarian mengenali nama masakan
+
+Disetujui pemilik. Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 24.
+
+- Halaman Cari dan Direktori mencari juga di menu andalan 117 tempat makan pilihan. "Mie lendir" dulu tanpa hasil, sekarang 4 tempat; "gonggong" dari 1 menjadi 7; "nasi padang" dari 2 menjadi 10. Baris hasil di halaman Cari menyebut menu yang cocok.
+- Mi dan mie, sup dan sop, kafe dan cafe, feri dan ferry dianggap sama di halaman Cari, Direktori, dan daftar Makan. "Mi ayam" tidak lagi ikut menemukan nama yang hanya memuat huruf "mi".
+- Contoh isian di halaman Cari menjadi "Tempat, makanan, atau halaman", karena yang lama terpotong di ponsel.
+- Tes baru di `tests/unit/site.test.ts`, `tests/unit/direktori.test.ts`, `tests/unit/makan.test.ts`, dan `tests/e2e/rombak.spec.ts`.
+
+## 2026-12-29 · Tahap 1 perbaikan tampilan
+
+Usulan Claude yang disetujui pemilik ("Tahap 1 dulu"). Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 20 sampai 23.
+
+- **Kotak cari di beranda**, tepat di bawah menu, menuju halaman Cari. Peta sampul sedikit lebih pendek supaya Hari Ini di Batam tetap di layar pertama. Ikon cari di pojok peta dihapus.
+- **Kepala halaman lebih pendek:** nama situs, menu, cari, dan tema satu baris di laptop, dengan satu ikon cari. Di ponsel baris nama situs dirapatkan. Peta cuaca dan CCTV ikut lebih tinggi.
+- **Tempat dan Kegiatan:** acara dimulai dari hari ini, yang sudah lewat bulan ini pindah ke ujung. Baris acara ringkas dengan Rincian yang bisa dibuka. Perbandingan antarsumber (InfoPublik, Tempo, Indonesia.travel, katalog Karisma Event Nusantara) tidak lagi tampil. Pawai Budaya Nusantara tidak lagi menyebut satu angka peserta karena laporannya berbeda.
+- **Halaman peta ikut tema situs.** Radar Hujan, Tinggi Gelombang, dan CCTV tidak lagi mendadak gelap setelah pukul 18.00 (`useThemeMode` dan `timeBasedTheme` dihapus).
+- Tes baru di `tests/unit/budaya.test.ts`, `tests/e2e/budaya.spec.ts`, `tests/e2e/rombak.spec.ts`, dan `tests/e2e/langit-laut.spec.ts`.
+
 ## 2026-12-29 · Ubin berwarna
 
 Permintaan pemilik: situs terlalu hitam putih. Ditayangkan 29 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 19.

@@ -4,13 +4,17 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { BarisIndeks } from "@/features/direktori/data";
 import { BAGIAN } from "@/lib/site";
-import { cariDi, HASIL_MAKS, halamanSitus } from "./cocok";
+import { cariDi, HASIL_MAKS, halamanSitus, menuCocok } from "./cocok";
 
 const HALAMAN = halamanSitus(BAGIAN);
 
 // Pencarian di peramban: halaman situs dan seluruh direktori. Indeksnya berkas statis, jadi tidak ada yang dikirim ke server.
 const tanpaLangganan = () => () => {};
 const kataDariUrl = () => new URLSearchParams(window.location.search).get("q") ?? "";
+
+// Spasi yang tidak terputus: di ponsel barisnya patah setelah titik pemisah, bukan di tengah "Lubuk Baja".
+const keterangan = (b: BarisIndeks, q: string) =>
+  [menuCocok(q, b.nama, b.m), b.sl, b.c?.replaceAll(" ", "\u00a0")].filter(Boolean).join("\u00a0· ");
 
 export default function Cari() {
   // Kata awal dari ?q= dibaca lewat useSyncExternalStore: kosong saat render server, langsung terisi di klien
@@ -40,7 +44,21 @@ export default function Cari() {
 
   const q = kata.trim();
   const halaman = useMemo(() => (q ? cariDi(HALAMAN, q, (h) => [h.nama, h.bagian, h.kata ?? ""]) : []), [q]);
-  const tempat = useMemo(() => (q && baris ? cariDi(baris, q, (b) => [b.nama, (b.alt ?? []).join(" "), b.sl ?? "", b.c ?? "", b.l ?? "", b.kk ?? ""]) : []), [q, baris]);
+  const tempat = useMemo(
+    () =>
+      q && baris
+        ? cariDi(baris, q, (b) => [
+            b.nama,
+            (b.alt ?? []).join(" "),
+            (b.m ?? []).join(" "),
+            b.sl ?? "",
+            b.c ?? "",
+            b.l ?? "",
+            b.kk ?? "",
+          ])
+        : [],
+    [q, baris],
+  );
 
   return (
     <div className="bch-cari">
@@ -51,7 +69,7 @@ export default function Cari() {
           value={kata}
           autoFocus
           onChange={(e) => setKata(e.target.value)}
-          placeholder="Tempat, jalan, kecamatan, atau halaman"
+          placeholder="Tempat, makanan, atau halaman"
           aria-label="Cari di Barelang.co"
         />
       </div>
@@ -84,12 +102,12 @@ export default function Cari() {
                     {b.h ? (
                       <Link href={`/info/tempat/${b.id}`} prefetch={false}>
                         <span>{b.nama}</span>
-                        <span className="ket">{[b.sl, b.c].filter(Boolean).join(" · ")}</span>
+                        <span className="ket">{keterangan(b, q)}</span>
                       </Link>
                     ) : (
                       <span className="polos">
                         <span>{b.nama}</span>
-                        <span className="ket">{[b.sl, b.c].filter(Boolean).join(" · ")}</span>
+                        <span className="ket">{keterangan(b, q)}</span>
                       </span>
                     )}
                   </li>

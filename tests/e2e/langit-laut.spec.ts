@@ -697,7 +697,7 @@ test.describe("peringatan cuaca di radar", () => {
     // areanya jadi merah". Peringatan tetap ditulis di panel; di peta hanya kecamatan hujan yang menjadi merah.
     await tiruSumber(page, { echo: ECHO_HUJAN });
     await tiruPeringatan(page, [PERINGATAN_BATAM]);
-    // Tema bawaan halaman ini mengikuti jam, jadi dikunci supaya tes tidak bergantung pada waktu jalannya.
+    // Dikunci supaya tes tidak bergantung pada preferensi tema profil peramban.
     await page.addInitScript(() => localStorage.setItem("bch-theme", "light"));
     await page.goto("/cuaca/hujan");
     await petaSiap(page);
@@ -707,6 +707,21 @@ test.describe("peringatan cuaca di radar", () => {
       useInnerText: true,
     });
     await expect(page.locator("[data-peringatan-cuaca]")).toContainText("Hujan Lebat dan Petir");
+  });
+
+  test("tema halaman peta ikut tema situs, juga pada malam hari", async ({ page }) => {
+    // Sampai 29 Des 2026 halaman ini gelap sendiri setelah pukul 18.00 WIB.
+    await tiruSumber(page);
+    await page.clock.setFixedTime(new Date("2026-12-29T14:00:00Z"));
+    for (const tema of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: tema });
+      for (const h of ["/cuaca/hujan", "/cuaca/gelombang", "/cctv"]) {
+        await page.goto(h);
+        await expect(page.locator("html"), h).toHaveAttribute("data-theme", tema);
+        await expect(page.locator("#isi"), h).toBeVisible();
+        await expect(page.locator("html"), h).toHaveAttribute("data-theme", tema);
+      }
+    }
   });
 
   test("tema gelap: legenda menyebut merah tua, bukan merah muda", async ({ page }) => {

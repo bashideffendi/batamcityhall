@@ -56,6 +56,38 @@
   margin-block: calc((var(--tap-min) - 1.4em) / -2);
 }
 
+/* Kotak cari tepat di bawah menu (29 Des 2026): isinya mengarah ke halaman Cari. */
+.mx-cari {
+  display: flex;
+  gap: var(--sp-2);
+}
+.mx > .mx-cari {
+  margin-bottom: calc(var(--sp-4) - var(--section-gap));
+}
+.mx-cari .bch-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding-inline: var(--sp-5);
+  border: 2px solid var(--bch-ink);
+  border-radius: 999px;
+  font-size: var(--fs-ui);
+  text-overflow: ellipsis;
+}
+.mx-cari .bch-btn {
+  flex: none;
+  min-height: 48px;
+  padding-inline: var(--sp-5);
+}
+@media (max-width: 480px) {
+  .mx-cari .bch-input {
+    padding-inline: var(--sp-4);
+  }
+  .mx-cari .bch-btn {
+    padding-inline: var(--sp-4);
+  }
+}
+
 /* Pilihan Redaksi: satu tulisan, judul terbesar di halaman. */
 .mx-utama > .mx-label {
   padding: 0 0 var(--sp-3);

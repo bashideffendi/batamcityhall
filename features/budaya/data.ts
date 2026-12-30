@@ -80,40 +80,38 @@ const POLA: Record<string, string> = {
   "ev-t02": "Mengikuti kalender Hijriah, bulan Masehinya bergeser tiap tahun.",
 };
 
-// `catatan_laporan` ditulis untuk penyusun dan sebagian salah tempel antar-acara. Fakta di dalamnya
-// disalin di sini per acara, tanpa instruksi. Tes memastikan setiap acara bercatatan punya entri.
+// `catatan_laporan` ditulis untuk penyusun dan sebagian salah tempel antar-acara. Yang berguna bagi pembaca disalin di
+// sini per acara; perbandingan antarsumber dan instruksi tidak ditampilkan. Daftar kosong berarti catatannya sudah
+// dibaca dan tidak ada yang perlu tampil. Tes memastikan setiap acara bercatatan punya entri.
 const CATATAN: Record<string, string[]> = {
-  "ev-006": [
-    "Indonesia.travel menulis 18 Februari—8 Maret 2026. Tanggal di kartu ini versi Disbudpar, penyelenggaranya.",
-    "Edisi 2025 diikuti 75 UMKM lokal, dengan lomba busana muslim dan tahfidz.",
-  ],
+  "ev-006": ["Edisi 2025 diikuti 75 UMKM lokal, dengan lomba busana muslim dan tahfidz."],
   "ev-008": [
     "Tahun 2026 pawai dimulai setelah berbuka puasa karena berdekatan dengan Ramadan.",
     "Wakil Ketua PHDI Batam, Gusti Sudiana, memperkirakan umat Hindu di Batam sekitar 700 jiwa, sekitar 150 kepala keluarga. Ini perkiraan pengurus, bukan data resmi.",
   ],
   "ev-009": [
-    "Yang tercatat di Batam baru Batam Lampu Colok Festival #1. Belum terbukti rutin.",
+    "Di Batam baru tercatat satu kali, Batam Lampu Colok Festival #1.",
     "Festival lampu colok yang rutin dan besar di kawasan ini ada di Karimun (46 peserta, total hadiah Rp135 juta pada 2025) dan Bengkalis.",
   ],
   "ev-011": [
     "Menurut Kadisbudpar Ardiwinata (ANTARA, 4 Juli 2026), edisi 2026 menampilkan sekitar 60 pertunjukan seni, termasuk Tari Jogi, silat Melayu, dan Joget Kenangan Manis. Pesertanya dari Johor, Sabah, Singapura, Brunei, dan Thailand.",
-    "Katalog Karisma Event Nusantara 2025 menulis 19—21 Juli 2025, realisasinya 16—18 Mei 2025. Edisi 2024 dan 2025 sama-sama disebut “ke-26”, edisi 2026 disebut “ke-27”.",
   ],
-  "ev-014": [
-    "Tempo menulis Mandi Safar masuk agenda Juni 2025, padahal Safar 1447 H jatuh sekitar akhir Juli—Agustus 2025. Kartu ini mengikuti kalender Hijriah.",
-  ],
+  "ev-014": [],
   "ev-018": ["Pindah dari Juli (2025) ke September (2026), jadi bulannya belum tetap."],
-  "ev-021": ["Edisi perdana. Belum terbukti rutin."],
-  "ev-025": ["Bukan agenda rutin."],
-  "ev-028": ["Upacaranya rutin. Airshow belum terbukti rutin."],
-  "ev-029": [
-    "InfoPublik menulis 19 Desember dengan ±5.000 peserta. Laporan penutupan menulis >8.000 peserta pada 20 Desember.",
-  ],
-  "ev-t01": ["Belum terbukti rutin."],
+  "ev-021": [],
+  "ev-025": [],
+  "ev-028": [],
+  "ev-029": ["Jumlah peserta 2025 dilaporkan berbeda: ±5.000 dan >8.000 orang."],
+  "ev-t01": [],
 };
+
+// Status di tabel yang sudah dikatakan catatan di atas, jadi tidak diulang.
+const TANPA_STATUS_RINCI = new Set(["ev-009", "ev-029"]);
 
 const DESKRIPSI_GANTI: Record<string, string> = {
   "ev-011": "Festival seni Melayu serumpun sejak 1999; masuk Karisma Event Nusantara.",
+  // Laporan jumlah pesertanya berbeda, jadi angkanya hanya di catatan.
+  "ev-029": "Pawai lintas paguyuban dengan ribuan peserta.",
 };
 
 const PENYELENGGARA_GANTI: Record<string, string> = {
@@ -151,6 +149,7 @@ const TEMPAT_ACARA: Record<string, { id: string; nama: string }[]> = {
 export const daftarTempatAcara = () => Object.values(TEMPAT_ACARA).flat();
 
 function statusRinci(a: AcaraMentah, status: StatusAcara): string | null {
+  if (TANPA_STATUS_RINCI.has(a.id)) return null;
   const isi = a.tabel.map((t) => t.status).filter(Boolean);
   const unik = [...new Set(isi)].filter((t) => t.toLowerCase() !== status && t.toLowerCase() !== "pernah");
   return rapiAtauKosong(unik[0]);
@@ -158,6 +157,25 @@ function statusRinci(a: AcaraMentah, status: StatusAcara): string | null {
 
 /** Teks acara untuk pembaca: singkatan dipanjangkan, tanda "+" dari tabel riset menjadi kata. */
 const teksAcara = (t: string) => rapiTeks(panjangkanSingkatan(t)).replaceAll(" + ", " dan ");
+
+/** "20 Des 2025 (>8.000 peserta)" menjadi tanggal dan isi kurungnya. Hanya satu kurung di ujung yang dipisah. */
+export function pisahKurung(t: string): { tanggal: string; rinci: string | null } {
+  const m = t.match(/^([^()]+?)\s*\(([^()]+)\)$/);
+  return m ? { tanggal: m[1], rinci: m[2] } : { tanggal: t, rinci: null };
+}
+
+/**
+ * Hari terakhir di bulan kartu menurut edisi yang tercatat: "12 Des 2025" dan "14 Des 2025" menjadi 14. Rentang yang
+ * menyeberang ke bulan berikutnya dihitung sampai akhir bulan. Null untuk acara yang tanggalnya bergeser atau belum pasti.
+ */
+export function sampaiHari(a: AcaraMentah): number | null {
+  if (!a.bulan || POLA[a.id] || tanggalTidakPasti(a)) return null;
+  const bulan = BULAN_SINGKAT[a.bulan - 1];
+  const teks = a.tabel.map((t) => t.tanggal).join("; ");
+  if (new RegExp(`\\d\\s+${bulan}\\s*–`).test(teks)) return 31;
+  const hari = [...teks.matchAll(new RegExp(`(\\d{1,2})\\s+${bulan}`, "g"))].map((m) => Number(m[1]));
+  return hari.length ? Math.max(...hari) : null;
+}
 
 function bentukPublik(a: AcaraMentah): AcaraPublik {
   const status = statusAcara(a);
@@ -179,9 +197,10 @@ function bentukPublik(a: AcaraMentah): AcaraPublik {
     tanggalTidakPasti: tanggalTidakPasti(a),
     edisi: a.tabel.map((t) => ({
       judul: satuBaris ? null : teksAcara(t.acara.replace(" (KSM)", "")),
-      tanggal: rapiTeks(t.tanggal),
+      ...pisahKurung(rapiTeks(t.tanggal)),
       lokasi: satuBaris ? null : rapiAtauKosong(t.lokasi),
     })),
+    sampaiHari: sampaiHari(a),
     catatan: CATATAN[a.id] ?? [],
     tempat: TEMPAT_ACARA[a.id] ?? [],
   };

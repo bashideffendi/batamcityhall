@@ -30,7 +30,7 @@ Kartu Pos tetap dapat diisi dan dicetak dari peramban. Koleksi cat air menyiapka
 - ✔ CCTV pin berkelompok (unit per koordinat, 28 px), pin kembar dikipas 24 px dengan garis rambut, kelompok ≤9 jadi daftar panel, >9 memperbesar peta — live, e2e. Ambang zoom dikurangi 1 karena tile 512 px
 - ✔ Direktori kamera, kamera terakhir dibuka (3), status abu untuk kamera gagal, petunjuk pertama kali — live; status abu e2e
 - ✔ Preset `VIEWS` (batam, regional, kepri, natuna, kamera) dan batas zoom per mode; fit ulang saat rotasi, bukan tiap resize — live, e2e deep link; fit saat rotasi kode
-- ✔ Tema otomatis jam WIB + toggle, flip ditunda saat animasi atau kamera aktif — tombol tema pindah ke strip navigasi situs; flip tertunda kode
+- ✔ Tema gelap dan terang dengan tombol — **diubah:** tombol tema di kepala situs, dan sejak 29 Des 2026 tema bawaannya ikut preferensi perangkat seperti halaman lain, bukan jam WIB; e2e
 - ✔ Panel bottom-sheet ringkas di HP, Detail satu ketuk, sidebar ≥900 px, side-sheet HP landscape; fokus berpindah benar saat dilipat — live desktop dan HP; landscape e2e tanpa overflow; urutan fokus kode
 - ✔ Tombol Bagikan (Web Share API, fallback salin), `aria-live` hanya keadaan terbaru — fallback salin e2e; Web Share API belum diuji di HP
 - ✔ PWA: manifest, `sw.js` (realtime network-only, static cache-first dipangkas 60 entri), petunjuk pasang iOS, tombol Pasang — manifest dan sw.js e2e; tombol Pasang dan petunjuk iOS belum diuji di HP nyata
@@ -125,5 +125,6 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Tempat untuk Dilihat di Jelajahi Peta (11 Des 2026): tambahan, tidak ada di situs lama; kartu tempat kecil diganti panel info yang sama untuk semua penanda — unit dan e2e
 - Garis rute Trans Batam di Jelajahi Peta (11 Des 2026): tambahan di peta isometrik; Peta Bus di /jalan tidak berubah; Koridor 2—9 masih draf — unit dan e2e
 - Rancang ulang "Editorial Clean" (29 Des 2026): susunan beranda dan menu berubah, tidak ada halaman atau alamat yang hilang; Makan Sekarang tambahan — unit dan e2e, tayang 29 Des 2026
-- Rancang ulang F6 sampai F10 (29 Des 2026): topik di Dari Media Lain, Rujukan dan Baca Juga di tulisan, tabel angka infografik, gambar bagikan; semuanya tambahan, tidak ada alamat atau fitur yang hilang — unit dan e2e, belum tayang
+- Rancang ulang F6 sampai F10 (29 Des 2026): topik di Dari Media Lain, Rujukan dan Baca Juga di tulisan, tabel angka infografik, gambar bagikan; semuanya tambahan, tidak ada alamat atau fitur yang hilang — unit dan e2e, tayang 29 Des 2026
 - Ubin berwarna di beranda (29 Des 2026): hanya tampilan, tidak ada alamat atau fitur yang berubah — unit dan e2e
+- Tahap 1 perbaikan tampilan (29 Des 2026): kotak cari di beranda, kepala satu baris, acara mulai dari hari ini, tema peta ikut situs; tidak ada alamat yang berubah — unit dan e2e, tayang 29 Des 2026

@@ -324,6 +324,15 @@ describe("baris dan kartu tempat", () => {
     expect(b.jt).toBe("08.00—14.00 WIB");
     expect(b.i).toBe(true);
   });
+
+  it("baris indeks membawa menu andalan tempat makan, tempat lain tidak", () => {
+    const b = barisIndeks(
+      contoh({ kategori: "kuliner", atribut: { signature: "Mi lendir, nasi kari", subcategory: ["sarapan"] } }),
+    );
+    expect(b.m).toEqual(["Mi Lendir", "Nasi Kari"]);
+    expect(b.kk).toContain("sarapan");
+    expect(barisIndeks(contoh({ kategori: "kesehatan" })).m).toBeUndefined();
+  });
 });
 
 describe("label tempat", () => {

@@ -38,7 +38,7 @@ import { useOfs } from "@/features/langit-laut/hooks/useOfs";
 import { useRevisit } from "@/features/langit-laut/hooks/usePolling";
 import { useRadar } from "@/features/langit-laut/hooks/useRadar";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
-import { useThemeMode } from "@/features/langit-laut/hooks/useThemeMode";
+import { useSiteTheme } from "@/components/site/useSiteTheme";
 import Berteduh from "@/features/direktori/Berteduh";
 import CctvLayer from "./CctvLayer";
 import CctvPlayer from "./CctvPlayer";
@@ -173,7 +173,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   const forecast = useResource<ForecastResponse>("/api/prakiraan", FORECAST_MS, mode === "hujan", true);
   const cuaca = useResource<PeringatanResponse>("/api/peringatan-cuaca", PERINGATAN_MS, mode === "hujan", false);
 
-  const theme = useThemeMode(() => playing || !!activeCam);
+  const theme = useSiteTheme();
   const { canInstall, install } = useInstallPrompt();
   const { share, toast } = useShare();
 

@@ -47,9 +47,6 @@ export function subscribeTheme(onChange: () => void): () => void {
 export function followSystemTheme(): () => void {
   const mq = window.matchMedia("(prefers-color-scheme: dark)");
   const onChange = () => {
-    // Langit & Laut ikut jam WIB, bukan preferensi sistem (useThemeMode).
-    // Pola harus sama dengan THEME_SCRIPT di app/layout.tsx (CCTV pindah ke /cctv).
-    if (/^\/(cuaca\/(hujan|gelombang)|cctv)/.test(window.location.pathname)) return;
     if (!storedTheme()) applyTheme(mq.matches ? "dark" : "light");
   };
   mq.addEventListener("change", onChange);

@@ -1777,6 +1777,7 @@ Permintaan pemilik di luar spesifikasi awal. Statusnya di `docs/RENCANA-ROMBAK.m
 - [x] components/site/SiteFooter.tsx, components/site/FormNewsletter.tsx, /api/newsletter, /admin/newsletter · Kaki situs dan newsletter, dibuka setelah basis data tersambung
 - [ ] /api/admin/terbitkan · Belum pernah dijalankan melawan Railway sungguhan, menunggu izin pemilik. Di VPS tombol ini perlu cara lain untuk membangun ulang situs
 - [x] app/page.tsx, features/makan/components/MakanSekarang.tsx, features/peta/PetaMuat.tsx, styles/tokens.css, lib/site.ts (`MENU`) · Rancang ulang beranda, menu enam kelompok, dan token (29 Des 2026)
+- [x] components/site/SiteNav.tsx, app/page.tsx (kotak cari), features/budaya/Kalender.tsx, lib/theme.ts · Tahap 1 perbaikan tampilan (29 Des 2026)
 - [x] /jurnal, /jurnal/[slug], /things-to-do, /cari, /kartu-pos · Halaman baru rombak, tertutup tes di tests/e2e/rombak.spec.ts
 - [x] /standar-redaksi, /log-koreksi, /aksesibilitas, /rss.xml, lib/data-terstruktur.ts, scripts/cek-keluaran.mjs · Lapisan kepercayaan dari dokumen Batam Almanac (8 Nov); status per butir di docs/ALMANAC.md. Masthead dan kontak redaksi menunggu pemilik
 - [x] /api/cctv-status, features/langit-laut/components/CctvPlayer.tsx · CCTV di ponsel: hls.js di iPhone dengan cadangan pemutar bawaan, status kamera dari server, pemakaian data per kamera (8 Nov). Belum diuji di iPhone asli
