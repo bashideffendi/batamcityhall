@@ -166,7 +166,7 @@ test.describe("menu", () => {
     await page.locator(".bch-menu").getByRole("link", { name: "Liputan", exact: true }).click();
     await expect(page).toHaveURL(/\/liputan$/);
     await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
-    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(10);
+    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(11);
   });
 
   test("rubrik yang belum punya tulisan tetap terbuka, dengan keterangan dan tanpa indeks", async ({ page }) => {
