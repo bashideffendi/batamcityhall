@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Halaman Dataset disusun ulang
 
-Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32.
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32.
 
 - Halaman depan Dataset: kotak cari paling atas, asal data, dua belas tema bergambar, dan tiga diagram Data Pilihan. Hasil pencarian muncul di halaman yang sama dan tersimpan di alamatnya.
 - Halaman tema: daftar tema di samping, kotak cari, saringan penyedia dan tahun, 25 judul sekali tampil, yang terbaru di atas.
@@ -10,6 +10,29 @@ Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya d
 - 147 dataset kembar dilepas, jadi 938 menjadi 791. Alamat lamanya dialihkan. Sebanyak 77 dataset pindah ke tema yang lebih tepat, misalnya produksi padi dari Kesehatan ke Ekonomi.
 - Tanggal rilis dari penyedia ditulis lengkap: "05 Aug 2024" menjadi "5 Agustus 2024".
 - Tes di `tests/unit/dataset.test.ts` dan `tests/e2e/dataset.spec.ts` ditambah.
+
+## 2026-12-31 · Asal-Usul masuk Liputan
+
+Disetujui pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 6, 7, dan 10.
+
+- **Asal-Usul menjadi rubrik kesepuluh di dalam Liputan**, di sebelah Sejarah. Alamatnya `/liputan/asal-usul`, dan `/asal-usul` dialihkan ke sana. Menu rubrik tinggal Berita, Liputan, Opini, dan Infografik.
+- **Lima tulisan berganti rubrik** karena isinya bukan asal nama, makanan, atau benda: Zoo FM, tiga negara dalam satu antena, dan selisih jam ke Sejarah; landasan Hang Nadim ke Ekonomi & Bisnis; beda jembatan Barelang dan Golden Gate ke Teknologi. Label di infografiknya ikut diganti.
+
+## 2026-12-30 · Resep roti kirai
+
+Permintaan pemilik. Ditayangkan 31 Desember 2026.
+
+- **Tulisan resep pertama** di rubrik Kuliner: `/jurnal/resep-roti-kirai`, dengan ilustrasi dan infografik langkahnya. Takarannya dari RRI Tanjungpinang dan belum dicoba di dapur; keduanya disebut di tulisan.
+- **Tulisan di repo bisa memuat subjudul dan daftar.** Bahan tampil sebagai daftar, langkah sebagai daftar bernomor (`features/jurnal/data.ts`, blok `daftar` di `dok.ts`). Editor dashboard belum bisa membuat daftar.
+
+## 2026-12-30 · Infografik seukuran 9:16
+
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 14.
+
+- **22 infografik digambar ulang** dalam satu ukuran, 1080 × 1920. Sebelumnya tingginya berbeda-beda, sampai enam kali lebarnya. Kata-katanya diringkas supaya hurufnya terbaca di ponsel; rincian yang dilepas tetap ada di tulisannya.
+- Judul infografik di situs mengikuti judul di posternya. Alamatnya tidak berubah.
+- Sampul persegi dihapus. Pratinjau tautan memuat posternya utuh.
+- Formulir infografik di dashboard menyebut ukuran yang diminta.
 
 ## 2026-12-30 · Dataset kembali terlihat di menu
 

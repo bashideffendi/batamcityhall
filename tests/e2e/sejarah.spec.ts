@@ -31,7 +31,9 @@ test.describe("landing", () => {
       await expect(page.locator(`main a[href="${h}"]`)).toHaveCount(0);
     }
     await expect(page.locator('main a[href="/cerita/dulu"]')).toHaveCount(0);
+    // Alamat lama rubriknya tetap bisa dibuka.
     await page.goto("/asal-usul");
+    await expect(page).toHaveURL(/\/liputan\/asal-usul$/);
     await expect(page.getByRole("heading", { level: 1, name: "Asal-Usul" })).toBeVisible();
     await expect(page.locator('main a[href="/jurnal/nongsa-dan-mandat-1829"]')).toHaveCount(1);
   });

@@ -38,17 +38,21 @@ export type Tulisan = {
 
 export type BacaJuga = { judul: string; href: string; jenis: string };
 
-/** Tulisan di repo: isinya paragraf biasa, dan infografik disisipkan menurut alamatnya. */
-type TulisanRepo = Omit<Tulisan, "isi" | "dok"> & { isi: (string | { infografik: string })[] };
+/** Tulisan di repo: paragraf biasa, subjudul, daftar (bahan atau langkah resep), dan infografik menurut alamatnya. */
+type BlokRepo = string | { infografik: string } | { subjudul: string } | { daftar: string[]; urut?: boolean };
+type TulisanRepo = Omit<Tulisan, "isi" | "dok"> & { isi: BlokRepo[] };
+
+const paragrafDok = (text: string) => ({ type: "paragraph" as const, content: [{ type: "text" as const, text }] });
 
 function dariRepo({ isi, ...t }: TulisanRepo): Tulisan {
   const paragraf = isi.filter((b) => typeof b === "string");
   if (paragraf.length === isi.length) return { ...t, isi: paragraf };
-  const content = isi.map((b): Blok =>
-    typeof b === "string"
-      ? { type: "paragraph", content: [{ type: "text", text: b }] }
-      : { type: "infografik", attrs: { slug: b.infografik } },
-  );
+  const content = isi.map((b): Blok => {
+    if (typeof b === "string") return paragrafDok(b);
+    if ("infografik" in b) return { type: "infografik", attrs: { slug: b.infografik } };
+    if ("subjudul" in b) return { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: b.subjudul }] };
+    return { type: "daftar", attrs: { urut: b.urut ?? false }, content: b.daftar.map(paragrafDok) };
+  });
   return { ...t, isi: paragraf, dok: { type: "doc", content } };
 }
 

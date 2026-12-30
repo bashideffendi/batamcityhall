@@ -22,7 +22,6 @@ export async function GET() {
   const [semua, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
   const isi: Record<string, KartuMenu[]> = {
     berita: semua.filter((t) => diKelompok(t.rubrik, "berita")).slice(0, JUMLAH).map(kartu),
-    "asal-usul": semua.filter((t) => diKelompok(t.rubrik, "asal-usul")).slice(0, JUMLAH).map(kartu),
     opini: semua.filter((t) => diKelompok(t.rubrik, "opini")).slice(0, JUMLAH).map(kartu),
     infografik: infografik.slice(0, JUMLAH).map((i) => ({
       href: `/infografik/${i.slug}`,

@@ -16,7 +16,7 @@ export default async function Gambar({ params }: { params: Promise<{ slug: strin
   return kartuBagikan({
     kicker: `Infografik · ${i.topik}`,
     judul: i.judul,
-    gambar: await sumberGambar(i.gambar.sampul ?? i.gambar.src),
+    gambar: await sumberGambar(i.gambar.src),
     posisi: "utuh",
   });
 }

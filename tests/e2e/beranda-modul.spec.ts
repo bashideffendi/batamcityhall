@@ -64,7 +64,7 @@ test.describe("beranda bergaya media", () => {
     await page.goto("/");
     const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua|Selengkapnya).*$/, "").trim());
     // Terbaru, bagian per rubrik, Infografik, dan Agenda Mendatang hanya ada bila isinya cukup.
-    const bersyarat = ["Terbaru", "Berita", "Liputan", "Asal-Usul", "Infografik", "Opini", "Agenda Mendatang"];
+    const bersyarat = ["Terbaru", "Berita", "Liputan", "Infografik", "Opini", "Agenda Mendatang"];
     expect(judul.filter((j) => !bersyarat.includes(j))).toEqual([
       "Hari Ini di Batam",
       "Jelajahi Batam",

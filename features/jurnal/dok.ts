@@ -54,6 +54,8 @@ const SkemaBlok = z.discriminatedUnion("type", [
   SkemaParagraf,
   z.object({ type: z.literal("heading"), attrs: z.object({ level: z.literal(2) }), content: SkemaSebaris.array().min(1) }),
   z.object({ type: z.literal("blockquote"), content: SkemaParagraf.array().min(1) }),
+  // Bahan dan langkah resep. Hanya ada di tulisan repo: editor dashboard mengurai daftar menjadi paragraf.
+  z.object({ type: z.literal("daftar"), attrs: z.object({ urut: z.boolean() }), content: SkemaParagraf.array().min(1) }),
   z.object({ type: z.literal("gambar"), attrs: SkemaGambar }),
   z.object({ type: z.literal("infografik"), attrs: SkemaSisipan }),
 ]);
@@ -65,6 +67,8 @@ export type Blok = z.output<typeof SkemaBlok>;
 type Benda = Extract<Blok, { attrs: object; content?: undefined }>;
 /** Gambar dan infografik: blok tanpa teks yang bisa disunting. */
 const benda = (b: Blok): b is Benda => b.type === "gambar" || b.type === "infografik";
+/** Kutipan dan daftar: isinya beberapa paragraf. */
+const berparagraf = (b: Blok) => b.type === "blockquote" || b.type === "daftar";
 export type Dok = { type: "doc"; content: Blok[] };
 
 export const DOK_KOSONG: Dok = { type: "doc", content: [] };
@@ -121,7 +125,7 @@ function blokBersih(n: Simpul, dalam: number): Blok[] {
     const bawah: Blok[] = [];
     for (const b of isi.flatMap((x) => blokBersih(x, dalam + 1))) {
       if (benda(b)) bawah.push(b);
-      else if (b.type === "blockquote") paragraf.push(...b.content);
+      else if (berparagraf(b)) paragraf.push(...b.content);
       else paragraf.push({ type: "paragraph", content: b.content });
     }
     return paragraf.length ? [{ type: "blockquote", content: paragraf }, ...bawah] : bawah;
@@ -149,7 +153,7 @@ const teksSebaris = (s: Sebaris[]) => s.map((x) => (x.type === "text" ? x.text :
 export const teksDok = (d: Dok): string[] =>
   d.content.flatMap((b) => {
     if (benda(b)) return [];
-    return b.type === "blockquote" ? b.content.map((p) => teksSebaris(p.content)) : [teksSebaris(b.content)];
+    return berparagraf(b) ? b.content.map((p) => teksSebaris(p.content)) : [teksSebaris(b.content)];
   });
 
 export const gambarDok = (d: Dok): GambarTulisan[] => d.content.flatMap((b) => (b.type === "gambar" ? [b.attrs] : []));
@@ -159,7 +163,7 @@ export const infografikDok = (d: Dok): string[] => [...new Set(d.content.flatMap
 
 export const tautanDok = (d: Dok): string[] =>
   d.content
-    .flatMap((b) => (benda(b) ? [] : b.type === "blockquote" ? b.content.flatMap((p) => p.content) : b.content))
+    .flatMap((b) => (benda(b) ? [] : berparagraf(b) ? b.content.flatMap((p) => p.content) : b.content))
     .flatMap((s) => (s.type === "text" ? (s.marks ?? []) : []))
     .flatMap((m) => (m.type === "link" ? [m.attrs.href] : []));
 

@@ -228,7 +228,6 @@ describe("infografik", () => {
     expect(gabung).toHaveLength(INFOGRAFIK_REPO.length);
     const ganti = gabung.find((i) => i.slug === INFOGRAFIK_REPO[0].slug)!;
     expect(ganti.gambar.deskripsi).toBe("Isi dalam teks.");
-    expect(ganti.gambar.sampul).toBeUndefined();
     expect(gabung.map((i) => i.tanggal)).toEqual(gabung.map((i) => i.tanggal).sort().reverse());
   });
 

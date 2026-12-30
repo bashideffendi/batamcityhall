@@ -2,6 +2,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { bacaJuga, TULISAN, type Tulisan } from "@/features/jurnal/data";
+import { teksDok } from "@/features/jurnal/dok";
 import { artikel, kumpulanData, remahLd } from "@/lib/data-terstruktur";
 import { lebarSebaris } from "@/features/infografik/jajar";
 import { salinanKecil } from "@/lib/gambar-kecil";
@@ -35,6 +36,17 @@ describe("infografik di tulisan repo", () => {
       expect(t.dok!.content.filter((b) => b.type === "paragraph")).toHaveLength(t.isi.length);
       expect(t.isi.every((p) => typeof p === "string")).toBe(true);
     }
+  });
+});
+
+describe("resep di tulisan repo", () => {
+  it("bahan menjadi daftar, langkah bernomor, dan keterangan belum diuji tetap ada", () => {
+    const t = TULISAN.find((x) => x.slug === "resep-roti-kirai")!;
+    const daftar = t.dok!.content.flatMap((b) => (b.type === "daftar" ? [b] : []));
+    expect(daftar.map((b) => [b.attrs.urut, b.content.length])).toEqual([[false, 6], [true, 7], [false, 3]]);
+    expect(t.dok!.content.filter((b) => b.type === "heading")).toHaveLength(4);
+    expect(teksDok(t.dok!)).toContain("150 g tepung terigu");
+    expect(t.isi.at(-1)).toContain("belum kami coba di dapur");
   });
 });
 
@@ -87,13 +99,13 @@ describe("deretan infografik", () => {
 });
 
 describe("infografik di repo", () => {
-  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, salinan kecilnya utuh, sampulnya persegi, isinya ada dalam teks", async (_, i) => {
-    const { w, h, src, sampul, deskripsi } = i.gambar;
+  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, salinan kecilnya utuh, isinya ada dalam teks", async (_, i) => {
+    const { w, h, src, deskripsi } = i.gambar;
+    // Semua seukuran 9:16 (pemilik, 30 Des 2026).
+    expect([w, h]).toEqual([1080, 1920]);
     expect(await sharp(`public${src}`).metadata()).toMatchObject({ width: w, height: h });
     const kecil = await sharp(`public${salinanKecil(src)}`).metadata();
     expect(kecil.width / kecil.height).toBeCloseTo(w / h, 2);
-    const s = await sharp(`public${sampul}`).metadata();
-    expect(s.width).toBe(s.height);
     expect(deskripsi.length).toBeGreaterThan(80);
     expect(i.sumber).toBeTruthy();
   });

@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Dataset", "Tentang Batam"];
-const RUBRIK = ["Berita", "Liputan", "Asal-Usul", "Opini", "Infografik"];
+const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik"];
 const teksBersih = (d: string[]) => d.map((t) => t.trim());
 
 /** Poster di deretan infografik tampil utuh: bandingannya sama dengan berkasnya, dan yang sebaris sama tinggi. */
@@ -91,8 +91,8 @@ test.describe("menu", () => {
       ["/cerita/angka", ".bch-menu-butir", "Infografik"],
       ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
       ["/cerita/sejarah", ".bch-info-gulir", "Tentang Batam"],
+      ["/liputan/asal-usul", ".bch-menu-butir", "Liputan"],
       ["/dataset/tema/ekonomi", ".bch-info-gulir", "Dataset"],
-      ["/asal-usul", ".bch-menu-butir", "Asal-Usul"],
     ]) {
       await page.goto(h);
       const aktif = page.locator(`${sel} > a[aria-current="page"]`);
@@ -119,7 +119,7 @@ test.describe("menu", () => {
     }
   });
 
-  test("layar lebar: dropdown Liputan berisi sembilan rubrik dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
+  test("layar lebar: dropdown Liputan berisi sepuluh rubrik dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
     test.skip(info.project.name === "hp", "di ponsel Liputan membuka halamannya");
     const kartu = { href: "/jurnal/tulisan-uji", judul: "Judul Uji Kuliner", gambar: "/grafis/kecil/cerita-nongsa.webp" };
     await page.route("**/api/menu", (r) => r.fulfill({ json: { kuliner: [kartu] } }));
@@ -132,6 +132,7 @@ test.describe("menu", () => {
     expect(teksBersih(await panel.locator(".rubrik a").allTextContents())).toEqual([
       "Batam Arus Bawah",
       "Sejarah",
+      "Asal-Usul",
       "Ekonomi & Bisnis",
       "Teknologi",
       "Otomotif",
@@ -165,7 +166,7 @@ test.describe("menu", () => {
     await page.locator(".bch-menu").getByRole("link", { name: "Liputan", exact: true }).click();
     await expect(page).toHaveURL(/\/liputan$/);
     await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
-    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(10);
+    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(11);
   });
 
   test("rubrik yang belum punya tulisan tetap terbuka, dengan keterangan dan tanpa indeks", async ({ page }) => {
@@ -617,7 +618,7 @@ test.describe("masukan 7 November", () => {
     await page.getByRole("link", { name: /Dua Cerita di Balik Nama Teh Obeng/ }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dua Cerita di Balik Nama Teh Obeng di Batam");
     const utuh = async () => {
-      const g = page.getByRole("img", { name: "Infografik: Teh, Teh Peng, atau Teh-O-Peng?" });
+      const g = page.getByRole("img", { name: "Infografik: Empat Sebutan Teh, Tiga Isi Gelas" });
       await g.scrollIntoViewIfNeeded();
       const k = await g.evaluate((e: HTMLImageElement) => {
         const { x, right, width, height } = e.getBoundingClientRect();
@@ -628,10 +629,21 @@ test.describe("masukan 7 November", () => {
       expect(k.kanan).toBeGreaterThanOrEqual(-0.5);
     };
     await utuh();
-    await page.locator(".ig-sisipan").getByRole("link", { name: "Teh, Teh Peng, atau Teh-O-Peng?", exact: true }).click();
+    await page.locator(".ig-sisipan").getByRole("link", { name: "Empat Sebutan Teh, Tiga Isi Gelas", exact: true }).click();
     await expect(page).toHaveURL(/\/infografik\/teh-teh-peng-teh-o-peng$/);
     await utuh();
     await expect(page.locator("#ig-isi-teks")).toContainText("Teh-o-peng: tanpa susu, pakai es.");
+  });
+
+  test("resep: bahan berupa daftar, langkahnya bernomor, dan asal takarannya disebut", async ({ page }) => {
+    await page.goto("/jurnal/resep-roti-kirai");
+    const isi = page.locator(".bch-tulisan-isi");
+    await expect(isi.getByRole("heading", { level: 2 })).toHaveText(["Bahan", "Cara Membuat", "Yang Perlu Diperhatikan", "Asal Takarannya"]);
+    await expect(isi.locator("ul > li")).toHaveCount(9);
+    await expect(isi.locator("ol > li")).toHaveCount(7);
+    await expect(isi).toContainText("Resep ini belum kami coba di dapur.");
+    // Nomor langkahnya tidak terpotong tepi layar.
+    expect((await isi.locator("ol > li").first().boundingBox())!.x).toBeGreaterThanOrEqual(20);
   });
 
   test("alamat infografik lama yang dihapus membuka halaman yang memuat datanya", async ({ page }) => {
