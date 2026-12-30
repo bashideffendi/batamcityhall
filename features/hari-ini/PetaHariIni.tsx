@@ -116,7 +116,8 @@ export default function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam, ja
           const p = proyeksi(b, l.lat, l.lon);
           if (p.x < 0 || p.x > b.w || p.y < 0 || p.y > b.h) return null;
           return (
-            <span key={l.nama} className="br-lbl" style={{ left: persen(p.x, b.w), top: persen(p.y, b.h) }}>
+            // Dekat tepi kanan, namanya ditulis di kiri titiknya supaya tidak terpotong bingkai.
+            <span key={l.nama} className="br-lbl" data-kiri={p.x > b.w * 0.75 || undefined} style={{ left: persen(p.x, b.w), top: persen(p.y, b.h) }}>
               {l.nama}
             </span>
           );

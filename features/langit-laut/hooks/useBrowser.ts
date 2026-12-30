@@ -1,20 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /** Jam berjalan (ms epoch) yang di-update tiap `ms` — buat label "X mnt lalu". */
 /** true selama media query cocok (mis. layar lebar ≥900 px → panel jadi sidebar). */
 export function useMedia(query: string): boolean {
-  const [on, setOn] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia?.(query);
-    if (!mq) return;
-    const apply = () => setOn(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, [query]);
-  return on;
+  // Nilai server selalu false, lalu React menggambar ulang dengan nilai layar yang sebenarnya. Bila nilainya langsung
+  // dibaca saat hidrasi, React membiarkan atribut dari server: peta dasar tetap versi laptop, radarnya versi ponsel.
+  const pantau = useCallback(
+    (ubah: () => void) => {
+      const mq = window.matchMedia?.(query);
+      mq?.addEventListener("change", ubah);
+      return () => mq?.removeEventListener("change", ubah);
+    },
+    [query],
+  );
+  return useSyncExternalStore(pantau, () => !!window.matchMedia?.(query).matches, () => false);
 }
 
 export function useNow(ms: number): number {

@@ -3,6 +3,7 @@
 ## 2026-12-30 · Halaman Cuaca dan peta Cari Tempat (belum ditayangkan)
 
 - **Halaman Cuaca berantakan bila dibuka lewat menu dari beranda.** Aturan letak peta di beranda ikut terpasang di Cuaca. Aturannya kini hanya berlaku di beranda. Tes baru `tests/e2e/pindah-halaman.spec.ts` membandingkan susunan sepuluh halaman saat dibuka langsung dan lewat menu.
+- **Letak hujan di Peta Hari Ini bergeser di ponsel** bila halaman Cuaca dibuka langsung: peta dasarnya versi laptop, radarnya versi ponsel. `useMedia` kini memakai nilai layar yang sebenarnya sesudah halaman siap, jadi keduanya selalu sama. Ada tesnya di berkas yang sama.
 - **Peta Cari Tempat terbuka sendiri**, selebar halaman, tanpa tombol. Unduhannya baru dimulai saat pembaca menggulir mendekatinya; peramban yang meminta hemat data tetap mendapat tombol.
 - **Kata Hari Ini** menjadi satu baris selebar halaman, jadi tidak ada lagi ruang kosong di atas peta.
 

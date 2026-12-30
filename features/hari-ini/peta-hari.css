@@ -63,6 +63,13 @@
   background: var(--br-garis-feri);
   box-shadow: 0 0 0 1.5px #fff;
 }
+.br-lbl[data-kiri] {
+  transform: translate(calc(-100% - 10px), -50%);
+}
+.br-lbl[data-kiri]::before {
+  left: auto;
+  right: -10px;
+}
 .br-catatan-peta {
   position: absolute;
   background: #fff;
