@@ -13,7 +13,7 @@ Tayang di https://batam.masbash.id (Railway, cabang `fase-1-fondasi`). Selama `S
 3. **Tombol Terbitkan Perubahan** di Data Makanan butuh `RAILWAY_API_TOKEN` di Railway. Foto, Jurnal, dan agenda tidak butuh tombol ini: langsung tampil. Tombol ini belum pernah diuji melawan Railway.
 4. **Food Court:** 12 tempat dihimpun dari media dan panduan perjalanan, belum didatangi, semuanya bertitik dari Anda (8 Nov). Lima di antaranya bertanda Alamat Perlu Dicek karena hanya tercatat di daftar pihak ketiga. Pujasera 28 (tutup), Pujasera A1, Pujasera Sindo Happy, dan Newton Food Court (tidak ditemukan di Google Maps) sudah dihapus. Tambahkan atau koreksi kalau ada yang Anda tahu.
 5. **Data ganda:** `RS BP Batam (RS Otorita)` dan `RS Badan Pengusahaan Batam` tampaknya rumah sakit yang sama. Belum saya gabung, karena alamat keduanya berbeda tingkat kepastian. Mohon konfirmasi.
-6. **Newsletter:** formulir di kaki situs sudah ada dan menyimpan email setelah basis data tersambung. Pengiriman newsletter butuh layanan email terpisah (misalnya Buttondown atau Resend), lalu unggah CSV dari dashboard Newsletter. Mohon baca paragraf Pelanggan Newsletter di Privasi sebelum dibuka.
+6. **Newsletter:** formulir di kaki situs sudah ada dan menyimpan email setelah basis data tersambung. Pengiriman newsletter butuh layanan email terpisah (misalnya Buttondown atau Resend), lalu unggah CSV dari dashboard Newsletter.
 7. **Info Loker:** menu dan halamannya sudah ada, diisi dari dashboard. Menunya muncul setelah basis data tersambung, supaya pengunjung tidak mendarat di halaman kosong.
 8. **Konser dan event bertanggal** belum ada datanya. Seksi Agenda Mendatang muncul otomatis setelah Anda mengisi acara pertama. Saya tidak mengarang acara.
 
@@ -61,8 +61,9 @@ Tanpa basis data, semua formulir (rekomendasi tukang, koreksi, foto lama) jujur 
 
 1. Siapkan VPS dengan PostgreSQL. Pemasangannya di `docs/BASISDATA.md`; tabelnya dibuat sendiri oleh situs.
 2. Tentukan email untuk akun admin. Kata sandinya diketik sendiri oleh pemilik akun.
-3. Baca dan setujui teks persetujuan di formulir dan halaman Privasi. Versinya masih `2026-12-draf`.
-4. Isi tukang dari rekomendasi warga. Sengaja tidak ada data awal.
+3. Isi tukang dari rekomendasi warga. Sengaja tidak ada data awal.
+
+Teks persetujuan di formulir dan halaman Privasi sudah disetujui 30 Des 2026.
 
 ## Keputusan yang saya ambil dan bisa Anda ubah
 
@@ -85,7 +86,7 @@ Tanpa basis data, semua formulir (rekomendasi tukang, koreksi, foto lama) jujur 
 ## Mohon dibaca sendiri
 
 - `/cerita/rempang`, `/cerita/kampung-tua/legalitas`: topik paling sensitif.
-- `/tentang`, `/kolofon`, `/privasi`, `/syarat`: privasi dan syarat berlabel draf, belum ditinjau ahli hukum.
+- `/tentang`, `/kolofon`, `/syarat`. Privasi sudah disetujui 30 Des 2026. Privasi dan syarat belum ditinjau ahli hukum.
 - Dua kontak berbentuk nomor HP yang tidak jelas apakah kantor atau pribadi: `pub-kodaeral4` dan `perpus-jabalarafah`. Hapus kalau pribadi. Nomor HP kuliner dan jasa berasal dari listing usaha.
 - Teks 中文 di Makan belum dibaca penutur. Label 中文 yang bernada promosi belum saya ubah.
 

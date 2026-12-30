@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Persetujuan dan penghapusan data warga (belum ditayangkan)
 
-Teks persetujuan dicocokkan dengan kerja situsnya atas permintaan pemilik. Versi teksnya `2026-12-draf`, menunggu persetujuan pemilik.
+Teks persetujuan dicocokkan dengan kerja situsnya atas permintaan pemilik. Teksnya disetujui pemilik 30 Des 2026, versi `2026-12-30`.
 
 - **Hapus data pengirim** kini membuang rekomendasi, koreksi, keterangan foto lama, dan langganan newsletter dari kontak yang sama. Sebelumnya hanya rekomendasi. Antrean menyebut apa saja yang ikut terhapus.
 - **Kontak pengirim** koreksi dan foto dihapus begitu ditandai selesai. Keterangan foto menyimpan sidik kontaknya, supaya permintaan hapus sesudah itu masih bisa dicocokkan.

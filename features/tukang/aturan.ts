@@ -3,7 +3,8 @@ import { tulisTanggal } from "@/lib/rapi-teks";
 
 export const MIN_PEREKOMENDASI = 2;
 export const LABEL_CONTOH = "Contoh fiktif";
-export const VERSI_PERSETUJUAN = "2026-12-draf";
+// Tanggal pemilik menyetujui teksnya. Ganti setiap kali kalimat persetujuan di formulir atau Privasi berubah.
+export const VERSI_PERSETUJUAN = "2026-12-30";
 
 export type StatusModerasi = "menunggu" | "disetujui" | "ditolak";
 
