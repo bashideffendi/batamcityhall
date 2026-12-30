@@ -87,13 +87,13 @@ describe("deretan infografik", () => {
 });
 
 describe("infografik di repo", () => {
-  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, salinan kecilnya utuh, sampulnya persegi, isinya ada dalam teks", async (_, i) => {
-    const { w, h, src, sampul, deskripsi } = i.gambar;
+  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, salinan kecilnya utuh, isinya ada dalam teks", async (_, i) => {
+    const { w, h, src, deskripsi } = i.gambar;
+    // Semua seukuran 9:16 (pemilik, 30 Des 2026).
+    expect([w, h]).toEqual([1080, 1920]);
     expect(await sharp(`public${src}`).metadata()).toMatchObject({ width: w, height: h });
     const kecil = await sharp(`public${salinanKecil(src)}`).metadata();
     expect(kecil.width / kecil.height).toBeCloseTo(w / h, 2);
-    const s = await sharp(`public${sampul}`).metadata();
-    expect(s.width).toBe(s.height);
     expect(deskripsi.length).toBeGreaterThan(80);
     expect(i.sumber).toBeTruthy();
   });

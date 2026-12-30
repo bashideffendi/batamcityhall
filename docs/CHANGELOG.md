@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 · Infografik seukuran 9:16
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 14.
+
+- **22 infografik digambar ulang** dalam satu ukuran, 1080 × 1920. Sebelumnya tingginya berbeda-beda, sampai enam kali lebarnya. Kata-katanya diringkas supaya hurufnya terbaca di ponsel; rincian yang dilepas tetap ada di tulisannya.
+- Judul infografik di situs mengikuti judul di posternya. Alamatnya tidak berubah.
+- Sampul persegi dihapus. Pratinjau tautan memuat posternya utuh.
+- Formulir infografik di dashboard menyebut ukuran yang diminta.
+
 ## 2026-12-30 · Sepuluh cerita baru dan rubrik Sejarah
 
 Pilihan pemilik: sembilan cerita dari sumber luar negeri dan satu cerita gonggong. Ditayangkan 30 Desember 2026. Aturan rubriknya di PEDOMAN, blok Tampilan media dan rubrik butir 7 dan 9.

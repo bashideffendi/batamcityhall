@@ -96,6 +96,7 @@ export default function AdminInfografik({ baris, tanggal }: { baris: BarisInfogr
             </>
           )}
         </TombolUnggah>
+        <p className="bch-tk-petunjuk">Ukuran 1080 × 1920 piksel, sama dengan infografik lain.</p>
         {galat.gambar && <p className="bch-tk-galat">{galat.gambar}</p>}
         <KolomArea
           nama="deskripsi"

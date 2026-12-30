@@ -616,7 +616,7 @@ test.describe("masukan 7 November", () => {
     await page.getByRole("link", { name: /Dua Cerita di Balik Nama Teh Obeng/ }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dua Cerita di Balik Nama Teh Obeng di Batam");
     const utuh = async () => {
-      const g = page.getByRole("img", { name: "Infografik: Teh, Teh Peng, atau Teh-O-Peng?" });
+      const g = page.getByRole("img", { name: "Infografik: Empat Sebutan Teh, Tiga Isi Gelas" });
       await g.scrollIntoViewIfNeeded();
       const k = await g.evaluate((e: HTMLImageElement) => {
         const { x, right, width, height } = e.getBoundingClientRect();
@@ -627,7 +627,7 @@ test.describe("masukan 7 November", () => {
       expect(k.kanan).toBeGreaterThanOrEqual(-0.5);
     };
     await utuh();
-    await page.locator(".ig-sisipan").getByRole("link", { name: "Teh, Teh Peng, atau Teh-O-Peng?", exact: true }).click();
+    await page.locator(".ig-sisipan").getByRole("link", { name: "Empat Sebutan Teh, Tiga Isi Gelas", exact: true }).click();
     await expect(page).toHaveURL(/\/infografik\/teh-teh-peng-teh-o-peng$/);
     await utuh();
     await expect(page.locator("#ig-isi-teks")).toContainText("Teh-o-peng: tanpa susu, pakai es.");
