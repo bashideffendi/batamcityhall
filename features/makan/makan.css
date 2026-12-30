@@ -61,9 +61,6 @@
   display: inline-block;
   transition: transform 240ms;
 }
-[data-gerak="tenang"] .mk-panah {
-  transition: none;
-}
 @media (prefers-reduced-motion: reduce) {
   .mk-panah {
     transition: none;

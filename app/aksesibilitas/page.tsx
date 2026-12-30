@@ -21,10 +21,7 @@ export default function Aksesibilitas() {
             Situs bisa dipakai dengan papan ketik. Kamera di peta CCTV bisa dipilih dengan Tab dan Enter, dan Peta Bus
             bisa diperbesar dengan tombol, tidak hanya dengan cubit atau gulir.
           </li>
-          <li>
-            Tema terang dan gelap. Animasi bisa dimatikan lewat tombol Animasi di kaki situs, dan pengaturan pengurangan
-            gerak di perangkat ikut dihormati.
-          </li>
+          <li>Tema terang dan gelap. Animasi berhenti bila pengurangan gerak diaktifkan di pengaturan perangkat.</li>
           <li>
             Isi peta juga tersedia sebagai teks: kecamatan yang sedang hujan, daftar kamera, daftar halte per koridor,
             dan daftar tempat.

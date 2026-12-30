@@ -222,6 +222,26 @@ test.describe("Jelajahi: Tempat untuk Dilihat", () => {
   });
 });
 
+// Laut anime (pemilik 30 Des 2026: "Biru laut") digambar di layar, bukan di ubin peta (components/site/lautAnime.ts).
+test.describe("Jelajahi: laut", () => {
+  test("laut di atas gambar peta dan di bawah garis rute; bila petaknya gagal dimuat, laut ubin yang tampil", async ({ page }) => {
+    await page.goto("/#50000,20000,0.05");
+    const peta = page.locator(".bch-peta-sampul");
+    const urutan = () =>
+      page.evaluate(() => {
+        const laut = document.querySelector(".bch-peta-sampul-osd .bch-peta-laut");
+        return [laut?.previousElementSibling?.tagName, laut?.nextElementSibling?.className];
+      });
+    await expect.poll(urutan, { timeout: 30_000 }).toEqual(["CANVAS", "bch-peta-kanvas"]);
+    await expect(peta).not.toHaveAttribute("data-laut", "ubin");
+
+    await page.route("**/grafis/laut/**", (r) => r.abort());
+    await page.reload();
+    await expect(peta).toHaveAttribute("data-laut", "ubin", { timeout: 30_000 });
+    await expect(page.locator(".bch-peta-laut")).toHaveCount(0);
+  });
+});
+
 // Pilihan lapisan (pemilik 28 Des 2026: tombol Tutup di pojok disangka menutup pilihan, ternyata menutup peta).
 test.describe("Jelajahi: pilihan lapisan", () => {
   async function bukaLapisan(page: Page) {

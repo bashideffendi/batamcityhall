@@ -28,6 +28,7 @@ import {
   warnaDari,
   warnaKategori,
 } from "@/components/site/lapisanTempat";
+import { type Laut, pasangLaut } from "@/components/site/lautAnime";
 import PanelTempat, { Bintang, type IsiPanel } from "@/components/site/PanelTempat";
 import DeretTempat, { TEMPAT_PILIHAN } from "@/components/site/TempatPilihan";
 import { PETA_SAMPUL } from "@/lib/peta-sampul";
@@ -78,8 +79,7 @@ const aturZoomMin = (v: OpenSeadragon.Viewer, z: number) => {
   (v.viewport as unknown as { minZoomLevel: number }).minZoomLevel = z;
 };
 
-const tenang = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.gerak === "tenang";
+const tenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pakaiTetikus = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export default function PetaSampul() {
@@ -103,6 +103,9 @@ export default function PetaSampul() {
   const tombolLapisan = useRef<HTMLButtonElement>(null);
   const penanda = useRef<Penanda | null>(null);
   const kanvas = useRef<Kanvas | null>(null);
+  /** Laut anime di peta utama dan peta kecil. */
+  const laut = useRef<Laut[]>([]);
+  const [lautUbin, setLautUbin] = useState(false);
   const sembunyiRef = useRef<Kategori[]>([]);
   const akar = useRef<HTMLDivElement>(null);
   /** Tempat untuk Dilihat yang sedang dibuka di panel (terpisah dari tempatPilih, penanda tempat biasa). */
@@ -311,6 +314,12 @@ export default function PetaSampul() {
         v.world.getItemAt(0)?.addOnceHandler("fully-loaded-change", () => setKeadaan("siap"));
         if (wadah.current) aturZoomTempat(wadah.current, v.viewport.viewportToImageZoom(v.viewport.getZoom(true)));
         if (jelajahRef.current) tulisHash();
+        if (!laut.current.length) {
+          laut.current.push(pasangLaut(O, v, (bisa) => setLautUbin(!bisa)));
+          const kecil = v.navigator as OpenSeadragon.Viewer | undefined;
+          // Peta kecil hanya tampil di layar bertetikus.
+          if (kecil && pakaiTetikus()) laut.current.push(pasangLaut(O, kecil));
+        }
         lapisPilihan.current ??= pasangPilihan(O, v, TEMPAT_PILIHAN, pilihPilihan);
         // Kartu bisa diklik sebelum gambar peta terbuka: tandai pilihannya sekarang dan jalankan kamera yang tertunda.
         lapisPilihan.current.tandai(pilihanRef.current?.id ?? null);
@@ -426,6 +435,8 @@ export default function PetaSampul() {
       lapisPilihan.current = null;
       kanvas.current?.hapus();
       kanvas.current = null;
+      for (const l of laut.current) l.hapus();
+      laut.current = [];
       viewerRef.current?.destroy();
       viewerRef.current = null;
     },
@@ -571,7 +582,8 @@ export default function PetaSampul() {
     <div
       ref={akar}
       className="bch-peta-sampul"
-      style={LATAR ? ({ "--bch-peta-laut": LATAR } as CSSProperties) : undefined}
+      style={{ "--bch-peta-laut": lautUbin ? PETA_SAMPUL.latarUbin : LATAR } as CSSProperties}
+      data-laut={lautUbin ? "ubin" : undefined}
       data-keadaan={keadaan}
       data-jelajah={jelajah ? "" : undefined}
       data-panel={jelajah && isiPanel ? "" : undefined}

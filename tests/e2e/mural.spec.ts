@@ -308,14 +308,16 @@ test.describe("overlay hidup", () => {
     await expect(page.locator(".mural-cahaya")).toHaveAttribute("data-fase", "malam");
   });
 
-  test("hidup: loop jalan. Tombol tenang: loop berhenti", async ({ page }) => {
+  test("hidup: loop jalan. Pengurangan gerak dinyalakan di perangkat: loop berhenti", async ({ page }) => {
     await tiruApi(page, { hujan: true });
     await buka(page);
     await expect(penampil(page)).toHaveAttribute("data-overlay", "hidup");
     const baca = async () => Number(await penampil(page).getAttribute("data-gambar"));
     const a = await baca();
     await expect.poll(baca, { timeout: 5000 }).toBeGreaterThan(a + 3);
-    await page.locator(".mural-keadaan").getByRole("button").first().click();
+    // Tombol Animasi dihapus (30 Des 2026): yang menghentikan gerak hanya pengaturan perangkat.
+    await expect(page.getByRole("button", { name: /animasi/i })).toHaveCount(0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(penampil(page)).toHaveAttribute("data-overlay", "diam");
     const b = await baca();
     await page.waitForTimeout(800);

@@ -60,7 +60,7 @@ export const viewport: Viewport = {
 
 // Tema dipasang sebelum paint. Pilihan tersimpan menang; tanpa pilihan ikut prefers-color-scheme, di semua halaman.
 // Sampai 29 Des 2026 halaman peta cuaca dan CCTV ikut jam WIB, jadi mendadak gelap setelah pukul 18.00.
-const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("bch-theme"),d=document.documentElement,t;if(s==="light"||s==="dark")t=s;else t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;var g=localStorage.getItem("bch-gerak");if(g==="tenang")d.dataset.gerak="tenang"}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("bch-theme"),d=document.documentElement,t;if(s==="light"||s==="dark")t=s;else t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

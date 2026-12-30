@@ -21,8 +21,7 @@ export function usePeta() {
   return k;
 }
 
-export const gerakTenang = () =>
-  document.documentElement.dataset.gerak === "tenang" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const gerakTenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Tambahkan sumber dan layernya sekali, lalu lepas saat komponen keluar. */
 export function pasangLapisan(

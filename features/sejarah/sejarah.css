@@ -78,10 +78,6 @@
 .sj-langkah[data-aktif] {
   border-left-color: var(--bch-accent);
 }
-html[data-gerak="tenang"] .sj-langkah,
-html[data-gerak="tenang"] .sj-penanda {
-  transition: none;
-}
 @media (prefers-reduced-motion: reduce) {
   .sj-langkah,
   .sj-penanda {

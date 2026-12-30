@@ -27,6 +27,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I tidak menambahkan folder skrip ke sys.path
 from kamera_peta import AKAR, siapkan, versi_bawaan  # noqa: E402
+from laut_anime import ganti  # noqa: E402
 
 MASUKAN = AKAR / "tools" / "peta" / "tempat-pilihan.masukan.json"
 KELUAR = AKAR / "data" / "peta" / "tempat-pilihan.json"
@@ -102,7 +103,7 @@ def main() -> None:
         buf = GAMBAR / f"{t['id']}.webp"
         GAMBAR.mkdir(parents=True, exist_ok=True)
         tmp = buf.with_suffix(".tmp.webp")
-        potong((kotak[0] + kotak[2]) / 2, (kotak[1] + kotak[3]) / 2, lv).save(tmp, "WEBP", quality=82, method=6)
+        ganti(potong((kotak[0] + kotak[2]) / 2, (kotak[1] + kotak[3]) / 2, lv), "sedang").save(tmp, "WEBP", quality=82, method=6)
         os.replace(tmp, buf)
         keluar.append({
             "id": t["id"], "nama": t["nama"], "jenis": t["jenis"], "kelompok": t["kelompok"],

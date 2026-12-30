@@ -36,9 +36,7 @@ export default function DuluVsSekarang({
   const jumlahAktif = kartu.filter((k) => keadaan[k.id] === "dalam").length;
 
   const gulirKe = (el: Element | null) => {
-    const tenang =
-      document.documentElement.dataset.gerak === "tenang" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tenang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el?.scrollIntoView({ block: "center", behavior: tenang ? "auto" : "smooth" });
   };
   const pilihDariPeta = (pf: string) => {

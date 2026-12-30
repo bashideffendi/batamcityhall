@@ -20,8 +20,7 @@ type Status = "memuat" | "siap" | "gagal";
 
 const TANPA_RUTE: KoleksiRute = { type: "FeatureCollection", features: [] };
 
-const gerakTenang = () =>
-  document.documentElement.dataset.gerak === "tenang" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gerakTenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const NAMA_JENIS = { hub: "Titik transit Trans Batam", halte: "Halte Trans Batam", terminal: "Terminal Feri" };
 

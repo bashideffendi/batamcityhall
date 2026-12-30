@@ -276,9 +276,9 @@ Aturan:
     - [-] menunggu ilustrasi pemilik: layer lampu DZI kedua ikut file berlapis. Sementara titik lampu di kanvas overlay · Teknik 2: layer lampu terpisah (PNG transparan -> DZI kedua) via `viewer.addTiledImage`, fade opacity, blend screen/lighter {F8}
     - [-] ditunda oleh laporan sendiri, overlay CSS cukup · Teknik 3: LUT 3D WebGL per fase (ditunda) {F8}
     - [x] .mural-cahaya malam tinta indigo, lampu flat gold. Kuning fluoro tidak ada di token, jadi memakai token terdekat · Malam riso = tinta biru gelap + kuning fluoro untuk lampu {F8}
-  - [x] features/mural/Penampil.tsx, GerakToggle di /mural, tests/e2e/mural.spec.ts · 02 › prefers-reduced-motion & anggaran performa
+  - [x] features/mural/Penampil.tsx, tests/e2e/mural.spec.ts · 02 › prefers-reduced-motion & anggaran performa
     - [x] Penampil.tsx: tanpa loop, hujan arsiran diam, ombak berhenti, kapal lompat per menit, tanpa animasi zoom. Diuji e2e · `matchMedia('(prefers-reduced-motion: reduce)')` -> hujan arsiran statis, ombak berhenti, kapal melompat tiap 1 menit, tanpa zoom animasi {F8}
-    - [x] GerakToggle di panel keadaan /mural dan footer · Tombol UI "Gerak: hidup / tenang" selain setting OS {F8}
+    - [-] dihapus atas permintaan pemilik 30 Des 2026, gerak ikut setelan perangkat · Tombol UI "Gerak: hidup / tenang" selain setting OS {F8}
     - [x] Penampil.tsx: 30 fps, 15 fps saat diam, DPR 1,5, jeda saat tersembunyi dan di luar layar, tile awal 424 kB, JS terpisah. Hanya diuji emulasi CPU 4x (22 fps di server dev), belum di HP Android fisik · Anggaran HP Android menengah: 30 fps efek, 15-20 fps idle, DPR canvas maks 1,5, stop loop saat tab hidden (visibilityState) dan viewer tak terlihat (IntersectionObserver), tile WebP 512 Q75-82, muatan awal <1,5 MB, JS mural lazy {F8}
 - [x] /mural: features/mural/lib/geom.ts, KartuMuseum.tsx, lib/quest.ts, tautan /mural?spot= · 02 › 5. Hotspot & permainan mencari
   - [x] features/mural/data.ts KARTU, public/mural/<segmen>/meta.json, lib/overlay.ts · 02 › Penyimpanan anotasi

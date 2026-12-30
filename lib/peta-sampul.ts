@@ -21,6 +21,11 @@ export const PETA_SAMPUL = {
    * tapi juga rempang dan galang"), dalam piksel peta penuh x0,y0,x1,y1. Ditampilkan seperti object-fit: contain.
    */
   bingkai: "0,4096,253952,174080",
-  /** Warna laut lepas ubin (rata-rata saat diperkecil), untuk latar di luar tepi gambar saat diperkecil penuh. */
-  latar: "#275964",
+  /**
+   * Warna dasar laut anime (rata-rata petak /grafis/laut/jauh.webp), untuk latar sampul dan Jelajahi sebelum lautnya
+   * tergambar. Laut di ubin sendiri tetap hijau kebiruan tua; diganti di layar oleh components/site/lautAnime.ts.
+   */
+  latar: "#0d97c9",
+  /** Warna laut di ubin, dipakai sebagai latar bila perangkat tidak bisa menggambar laut anime (tanpa WebGL). */
+  latarUbin: "#275964",
 };

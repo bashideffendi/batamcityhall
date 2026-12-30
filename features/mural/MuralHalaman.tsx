@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import GerakToggle from "@/components/site/GerakToggle";
 import { useMedia, useNow } from "@/features/langit-laut/hooks/useBrowser";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import type { FramesResponse, PerairanResponse } from "@/features/langit-laut/lib/api-types";
@@ -68,12 +67,6 @@ const langganProgres = (f: () => void) => {
   return () => pendengar.delete(f);
 };
 
-const langganGerak = (f: () => void) => {
-  window.addEventListener("bch-gerak", f);
-  return () => window.removeEventListener("bch-gerak", f);
-};
-const bacaTenangSitus = () => document.documentElement.dataset.gerak === "tenang";
-
 const SEGAR_RADAR_MS = 2 * 60 * 1000;
 const SEGAR_OMBAK_MS = 30 * 60 * 1000;
 const DETIK_30 = 30 * 1000;
@@ -123,9 +116,7 @@ export default function MuralHalaman({
     () => true,
     () => false,
   );
-  const reduksi = useMedia("(prefers-reduced-motion: reduce)");
-  const tenangSitus = useSyncExternalStore(langganGerak, bacaTenangSitus, () => false);
-  const tenang = reduksi || tenangSitus;
+  const tenang = useMedia("(prefers-reduced-motion: reduce)");
 
   const progres = useSyncExternalStore(langganProgres, bacaKini, () => KOSONG);
   const { ditemukan, total, selesai, ada } = hitungTemuan(progres, quest);
@@ -410,9 +401,7 @@ export default function MuralHalaman({
               ) : (
                 <p className="m-0">Menghitung…</p>
               )}
-              <p className="bch-sel-kecil">
-                Semua ini perkiraan dari data berkala. <GerakToggle />
-              </p>
+              <p className="bch-sel-kecil">Semua ini perkiraan dari data berkala.</p>
             </section>
           </div>
         </div>

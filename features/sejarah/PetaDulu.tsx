@@ -10,8 +10,7 @@ import { readTheme } from "@/lib/theme";
 import { gayaDulu, LAYER_KLIK_DULU } from "./dulu-peta";
 import type { Keadaan, TitikDulu } from "./dulu-slider";
 
-const gerakTenang = () =>
-  document.documentElement.dataset.gerak === "tenang" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gerakTenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const TEKS_PETA = {
   "Map.Title": "Peta titik Batam Dulu. Semua titik juga ada di daftar.",
