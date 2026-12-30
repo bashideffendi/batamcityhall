@@ -43,7 +43,8 @@ function bagi(b) {
   return hasil;
 }
 
-// Jalur dari pelabuhan menuju luar bingkai hanya skema, seperti pada peta Riso semula.
+// Jalur dari pelabuhan menuju luar bingkai hanya skema, seperti pada peta Riso semula. Sejak 30 Des 2026 hanya digambar di
+// peta tempat makan (peta-cetak-dasar.webp); peta hujan tanpa feri atas permintaan pemilik.
 const RUTE_FERI = [
   [[104.0552, 1.1309], [104.03, 1.31]],
   [[103.9971, 1.1539], [103.9, 1.31]],
@@ -59,7 +60,7 @@ function masukBingkai(ring, b) {
   return xmax >= 0 && xmin <= b.w && ymax >= 0 && ymin <= b.h && (xmax - xmin > 1 || ymax - ymin > 1);
 }
 
-async function gambarDasar(b, kecamatan, namaFile) {
+async function gambarDasar(b, kecamatan, namaFile, { rute = false, lapisan = ["dasar", "garis"] } = {}) {
   const poligon = geo.features.flatMap((feature) => feature.geometry.coordinates
     .map((poly) => poly.map((r) => r.map((pt) => titikPeta(b, pt))))
     .filter(([luar]) => masukBingkai(luar, b))
@@ -70,7 +71,7 @@ async function gambarDasar(b, kecamatan, namaFile) {
   const darat = poligon.map(({ d }) => `<path d="${d}"/>`).join("");
   const isiDarat = poligon.map(({ d, warna }) => `<path d="${d}" fill="${warna}"/>`).join("");
   const batas = Object.values(kecamatan).filter(({ d }) => d).map(({ d }) => `<path d="${d}"/>`).join("");
-  const jalur = RUTE_FERI.map(([asal, akhir]) => {
+  const jalur = !rute ? "" : RUTE_FERI.map(([asal, akhir]) => {
     const [x0, y0] = titikPeta(b, asal);
     const [x1, y1] = titikPeta(b, akhir);
     const cx = bulat((x0 + x1) / 2 + (y0 - y1) * 0.12);
@@ -99,12 +100,8 @@ async function gambarDasar(b, kecamatan, namaFile) {
       <g stroke="#5F6C6B" stroke-width="1.4">${darat}</g>
     </g>
     <g fill="none" stroke="#66635B" stroke-opacity=".58" stroke-width=".6" stroke-dasharray="1.8 2.5">${batas}</g>
-    <g fill="none" stroke-linecap="round" stroke-dasharray="6 5">
-      <g stroke="#F9F5EA" stroke-width="3.8">${jalur}</g>
-      <g stroke="#4E6473" stroke-width="1.8">${jalur}</g>
-    </g>
   </svg>`;
-  for (const [bagian, konten] of [["dasar", dasar], ["garis", garis]]) {
+  for (const [bagian, konten] of [["dasar", dasar], ["garis", garis]].filter(([nama]) => lapisan.includes(nama))) {
     const file = `${namaFile}-${bagian}.webp`;
     const mutu = bagian === "dasar" ? { quality: 90 } : { quality: 83, alphaQuality: 66 };
     await sharp(Buffer.from(konten)).webp(mutu).toFile(join(ROOT, "public/grafis", file));
@@ -119,4 +116,5 @@ console.log("ditulis", p, JSON.stringify(keluar).length, "byte");
 await Promise.all([
   gambarDasar(BINGKAI.desktop, keluar.desktop, "peta-hari-ini"),
   gambarDasar(BINGKAI.ponsel, keluar.ponsel, "peta-hari-ini-ponsel"),
+  gambarDasar(BINGKAI.desktop, keluar.desktop, "peta-cetak", { rute: true, lapisan: ["dasar"] }),
 ]);

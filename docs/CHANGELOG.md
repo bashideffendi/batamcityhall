@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-30 · Feri dihapus dari peta hujan
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 30.
+
+- Titik empat pelabuhan, garis rute ke Singapura, kotak jam feri, dan legendanya dihapus dari Peta Hari Ini di beranda dan halaman Cuaca. Gambar dasarnya dibuat ulang dengan `scripts/build-peta-hari-ini.mjs`. Jam feri terakhir tetap ada di baris angka beranda.
+- Peta tempat makan di halaman Makan tidak berubah. Gambar dasarnya sekarang berkas sendiri, `peta-cetak-dasar.webp`.
+- Tes di `tests/e2e/beranda-modul.spec.ts` dan `pindah-halaman.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Kalimat keterangan di kaki situs dihapus
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 29.

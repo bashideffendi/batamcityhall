@@ -87,6 +87,9 @@ test.describe("beranda bergaya media", () => {
     await page.goto("/");
     const radar = page.locator(".br-ringkas [data-peta-hari-ini]");
     await expect(radar).toBeVisible();
+    // Tanpa pelabuhan dan rute feri (pemilik, 30 Des 2026). Jam feri terakhir tetap ada di baris angkanya.
+    await expect(radar).not.toContainText(/feri|Batam Centre|Harbour Bay|Nongsapura/i);
+    await expect(page.locator('.br-ringkas [data-baris="feri"]')).toBeVisible();
     // Radar masih setinggi tulisan utama dan infografik di sebelahnya, tidak turun ke bawah halaman.
     expect((await radar.boundingBox())?.y ?? 9999).toBeLessThan(900);
     const [utama, hari] = [await page.locator(".mx-utama").boundingBox(), await page.locator(".br-ringkas").boundingBox()];

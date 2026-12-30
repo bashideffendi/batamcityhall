@@ -3,8 +3,8 @@
 import { ferries, places } from "../lib/data";
 import { useI18n } from "../lib/i18n";
 
-// Peta pajangan: dasar Riso yang sama dengan Peta Hari Ini, dengan titik tempat makan di atasnya.
-// Bingkai harus sama dengan `DESKTOP` di features/hari-ini/HariIni.tsx karena memakai gambar yang sama.
+// Peta pajangan: dasar yang sama dengan Peta Hari Ini ditambah rute feri, dengan titik tempat makan di atasnya.
+// Bingkai harus sama dengan `BINGKAI.desktop` di scripts/build-peta-hari-ini.mjs, yang membuat gambarnya.
 const W = 760;
 const H = 780;
 const LON: [number, number] = [103.8, 104.26];
@@ -26,7 +26,7 @@ export default function PetaCetak({ jumlah = places.length }: { jumlah?: number 
       role="img"
       aria-label={t("map_print_alt", { n: jumlah })}
     >
-      <image href="/grafis/peta-hari-ini-dasar.webp" width={W} height={H} />
+      <image href="/grafis/peta-cetak-dasar.webp" width={W} height={H} />
       <g className="mk-peta-cetak-titik">
         {places.map((p) => {
           const { x, y } = titik(p.lat, p.lng);

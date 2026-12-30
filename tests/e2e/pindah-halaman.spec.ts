@@ -54,7 +54,10 @@ test("peta di Cuaca memakai bingkai yang sesuai dengan layarnya sejak dibuka", a
   // Nama tempat tidak terpotong tepi peta.
   const terpotong = await bingkai.evaluate((e) => {
     const t = e.getBoundingClientRect();
-    return [...e.querySelectorAll(".br-lbl")].filter((l) => l.getBoundingClientRect().right > t.right || l.getBoundingClientRect().left < t.left).map((l) => l.textContent);
+    return [...e.querySelectorAll(":scope > span")].filter((l) => l.getBoundingClientRect().right > t.right || l.getBoundingClientRect().left < t.left).map((l) => l.textContent);
   });
   expect(terpotong).toEqual([]);
+  // Peta hujan tanpa pelabuhan dan rute feri (pemilik, 30 Des 2026).
+  await expect(bingkai).toContainText("Pulau Batam");
+  await expect(page.locator("[data-peta-hari-ini]")).not.toContainText(/feri|Batam Centre|Harbour Bay|Nongsapura/i);
 });

@@ -154,11 +154,7 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
 
       {/* Di beranda ponsel cukup empat angka: petanya ada di Radar Hujan (brief rancang ulang 28 Des 2026). */}
       {!(ringkas && satuKolom) && (
-        <PetaHariIni
-          {...peta}
-          jamFeri={baris?.jam ?? null}
-          sempit={ringkas}
-        />
+        <PetaHariIni {...peta} />
       )}
 
       <div className="br-angka">

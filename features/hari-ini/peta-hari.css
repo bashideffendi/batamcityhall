@@ -1,7 +1,6 @@
 /* Peta radar hujan di beranda dan halaman Cuaca. */
 .br-peta-hari {
   margin: 0;
-  --br-garis-feri: #4e6473;
 }
 .br-kepala-peta {
   display: flex;
@@ -39,55 +38,6 @@
 :root[data-theme="dark"] .br-bingkai {
   background: var(--bch-paper-2);
 }
-.br-lbl {
-  position: absolute;
-  transform: translate(10px, -50%);
-  font-size: var(--fs-caption);
-  font-weight: 700;
-  color: #161616;
-  white-space: nowrap;
-  text-shadow:
-    0 0 3px #fff,
-    0 0 3px #fff,
-    0 0 4px #fff;
-}
-.br-lbl::before {
-  content: "";
-  position: absolute;
-  left: -10px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  background: var(--br-garis-feri);
-  box-shadow: 0 0 0 1.5px #fff;
-}
-.br-lbl[data-kiri] {
-  transform: translate(calc(-100% - 10px), -50%);
-}
-.br-lbl[data-kiri]::before {
-  left: auto;
-  right: -10px;
-}
-.br-catatan-peta {
-  position: absolute;
-  background: #fff;
-  border: 1.5px solid #161616;
-  border-radius: var(--radius-sm);
-  padding: 7px 10px;
-  font-size: var(--fs-caption);
-  line-height: 1.35;
-  font-weight: 600;
-  white-space: nowrap;
-  color: #161616;
-}
-.br-catatan-peta[data-feri] {
-  border-color: var(--br-garis-feri);
-}
-.br-catatan-peta[data-feri] > span:first-child {
-  color: #161616;
-}
 .br-skala {
   position: absolute;
   left: 3%;
@@ -118,18 +68,13 @@
   display: inline-block;
   padding-block: 3px;
 }
-.br-legenda-peta > :is(a, .br-kunci-peta) {
+.br-legenda-peta > a {
   align-self: center;
 }
 .br-status-radar {
   color: var(--bch-ink);
   font-weight: 600;
   flex-basis: 100%;
-}
-.br-kunci-peta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 .br-skala-radar {
   flex: 0 1 189px;
@@ -155,12 +100,4 @@
 }
 .br-kelas-radar > :last-child {
   justify-self: end;
-}
-.br-sampel-feri {
-  flex: none;
-  width: 19px;
-  border-top: 2px dashed var(--br-garis-feri);
-}
-:root[data-theme="dark"] .br-sampel-feri {
-  border-color: #a2b6c5;
 }

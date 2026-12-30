@@ -155,6 +155,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 27. **Jarak menu di kepala satu nilai** (`--menu-gap` di `app/globals.css`: 20 px di ponsel, 24 px di layar lebih lebar) untuk baris info kota, menu rubrik, dan submenu. Ketiganya mulai dari tepi kiri yang sama dengan logo, tidak dibagi rata selebar layar (pemilik 30 Des 2026: "jarak antar menu kok renggang malah ada yg demept garis samping"). Menu rubrik di laptop memakai 32 px karena sebaris dengan logo. Baris info dan submenu yang lebih panjang dari layar memudar di tepi kanannya.
 > 28. **Peta di beranda tanpa judul** (pemilik 30 Des 2026: "mending hapus dulu deh tulisannya"). Lima bentuk sudah ditolak: kotak putih di bawah logo, huruf kecil, huruf tebal datar berbayang, Newsreader miring, dan huruf isometrik yang rebah di laut. Jangan dipasang lagi tanpa diminta. Tombol Jelajahi Peta, −, dan + di kanan peta supaya tidak beradu dengan logo di kiri: kanan bawah di layar lebar, kanan atas di ponsel karena kanan bawahnya menutup Pulau Galang. Atribusi OpenStreetMap di kiri bawah.
 > 29. **Kaki situs tanpa kalimat keterangan** (pemilik 30 Des 2026: "Proyek independen warga Batam. Tanpa iklan. hapus ga guna"). Di bawah logo kaki tidak ada slogan atau keterangan lain. Penjelasan tentang situs ada di halaman Tentang dan Syarat Penggunaan. Menggantikan baris 1 kaki halaman di bagian teks.
+> 30. **Peta hujan tanpa feri** (pemilik 30 Des 2026: "hilangin dong ferry ferry ini dari peta radar hujan, ga penitng"). Peta Hari Ini di beranda dan halaman Cuaca tidak memuat titik pelabuhan, garis rute, jam feri, atau legendanya. Isinya hujan, garis pantai, batas kecamatan, dan nama pulau. Jam feri terakhir tetap di baris angka di bawah petanya. Jangan menambahkan lapisan lain ke peta hujan tanpa diminta.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -525,8 +526,7 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
 
 **Peta Hari Ini** (peta pajangan, 5.1)
 - Ringkasan kecamatan yang terpantau hujan ditulis di bawah peta, agar label dan citra di atas peta tidak tertutup. Sebut nama hingga tiga kecamatan; bila lebih dari tiga, sebut jumlahnya.
-- Catatan feri: "Feri ke Singapura" lalu "terakhir pukul {20.30} WIB".
-- Legenda menampilkan skala asli radar MSS dari ringan hingga lebat, waktu citra yang berhasil dimuat, dan garis putus-putus biru abu-abu untuk rute feri skematis. Bedakan tidak terpantau hujan dari data radar yang belum tersedia atau belum diperbarui.
+- Legenda menampilkan skala asli radar MSS dari ringan hingga lebat, dan waktu citra yang berhasil dimuat. Bedakan tidak terpantau hujan dari data radar yang belum tersedia atau belum diperbarui.
 
 **Peta Tempat** (peta kerja, 5.2)
 - Penanda: PETA
@@ -1367,6 +1367,7 @@ Rumah sakit tipe C · Belian, Batam Kota
 |---|---|
 | `peta-hari-ini-dasar.webp` | Peta Hari Ini di beranda desktop (5.1) |
 | `peta-hari-ini-ponsel-dasar.webp` | Peta Hari Ini di beranda ponsel |
+| `peta-cetak-dasar.webp` | Peta tempat makan di halaman Makan, dengan rute feri |
 | `loket-cuaca.webp` | Indeks loket dan pembuka Loket 01 |
 | `loket-makan.webp` | Indeks loket dan pembuka Loket 02 |
 | `loket-tukang.webp` | Indeks loket dan pembuka Loket 03 |
@@ -1412,7 +1413,7 @@ Ada dua jenis peta. **Peta pajangan** dibaca sekali lihat dan tidak bisa digeser
 ### 5.1 Peta Hari Ini (Peta Pajangan)
 
 - Dipakai di beranda, desktop dan ponsel.
-- **Dasar:** WebP dari geometri BIG, dibuat dengan `node scripts/build-peta-hari-ini.mjs`. Laut biru abu-abu rata dan darat krem, dengan garis pantai, batas kecamatan, dan rute feri skematis ke Singapura. Tidak ada pola pada laut yang bisa terbaca sebagai hujan.
+- **Dasar:** WebP dari geometri BIG, dibuat dengan `node scripts/build-peta-hari-ini.mjs`. Laut biru abu-abu rata dan darat krem, dengan garis pantai dan batas kecamatan, tanpa rute feri. Tidak ada pola pada laut yang bisa terbaca sebagai hujan.
 - **Proyeksi** (sama dengan gambar dasar):
 
 | Versi | Ukuran bingkai | Bujur | Lintang |
@@ -1423,9 +1424,7 @@ Ada dua jenis peta. **Peta pajangan** dibaca sekali lihat dan tidak bisa digeser
   Rumus: x = (bujur − bujur_min) ÷ (bujur_max − bujur_min) × lebar; y = (lintang_max − lintang) ÷ (lintang_max − lintang_min) × tinggi.
 
 - **Lapisan langsung** di atas gambar, dalam satu SVG dengan `viewBox` yang sama:
-  - citra radar terbaru: cuplikan MSS dari route situs, dipasang menurut batas koordinat yang sama dengan Radar Hujan. Pertahankan warna intensitas asli. Garis pantai dan rute feri dirender lagi di atas citra; saat citra tidak tersedia, tampilkan peta dasar dan status data;
-  - catatan berbingkai dan garis penunjuknya (4.5, isi di 3.2);
-  - label tempat sebagai HTML: Batam Centre, Harbour Bay, Sekupang, Nongsapura, dan Bandara Hang Nadim (12,5 px, tebal 700, halo putih);
+  - citra radar terbaru: cuplikan MSS dari route situs, dipasang menurut batas koordinat yang sama dengan Radar Hujan. Pertahankan warna intensitas asli. Garis pantai dan batas kecamatan dirender lagi di atas citra; saat citra tidak tersedia, tampilkan peta dasar dan status data;
   - nama pulau (kapital 11 px, tebal 800) dan nama perairan (Newsreader miring 15 px, warna tautan).
 - Skala 5 km di kiri bawah (9,77% lebar bingkai desktop).
 - Keterangan di bawah peta (3.2).
