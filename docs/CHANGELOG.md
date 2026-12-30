@@ -2,11 +2,20 @@
 
 ## 2026-12-31 · Peta cuaca tanpa gulir di dalam panel
 
-Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 36.
+Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
 
 - Di laptop, kolom kiri Radar Hujan, Tinggi Gelombang, dan CCTV tidak lagi punya gulir sendiri. Yang bergulir hanya halamannya, sedangkan peta dan submenu tetap terlihat.
 - Radar Hujan menyebut sumber radarnya di bawah kartu jawaban.
 - Tempat Berteduh dan catatan akurasi radar dihapus dari Radar Hujan.
+
+## 2026-12-31 · Bintik kecil di radar tidak lagi disebut hujan
+
+Rumusan disetujui pemilik dan ditayangkan 31 Desember 2026. Aturan dan hasil ujinya di PEDOMAN, blok Tampilan media dan rubrik butir 36.
+
+- **Gumpalan radar di bawah 10 km² tidak dihitung hujan dan tidak digambar** (`features/langit-laut/lib/gumpalan.ts`). Sebelumnya dua bintik lepas sudah cukup untuk menyebut satu kecamatan hujan.
+- **Hujan di sebagian kecamatan ditulis "di sebagian"**, di kalimat, daftar, label peta, beranda, halaman tempat, dan mural. Kecamatan baru berwarna merah muda bila setengah daratannya atau lebih kena hujan; legendanya ikut diganti.
+- Catatan di bawah peta hujan sempat menyebut pantulan kecil tidak ditampilkan, lalu dihapus bersama seluruh catatannya (lihat entri di atas).
+- Tes baru di `tests/unit/hujan-kecamatan.test.ts`; tes radar dan beranda disesuaikan.
 
 ## 2026-12-31 · Halaman Dataset disusun ulang
 

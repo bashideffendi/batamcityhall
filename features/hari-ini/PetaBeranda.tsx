@@ -25,20 +25,21 @@ const NAMA: { nama: string; x: number; y: number; diam?: boolean }[] = [
 const berkas = (nama: string) => `/grafis/kecamatan/${nama.toLowerCase().replaceAll(" ", "-")}.svg`;
 
 /**
- * Peta radar di kolom Hari Ini beranda: mengisi sisa tinggi kolom, kecamatan yang hujan merah muda tipis di bawah citra
- * radarnya seperti di Radar Hujan, dan nama kecamatan tertulis. Kalimat hujannya ada di atas peta (HariIni.tsx).
+ * Peta radar di kolom Hari Ini beranda: mengisi sisa tinggi kolom, kecamatan yang hujan di setengah daratannya atau
+ * lebih merah muda tipis di bawah citra radarnya seperti di Radar Hujan, dan nama kecamatan tertulis. Kalimat hujannya ada di atas peta (HariIni.tsx).
  */
 export default function PetaBeranda({ hujan, radar, citra }: { hujan: Hujan | null; radar: RadarPeta; citra: string | null }) {
   const b = DESKTOP;
   const { gambar, siap, gagal } = useCitraRadar(b, citra);
-  const basah = siap ? (hujan?.nama ?? []) : [];
+  const kec = siap ? (hujan?.kec ?? []) : [];
+  const basah = kec.map((k) => k.name);
   const status = gagal ? "Citra radar belum dapat dimuat" : siap || radar === "lama" || radar === "gagal" ? null : "Memuat radar";
 
   return (
     <figure className="br-peta-beranda" data-peta-hari-ini data-hujan={hujan?.jumlah ?? 0}>
       <div className="br-isi-peta" style={{ aspectRatio: `${b.w} / ${b.h}` }}>
         <Image src={b.gambar} alt="" width={b.w} height={b.h} loading="eager" fetchPriority="high" unoptimized className="bch-grafis" />
-        {basah.map((nama) => (
+        {kec.filter((k) => !k.sebagian).map(({ name: nama }) => (
           <Image key={nama} src={berkas(nama)} alt="" width={b.w} height={b.h} unoptimized className="br-garis-peta" data-kecamatan-hujan={nama} />
         ))}
         {gambar}

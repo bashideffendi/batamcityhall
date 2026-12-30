@@ -10,10 +10,12 @@
 //     yang sama (WARNA_RADAR). Batas ringan, sedang, dan lebat jatuh di langkah yang sama.
 //   - Intensitas dirata-ratakan hanya di antara piksel yang berpantulan, jadi tidak memudar di tepi dan tidak
 //     "bocor" ke daerah tanpa hujan.
-//   - Pantulan kecil (titik sendirian, garis selebar satu piksel) akan hilang bila hanya dikaburkan. Piksel seperti
-//     itu digambar lewat jalur kedua yang hanya memperbesar tanpa mengaburkan, jadi tetap terlihat di tempatnya.
-//   - Hitungan hujan per kecamatan (lib/echo.ts) tetap memakai citra asli, bukan citra ini.
+//   - Gumpalan di bawah 10 km² tidak digambar (lib/gumpalan.ts), sama dengan yang dibuang dari hitungan hujan.
+//   - Bagian tipis dari gumpalan yang tersisa (garis selebar satu piksel) akan hilang bila hanya dikaburkan. Piksel
+//     seperti itu digambar lewat jalur kedua yang hanya memperbesar tanpa mengaburkan, jadi tetap terlihat.
+//   - Hitungan hujan per kecamatan (lib/echo.ts) memakai piksel citra asli, bukan citra ini.
 import { PNG } from "pngjs";
+import { gumpalanHujan } from "./gumpalan";
 import { LEGEND, WARNA_RADAR } from "./radar";
 
 /**
@@ -29,12 +31,12 @@ const SIGMA_SPLINE = Math.sqrt(1 / 3);
 const AMBANG = 0.5;
 const LEBAR = 0.09;
 /**
- * Jalur pantulan kecil. Puncak B-spline kubik untuk satu piksel sendirian adalah (2/3)² ≈ 0,44; dengan ambang 0,3
+ * Jalur bagian tipis. Puncak B-spline kubik untuk satu piksel sendirian adalah (2/3)² ≈ 0,44; dengan ambang 0,3
  * piksel itu tampil sebagai titik bundar seluas kira-kira satu piksel asli.
  */
 const AMBANG_KECIL = 0.3;
 const LEBAR_KECIL = 0.05;
-/** Piksel dengan tetangga berpantulan paling banyak sejumlah ini dianggap pantulan kecil (titik atau garis tipis). */
+/** Piksel dengan tetangga berpantulan paling banyak sejumlah ini dianggap bagian tipis (garis atau ujung gumpalan). */
 const TETANGGA_KECIL = 2;
 /**
  * Jumlah tingkat warna di sepanjang skala. Bidang warna yang rata membuat berkas PNG jauh lebih kecil daripada gradasi
@@ -176,8 +178,11 @@ export function pikselHalus(png: Buffer, skala = SKALA_HALUS, tingkat = TINGKAT_
   const nilai = new Float32Array(w * h);
   const kenal = new Map<number, number>();
   let adaPantulan = false;
+  const pantulan = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) pantulan[i] = a.data[i * 4 + 3] === 0 ? 0 : 1;
+  const hujan = gumpalanHujan(pantulan, w, h);
   for (let i = 0, p = 0; i < w * h; i++, p += 4) {
-    if (a.data[p + 3] === 0) continue;
+    if (!hujan[i]) continue;
     adaPantulan = true;
     const kunci = (a.data[p] << 16) | (a.data[p + 1] << 8) | a.data[p + 2];
     let t = kenal.get(kunci);
@@ -200,7 +205,7 @@ export function pikselHalus(png: Buffer, skala = SKALA_HALUS, tingkat = TINGKAT_
   const A = perbesar(kabur(ada, w, h, sigmaTambah), w, h, skala);
   const T = perbesar(kabur(nilai, w, h, sigmaTambah), w, h, skala);
 
-  // Jalur pantulan kecil: piksel yang tidak selamat dari kabur dan nyaris tanpa tetangga (titik, garis tipis).
+  // Jalur bagian tipis: piksel yang tidak selamat dari kabur dan nyaris tanpa tetangga.
   const kecil = new Float32Array(w * h);
   const nilaiKecil = new Float32Array(w * h);
   let adaKecil = false;

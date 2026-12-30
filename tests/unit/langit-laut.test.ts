@@ -81,7 +81,7 @@ describe("citra radar", () => {
   });
 
   it("browser memakai route sendiri, server memakai URL asli MSS", () => {
-    expect(radarCitra("202611050015")).toBe("/api/radar-citra/202611050015?v=serasi");
+    expect(radarCitra("202611050015")).toBe("/api/radar-citra/202611050015?v=gumpalan");
     expect(radarUrl("202611050015")).toMatch(/^https:\/\/www\.weather\.gov\.sg\/.*202611050015.*\.png$/);
   });
 
@@ -163,7 +163,15 @@ describe("urutan lapisan", () => {
   it("bidang kecamatan yang hujan merah muda tipis, satu warna untuk semua kelas", () => {
     // Pemilik 16 Nov 2026: "areanya jadi merah muda", "merah pastel", "merahnya tipis aja".
     expect(MERAH_HUJAN).toBe("#E5202B");
-    const a = arsiranHujan(new Map([["21.71.04", "lebat"], ["21.71.03", "ringan"]]), "light");
+    const a = arsiranHujan(
+      new Map([
+        ["21.71.04", { level: "lebat", sebagian: false }],
+        ["21.71.03", { level: "ringan", sebagian: false }],
+        // Hujan di sebagian kecamatan hanya ditulis di labelnya, wilayahnya tidak diwarnai (pemilik 31 Des 2026).
+        ["21.71.06", { level: "ringan", sebagian: true }],
+      ]),
+      "light",
+    );
     expect(a.saring).toEqual(["in", ["get", "code"], ["literal", ["21.71.04", "21.71.03"]]]);
     // Tipis: 0,36 dan 0,78 ditolak pemilik, dan 0,22 yang sempat tayang masih terlalu tua (17 Nov 2026: "pinknya
     // lebih soft lagi"). Batas bawahnya supaya bidangnya tetap terbedakan dari darat yang tidak hujan.
@@ -172,15 +180,17 @@ describe("urutan lapisan", () => {
     expect(a.kepekatan).toBeLessThanOrEqual(0.18);
     // Tema gelap: merah tua, bukan merah muda (pemilik 17 Nov 2026: "kalau di mode gelap masa pakai pink"). Merah
     // tema terang yang ditipiskan di atas darat gelap menjadi ungu kusam, jadi warnanya lain dan lebih pekat.
-    const gelap = arsiranHujan(new Map([["21.71.04", "ringan"]]), "dark");
+    const gelap = arsiranHujan(new Map([["21.71.04", { level: "ringan", sebagian: false }]]), "dark");
     expect(gelap.warna).toBe(WARNA_HUJAN.dark);
     expect(gelap.warna).not.toBe(MERAH_HUJAN);
     expect(gelap.kepekatan).toBeGreaterThanOrEqual(0.4);
     expect(gelap.kepekatan).toBeLessThanOrEqual(0.6);
-    // Tidak ada yang hujan: tidak ada yang diarsir.
-    const kosong = arsiranHujan(new Map(), "dark");
-    expect(kosong.saring).toEqual(["in", ["get", "code"], ["literal", []]]);
-    expect(kosong.kepekatan).toBe(0);
+    // Tidak ada yang hujan, atau hujannya hanya di sebagian: tidak ada yang diarsir.
+    for (const peta of [new Map(), new Map([["21.71.06", { level: "sedang" as const, sebagian: true }]])]) {
+      const kosong = arsiranHujan(peta, "dark");
+      expect(kosong.saring).toEqual(["in", ["get", "code"], ["literal", []]]);
+      expect(kosong.kepekatan).toBe(0);
+    }
   });
 
   it("lapisan baru selalu di bawah label peta", () => {

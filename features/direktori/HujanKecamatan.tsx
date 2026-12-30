@@ -29,7 +29,7 @@ export default function HujanKecamatan({ kecamatan }: { kecamatan: string }) {
 
   return (
     <p className="bch-note" data-hujan-kecamatan>
-      Hujan {baris.level} di Kecamatan {kecamatan}.{" "}
+      Hujan {baris.level} di {baris.sebagian ? "sebagian " : ""}Kecamatan {kecamatan}.{" "}
       <span className="bch-data">Perkiraan radar {umur} menit lalu.</span>{" "}
       <Link href="/cuaca/hujan" prefetch={false}>
         Lihat Radar

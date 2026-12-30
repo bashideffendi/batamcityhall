@@ -37,7 +37,8 @@ function frames(jumlah = 6) {
 const fmtUtc = (d: Date) =>
   `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}`;
 
-// Gema nyata di dua kecamatan Batam: kode dari lib/kecamatan-geo.json.
+// Gema nyata di dua kecamatan Batam: kode dari lib/kecamatan-geo.json. Nongsa kena 60% daratannya (menyeluruh),
+// Sekupang 43% (sebagian).
 const NONGSA = {
   code: "21.71.04",
   name: "Nongsa",
@@ -309,6 +310,11 @@ test.describe("Cuaca dan CCTV", () => {
     await expect(page.locator(".kec-pill", { hasText: "Nongsa" })).toBeVisible({ timeout: 15_000 });
     await expect(page.locator(".kec-pill", { hasText: "Sekupang" })).toBeVisible();
     await expect(page.locator(".kec-pill[data-level=lebat]").first()).toBeVisible();
+    await expect(page.locator(".answer")).toContainText("Hujan lebat di Kecamatan Nongsa dan sebagian Kecamatan Sekupang.");
+    // Kelas di label baru muat mulai zoom 10; daftar di panel selalu menulisnya.
+    await bukaPanel(page);
+    await expect(page.locator(".cu-kec button", { hasText: "Nongsa" })).toContainText("Hujan lebat");
+    await expect(page.locator(".cu-kec button", { hasText: "Sekupang" })).toContainText("Ringan di sebagian");
     expect(galat).toEqual([]);
   });
 
@@ -467,20 +473,19 @@ test.describe("Hari ini di beranda", () => {
     await expect(hari).not.toContainText(/Tidak ada peringatan|aman/i);
   });
 
-  test("kecamatan yang hujan disebut di kalimatnya dan menjadi merah muda di peta", async ({ page }, info) => {
+  test("kecamatan yang hujan disebut di kalimatnya, merah muda hanya bila setengahnya atau lebih kena", async ({ page }, info) => {
     test.skip(info.project.name === "hp", "di ponsel tanpa peta");
     await tiruSumber(page, { echo: ECHO_HUJAN });
     await page.goto("/");
     const kalimat = page.locator('.br-pertama [data-baris="hujan"]');
-    await expect(kalimat.getByRole("link")).toHaveText(/^Hujan (ringan|sedang|lebat) di .*(Nongsa|Sekupang)/);
+    await expect(kalimat.getByRole("link")).toHaveText("Hujan lebat di Nongsa dan sebagian Sekupang");
     await expect(kalimat.getByRole("link")).toHaveAttribute("href", "/cuaca/hujan");
-    for (const nama of ["Nongsa", "Sekupang"]) {
-      const bidang = page.locator(`.br-pertama [data-kecamatan-hujan="${nama}"]`);
-      await expect(bidang).toHaveCount(1);
-      await expect.poll(() => bidang.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
-      await expect(page.locator(".br-kecamatan[data-hujan]", { hasText: nama })).toHaveCount(1);
-    }
-    await expect(page.locator(".br-pertama [data-kecamatan-hujan]")).toHaveCount(2);
+    // Keduanya disebut di peta, tetapi hanya Nongsa (60% kena) yang diwarnai.
+    for (const nama of ["Nongsa", "Sekupang"]) await expect(page.locator(".br-kecamatan[data-hujan]", { hasText: nama })).toHaveCount(1);
+    const bidang = page.locator(".br-pertama [data-kecamatan-hujan]");
+    await expect(bidang).toHaveCount(1);
+    await expect(bidang).toHaveAttribute("data-kecamatan-hujan", "Nongsa");
+    await expect.poll(() => bidang.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
   });
 
   test("Cuaca tertaut dari menu dan dari beranda", async ({ page }) => {
@@ -763,7 +768,7 @@ test.describe("peringatan cuaca di radar", () => {
     await petaSiap(page);
     await expect(page.locator("[data-kunci-peringatan]")).toHaveCount(0);
     await bukaPanel(page);
-    await expect(page.locator(".cu-warning-key")).toHaveText("Wilayah merah muda: kecamatan yang sedang hujan", {
+    await expect(page.locator(".cu-warning-key")).toHaveText("Wilayah merah muda: hujan di setengah kecamatan atau lebih", {
       useInnerText: true,
     });
     await expect(page.locator("[data-peringatan-cuaca]")).toContainText("Hujan Lebat dan Petir");
@@ -792,7 +797,7 @@ test.describe("peringatan cuaca di radar", () => {
     await petaSiap(page);
     await bukaPanel(page);
     const kunci = page.locator(".cu-warning-key");
-    await expect(kunci).toHaveText("Wilayah merah tua: kecamatan yang sedang hujan", { useInnerText: true });
+    await expect(kunci).toHaveText("Wilayah merah tua: hujan di setengah kecamatan atau lebih", { useInnerText: true });
     await expect(kunci.locator(".cu-kunci-terang")).toBeHidden();
     // Kotak contohnya memakai merah tua yang sama dengan bidang di peta (WARNA_HUJAN.dark).
     await expect(kunci.locator("i")).toHaveCSS("background-color", "rgba(168, 28, 38, 0.5)");

@@ -13,10 +13,11 @@
 //   r == 0            → cyan/teal/hijau  = "ringan"   (MSS: Light)
 //   r > 0 && g >= 128 → kuning/oranye     = "sedang"   (MSS: Moderate)
 //   r > 0 && g <  128 → merah/magenta     = "lebat"    (MSS: Heavy)
-// Alpha 0 = tidak ada pantulan. Pantulan radar ≠ pasti hujan di tanah — Detail panel
+// Alpha 0 = tidak ada pantulan. Gumpalan di bawah 10 km² dibuang dulu (lib/gumpalan.ts). Pantulan radar ≠ pasti hujan di tanah — Detail panel
 // menjelaskannya ("perkiraan radar … bisa beda dengan yang kamu rasakan").
 // ---------------------------------------------------------------------------
 import { PNG } from "pngjs";
+import { gumpalanHujan } from "./gumpalan";
 import { inScope, kecLevel, kecRainy, levelRank, type KecEcho, type RainLevel, type RainScope } from "./kecamatan";
 import { KEC_MASK, KEC_MASK_BOUNDS, KEC_MASK_SIZE } from "./kecamatan-mask";
 import { RADAR_BOUNDS } from "./radar";
@@ -26,7 +27,7 @@ export type EchoLevel = RainLevel;
 export type ScopeStats = {
   /** ada kecamatan yang hujan (≥ KEC_RAIN_MIN_KM2 di daratannya) */
   near: boolean;
-  /** fraksi daratan cakupan yang terkena pantulan, 0–1 */
+  /** fraksi daratan cakupan yang terkena hujan, 0–1 */
   coverage: number;
   /** kelas tertinggi di antara kecamatan yang hujan; null kalau tidak ada */
   level: EchoLevel | null;
@@ -73,13 +74,17 @@ export function batamStats(png: Buffer): EchoStats {
     throw new Error(`kecamatan-mask: ukuran PNG ${img.width}×${img.height} ≠ ${KEC_MASK_SIZE.w}×${KEC_MASK_SIZE.h}`);
   }
   const sub2 = KEC_MASK_SIZE.sub2;
+  // Dihitung di seluruh citra, bukan per kecamatan: gumpalan yang sebagian di laut tetap satu gumpalan.
+  const ada = new Uint8Array(img.width * img.height);
+  for (let i = 0; i < ada.length; i++) ada[i] = img.data[i * 4 + 3] === 0 ? 0 : 1;
+  const hujan = gumpalanHujan(ada, img.width, img.height);
   const kec: KecEcho[] = KEC_MASK.map((m) => {
     let ringan = 0;
     let sedang = 0;
     let lebat = 0;
     for (let n = 0; n < m.idx.length; n++) {
+      if (!hujan[m.idx[n]]) continue;
       const i = m.idx[n] * 4;
-      if (img.data[i + 3] === 0) continue;
       const w = m.w[n] / sub2;
       const r = img.data[i];
       const g = img.data[i + 1];

@@ -26,6 +26,7 @@ import {
   cctvAnswer,
   forecastStrip,
   kecTable,
+  labelHujan,
   ofsAnswer,
   ofsCaption,
   ofsView,
@@ -424,7 +425,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
       >
         {barisKec && (
           <button type="button" className="pc-kartu-kec" onClick={() => pilihKec(barisKec.code)}>
-            {barisKec.name}: <b>{barisKec.text.toLowerCase()}</b>
+            {barisKec.name}: <b>{barisKec.level ? labelHujan({ level: barisKec.level, sebagian: barisKec.sebagian }) : "tidak hujan"}</b>
           </button>
         )}
       </KartuJawaban>

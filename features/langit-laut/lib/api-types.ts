@@ -6,7 +6,7 @@ import type { Frame } from "./radar";
 export type EchoSummary = {
   /** ada kecamatan KOTA BATAM yang hujan (≥ KEC_RAIN_MIN_KM2 di daratannya) pada frame terbaru */
   near: boolean;
-  /** fraksi daratan Kota Batam yang terkena pantulan pada frame terbaru, 0–1 */
+  /** fraksi daratan Kota Batam yang terkena hujan pada frame terbaru, 0–1 */
   coverage: number;
   /** kelas tertinggi di antara kecamatan yang hujan (palet MSS): ringan | sedang | lebat */
   level: "ringan" | "sedang" | "lebat" | null;

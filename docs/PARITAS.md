@@ -21,7 +21,7 @@ Kartu Pos tetap dapat diisi dan dicetak dari peramban. Koleksi cat air menyiapka
 ### Fitur
 - ✔ Tiga mode: hujan, ombak, CCTV; deep link `?mode=`, `?view=`, `?cam=`; URL mencerminkan state (`replaceState`), param lain dipertahankan — e2e, live
 - ✔ Radar 30 frame × 5 menit, animasi, penggeser waktu, tombol "ke sekarang" — animasi dan penggeser live; tombol ke sekarang kode
-- ✔ Jawaban echo ±20 km; hujan per kecamatan dari mask piksel; lingkup jawaban per view (`scopeOf`) — live; arsiran dan label kecamatan e2e
+- ✔ Jawaban echo ±20 km; hujan per kecamatan dari mask piksel, tanpa gumpalan di bawah 10 km² (sejak 31 Des 2026, berbeda dari kode lama; permintaan pemilik); lingkup jawaban per view (`scopeOf`) — live; arsiran dan label kecamatan e2e
 - ✔ Prakiraan BMKG 3-jaman (Teluk Tering), strip kondisi NEA: nowcast, hujan terdekat, PSI, UV, angin — route 200 live; tampilan kode
 - ✔ Legenda hujan 3 tingkat palet asli MSS (ringan, sedang, lebat), opacity radar — live; penggeser opacity kode
 - ✔ Label kota `PLACES` di mode hujan; batas 52 kecamatan; kecamatan hujan: arsiran + label bertulisan, tabrakan label disaring — live; arsiran dan pil e2e; penyaringan tabrakan kode
@@ -43,7 +43,7 @@ Kartu Pos tetap dapat diisi dan dicetak dari peramban. Koleksi cat air menyiapka
 - ✔ Frame 404 dilewati, tidak pernah tampil sebagai "tidak hujan" — e2e
 - ✔ Run OFS basi/kedaluwarsa ditandai (`source`, `ageH`, `expired`) — kode, ikut `source` dari route
 - ✔ Perapian arsitektur 16 Nov 2026 tidak mengubah satu pun teks tampil (3.083 halaman dibandingkan sebelum dan sesudah)
-- ✔ Kecamatan yang sedang hujan diberi warna bidang tipis di bawah citra radar, letaknya seperti kode lama; bedanya satu warna merah muda untuk semua kelas (kode lama: toska, jingga, merah menurut kelas) lebih tipis di tema terang (0,13; kode lama 0,2), dan merah tua di tema gelap, atas permintaan pemilik 16 dan 17 Nov 2026 — unit dan e2e
+- ✔ Kecamatan yang sedang hujan diberi warna bidang tipis di bawah citra radar, letaknya seperti kode lama; bedanya satu warna merah muda untuk semua kelas (kode lama: toska, jingga, merah menurut kelas) lebih tipis di tema terang (0,13; kode lama 0,2), dan merah tua di tema gelap, atas permintaan pemilik 16 dan 17 Nov 2026. Sejak 31 Des 2026 hanya bila setengah daratannya atau lebih kena hujan — unit dan e2e
 - ✔ Radar hujan memakai warna asli citranya dan ketebalannya bisa diatur pembaca (seperti hujandibatam; permintaan pemilik 16 Nov 2026) — e2e
 - ✔ Peta Radar Hujan dan Tinggi Gelombang bisa dibuka layar penuh, termasuk di iPhone — e2e
 - ✔ Menu ponsel dua baris saja (menu dan submenu), tidak lagi tiga — e2e

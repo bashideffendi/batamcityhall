@@ -7,17 +7,17 @@ import { useMedia } from "@/features/langit-laut/hooks/useBrowser";
 import type { EchoSummary } from "@/features/langit-laut/lib/api-types";
 import { rainyKec, type RainLevel } from "@/features/langit-laut/lib/kecamatan";
 import { LEGEND_LABELS, RADAR_BOUNDS, WARNA_RADAR } from "@/features/langit-laut/lib/radar";
-import { joinNames } from "@/features/langit-laut/lib/status";
+import { jumlahHujan, tempatHujan } from "@/features/langit-laut/lib/status";
 import { BATAS_PONSEL, GAMBAR_DESKTOP, GAMBAR_PONSEL, GARIS_DESKTOP, GARIS_PONSEL } from "./peta-dasar";
 import "./peta-hari.css";
 
 /** Kecamatan yang sedang hujan di Batam menurut radar, atau null bila tidak ada. */
-export type Hujan = { nama: string[]; level: RainLevel; jumlah: number; deras: string };
+export type Hujan = { kec: { name: string; sebagian: boolean }[]; level: RainLevel; jumlah: number; deras: string };
 export type RadarPeta = "memuat" | "tersedia" | "lama" | "gagal";
 export function hujanBatam(echo: EchoSummary | null): Hujan | null {
   const r = rainyKec(echo?.kec);
   if (!r.length) return null;
-  return { nama: r.map((k) => k.name), level: r[0].level, jumlah: r.length, deras: r[0].name };
+  return { kec: r.map(({ name, sebagian }) => ({ name, sebagian })), level: r[0].level, jumlah: r.length, deras: r[0].name };
 }
 
 // ---- Peta Hari Ini (PEDOMAN 5.1) ----
@@ -93,7 +93,7 @@ export default function PetaHariIni({ hujan, radar, adaRingkasan, citra, jam }: 
     if (!adaRingkasan) ringkasRadar = "Ringkasan hujan per kecamatan belum tersedia";
     else if (!hujan) ringkasRadar = "Belum ada hujan yang terpantau di Batam";
     else {
-      const lokasi = hujan.jumlah <= 3 ? joinNames(hujan.nama) : `${hujan.jumlah} kecamatan`;
+      const lokasi = hujan.jumlah <= 3 ? tempatHujan(hujan.kec) : jumlahHujan(hujan.kec);
       ringkasRadar = `Hujan terpantau di ${lokasi}`;
     }
   }
