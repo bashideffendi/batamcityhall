@@ -427,6 +427,22 @@ test.describe("Hari ini di beranda", () => {
     await expect(hari).not.toContainText(/Tidak ada peringatan|aman/i);
   });
 
+  test("kecamatan yang hujan disebut di kalimatnya dan menjadi merah muda di peta", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "di ponsel tanpa peta");
+    await tiruSumber(page, { echo: ECHO_HUJAN });
+    await page.goto("/");
+    const kalimat = page.locator('.br-pertama [data-baris="hujan"]');
+    await expect(kalimat.getByRole("link")).toHaveText(/^Hujan (ringan|sedang|lebat) di .*(Nongsa|Sekupang)/);
+    await expect(kalimat.getByRole("link")).toHaveAttribute("href", "/cuaca/hujan");
+    for (const nama of ["Nongsa", "Sekupang"]) {
+      const bidang = page.locator(`.br-pertama [data-kecamatan-hujan="${nama}"]`);
+      await expect(bidang).toHaveCount(1);
+      await expect.poll(() => bidang.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+      await expect(page.locator(".br-kecamatan[data-hujan]", { hasText: nama })).toHaveCount(1);
+    }
+    await expect(page.locator(".br-pertama [data-kecamatan-hujan]")).toHaveCount(2);
+  });
+
   test("Cuaca tertaut dari menu dan dari beranda", async ({ page }) => {
     await tiruSumber(page);
     await page.goto("/");

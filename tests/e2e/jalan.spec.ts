@@ -222,22 +222,22 @@ test.describe("feri terakhir", () => {
     await expect(dariSg.filter({ hasText: "Sindo" })).toContainText("Masih ada");
   });
 
-  test("kotak Hari Ini memuat feri, dengan catatan jadwal", async ({ page }) => {
+  test("kotak Hari Ini memuat feri, dengan catatan jadwal", async ({ page }, info) => {
     await bekukan(page, "12:00");
     await page.goto("/");
     const baris = page.locator('.br-pertama [data-baris="feri"]');
     await expect(baris.locator("dt")).toHaveText("Feri Terakhir");
     await expect(baris).toContainText("20.30");
-    await expect(baris).toContainText("Ke Singapura, Batam Centre dan Harbour Bay");
+    await expect(baris).toContainText(info.project.name === "hp" ? "Ke Singapura, Batam Centre dan Harbour Bay" : "Ke Singapura");
     await expect(page.locator(".br-pembuka")).toContainText("Feri terakhir ke Singapura pukul 20.30 WIB.");
   });
 
-  test("malam: tidak ada lagi keberangkatan ke Singapura", async ({ page }) => {
+  test("malam: tidak ada lagi keberangkatan ke Singapura", async ({ page }, info) => {
     await bekukan(page, "21:00");
     await page.goto("/");
     const baris = page.locator('.br-pertama [data-baris="feri"]');
     await expect(baris).toContainText("Habis");
-    await expect(baris).toContainText("Besok pukul 06.00 WIB");
+    await expect(baris).toContainText(info.project.name === "hp" ? "Besok pukul 06.00 WIB" : "Besok 06.00");
     await expect(page.locator(".br-pembuka")).toContainText("Tidak ada lagi keberangkatan ke Singapura hari ini.");
   });
 

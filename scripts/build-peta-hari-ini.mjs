@@ -1,6 +1,6 @@
 // Membuat bidang kecamatan dan peta dasar desktop serta ponsel dari geometri BIG.
 //   node scripts/build-peta-hari-ini.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -43,7 +43,8 @@ function bagi(b) {
   return hasil;
 }
 
-// Jalur dari pelabuhan menuju luar bingkai hanya skema, seperti pada peta Riso semula.
+// Jalur dari pelabuhan menuju luar bingkai hanya skema, seperti pada peta Riso semula. Sejak 30 Des 2026 hanya digambar di
+// peta tempat makan (peta-cetak-dasar.webp); peta hujan tanpa feri atas permintaan pemilik.
 const RUTE_FERI = [
   [[104.0552, 1.1309], [104.03, 1.31]],
   [[103.9971, 1.1539], [103.9, 1.31]],
@@ -59,7 +60,7 @@ function masukBingkai(ring, b) {
   return xmax >= 0 && xmin <= b.w && ymax >= 0 && ymin <= b.h && (xmax - xmin > 1 || ymax - ymin > 1);
 }
 
-async function gambarDasar(b, kecamatan, namaFile) {
+async function gambarDasar(b, kecamatan, namaFile, { rute = false, lapisan = ["dasar", "garis"] } = {}) {
   const poligon = geo.features.flatMap((feature) => feature.geometry.coordinates
     .map((poly) => poly.map((r) => r.map((pt) => titikPeta(b, pt))))
     .filter(([luar]) => masukBingkai(luar, b))
@@ -70,7 +71,7 @@ async function gambarDasar(b, kecamatan, namaFile) {
   const darat = poligon.map(({ d }) => `<path d="${d}"/>`).join("");
   const isiDarat = poligon.map(({ d, warna }) => `<path d="${d}" fill="${warna}"/>`).join("");
   const batas = Object.values(kecamatan).filter(({ d }) => d).map(({ d }) => `<path d="${d}"/>`).join("");
-  const jalur = RUTE_FERI.map(([asal, akhir]) => {
+  const jalur = !rute ? "" : RUTE_FERI.map(([asal, akhir]) => {
     const [x0, y0] = titikPeta(b, asal);
     const [x1, y1] = titikPeta(b, akhir);
     const cx = bulat((x0 + x1) / 2 + (y0 - y1) * 0.12);
@@ -99,12 +100,8 @@ async function gambarDasar(b, kecamatan, namaFile) {
       <g stroke="#5F6C6B" stroke-width="1.4">${darat}</g>
     </g>
     <g fill="none" stroke="#66635B" stroke-opacity=".58" stroke-width=".6" stroke-dasharray="1.8 2.5">${batas}</g>
-    <g fill="none" stroke-linecap="round" stroke-dasharray="6 5">
-      <g stroke="#F9F5EA" stroke-width="3.8">${jalur}</g>
-      <g stroke="#4E6473" stroke-width="1.8">${jalur}</g>
-    </g>
   </svg>`;
-  for (const [bagian, konten] of [["dasar", dasar], ["garis", garis]]) {
+  for (const [bagian, konten] of [["dasar", dasar], ["garis", garis]].filter(([nama]) => lapisan.includes(nama))) {
     const file = `${namaFile}-${bagian}.webp`;
     const mutu = bagian === "dasar" ? { quality: 90 } : { quality: 83, alphaQuality: 66 };
     await sharp(Buffer.from(konten)).webp(mutu).toFile(join(ROOT, "public/grafis", file));
@@ -113,10 +110,19 @@ async function gambarDasar(b, kecamatan, namaFile) {
 }
 
 const keluar = { desktop: bagi(BINGKAI.desktop), ponsel: bagi(BINGKAI.ponsel) };
-const p = join(ROOT, "features/hari-ini/kecamatan-peta.json");
-writeFileSync(p, `${JSON.stringify(keluar)}\n`);
-console.log("ditulis", p, JSON.stringify(keluar).length, "byte");
+// Bidang merah muda kecamatan yang hujan di peta beranda (features/hari-ini/PetaBeranda.tsx). Satu berkas per kecamatan,
+// supaya peramban hanya mengunduh yang sedang hujan. Warnanya sama dengan Radar Hujan tema terang (MERAH_HUJAN dan
+// PEKAT_HUJAN di features/langit-laut/lib/kecamatan.ts).
+const folder = join(ROOT, "public/grafis/kecamatan");
+mkdirSync(folder, { recursive: true });
+for (const [nama, { d }] of Object.entries(keluar.desktop)) {
+  const { w, h } = BINGKAI.desktop;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path fill="#E5202B" fill-opacity=".13" fill-rule="evenodd" d="${d}"/></svg>\n`;
+  writeFileSync(join(folder, `${nama.toLowerCase().replaceAll(" ", "-")}.svg`), svg);
+}
+console.log("ditulis", folder);
 await Promise.all([
   gambarDasar(BINGKAI.desktop, keluar.desktop, "peta-hari-ini"),
   gambarDasar(BINGKAI.ponsel, keluar.ponsel, "peta-hari-ini-ponsel"),
+  gambarDasar(BINGKAI.desktop, keluar.desktop, "peta-cetak", { rute: true, lapisan: ["dasar"] }),
 ]);

@@ -79,12 +79,12 @@ test.describe("halaman Kualitas Udara", () => {
 });
 
 test.describe("jalan masuk", () => {
-  test("baris Kualitas Udara di Hari Ini", async ({ page }) => {
+  test("baris Kualitas Udara di Hari Ini", async ({ page }, info) => {
     await tiru(page, "ok");
     await page.goto("/");
     const baris = page.locator('.br-pertama [data-baris="udara"]');
     await expect(baris).toContainText("AQI 57");
-    await expect(baris).toContainText("Sedang, pukul 19.00 WIB");
+    await expect(baris).toContainText(info.project.name === "hp" ? "Sedang, pukul 19.00 WIB" : "Sedang");
     await expect(baris.getByRole("link", { name: "Kualitas Udara" })).toHaveAttribute("href", "/cuaca/udara");
   });
 

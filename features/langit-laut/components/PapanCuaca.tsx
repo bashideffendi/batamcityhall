@@ -119,7 +119,7 @@ export default function PapanCuaca() {
             )}
           </div>
         </section>
-        <PetaHariIni {...radar.peta} jamFeri={null} sempit />
+        <PetaHariIni {...radar.peta} />
       </div>
       <StripPrakiraan fc={prakiraan.data} tiles={forecastStrip(prakiraan.data, prakiraan.error, now, 8)} now={now} />
       <section aria-labelledby="pc-angka">

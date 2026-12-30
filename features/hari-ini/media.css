@@ -188,6 +188,17 @@
   color: var(--bch-ink-muted);
 }
 
+/* Kerangka Hari Ini memuat kedua susunan sekaligus, karena lebar layar belum diketahui di server. */
+@media (min-width: 1024px) {
+  .br-ringkas .br-sempit {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .br-ringkas .br-luas {
+    display: none;
+  }
+}
 /* Hari Ini di Batam: empat angka. Tinggi baris tetap sejak memuat, supaya isi di bawahnya tidak bergeser. */
 .mx .br-ringkas {
   display: flex;
@@ -198,20 +209,6 @@
 /* Tautan di ujungnya setinggi 44 px, jadi jarak ke bagian berikutnya dikurangi. */
 .mx > .br-ringkas {
   margin-bottom: calc(-1 * var(--sp-3));
-}
-.br-ringkas .br-hari {
-  order: 1;
-}
-.br-ringkas .br-angka {
-  order: 2;
-}
-.br-ringkas .br-peta-hari {
-  order: 3;
-  margin: var(--sp-4) 0 0;
-}
-/* Skala radar selebar kolom, supaya Ringan, Sedang, dan Lebat tidak berdempetan. */
-.br-ringkas .br-skala-radar {
-  flex: 1 1 100%;
 }
 .br-ringkas .mx-label {
   margin-bottom: 0;
@@ -235,10 +232,7 @@
   border-bottom: var(--hairline);
   box-sizing: border-box;
 }
-.br-ringkas .br-angka dl > div[hidden] {
-  display: none;
-}
-.br-ringkas .br-angka dl > div:nth-child(even of :not([hidden])) {
+.br-ringkas .br-angka dl > div:nth-child(even of :not(.br-luas)) {
   padding-inline: var(--sp-3) 0;
   border-left: var(--hairline);
 }
@@ -517,6 +511,7 @@
   .mx > .br-ringkas {
     grid-column: 9 / span 4;
     grid-row: 1 / span 2;
+    align-self: stretch;
     margin-bottom: 0;
   }
   /* Kata Hari Ini satu baris selebar halaman: kata, arti, lalu keterangannya. Bila ada Agenda Mendatang, keduanya berdampingan. */
@@ -548,27 +543,81 @@
     grid-column: 3;
     margin-top: 0;
   }
-  /* Label kiri, angka kanan. */
+  /* Kalimat hujan dan petanya satu bidang yang bisa diklik menuju Radar Hujan. Petanya mengisi sisa tinggi kolom, jadi
+     ujung bawah kolom ini rata dengan Terbaru di sebelahnya. */
+  .br-langit {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+  .br-jawab {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 60px;
+    padding-block: var(--sp-3);
+  }
+  .br-jawab .ikon-komik {
+    flex: none;
+  }
+  .br-jawab p {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    font: 700 var(--fs-lead) / 1.25 var(--bch-font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .br-jawab span {
+    color: var(--bch-ink-muted);
+    font: 500 var(--fs-caption) / var(--lh-ui) var(--bch-font-sans);
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .br-jawab a::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
+  .br-langit:hover .br-jawab a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  /* Empat kotak: ikon di kiri, lalu nama, angka, dan keterangannya. */
   .br-ringkas .br-angka dl {
-    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+    margin-top: var(--sp-3);
   }
   .br-ringkas .br-angka dl > div,
-  .br-ringkas .br-angka dl > div:nth-child(even of :not([hidden])) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-    align-items: center;
-    gap: 0 var(--sp-3);
-    min-height: 60px;
-    padding: var(--sp-2) 0;
-    border-left: 0;
-  }
-  .br-ringkas .br-angka .nilai {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    text-align: end;
+  .br-ringkas .br-angka dl > div:nth-child(even of :not(.br-luas)) {
+    grid-template-rows: none;
+    align-content: center;
+    gap: 1px;
+    min-height: 96px;
+    padding: var(--sp-3) var(--sp-3) var(--sp-3) 74px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--c-paper-2);
   }
   .br-ringkas .br-angka dl > div[data-keadaan="basi"] {
-    padding-inline: var(--sp-2);
+    background: var(--c-warn-bg);
+  }
+  .br-ringkas .br-angka dt {
+    font-size: var(--fs-caption);
+  }
+  .br-ringkas .br-angka dt .ikon-komik {
+    position: absolute;
+    top: 50%;
+    left: var(--sp-3);
+    transform: translateY(-50%);
+  }
+  .br-ringkas .br-angka .nilai {
+    font: 800 1.25rem / 1.25 var(--bch-font-display);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .mx-alat {
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -597,5 +646,19 @@
   }
   .mx-seri a {
     min-height: 184px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .br-ringkas .br-angka dl > div,
+  .br-ringkas .br-angka dl > div:nth-child(even of :not(.br-luas)) {
+    padding: var(--sp-2) 6px var(--sp-2) 50px;
+  }
+  .br-ringkas .br-angka dt .ikon-komik {
+    left: var(--sp-2);
+    width: 36px;
+    height: 36px;
+  }
+  .br-ringkas .br-angka .nilai {
+    font-size: 1.0625rem;
   }
 }

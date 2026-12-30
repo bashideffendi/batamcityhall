@@ -1,7 +1,7 @@
 """Salinan kecil gambar beranda, supaya HP tidak mengunduh ukuran penuh. Ubin berwarna dibuat tools/grafis/ubin.py.
 
 Pakai: python tools/grafis/kecil.py
-Gambar tulisan 768 px, Peta Hari Ini 768 px (tampil 384 px di layar lebar), infografik 540 px. Hasil di
+Gambar tulisan 768 px, Peta Hari Ini 1152 px (tampil sekitar 600 px di beranda), infografik 540 px. Hasil di
 public/grafis/kecil/ dan public/grafis/infografik/kecil/, dibaca lib/gambar-kecil.ts dan features/hari-ini/peta-dasar.ts.
 Jalankan lagi bila gambar asalnya diganti.
 """
@@ -13,7 +13,7 @@ GRAFIS = Path(__file__).resolve().parents[2] / "public" / "grafis"
 SAMPUL = [f.stem for f in sorted(GRAFIS.glob("cerita-*.webp"))]
 PETA = ["peta-hari-ini-dasar", "peta-hari-ini-garis"]
 
-for nama, lebar, mutu in [(n, 768, 76) for n in SAMPUL] + [(n, 768, 80) for n in PETA]:
+for nama, lebar, mutu in [(n, 768, 76) for n in SAMPUL] + [(n, 1152, 80) for n in PETA]:
     im = Image.open(GRAFIS / f"{nama}.webp")
     kecil = im.resize((lebar, round(im.height * lebar / im.width)), Image.LANCZOS)
     tujuan = GRAFIS / "kecil" / f"{Path(nama).name}.webp"

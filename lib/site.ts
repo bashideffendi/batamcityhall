@@ -267,6 +267,7 @@ export const MENU_INFO: Menu[] = [
     ...isiBagian("tukang").slice(1),
     ...(KIRIMAN_AKTIF ? [tautan("loker")] : []),
   ]),
+  menuBagian("dataset"),
   menuBagian(
     "sejarah",
     isiBagian("sejarah").filter((s) => s.href !== ALAMAT_ANGKA && s.href !== ALAMAT_KAMUS),
@@ -283,7 +284,7 @@ export const MENU_RUBRIK: Menu[] = [
     isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.map((r) => ({ label: r.nama, href: r.href }))],
   },
   { id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] },
-  menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }, tautan("dataset")]),
+  menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }]),
 ];
 
 export const MENU: Menu[] = [...MENU_INFO, ...MENU_RUBRIK];

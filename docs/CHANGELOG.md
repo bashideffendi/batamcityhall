@@ -23,6 +23,31 @@ Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Ran
 - Sampul persegi dihapus. Pratinjau tautan memuat posternya utuh.
 - Formulir infografik di dashboard menyebut ukuran yang diminta.
 
+## 2026-12-30 · Dataset kembali terlihat di menu
+
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5 dan 9.
+
+- Dataset pindah dari submenu Infografik ke baris hitam paling atas, sebelum Tentang Batam. Halaman dan alamatnya tidak berubah.
+- Tes di `tests/unit/site.test.ts` dan `tests/e2e/rombak.spec.ts` disesuaikan.
+
+## 2026-12-30 · Kolom Hari Ini di Batam dirapikan
+
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 31.
+
+- Di layar lebar, ruang kosong di bawah peta hilang: petanya mengisi sisa tinggi kolom (`features/hari-ini/PetaBeranda.tsx`), rata dengan Terbaru di sebelahnya.
+- Hujan ditulis sebagai kalimat di atas peta, dengan jam radarnya. Kalimat dan petanya menuju Radar Hujan. Kecamatan yang hujan merah muda tipis, dan nama kecamatan ditulis di peta.
+- Gelombang, Angin, Kualitas Udara, dan Feri Terakhir menjadi empat kotak bergambar. Ponsel tidak berubah.
+- Bidang kecamatan menjadi satu SVG kecil per kecamatan di `public/grafis/kecamatan/`, diunduh hanya saat hujan. `kecamatan-peta.json` yang tidak dipakai dihapus. Versi Hari Ini dengan judul besar, yang tidak dipakai lagi, juga dihapus dari kodenya.
+- Tes di `beranda-modul`, `langit-laut`, `jalan`, dan `udara` disesuaikan dan ditambah.
+
+## 2026-12-30 · Feri dihapus dari peta hujan
+
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 30.
+
+- Titik empat pelabuhan, garis rute ke Singapura, kotak jam feri, dan legendanya dihapus dari Peta Hari Ini di beranda dan halaman Cuaca. Gambar dasarnya dibuat ulang dengan `scripts/build-peta-hari-ini.mjs`. Jam feri terakhir tetap ada di baris angka beranda.
+- Peta tempat makan di halaman Makan tidak berubah. Gambar dasarnya sekarang berkas sendiri, `peta-cetak-dasar.webp`.
+- Tes di `tests/e2e/beranda-modul.spec.ts` dan `pindah-halaman.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Kalimat keterangan di kaki situs dihapus
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 29.

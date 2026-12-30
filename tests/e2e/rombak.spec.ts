@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Tentang Batam"];
+const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Dataset", "Tentang Batam"];
 const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik"];
 const teksBersih = (d: string[]) => d.map((t) => t.trim());
 
@@ -92,6 +92,7 @@ test.describe("menu", () => {
       ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
       ["/cerita/sejarah", ".bch-info-gulir", "Tentang Batam"],
       ["/liputan/asal-usul", ".bch-menu-butir", "Liputan"],
+      ["/dataset/tema/ekonomi", ".bch-info-gulir", "Dataset"],
     ]) {
       await page.goto(h);
       const aktif = page.locator(`${sel} > a[aria-current="page"]`);
