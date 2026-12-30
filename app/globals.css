@@ -594,14 +594,21 @@ h4 {
   border-radius: var(--radius-sm);
   object-fit: cover;
 }
-/* Infografik di panel menu: poster panjang yang utuh. */
-.bch-panel-isi .tulisan a:has(> .utuh) {
-  grid-template-columns: 64px minmax(0, 1fr);
+/* Infografik di panel menu: empat poster 9:16 utuh berjajar, judulnya di bawah gambar. */
+.bch-panel-isi[data-poster] .tulisan ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.bch-panel-isi .tulisan img.utuh {
-  width: 64px;
+.bch-panel-isi[data-poster] .tulisan a {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  height: 100%;
+  box-sizing: border-box;
+}
+.bch-panel-isi[data-poster] .tulisan img {
+  width: 100%;
   height: auto;
-  max-height: 260px;
+  aspect-ratio: 9 / 16;
+  background: var(--c-paper-2);
   object-fit: contain;
 }
 .bch-panel-isi .tulisan p {

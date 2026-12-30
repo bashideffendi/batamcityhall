@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-31 · Komunitas dan menu Infografik
+
+Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32 dan 33.
+
+- **Halaman Komunitas dibuat ulang.** Daftar lama dibuang. Yang tampil kartu berisi logo, nama, kegiatan, dan akun Instagram, dan seluruh kartunya membuka profil mereka. Isinya 20 komunitas: 12 kiriman pemilik dan 8 hasil pencarian 31 Desember 2026.
+- **Komunitas diatur dari dashboard** di `/admin/komunitas`: tambah, ubah, sembunyikan, hapus, dan unggah logo. Tabelnya `komunitas` (`basisdata/002_komunitas.sql`), diisi sekali dari `data/komunitas/daftar.json`. Sebelum basis data ada, halamannya memakai berkas itu.
+- **Panel menu Infografik** memuat empat poster utuh berjajar dengan judul di bawahnya.
+
 ## 2026-12-31 · Asal-Usul masuk Liputan
 
 Disetujui pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 6, 7, dan 10.

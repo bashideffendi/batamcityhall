@@ -1,15 +1,17 @@
 // Penyimpanan konten admin. Hanya di server. Mengikuti modeKiriman, sama dengan Tukang Langganan:
 // basisdata = PostgreSQL, contoh = memori (dev dan e2e), mati = tidak ada (situs memakai berkas repo saja).
 import { randomUUID } from "node:crypto";
+import { KOMUNITAS_REPO } from "@/features/komunitas/data";
 import { modeKiriman, type Env } from "@/features/tukang/mode";
 import { ambilBasisData } from "@/lib/basisdata";
 import type { BarisJurnal, VersiJurnal } from "./jurnal";
-import type { InputAgenda, InputFoto, InputInfografik, InputLoker, InputUbahanFoodCourt, InputUbahanMakan } from "./skema";
+import type { InputAgenda, InputFoto, InputInfografik, InputKomunitas, InputLoker, InputUbahanFoodCourt, InputUbahanMakan } from "./skema";
 import type { BarisUbahan, BarisUbahanFoodCourt } from "./ubahan";
 
 export type BarisFoto = InputFoto & { id: string };
 export type BarisAgenda = InputAgenda & { id: string };
 export type BarisLoker = InputLoker & { id: string };
+export type BarisKomunitas = InputKomunitas & { id: string };
 export type BarisInfografik = InputInfografik & { id: string };
 
 export interface KontenStore {
@@ -32,6 +34,10 @@ export interface KontenStore {
   agenda(semua: boolean): Promise<BarisAgenda[]>;
   simpanAgenda(d: InputAgenda): Promise<void>;
   hapusAgenda(id: string): Promise<void>;
+  /** Urut nama. */
+  komunitas(semua: boolean): Promise<BarisKomunitas[]>;
+  simpanKomunitas(d: InputKomunitas): Promise<void>;
+  hapusKomunitas(id: string): Promise<void>;
   loker(semua: boolean): Promise<BarisLoker[]>;
   simpanLoker(d: InputLoker): Promise<void>;
   hapusLoker(id: string): Promise<void>;
@@ -58,6 +64,7 @@ export type Memori = {
   berkas: Map<string, Berkas>;
   foto: BarisFoto[];
   agenda: BarisAgenda[];
+  komunitas: BarisKomunitas[];
   loker: BarisLoker[];
   makan: BarisUbahan[];
   foodcourt: BarisUbahanFoodCourt[];
@@ -70,6 +77,7 @@ export const memoriKosong = (): Memori => ({
   berkas: new Map(),
   foto: [],
   agenda: [],
+  komunitas: [],
   loker: [],
   makan: [],
   foodcourt: [],
@@ -78,11 +86,15 @@ export const memoriKosong = (): Memori => ({
 
 function memori(): Memori {
   const g = globalThis as unknown as { __bchKonten?: Memori };
-  return (g.__bchKonten ??= memoriKosong());
+  // Sama dengan basis data yang baru disiapkan: daftar komunitas dari repo sudah ada di dalamnya.
+  return (g.__bchKonten ??= { ...memoriKosong(), komunitas: [...KOMUNITAS_REPO] });
 }
 
 /** Alamat berkas unggahan yang disajikan situs ini sendiri (app/api/konten/gambar). */
 export const AWALAN_BERKAS = "/api/konten/gambar/";
+
+/** Urutan nama menurut abjad Indonesia, tanpa bergantung pada pengaturan basis data. */
+export const urutNama = <T extends { nama: string }>(daftar: T[]) => [...daftar].sort((a, b) => a.nama.localeCompare(b.nama, "id"));
 
 const pasang = <T extends { id: string }>(daftar: T[], baris: T) => {
   const i = daftar.findIndex((x) => x.id === baris.id);
@@ -119,6 +131,9 @@ export function storeContoh(m: Memori = memori()): KontenStore {
     agenda: async (semua) => m.agenda.filter((a) => semua || a.terbit).sort((a, b) => a.mulai.localeCompare(b.mulai)),
     simpanAgenda: async (d) => pasang(m.agenda, { ...d, id: d.id ?? randomUUID() }),
     hapusAgenda: async (id) => void (m.agenda = m.agenda.filter((a) => a.id !== id)),
+    komunitas: async (semua) => urutNama(m.komunitas.filter((k) => semua || k.terbit)),
+    simpanKomunitas: async (d) => pasang(m.komunitas, { ...d, id: d.id ?? randomUUID() }),
+    hapusKomunitas: async (id) => void (m.komunitas = m.komunitas.filter((k) => k.id !== id)),
     loker: async (semua) => m.loker.filter((l) => semua || l.terbit).sort((a, b) => b.tanggal.localeCompare(a.tanggal)),
     simpanLoker: async (d) => pasang(m.loker, { ...d, id: d.id ?? randomUUID() }),
     hapusLoker: async (id) => void (m.loker = m.loker.filter((l) => l.id !== id)),

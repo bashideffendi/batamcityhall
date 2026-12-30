@@ -5,13 +5,14 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { simpanIsi, terbitkan, ubahStatus, versiBerikut } from "@/features/konten/alur-jurnal";
 import { aman } from "@/features/konten/baca";
 import { isiKosong, sudahTayang, type BarisJurnal, type IsiJurnal, type VersiJurnal } from "@/features/konten/jurnal";
-import { SkemaAgenda, SkemaInfografik, SkemaLoker } from "@/features/konten/skema";
+import { SkemaAgenda, SkemaInfografik, SkemaKomunitas, SkemaLoker } from "@/features/konten/skema";
 import {
   AWALAN_BERKAS,
   GalatRevisi,
   GalatSlugGanda,
   memoriKosong,
   storeContoh,
+  urutNama,
   type KontenStore,
 } from "@/features/konten/store";
 import { storeBasisData } from "@/features/konten/store-basisdata";
@@ -33,6 +34,7 @@ import { storeTukangBasisData } from "@/features/tukang/store-basisdata";
 import { buatStoreContoh } from "@/features/tukang/store-contoh";
 import { ambilBasisData } from "@/lib/basisdata";
 import { alamatBasisData } from "@/lib/basisdata-alamat";
+import { KOMUNITAS_REPO } from "@/features/komunitas/data";
 import { siapkanBasisData } from "@/lib/basisdata-skema";
 import { basisDataUji } from "./bantu-basisdata";
 
@@ -43,7 +45,7 @@ beforeAll(async () => {
 afterAll(() => db.tutup());
 
 const kosongkan = () =>
-  db.q(`truncate admin_akun, admin_sesi, jurnal, jurnal_versi, berkas, foto_tempat, agenda, loker, infografik, makan_ubahan,
+  db.q(`truncate admin_akun, admin_sesi, jurnal, jurnal_versi, berkas, foto_tempat, agenda, komunitas, loker, infografik, makan_ubahan,
     foodcourt_ubahan, newsletter, tukang, rekomendasi, log_persetujuan, laporan, koreksi_data, kiriman_foto`);
 
 const KINI = new Date("2026-12-29T03:00:00Z");
@@ -51,9 +53,21 @@ const nanti = (menit: number) => new Date(KINI.getTime() + menit * 60_000);
 
 describe("skema", () => {
   it("dijalankan sekali saja", async () => {
-    expect(db.skemaBaru).toEqual(["001_awal.sql"]);
+    expect(db.skemaBaru).toEqual(["001_awal.sql", "002_komunitas.sql"]);
     expect(await siapkanBasisData(db)).toEqual([]);
   });
+
+  it("daftar komunitas dari repo masuk sekali, lalu yang dihapus tetap terhapus", async () => {
+    await kosongkan();
+    await siapkanBasisData(db);
+    expect(await storeBasisData(db).komunitas(true)).toEqual([]);
+    const baru = await basisDataUji();
+    try {
+      expect(await storeBasisData(baru).komunitas(false)).toEqual(urutNama(KOMUNITAS_REPO));
+    } finally {
+      await baru.tutup();
+    }
+  }, 60_000);
 
   it("berkas yang gagal tidak meninggalkan tabel setengah jadi", async () => {
     const { mkdtemp, writeFile, rm } = await import("node:fs/promises");
@@ -64,7 +78,7 @@ describe("skema", () => {
     await expect(siapkanBasisData(db, folder)).rejects.toThrow();
     await rm(folder, { recursive: true });
     expect(await db.q("select to_regclass('uji_setengah') as t")).toEqual([{ t: null }]);
-    expect(await db.q("select nama from basisdata_skema")).toEqual([{ nama: "001_awal.sql" }]);
+    expect(await db.q("select nama from basisdata_skema order by nama")).toEqual([{ nama: "001_awal.sql" }, { nama: "002_komunitas.sql" }]);
   });
 
   it("hanya alamat PostgreSQL yang dianggap tersambung", () => {
@@ -253,6 +267,19 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
     ]);
     await s.hapusLoker(semua[0].id);
     expect(await s.loker(true)).toHaveLength(1);
+  });
+
+  it("komunitas: urut nama, draf tidak ikut, bisa diubah dan dihapus", async () => {
+    const data = SkemaKomunitas.parse({ nama: "Uji B", kegiatan: "Lari", instagram: "https://www.instagram.com/Uji.B/?hl=en", logo: "", terbit: true });
+    expect(data).toMatchObject({ instagram: "uji.b", logo: null });
+    await s.simpanKomunitas(data);
+    await s.simpanKomunitas({ ...data, nama: "Uji A", instagram: "uji_a", terbit: false });
+    expect((await s.komunitas(true)).map((k) => k.nama)).toEqual(["Uji A", "Uji B"]);
+    const [k] = await s.komunitas(false);
+    await s.simpanKomunitas({ ...k, kegiatan: "Sepeda" });
+    expect(await s.komunitas(false)).toEqual([{ ...k, kegiatan: "Sepeda" }]);
+    await s.hapusKomunitas(k.id);
+    expect(await s.komunitas(false)).toEqual([]);
   });
 
   it("infografik: alamat unik, menyimpan ulang yang sama tetap boleh", async () => {

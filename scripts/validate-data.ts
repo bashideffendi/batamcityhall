@@ -19,7 +19,7 @@ const CHECKS: [string, ZodType][] = [
   ["data/tokoh/relasi.json", s.relasiSchema],
   ["data/budaya/acara.json", s.acaraSchema],
   ["data/budaya/kamus.json", s.kamusSchema],
-  ["data/budaya/komunitas.json", s.komunitasSchema],
+  ["data/komunitas/daftar.json", s.komunitasSchema],
   ["data/budaya/tradisi_melayu.json", s.tradisiSchema],
   ["data/budaya/fakta_infografis.json", s.faktaSchema],
   ["data/trans_batam/koridor.json", s.koridorSchema],

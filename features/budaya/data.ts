@@ -1,6 +1,5 @@
 import acara from "@/data/budaya/acara.json";
 import kamus from "@/data/budaya/kamus.json";
-import komunitas from "@/data/budaya/komunitas.json";
 import tradisi from "@/data/budaya/tradisi_melayu.json";
 import { rapiAtauKosong, rapiTeks } from "@/features/sejarah/rapi";
 import { BULAN_SINGKAT } from "@/lib/rapi-teks";
@@ -375,59 +374,4 @@ export function daftarTradisi(): TradisiPublik[] {
     status: labelStatusTradisi(t.status),
     kalender: TRADISI_DI_KALENDER[t.id] ?? null,
   }));
-}
-
-// ---------- Komunitas ----------
-
-/** Satu label per kartu. "Tercatat, keberadaan saja" tetap Tercatat; yang mungkin usang belum terverifikasi. */
-function labelStatusKomunitas(status: string): { teks: string; nada: "ok" | "caution" } {
-  return status.startsWith("Tercatat")
-    ? { teks: "Tercatat", nada: "ok" }
-    : { teks: "Belum Terverifikasi", nada: "caution" };
-}
-
-/**
- * Kanal hanya tampil bila status entri persis Tercatat. Sisanya tanpa akun: riset belum mengecek akunnya langsung.
- * Nilai yang boleh tampil adalah akun atau kanal lembaga, bukan nomor pribadi. Situs pemerintah tidak ditautkan
- * (pedoman 2.9), termasuk rujukan ke kanal dinas.
- */
-export function kanalKomunitas(k: {
-  kontak_publik: string;
-  status: string;
-}): { teks: string; href: string | null; instagram?: string } | null {
-  if (k.status !== "Tercatat") return null;
-  if (/\.go\.id|Disbudpar/i.test(k.kontak_publik)) return null;
-  const ig = k.kontak_publik.match(/^IG @([\w.]+)$/);
-  if (ig) return { teks: `@${ig[1]}`, href: `https://www.instagram.com/${ig[1]}/`, instagram: ig[1] };
-  if (/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(k.kontak_publik)) {
-    return { teks: k.kontak_publik, href: `https://${k.kontak_publik}` };
-  }
-  return { teks: k.kontak_publik, href: null };
-}
-
-export type KomunitasPublik = {
-  id: string;
-  nama: string;
-  bidang: string;
-  anggota: string[];
-  kanal: { teks: string; href: string | null; instagram?: string } | null;
-  status: { teks: string; nada: "ok" | "caution" };
-};
-
-export function daftarKomunitas(): KomunitasPublik[] {
-  return komunitas.map((k) => ({
-    id: k.id,
-    // Entri gabungan: nama anggotanya tampil sebagai daftar, jadi judulnya tidak mengulang.
-    nama: k.anggota ? judulGabungan(k.id, k.nama) : k.nama,
-    bidang: rapiTeks(panjangkanSingkatan(k.jenis)),
-    anggota: k.anggota ?? [],
-    kanal: kanalKomunitas(k),
-    status: labelStatusKomunitas(k.status),
-  }));
-}
-
-function judulGabungan(id: string, nama: string) {
-  if (id === "kom-003") return "Empat Klub Lari";
-  if (id === "kom-012") return "Media Lokal Daring";
-  return nama;
 }
