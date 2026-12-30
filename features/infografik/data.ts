@@ -31,6 +31,363 @@ const REDAKSI = "Redaksi Barelang.co";
 
 export const INFOGRAFIK_REPO: Infografik[] = [
   {
+    slug: "siapa-yang-tinggal-di-rempang-sebelum-kamp-tahanan",
+    judul: "Siapa yang Tinggal di Rempang Sebelum Kamp Tahanan?",
+    ringkasan: "Nagasaki, tentara Jepang yang ditahan di Rempang pada 1945–1946, diberi tahu bahwa pulau itu tak berpenghuni. Catatannya sendiri dan catatan orang lain memuat tanda bahwa orang pernah tinggal di sana.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/mangga-rempang.webp",
+      w: 1080,
+      h: 4651,
+      sampul: "/grafis/infografik/mangga-rempang-sampul.webp",
+      deskripsi: `Yang dicatat tentara Jepang yang ditahan di Rempang
+Nagasaki: gubuk, rumah telantar, kebun karet, pohon kelapa, pohon mangga.
+Tatsuo Yamamoto: kampung kecil, tempat sembahyang, gubuk berhiasan Imlek.
+
+Yang dilarang dipetik dan ditebang
+Nagasaki: Kelapa dan mangga dilarang dipetik. Kalau dilanggar, semua batal dipulangkan.
+Yoshiharu Mori: Kelapa dan daunnya dilarang diambil, karet dilarang ditebang. Semua itu berharga bagi warga setempat.
+
+Jumlah penduduk sebelum kamp dibuka
+Beck Swee Hoon, penerjemah: ±1.000 orang.
+Markas Angkatan Darat ke-14: 200 orang.
+Panjang batang dihitung dari angkanya. Menurut BiblioAsia, warga dipindahkan sebelum tentara Jepang yang ditahan datang.
+
+Ingatan warga
+Nenek Amlah: Ia tinggal di Rempang, lalu mengungsi ke Pulau Jemara pada awal pendudukan Jepang.
+Tiga warga Sembulang: Kampung mereka dulu kosong, dan orang Jepang yang pertama membukanya.`,
+    },
+    sumber: "kenangan Nagasaki, Mellow Club, 2008; kenangan Yoshiharu Mori, 1996; BiblioAsia, 2026; jurnal Dimensi 12(2), 2023",
+  },
+  {
+    slug: "gonggong-lumpur-dan-gonggong-pasir",
+    judul: "Gonggong Lumpur dan Gonggong Pasir",
+    ringkasan: "Nelayan Batam mengenal dua macam gonggong. Peneliti membaca gen empat ekor dan menyimpulkan keempatnya satu spesies.",
+    topik: "Makanan",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/gonggong.webp",
+      w: 1080,
+      h: 4345,
+      sampul: "/grafis/infografik/gonggong-sampul.webp",
+      deskripsi: `Yang dibedakan nelayan
+Gonggong lumpur: lebih besar, dadanya merah.
+Gonggong pasir: lebih kecil.
+Ukuran cangkang di gambar hanya ilustrasi.
+
+Asal empat ekor yang diperiksa, Agustus 2020
+Pulau Temoyong: lumpur.
+Pulau Jaloh: lumpur.
+Pulau Sembur: pasir.
+Pulau Panjang: pasir.
+Satu ekor dari tiap tempat.
+
+Hasilnya
+99,20 sampai 99,68 persen: kemiripan gen keempatnya dengan data Laevistrombus canarium di bank gen.
+Yang dibaca satu gen dari empat ekor. Kenapa ukurannya berbeda tidak diuji.
+
+Canarium dan turturella, satu spesies atau dua?
+1998: dua spesies.
+2009: satu spesies.
+2019: dua spesies lagi.`,
+    },
+    sumber: "Ramses dan kawan-kawan, AACL Bioflux 16(5), 2023; Wikipedia Inggris, “Laevistrombus canarium”, dibuka Desember 2026",
+  },
+  {
+    slug: "dua-hewan-batam-di-katalog-museum-washington",
+    judul: "Dua Hewan Batam di Katalog Museum Washington",
+    ringkasan: "C. Boden Kloss mendapat keduanya di Teluk Senimba pada 1905 dan 1906. Di Washington, Marcus Ward Lyon memberi mereka nama Batam.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/tikus-senimba.webp",
+      w: 1080,
+      h: 3762,
+      sampul: "/grafis/infografik/tikus-senimba-sampul.webp",
+      deskripsi: `Tikus berbulu duri: nama dari Lyon, 1907: Mus batamanus, nama sekarang: Crunomys whiteheadi, nomor koleksi: 143232.
+Tupai tanah: nama dari Lyon, 1907: Tupaia ferruginea batamana, nama sekarang: Tupaia glis, nomor koleksi: 142151.
+Kedua nama Batam tidak dipakai lagi. Nama sekarang menurut Mammal Diversity Database.
+
+Dari Senimba ke Washington
+15 September 1905: Kloss mendapat tupai tanah.
+18 Maret 1906: Ia berangkat lagi dari Singapura.
+27 Maret 1906: Malamnya sebutir kelapa menembus atap dan jatuh di bantalnya.
+30 Maret 1906: Ia mendapat tikus berbulu duri.
+1907: Lyon menerbitkan nama keduanya.
+
+Lyon membandingkan tengkorak tupainya
+Batam: 8 tengkorak.
+Daratan Semenanjung Melayu: 8 tengkorak.
+Kalau disusun memanjang, deretan delapan tengkorak dari Batam lebih panjang kira-kira sepertiga tengkorak. Panjang kedua deret digambar dengan perbandingan itu.`,
+    },
+    sumber: "C. Boden Kloss (1908), Marcus Ward Lyon (1907), dan Mammal Diversity Database",
+  },
+  {
+    slug: "barang-buatan-tahanan-jepang-di-rempang",
+    judul: "Barang Buatan Tahanan Jepang di Rempang",
+    ringkasan: "Pada 1945–1946, tentara Jepang yang ditahan di Rempang membuat sendiri banyak keperluannya. Sebagian besar catatan ini dari buku Aratsuchi (1977), dibaca lewat ringkasan Toy Film Museum di Kyoto.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/kecap-rempang.webp",
+      w: 1080,
+      h: 6183,
+      sampul: "/grafis/infografik/kecap-rempang-sampul.webp",
+      deskripsi: `Bahan kecap
+Garam buatan sendiri: 9 kg.
+Labu: 3 kg.
+Jagung: 3 kg.
+Kedelai: 3 kg.
+Isi perut ikan: 0,5 kg.
+Hasilnya 60 kilogram kecap. Takaran airnya tidak disebut. Panjang batang dihitung dari beratnya.
+
+Dibuat dari apa
+pembuka kaleng kornet → jarum.
+daun nanas → benang.
+serat kelapa dan karet mentah → pengganti kulit sepatu.
+kulit akar bakau → tinta ungu muda.
+lilin pembungkus ransum → lampu.
+Lampu lilin itu diceritakan Yoshiharu Mori, tahanan dari Resimen Cuaca ke-3.
+
+Dibuat dari kaleng ransum kosong
+mangkuk.
+piring.
+sendok.
+ceret.
+tungku.
+paku sol sepatu.
+
+Atap pondok
+1 lalang.
+2 daun lebar, disambung satu per satu.
+3 genteng.
+Belakangan mereka mampu membuat 3.000 genteng sebulan.`,
+    },
+    sumber: "ringkasan buku Aratsuchi oleh staf Toy Film Museum, Desember 2023; kenangan Yoshiharu Mori, 1996",
+  },
+  {
+    slug: "tiga-kano-ke-pelabuhan-singapura-1943",
+    judul: "Tiga Kano ke Pelabuhan Singapura, 1943",
+    ringkasan: "Dalam Operasi Jaywick, enam anggota regu Sekutu menyerang kapal Jepang dengan kano lipat. Mereka lebih dulu singgah di Pulau Dongas, yang di peta sekarang ada di dekat Sekupang, Batam.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/tiga-kano.webp",
+      w: 1080,
+      h: 6192,
+      sampul: "/grafis/infografik/tiga-kano-sampul.webp",
+      deskripsi: `September sampai Oktober 1943
+18 September: Enam orang turun dari kapal Krait di Pulau Panjang.
+22 September: Tiba di Pulau Dongas dan mengamati pelabuhan.
+24 September: Pindah ke Pulau Subar.
+26 September, malam: Memasuki pelabuhan dengan tiga kano.
+27 September, 05.15: Ranjau mulai meledak.
+2 Oktober: Krait menjemput para pendayung.
+10 Oktober: Polisi militer Jepang menggerebek sel tahanan sipil di Changi.
+19 Oktober: Krait tiba di Australia.
+Ada beberapa pulau bernama Subar. Kami belum bisa memastikan yang mana.
+
+Siapa di kano mana
+Kano 1: Lyon dan Huston.
+Kano 2: Davidson dan Falls.
+Kano 3: Page dan Jones.
+Nomor kano hanya untuk gambar ini. Lyon dan Huston terlihat oleh seorang awak Jepang tetapi tidak dihiraukan. Davidson dan Falls nyaris ditabrak kapal tunda.
+
+Berapa kapal yang terkena
+7 kapal ditempeli ranjau.
+6 ledakan yang dicatat museum di Australia.
+6 kapal yang ada catatannya, menurut peneliti Lynette Silver.
+Satu gambar mewakili satu kapal. BiblioAsia pada 2022 menulis tujuh kapal dilaporkan tenggelam atau rusak berat.
+
+Akibatnya di Singapura
+57 orang ditangkap dan disiksa.
+15 di antaranya meninggal.
+Polisi militer Jepang mengira tahanan sipil di penjara Changi mendalangi serangan itu.`,
+    },
+    sumber: "BiblioAsia, 2022 dan 2023; Museum Maritim Nasional Australia; Australian War Memorial; Hindsight, Angkatan Laut Australia, 2011; letak pulau menurut OpenStreetMap",
+  },
+  {
+    slug: "takukon-buku-haiku-dari-kamp-rempang",
+    judul: "Takukon, Buku Haiku dari Kamp Rempang",
+    ringkasan: "Pada 1946 para perwira Jepang yang ditahan di Rempang belajar menulis haiku, sajak pendek Jepang. Seorang bekas perwira menceritakannya pada 2004.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/klub-haiku.webp",
+      w: 1080,
+      h: 4230,
+      sampul: "/grafis/infografik/klub-haiku-sampul.webp",
+      deskripsi: `13 cm: tinggi.
+17 cm: lebar.
+0,5 cm: tebal.
+361 haiku di dalamnya.
+Sampulnya kotak bekas ransum Amerika. Haikunya ditulis di balik kertas surat tentara. Perbandingan tinggi dan lebar buku di gambar mengikuti ukuran aslinya.
+
+Nama pena mereka
+Komandan kompi: Mimpi Musim Semi.
+Komandan peleton kedua: Anak Bodoh.
+Komandan peleton keempat: Pulang.
+Juru tulis kompi: Matsumoto, nama keluarganya sendiri.
+Terjemahan nama pena oleh kami.
+
+26 Oktober 1945: Pasukan Takimoto mendarat di Rempang.
+8 Desember 1945: Ransum Inggris mulai dibagikan.
+Awal Februari 1946: Klub haiku dibentuk.
+11 Februari 1946: Pertemuan pertama dari sepuluh.
+14 Juni 1946: Kapal mereka berangkat dari Rempang.
+2 Juli 1946: Mereka mendarat di Kagoshima, Jepang.
+Tanggalnya menurut catatan Tetchan.
+
+Yang masuk ke haiku
+Ulat yang mengapung di kuah.
+Bahu kurus orang yang menunggu penimbangan.
+Kicau burung sesudah demam reda.
+Telegram berisi kabar kematian ayah.
+Diceritakan ulang dari haiku pilihan Tetchan. Ia memilih menurut seleranya sendiri.`,
+    },
+    sumber: "kenangan Tetchan (nama samaran), forum Mellow Club, 23 September 2004",
+  },
+  {
+    slug: "setahun-lebih-di-kamp-galang",
+    judul: "Setahun Lebih di Kamp Galang",
+    ringkasan: "Nguyen Duy-An, pengungsi Vietnam, tinggal di Galang sejak Juni 1983. Sambil menunggu pindah ke Amerika Serikat, ia mengasuh anak-anak yang ada di sana tanpa keluarga.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/kakak-galang.webp",
+      w: 1080,
+      h: 6212,
+      sampul: "/grafis/infografik/kakak-galang-sampul.webp",
+      deskripsi: `Sampai di Galang
+Vietnam: berlayar hampir seminggu.
+Singkawang: menunggu lebih dari sebulan.
+Pulau Kuku: naik kapal Tegu Mulia bersama lebih dari 300 orang.
+Galang: tiba suatu sore bulan Juni 1983.
+Garisnya hanya menunjukkan urutan, tidak memakai skala.
+
+Pusat anak di kamp Galang
+Hampir 200: anak tanpa keluarga, Juli 1983.
+6–7 tahun: umur beberapa anak di sana.
+Di bawah 16: tahun, batas umur menurut petunjuk UNHCR.
+UNHCR adalah badan pengungsi PBB.
+
+Pekerjaan sukarela Duy-An
+Mengasuh anak-anak di pusat itu.
+Mengajar bahasa Inggris untuk lebih dari 30 murid.
+Menjadi penerjemah UNHCR.
+Mengajar bahasa Vietnam untuk staf delegasi.
+
+Menunggu pindah
+November 1983: Ia tahu dirinya tidak mendapat prioritas untuk pindah ke Amerika Serikat.
+Jelang Imlek 1984: Delegasi Amerika Serikat menerimanya.
+Maret 1984: Ia bersiap pindah ke Galang II untuk kursus orientasi budaya.
+28 Juli 1984: Jadwalnya berangkat ke Pennsylvania.`,
+    },
+    sumber: "kenangan Nguyen Duy-An, dimuat situs monumen orang perahu Vietnam di Adelaide, Australia, pada 2020",
+  },
+  {
+    slug: "sehari-makan-di-kamp-tahanan-rempang",
+    judul: "Sehari Makan di Kamp Tahanan Rempang",
+    ringkasan: "Tetchan, perwira muda Jepang, ditahan di Rempang sejak 26 Oktober 1945. Begini pembagian beras sebelum ransum kaleng datang, menurut kenangan yang ia tulis pada 2004.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/pelabuhan-harta.webp",
+      w: 1080,
+      h: 4144,
+      sampul: "/grafis/infografik/pelabuhan-harta-sampul.webp",
+      deskripsi: `Beras untuk satu orang, sehari
+Jatah dari Inggris: 280 g.
+Yang sampai: ±220 g.
+Berasnya menyusut di jalan. Panjang batang dihitung dari angkanya.
+
+Dibagi tiga kali makan
+Pagi: bubur, 70 g.
+Siang: air tajin, 60 g.
+Malam: nasi, 90 g.
+Nasi malam dicampur pakis, pucuk daun, kadal, kalajengking, dan lipan yang didapat hari itu.
+
+Tetchan di Rempang
+26 Oktober 1945: Mendarat di Pelabuhan Harta.
+Awal Desember 1945: Ransum kaleng mulai dibagikan, ditambah sekitar 170 gram beras sehari.
+Tahun Baru 1946: Kue mochi dari lumpur dipasang di depan barak.
+14 Juni 1946: Berangkat pulang.
+2 Juli 1946: Mendarat di Kagoshima, Jepang.`,
+    },
+    sumber: "kenangan Tetchan (nama samaran), forum Mellow Club, Agustus dan September 2004",
+  },
+  {
+    slug: "riwayat-karel-dari-pulau-sambu-ke-belanda",
+    judul: "Riwayat Karel, dari Pulau Sambu ke Belanda",
+    ringkasan: "Karel Beukema toe Water pernah ditempatkan di Pulau Sambu, dekat Belakang Padang. Lima tahun kemudian ia diterjunkan ke Belanda sebagai agen rahasia Inggris.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/insinyur-sambu.webp",
+      w: 1080,
+      h: 6846,
+      sampul: "/grafis/infografik/insinyur-sambu-sampul.webp",
+      deskripsi: `Riwayatnya
+1909: Lahir di Tegal.
+November 1934: Menikah dengan Clara Gelderman. Setengah tahun kemudian mereka berlayar ke Hindia dan tinggal di Cepu.
+1937: Dipindahkan ke Pulau Sambu.
+Mei 1941: Berlayar dari Batavia ke Los Angeles.
+Juni 1942: Menjadi agen SOE, dinas rahasia Inggris.
+25 September 1942: Ditangkap segera setelah mendarat di Belanda.
+7 September 1944: Ditembak mati di kamp konsentrasi Mauthausen, Austria.
+Juli 1945: Clara menerima kabar kematiannya.
+Sumber yang kami baca hanya memuat satu kalimat tentang Sambu. Jarak antartitik tidak berskala.
+
+Malam 24 ke 25 September 1942
+21.30 Pesawat Whitley berangkat dari Tempsford, Inggris.
+22.10 Melewati pantai Inggris di Cromer.
+70 menit kemudian: Pantai Vlieland, Belanda, terlihat.
+Sekitar 00.10: Tiba di atas titik terjun. Dua agen melompat dan enam peti perlengkapan dijatuhkan.
+Jarak antartitik digambar sebanding dengan selisih waktunya.
+
+Bagaimana Jerman menguasai jalur komunikasi SOE
+Sejak Mei 1942: Jerman menyusupi operasi SOE di Belanda dan menguasai lalu lintas telegramnya.
+Akhir Juni 1942: George Jambroes dan operator radionya, Sjef Bukkens, ditangkap saat mendarat di Belanda.
+September 1942: SOE menentukan titik terjun Karel dan Arie Mooy lewat pemancar Bukkens.
+Karel dikirim untuk melanjutkan tugas Jambroes.`,
+    },
+    sumber: "Becker dan Becker, Geheime Oorlog, 19 April 2022, diperbarui 6 November 2024, berdasarkan arsip Inggris dan koran lama",
+  },
+  {
+    slug: "dua-kabar-dari-tokyo",
+    judul: "Dua Kabar dari Tokyo",
+    ringkasan: "Kartu pos dari ibunya sampai ke tangan Hirotsu tujuh bulan kemudian. Kabar yang satu lagi baru ia terima setelah pulang.",
+    topik: "Kota",
+    tanggal: "2026-12-30",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/kartu-pos-oktober.webp",
+      w: 1080,
+      h: 2530,
+      sampul: "/grafis/infografik/kartu-pos-oktober-sampul.webp",
+      deskripsi: `5 Maret 1945: Ibunya menulis kartu pos: sehat-sehat saja.
+10 Maret 1945: Ibu, dua adik perempuan, dan adik laki-lakinya meninggal dalam serangan udara.
+Akhir Agustus: Sawah yang diambil dari penduduk dikembalikan.
+Oktober: Kartu pos tiba di Andaman.
+Menjelang akhir tahun: Dipindahkan ke Rempang.
+13 Mei 1946: Berangkat dari Rempang.
+21 Mei 1946: Mendarat di Nagoya.
+Setiba di Tokyo: Kabar kematian itu disampaikan bekas ketua lingkungan.
+Waktu itu surat dari Jepang bisa baru sampai enam bulan, bahkan hampir setahun kemudian.`,
+    },
+    sumber: "kenangan Hirotsu, ditulis lima puluh tahun kemudian untuk arsip pengalaman perang Kota Yamato, Jepang",
+  },
+  {
     slug: "satu-nama-jodoh-tiga-cerita",
     judul: "Satu Nama Jodoh, Tiga Cerita",
     ringkasan: "Dari mana nama Jodoh di Batam? Ada cerita adu tanding, dongeng ular, dan cerita orang sampan. Kami belum menemukan catatan sejarah yang memastikan salah satunya.",

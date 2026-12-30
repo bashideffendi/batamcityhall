@@ -5,7 +5,7 @@ import { ROBOTS_KOSONG } from "@/lib/site";
 
 export const revalidate = 300;
 
-const KET = "Asal nama, tempat, dan kejadian lama di Batam.";
+const KET = "Asal nama tempat, makanan, dan benda di Batam.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const ada = (await tulisanKelompok("asal-usul")).length > 0;

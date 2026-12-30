@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 · Sepuluh cerita baru, dan batas rubrik Asal-Usul (belum tayang)
+
+Pilihan pemilik: sembilan cerita dari sumber luar negeri dan satu cerita gonggong. Aturan rubriknya di PEDOMAN, blok Tampilan media dan rubrik butir 7.
+
+- **Batam Arus Bawah:** larangan memetik mangga di Rempang, tiga kano ke Pelabuhan Singapura, kakak sulung di Galang, Pelabuhan Harta, insinyur Pulau Sambu, dan kartu pos bulan Maret.
+- **Kuliner:** kecap kamp tahanan Rempang dan uji gen gonggong. **Seni & Budaya:** klub haiku Rempang. **Asal-Usul:** tikus Senimba.
+- Tiap tulisan memuat ilustrasi, daftar rujukan, dan satu infografik.
+- **Rubrik Asal-Usul** hanya untuk tulisan yang menjawab dari mana sebuah nama, makanan, atau benda berasal. Kisah orang dan kejadian lama masuk rubrik lain.
+
 ## 2026-12-30 · Asal-Usul menjadi rubrik, dan infografik tampil utuh di deretannya (belum tayang)
 
 Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 6, 7, 9, dan 10, serta Editorial Clean butir 14.

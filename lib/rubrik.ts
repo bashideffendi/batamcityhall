@@ -44,7 +44,7 @@ export const RUBRIK: Rubrik[] = [
   {
     id: "asal-usul",
     nama: "Asal-Usul",
-    ket: "Asal nama, tempat, dan kejadian lama di Batam",
+    ket: "Asal nama tempat, makanan, dan benda di Batam",
     kelompok: "asal-usul",
     href: "/asal-usul",
   },
