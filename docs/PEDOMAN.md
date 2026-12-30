@@ -153,7 +153,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 25. **Tulisan contoh** (`features/jurnal/contoh.ts`) ikut tayang sementara atas izin pemilik (30 Des 2026) sampai tulisan asli cukup. Di mana pun tampil ia bertanda Contoh, dan tidak masuk sitemap, RSS, data terstruktur, atau mesin pencari. Isinya tidak boleh terbaca sebagai pengumuman layanan kota. `TULISAN_CONTOH=0` mematikannya; e2e memakai build itu. Jangan membuat ilustrasi baru untuk tulisan contoh.
 > 26. **Tidak ada tombol Animasi** (pemilik 30 Des 2026: "ini hilangkan lah bikin kotor"). Baris terbawah kaki situs hanya memuat hak cipta. Gerak berhenti lewat pengaturan pengurangan gerak di perangkat; jangan menambah tombolnya lagi di kaki situs atau di halaman lain.
 > 27. **Jarak menu di kepala satu nilai** (`--menu-gap` di `app/globals.css`: 20 px di ponsel, 24 px di layar lebih lebar) untuk baris info kota, menu rubrik, dan submenu. Ketiganya mulai dari tepi kiri yang sama dengan logo, tidak dibagi rata selebar layar (pemilik 30 Des 2026: "jarak antar menu kok renggang malah ada yg demept garis samping"). Menu rubrik di laptop memakai 32 px karena sebaris dengan logo. Baris info dan submenu yang lebih panjang dari layar memudar di tepi kanannya.
-> 28. **Judul peta di beranda "Isometric Batam"**, tepat di atas tombol Jelajahi Peta di kiri bawah peta, berupa tulisan putih tebal tanpa kotak, 32 px di laptop dan 24 px di ponsel, dengan bayangan halus. Tulisan tombolnya 16 px tebal (pemilik: "jelek banget fontnya kecil lagi tulisannya"). Tidak boleh diletakkan di bawah logo karena menyaingi logo (pemilik 30 Des 2026: "tulisan peta batamnya kok menggangu sekali"). Kanan bawah tidak dipakai karena di ponsel menutup Pulau Galang.
+> 28. **Judul peta di beranda "Isometric Batam"**, tepat di atas tombol Jelajahi Peta. Judul dan semua tombolnya di kanan peta supaya tidak beradu dengan logo di kiri (pemilik 30 Des 2026: "semua komponen pindah ke kanan"): kanan bawah di layar lebar, kanan atas di ponsel karena kanan bawahnya menutup Pulau Galang. Atribusi OpenStreetMap di kiri bawah. Judulnya berupa tulisan putih tanpa kotak dengan Newsreader miring, seperti nama laut di atlas: 44 px di laptop dan 20 sampai 26 px di ponsel. Huruf tebal berbayang ditolak (pemilik: "jelek ya font isometric batam, kayak ga masuk gitu"). Tulisan tombolnya 16 px tebal (pemilik: "jelek banget fontnya kecil lagi tulisannya"). Tidak boleh diletakkan di bawah logo karena menyaingi logo (pemilik 30 Des 2026: "tulisan peta batamnya kok menggangu sekali").
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -1232,7 +1232,7 @@ Tiga huruf dari Google Fonts, dimuat dengan `next/font`: **Newsreader** (judul d
 **Aturan tambahan:**
 - Teks kecil berhuruf kapital hanya untuk penanda dan nama kecamatan di peta.
 - Isi penting **tidak pernah** di ukuran keterangan.
-- Huruf miring hanya untuk kaidah 2.4, nama perairan di peta, label kurasi Makan, dan judul kotak ajakan koreksi.
+- Huruf miring hanya untuk kaidah 2.4, nama perairan di peta, judul peta di beranda, label kurasi Makan, dan judul kotak ajakan koreksi.
 
 ### 4.4 Ruang dan Grid
 

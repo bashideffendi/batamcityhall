@@ -219,23 +219,22 @@ main .bch-peta-gagal {
   color: var(--bch-ink);
   transform: translate(-50%, -50%);
 }
-/* Judul peta tepat di atas tombol Jelajahi Peta, bukan di bawah logo, dan tanpa kotak supaya tidak menyaingi logo dan
-   tidak dikira tombol (pemilik 30 Des 2026). Bayangannya halus dan sewarna laut, supaya hurufnya tidak tampak bergaris. */
+/* Judul peta dan tombolnya di kanan, jauh dari logo di kiri (pemilik 30 Des 2026). Newsreader miring seperti nama
+   laut di atlas, supaya menyatu dengan petanya dan tidak menyaingi logo. Bayangannya sewarna laut, hanya untuk keterbacaan. */
 main .bch-sampul-judul {
   position: absolute;
-  bottom: calc(var(--sp-4) + 44px + var(--sp-2));
-  left: var(--pita-tepi);
+  bottom: calc(var(--sp-4) + 44px + 10px);
+  right: var(--pita-tepi);
   margin: 0;
   color: #fff;
-  font: 800 1.5rem / 1.2 var(--bch-font-display);
-  letter-spacing: -0.01em;
-  text-shadow:
-    0 1px 2px rgb(0 32 64 / 0.55),
-    0 2px 14px rgb(0 32 64 / 0.6);
+  text-align: end;
+  font: italic 400 1.875rem / 1.1 var(--bch-font-miring);
+  letter-spacing: 0;
+  text-shadow: 0 0 16px rgb(0 70 110 / 0.45);
 }
 @media (min-width: 1024px) {
   main .bch-sampul-judul {
-    font-size: 2rem;
+    font-size: 2.75rem;
   }
 }
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-jelajahi {
@@ -243,24 +242,34 @@ main .bch-sampul-judul {
   font-size: var(--fs-ui);
   font-weight: 700;
 }
-/* Di sampul (bukan Jelajahi) tombol + dan − di kanan bawah, Jelajahi Peta di kiri bawah. */
+/* Di sampul (bukan Jelajahi) Jelajahi Peta, −, dan + sebaris di kanan bawah. */
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
   top: auto;
-  right: auto;
-  left: var(--pita-tepi);
+  right: var(--pita-tepi);
   bottom: var(--sp-4);
   display: flex;
   flex-direction: row-reverse;
   align-items: center;
   transform: none;
 }
-main .bch-sampul-atribusi,
+/* Di ponsel kanan bawah menutup Pulau Galang, jadi judul dan tombolnya di laut kosong kanan atas. */
+@media (max-width: 699px) {
+  main .bch-sampul-judul {
+    top: var(--sp-4);
+    bottom: auto;
+    font-size: clamp(1.25rem, 6.67vw, 1.625rem);
+  }
+  .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
+    top: calc(var(--sp-4) + 1.8rem + 10px);
+    bottom: auto;
+  }
+}
 main .bch-peta-atribusi {
   text-align: end;
 }
 .bch-sampul-atribusi {
   position: absolute;
-  right: var(--pita-tepi);
+  left: var(--pita-tepi);
   bottom: var(--sp-2);
 }
 .bch-sampul-atribusi a {
