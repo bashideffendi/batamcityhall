@@ -19,7 +19,7 @@ mkdirSync(KE, { recursive: true });
 const meta = await sharp(SUMBER).metadata();
 console.log("sumber", meta.width, "x", meta.height);
 for (const w of [800, 1280, 1920, 2560]) {
-  const info = await sharp(SUMBER).resize({ width: w }).webp({ quality: 78, effort: 6 }).toFile(join(KE, `${NAMA}-${w}.webp`));
+  const info = await sharp(SUMBER).resize({ width: w }).webp({ quality: 74, alphaQuality: 40, effort: 6 }).toFile(join(KE, `${NAMA}-${w}.webp`));
   console.log(`${NAMA}-${w}.webp`, Math.round(info.size / 1024), "KB");
 }
 // Potongan tegak 2:3 hanya untuk dummy Harbour Bay. Peta Barelang tampil utuh (contain) di HP juga.

@@ -6,8 +6,8 @@
   height: var(--hero-h);
   overflow: hidden;
   isolation: isolate;
-  /* Laut di sekitar rangkaian pulau (gambar dan peta ditampilkan utuh, sisanya laut). */
-  background: var(--bch-peta-laut, #cfdce4);
+  /* Laut di sekitar rangkaian pulau: gambar sampul tembus di lautnya, jadi airnya dari petak ini. */
+  background: var(--bch-peta-laut, #cfdce4) url("/grafis/laut/jauh.webp") 50% 50% / 1100px;
 }
 .bch-sampul picture,
 .bch-sampul img {
@@ -20,6 +20,10 @@
   object-fit: contain;
   object-position: 50% 50%;
   z-index: -2;
+}
+/* Air dangkal di tepi pulau, seperti di peta interaktif. */
+.bch-sampul > picture img {
+  filter: drop-shadow(0 0 2.5px rgb(150 222 238 / 0.9));
 }
 .bch-sampul picture {
   transition: opacity var(--bch-dur-slow, 0.5s) ease;
@@ -120,8 +124,11 @@
   position: fixed;
   inset: 0;
   z-index: 90;
-  /* Warna laut di luar tepi gambar saat peta diperkecil penuh; peta lain mengisinya lewat PetaSampul. */
-  background: var(--bch-peta-laut, #cfdce4);
+  /* Laut sebelum gambar peta tergambar dan di luar tepinya. */
+  background: var(--bch-peta-laut, #cfdce4) url("/grafis/laut/jauh.webp") 50% 50% / 1100px;
+}
+.bch-peta-sampul[data-laut="ubin"][data-jelajah] {
+  background-image: none;
 }
 .bch-peta-sampul[data-jelajah] .bch-peta-sampul-osd {
   z-index: 0;
@@ -408,6 +415,11 @@ main .bch-peta-atribusi {
   font: 500 12px / 1.4 var(--bch-font-sans);
   text-align: start;
   hyphens: manual;
+}
+.bch-peta-laut {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .bch-peta-kanvas {
   position: absolute;

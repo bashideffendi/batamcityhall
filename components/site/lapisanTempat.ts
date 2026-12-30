@@ -481,7 +481,9 @@ export function pasangKanvas(
   kanvas.setAttribute("aria-hidden", "true");
   const induk = v.canvas as HTMLElement;
   const drawerKanvas = (v.drawer as unknown as { canvas?: HTMLElement }).canvas;
-  if (drawerKanvas?.parentElement === induk) induk.insertBefore(kanvas, drawerKanvas.nextSibling);
+  // Urutan dari bawah: gambar peta, laut anime (lautAnime.ts), lalu garis di kanvas ini.
+  const laut = induk.querySelector<HTMLElement>(":scope > .bch-peta-laut");
+  if (drawerKanvas?.parentElement === induk) (laut ?? drawerKanvas).after(kanvas);
   else induk.prepend(kanvas);
   const ctx = kanvas.getContext("2d");
   // Label saat kursor di dalam batas (perumahan, taman, Kebun Raya, kawasan industri, kecamatan); klik membuka kartu.
@@ -628,7 +630,8 @@ export function pasangKanvas(
     const s = new Set(sembunyiSekarang());
     if (sorot && s.has(sorot.k)) sorot = null;
     const malam = !s.has("malam");
-    if (drawerKanvas) drawerKanvas.style.filter = malam ? "brightness(0.42) saturate(0.75) hue-rotate(-12deg)" : "";
+    const redup = malam ? "brightness(0.42) saturate(0.75) hue-rotate(-12deg)" : "";
+    for (const el of [drawerKanvas, laut]) if (el) el.style.filter = redup;
     const o = v.viewport.imageToViewerElementCoordinates(new O.Point(0, 0));
     const ujung = v.viewport.imageToViewerElementCoordinates(new O.Point(1000, 0));
     const skala = ((ujung.x - o.x) / 1000) * dpr;
@@ -781,7 +784,7 @@ export function pasangKanvas(
       v.removeHandler("canvas-click", klik);
       v.removeHandler("update-viewport", gambar);
       v.removeHandler("resize", gambar);
-      if (drawerKanvas) drawerKanvas.style.filter = "";
+      for (const el of [drawerKanvas, laut]) if (el) el.style.filter = "";
       kanvas.remove();
       tip.remove();
     },
