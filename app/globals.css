@@ -573,6 +573,9 @@ h4 {
   border-radius: var(--radius-sm);
   object-fit: cover;
 }
+.bch-panel-isi .tulisan img.utuh {
+  object-fit: contain;
+}
 .bch-panel-isi .tulisan p {
   display: grid;
   gap: var(--sp-2);

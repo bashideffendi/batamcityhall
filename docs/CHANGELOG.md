@@ -11,6 +11,17 @@ Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media
 - Pemutar CCTV menutupi seluruh layar termasuk kepala situs, dan tombol tutupnya selalu terlihat di layar pendek.
 - Tes di `tests/e2e/rombak.spec.ts`, `sampul.spec.ts`, `beranda-modul.spec.ts`, dan `langit-laut.spec.ts` disesuaikan. Tes hapus tulisan di `jurnal-admin.spec.ts` menunggu penyegaran beranda, karena sesekali gagal.
 
+## 2026-12-30 · Tulisan teh obeng, infografik utuh, dan infografik lama dihapus
+
+Permintaan pemilik. Tayang 30 Desember 2026 atas izin pemilik. Aturannya di PEDOMAN, blok Editorial Clean butir 13 dan 14.
+
+- **Tulisan baru "Dua Cerita di Balik Nama Teh Obeng di Batam"** di rubrik Kuliner, dengan ilustrasi, empat rujukan, dan infografik di dalam tulisannya. Tulisan di repo kini bisa memuat infografik (`infografik` di `data/jurnal/tulisan.json`).
+- **Infografik tidak lagi dipotong.** Kartu, menu, dan gambar bagikan memakai sampul persegi yang utuh. Poster di dalam tulisan tampil selebar layar di ponsel supaya tulisannya lebih besar.
+- **Lima infografik lama dihapus** beserta kode penggambarnya. Alamat lamanya dialihkan: penduduk, laut, dan wisman ke Batam dalam Angka; nomor darurat ke Nomor Darurat; peta rasa ke Hidangan.
+- **Bagian Infografik di beranda** baru muncul bila ada empat infografik, seperti rubrik lain.
+- **Baca Juga** tidak menawarkan infografik yang sudah tampil di tulisan itu.
+
+
 ## 2026-12-30 · Tombol Animasi dihapus
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 26.
@@ -19,7 +30,7 @@ Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tam
 - Pengaturan pengurangan gerak di perangkat tetap dihormati, dan halaman Aksesibilitas menjelaskannya.
 - Tes di `tests/e2e/situs.spec.ts` dan `tests/e2e/mural.spec.ts` disesuaikan.
 
-## 2026-12-30 · Halaman Cuaca dan peta Cari Tempat (belum ditayangkan)
+## 2026-12-30 · Halaman Cuaca dan peta Cari Tempat (tayang 30 Desember)
 
 - **Halaman Cuaca berantakan bila dibuka lewat menu dari beranda.** Aturan letak peta di beranda ikut terpasang di Cuaca. Aturannya kini hanya berlaku di beranda. Tes baru `tests/e2e/pindah-halaman.spec.ts` membandingkan susunan sepuluh halaman saat dibuka langsung dan lewat menu.
 - **Letak hujan di Peta Hari Ini bergeser di ponsel** bila halaman Cuaca dibuka langsung: peta dasarnya versi laptop, radarnya versi ponsel. `useMedia` kini memakai nilai layar yang sebenarnya sesudah halaman siap, jadi keduanya selalu sama. Ada tesnya di berkas yang sama.
@@ -45,7 +56,7 @@ Permintaan pemilik: rubrik ditonjolkan, model seperti Mojok, warna hitam putih s
 - **Tulisan contoh** ikut tayang sementara atas izin pemilik (30 Des 2026). Bertanda Contoh di kartu, menu, Baca Juga, judul tab, dan kartu bagikan; tidak masuk sitemap, RSS, dan data terstruktur, dan halamannya `noindex`. Dimatikan dengan `TULISAN_CONTOH=0`.
 - `features/berita/BeritaWidget.tsx` dan gaya yang tidak dipakai dihapus.
 
-## 2026-12-30 · Rubrik Jurnal dan infografik di dalam tulisan (belum ditayangkan)
+## 2026-12-30 · Rubrik Jurnal dan infografik di dalam tulisan (tayang 30 Desember)
 
 Enam rubrik dan halaman Jurnal di bawah ini sudah diganti oleh Tampilan media di atas; sisanya masih berlaku.
 
@@ -60,7 +71,7 @@ Permintaan pemilik sesudah melihat Tirto dan Katadata: rubrik berita, opini, dan
 - **Halaman kecamatan** memuat tulisan tentang kecamatan itu.
 - Tabel `infografik` di `basisdata/001_awal.sql` berubah: `rubrik` menjadi `topik`, tambah `sumber`. Berkasnya diubah langsung karena belum pernah dipasang di server mana pun.
 
-## 2026-12-30 · Persetujuan dan penghapusan data warga (belum ditayangkan)
+## 2026-12-30 · Persetujuan dan penghapusan data warga (kodenya tayang, masih tertutup)
 
 Teks persetujuan dicocokkan dengan kerja situsnya atas permintaan pemilik. Teksnya disetujui pemilik 30 Des 2026, versi `2026-12-30`.
 
@@ -70,7 +81,7 @@ Teks persetujuan dicocokkan dengan kerja situsnya atas permintaan pemilik. Teksn
 - **Formulir foto lama:** lisensi CC BY 4.0 dan artinya masuk ke kalimat yang dicentang, dan ada persetujuan sendiri untuk menyimpan kontak.
 - **Privasi:** menyebut apa yang dihapus dan yang tersisa, tombol di kartu tukang, serta cadangan paling lama 30 hari.
 
-## 2026-12-29 · Penyimpanan tetap dan login admin (belum ditayangkan)
+## 2026-12-29 · Penyimpanan tetap dan login admin (kodenya tayang, masih tertutup)
 
 Permintaan pemilik sesudah layar dashboard disetujui. Dibuat dan diuji di komputer pengembang dengan data sintetis; belum terpasang di server mana pun. Cara memasang: `docs/BASISDATA.md`.
 
@@ -82,7 +93,7 @@ Permintaan pemilik sesudah layar dashboard disetujui. Dibuat dan diuji di komput
 - Sesudah memasang tautan di editor, kursor pindah ke ujung tautan. Sebelumnya teksnya tetap terpilih dan bisa terhapus oleh ketikan berikutnya.
 - Tes baru `tests/unit/basisdata.test.ts` menjalankan aturan yang sama di penyimpanan mode contoh dan PostgreSQL. Tes e2e bisa memakai server dengan basis data (`tests/e2e/bantu.ts`).
 
-## 2026-12-29 · Dashboard redaksi Jurnal (belum ditayangkan)
+## 2026-12-29 · Dashboard redaksi Jurnal (kodenya tayang, masih tertutup)
 
 Permintaan pemilik: menulis dan menerbitkan tulisan dari `/admin/jurnal`. Dikerjakan dan diuji di mode contoh; penyimpanannya masih di memori, jadi isinya hilang saat server mati.
 

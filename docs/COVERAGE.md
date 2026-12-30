@@ -31,7 +31,7 @@ Aturan:
 - [x] lib/redirect-lama.ts (dites tests/unit/redirect-lama.test.ts), deploy/situs-lama/ (vercel.json dan sw.js per situs); eksekusi menunggu izin pemilik · Peta redirect 301 + sw.js pengganti siap (eksekusi hanya setelah izin pemilik proyek)
 - [x] features/berita/topik.ts, tentukan-topik.ts, DaftarBerita.tsx · Rancang ulang F6: Dari Media Lain per topik dengan saringan topik dan media
 - [x] app/jurnal/[slug], features/jurnal/KakiTulisan.tsx, lib/kartu-bagikan.tsx, components/site/Remah.tsx, lib/data-terstruktur.ts · Rancang ulang F7: templat tulisan, Rujukan, Baca Juga, gambar bagikan, jejak halaman, data terstruktur
-- [x] app/infografik, features/infografik/Cuplikan.tsx, sorotan.ts · Rancang ulang F8: poster terbaca di ponsel, angka dalam tabel, daftar berketerangan
+- [x] app/infografik, features/infografik/Cuplikan.tsx · Rancang ulang F8: daftar berketerangan; sejak 30 Des 2026 gambarnya tidak dipotong
 - [x] lib/gambar-kecil.ts, tools/grafis/kecil.py, components/site/PetaSampul.tsx, app/layout.tsx · Rancang ulang F9: gambar kecil, data lapisan peta saat dibuka, huruf miring terpisah
 - [x] app/globals.css, features/jalan/peta-bus, features/langit-laut, tests/e2e/tulisan.spec.ts · Rancang ulang F10: fokus tidak tertutup menu, teks paling kecil 12 px, kontras, tautan dalam situs
 - [x] styles/tokens.css, features/hari-ini/media.css · Ubin berwarna dan ikon garis di beranda (29 Des 2026), diganti ikon komik di kotak abu (30 Des 2026)
@@ -1774,7 +1774,7 @@ Permintaan pemilik di luar spesifikasi awal. Statusnya di `docs/RENCANA-ROMBAK.m
 - [x] basisdata/, lib/basisdata.ts, lib/basisdata-skema.ts, features/konten/store-basisdata.ts, features/tukang/store-basisdata.ts, features/tukang/akun-admin.ts, scripts/admin.ts, docs/BASISDATA.md · Penyimpanan PostgreSQL dan login admin sendiri, pengganti Supabase (29 Des 2026). Teruji di komputer pengembang, belum dipasang di server
 - [x] /admin/makanan, features/konten/admin/AdminFoodCourt.tsx, scripts/ubahan-makan.ts · Tambah dan ubah food court lewat dashboard, tautan sumber wajib, koordinat tetap lewat lembar koordinat. Teruji di mode contoh
 - [x] /jurnal, /jurnal/rubrik/[rubrik], features/jurnal/rubrik.ts, susunan.ts, features/infografik/Sisipan.tsx, admin/SimpulInfografik.tsx · Susunan Jurnal (30 Des 2026): enam rubrik, topik, wilayah, dan infografik di dalam tulisan
-- [x] /infografik, /infografik/[slug], features/infografik/, /admin/infografik · Infografik: lima poster bawaan dari data terverifikasi dan unggahan dashboard
+- [x] /infografik, /infografik/[slug], features/infografik/, /admin/infografik · Infografik: poster dari tulisan yang sudah diperiksa dan unggahan dashboard. Lima poster bawaan dihapus 30 Des 2026, alamatnya dialihkan
 - [x] components/site/SiteFooter.tsx, components/site/FormNewsletter.tsx, /api/newsletter, /admin/newsletter · Kaki situs dan newsletter, dibuka setelah basis data tersambung
 - [ ] /api/admin/terbitkan · Belum pernah dijalankan melawan Railway sungguhan, menunggu izin pemilik. Di VPS tombol ini perlu cara lain untuk membangun ulang situs
 - [x] app/page.tsx, features/makan/components/MakanSekarang.tsx, features/peta/PetaMuat.tsx, styles/tokens.css, lib/site.ts (`MENU`) · Rancang ulang beranda, menu enam kelompok, dan token (29 Des 2026)

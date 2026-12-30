@@ -1,9 +1,8 @@
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
-import { sorotanPoster } from "@/features/infografik/sorotan";
 import { semuaInfografik, sumberGambar } from "@/features/konten/baca";
 import { kartuBagikan, UKURAN_BAGIKAN } from "@/lib/kartu-bagikan";
 
-export const alt = "Judul dan angka utama infografik";
+export const alt = "Judul dan gambar infografik";
 export const size = UKURAN_BAGIKAN;
 export const contentType = "image/jpeg";
 export const revalidate = 3600;
@@ -17,9 +16,7 @@ export default async function Gambar({ params }: { params: Promise<{ slug: strin
   return kartuBagikan({
     kicker: `Infografik · ${i.topik}`,
     judul: i.judul,
-    gambar: i.gambar && (await sumberGambar(i.gambar.src)),
-    // Judul dan angka infografik unggahan ada di bagian atasnya.
-    posisi: "top",
-    sorotan: i.poster && sorotanPoster(i.poster),
+    gambar: await sumberGambar(i.gambar.sampul ?? i.gambar.src),
+    posisi: "utuh",
   });
 }

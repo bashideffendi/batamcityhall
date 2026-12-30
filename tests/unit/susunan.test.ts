@@ -26,6 +26,7 @@ const g = (slug: string, hari: number): Infografik => ({
   ringkasan: "Ringkasan.",
   tanggal: `2026-12-${String(hari).padStart(2, "0")}`,
   penulis: "Redaksi Uji",
+  gambar: { src: "/grafis/uji.webp", w: 1080, h: 3000, deskripsi: "Isi." },
 });
 const slug = (daftar: { slug: string }[]) => daftar.map((x) => x.slug);
 

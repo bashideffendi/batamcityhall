@@ -590,15 +590,39 @@ test.describe("masukan 7 November", () => {
     await expect(form.getByText("Terima kasih. Alamat email tercatat.")).toBeVisible({ timeout: 20_000 });
   });
 
-  test("Infografik: kisi poster dan halaman detail", async ({ page }) => {
+  test("Infografik: kartu membuka tulisannya, posternya tampil utuh di tulisan dan di halamannya sendiri", async ({ page }) => {
     await page.goto("/infografik");
     await expect(page.getByRole("heading", { level: 1, name: "Infografik" })).toBeVisible();
-    expect(await page.locator(".ig-kartu").count()).toBeGreaterThanOrEqual(5);
-    await page.getByRole("link", { name: /Dari Sekitar 6\.000 Jiwa pada 1965/ }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dari Sekitar 6.000 Jiwa pada 1965");
-    await expect(page.locator(".ig-figur")).toContainText("1.394.459");
-    await expect(page.locator(".ig-figur")).toContainText("1.296.960");
-    await expect(page.locator("#isi").getByRole("link", { name: /Batam dalam Angka/ })).toHaveAttribute("href", "/cerita/angka");
+    await expect(page.locator(".ig-cuplikan img").first()).toHaveCSS("object-fit", "contain");
+    await page.getByRole("link", { name: /Dua Cerita di Balik Nama Teh Obeng/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dua Cerita di Balik Nama Teh Obeng di Batam");
+    const utuh = async () => {
+      const g = page.getByRole("img", { name: "Infografik: Teh, Teh Peng, atau Teh-O-Peng?" });
+      await g.scrollIntoViewIfNeeded();
+      const k = await g.evaluate((e: HTMLImageElement) => {
+        const { x, right, width, height } = e.getBoundingClientRect();
+        return { rasio: height / width, x, kanan: innerWidth - right, atribut: Number(e.getAttribute("height")) / Number(e.getAttribute("width")) };
+      });
+      expect(Math.abs(k.rasio - k.atribut)).toBeLessThan(0.02);
+      expect(k.x).toBeGreaterThanOrEqual(-0.5);
+      expect(k.kanan).toBeGreaterThanOrEqual(-0.5);
+    };
+    await utuh();
+    await page.locator(".ig-sisipan").getByRole("link", { name: "Teh, Teh Peng, atau Teh-O-Peng?", exact: true }).click();
+    await expect(page).toHaveURL(/\/infografik\/teh-teh-peng-teh-o-peng$/);
+    await utuh();
+    await expect(page.locator("#ig-isi-teks")).toContainText("Teh-o-peng: tanpa susu, pakai es.");
+  });
+
+  test("alamat infografik lama yang dihapus membuka halaman yang memuat datanya", async ({ page }) => {
+    for (const [lama, baru] of [
+      ["penduduk-batam-dari-1965", "/cerita/angka"],
+      ["lima-nomor-darurat", "/info/darurat"],
+      ["peta-rasa-batam", "/makan/hidangan"],
+    ]) {
+      await page.goto(`/infografik/${lama}`);
+      expect(new URL(page.url()).pathname).toBe(baru);
+    }
   });
 });
 

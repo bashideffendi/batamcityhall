@@ -1,6 +1,6 @@
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
-import { angkaKe, sorotanPoster, tabelPoster } from "@/features/infografik/sorotan";
 import { bacaJuga, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import { artikel, kumpulanData, remahLd } from "@/lib/data-terstruktur";
 
@@ -20,6 +20,19 @@ describe("tulisan Jurnal di repo", () => {
     expect(t.rujukan?.length).toBeGreaterThan(0);
     for (const r of t.rujukan ?? []) expect(r, "rujukan berupa teks tanpa tautan").not.toMatch(/https?:|www\./);
     expect(t.ketGambar).toBeTruthy();
+  });
+});
+
+describe("infografik di tulisan repo", () => {
+  it("disisipkan menurut alamatnya, sudah terbit, dan tidak ikut terbaca sebagai paragraf", () => {
+    const slug = new Set(INFOGRAFIK_REPO.map((i) => i.slug));
+    const berinfografik = TULISAN.filter((t) => t.dok);
+    expect(berinfografik.length).toBeGreaterThan(0);
+    for (const t of berinfografik) {
+      for (const b of t.dok!.content) if (b.type === "infografik") expect(slug, t.slug).toContain(b.attrs.slug);
+      expect(t.dok!.content.filter((b) => b.type === "paragraph")).toHaveLength(t.isi.length);
+      expect(t.isi.every((p) => typeof p === "string")).toBe(true);
+    }
   });
 });
 
@@ -44,6 +57,11 @@ describe("Baca Juga", () => {
     expect(bacaJuga({ ...T, terkait: [ganda] }, [T], info).map((b) => b.href)).toEqual(["/infografik/a", "/infografik/b"]);
   });
 
+  it("tidak menawarkan infografik yang sudah tampil di dalam tulisannya", () => {
+    const dok: Tulisan["dok"] = { type: "doc", content: [{ type: "infografik", attrs: { slug: "a" } }] };
+    expect(bacaJuga({ ...T, dok }, [T], info).map((b) => b.href)).toEqual(["/infografik/b"]);
+  });
+
   it("pilihan yang sudah ditarik tidak tampil, dan yang berganti judul memakai judul terbaru", () => {
     const pilihan = [
       { judul: "Sudah Ditarik", href: "/jurnal/hilang", jenis: "Asal-Usul" },
@@ -54,22 +72,14 @@ describe("Baca Juga", () => {
   });
 });
 
-describe("isi infografik dalam teks", () => {
-  const poster = INFOGRAFIK_REPO.flatMap((i) => (i.poster ? [i.poster] : []));
-
-  it.each(poster)("tabel %s lengkap dan angka sorotannya terisi", (id) => {
-    const { kepala, baris } = tabelPoster(id);
-    expect(baris.length).toBeGreaterThan(1);
-    for (const b of baris) {
-      expect(b).toHaveLength(kepala.length);
-      for (const sel of b) expect(sel).not.toMatch(/^$|NaN|undefined/);
-    }
-    expect(sorotanPoster(id).angka).toMatch(/\d/);
-  });
-
-  it("jumlah kunjungan per negara sama dengan totalnya", () => {
-    const nilai = tabelPoster("wisman").baris.map((b) => angkaKe(b[1]));
-    expect(nilai.slice(0, -1).reduce((a, b) => a + b, 0)).toBe(nilai.at(-1));
+describe("infografik di repo", () => {
+  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, sampulnya persegi, isinya ada dalam teks", async (_, i) => {
+    const { w, h, src, sampul, deskripsi } = i.gambar;
+    expect(await sharp(`public${src}`).metadata()).toMatchObject({ width: w, height: h });
+    const s = await sharp(`public${sampul}`).metadata();
+    expect(s.width).toBe(s.height);
+    expect(deskripsi.length).toBeGreaterThan(80);
+    expect(i.sumber).toBeTruthy();
   });
 });
 

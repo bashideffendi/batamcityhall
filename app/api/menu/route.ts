@@ -8,8 +8,8 @@ import { diKelompok, LIPUTAN } from "@/lib/rubrik";
 export const revalidate = 300;
 
 const JUMLAH = 4;
-const SAMPUL_POSTER = { penduduk: "kampung", laut: "laut", wisman: "pelabuhan", darurat: "jalan", makan: "makan" };
-export type KartuMenu = { href: string; judul: string; gambar: string; contoh?: true };
+/** `utuh`: gambarnya poster panjang, jadi diperkecil dan tidak dipotong. */
+export type KartuMenu = { href: string; judul: string; gambar: string; contoh?: true; utuh?: true };
 
 const kartu = (t: Tulisan): KartuMenu => ({
   href: `/jurnal/${t.slug}`,
@@ -26,8 +26,8 @@ export async function GET() {
     infografik: infografik.slice(0, JUMLAH).map((i) => ({
       href: `/infografik/${i.slug}`,
       judul: i.judul,
-      // Infografik bawaan digambar dari data, jadi di menu diwakili gambar yang temanya paling dekat.
-      gambar: i.gambar?.src ?? `/grafis/sampul-komik/kecil/${SAMPUL_POSTER[i.poster ?? "penduduk"]}.webp`,
+      gambar: i.gambar.sampul ?? i.gambar.src,
+      ...(i.gambar.sampul ? {} : { utuh: true as const }),
     })),
     ...Object.fromEntries(LIPUTAN.map((r) => [r.id, semua.filter((t) => t.rubrik === r.nama).slice(0, JUMLAH).map(kartu)])),
   };
