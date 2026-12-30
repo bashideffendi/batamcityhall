@@ -348,6 +348,46 @@ test.describe("Cuaca dan CCTV", () => {
     await expect(page.locator(".cu-panel")).toBeVisible();
   });
 
+  test("laptop: hanya halamannya yang bergulir, peta tetap terlihat", async ({ page }) => {
+    const TINGGI = 600;
+    await page.setViewportSize({ width: 1366, height: TINGGI });
+    await tiruSumber(page);
+    for (const mode of ["hujan", "ombak", "cctv"] as const) {
+      await page.goto(HALAMAN_MODE[mode]);
+      await petaSiap(page);
+      const ukur = () =>
+        page.evaluate(() => {
+          const kotak = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+          const panel = document.querySelector(".cu-panel")!;
+          return {
+            sisaPanel: panel.scrollHeight - panel.clientHeight,
+            gulirPanel: getComputedStyle(panel).overflowY,
+            peta: [Math.round(kotak(".cu-peta").top), Math.round(kotak(".cu-peta").bottom)],
+            panel: Math.round(kotak(".cu-panel").top),
+            bawahPanel: Math.round(kotak(".cu-panel").bottom),
+          };
+        });
+      // Daftar kecamatan dan kamera datang sesudah petanya; ukur sesudah isinya lengkap.
+      if (mode !== "ombak") await expect.poll(async () => (await ukur()).bawahPanel, { message: mode }).toBeGreaterThan(TINGGI + 150);
+      const awal = await ukur();
+      expect([awal.gulirPanel, awal.sisaPanel], mode).toEqual(["visible", 0]);
+      expect(awal.peta[1], mode).toBe(TINGGI);
+      // Isi Tinggi Gelombang lebih pendek daripada petanya, jadi tidak ada yang perlu digulir di sampingnya.
+      if (mode === "ombak") continue;
+      await page.evaluate(() => window.scrollTo(0, 150));
+      await expect.poll(async () => (await ukur()).panel, { message: mode }).toBe(awal.panel - 150);
+      expect((await ukur()).peta, mode).toEqual(awal.peta);
+    }
+  });
+
+  test("Radar Hujan menyebut sumber radarnya, tanpa Tempat Berteduh dan catatan akurasi", async ({ page }) => {
+    await tiruSumber(page);
+    await page.goto(HALAMAN_MODE.hujan);
+    await petaSiap(page);
+    await expect(page.getByText("Sumber radar: Meteorological Service Singapore")).toBeVisible();
+    await expect(page.locator(".cu-panel")).not.toContainText(/Berteduh|kurang akurat|bukan hujan/);
+  });
+
   test("tidak ada sisa Leaflet atau CARTO", async ({ page }) => {
     await tiruSumber(page);
     const luar: string[] = [];

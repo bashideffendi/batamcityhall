@@ -89,7 +89,7 @@ Kartu Pos tetap dapat diisi dan dicetak dari peramban. Koleksi cat air menyiapka
 ## Tambahan fase 3 (tidak ada di situs lama)
 
 - ✔ Koordinat dari `tools/import_koordinat.py` sampai ke `/makan` — tes unit
-- ✔ "Lagi hujan di {kecamatan}" di detail Makan, "Buat berteduh" di detail hujan — e2e
+- ✔ "Lagi hujan di {kecamatan}" di detail Makan, "Buat berteduh" di detail hujan dihapus atas permintaan pemilik 31 Des 2026 — e2e
 - ✔ Rating tetap tidak tampil, termasuk di direktori — tes unit dan e2e
 - ✔ Feri terakhir di detail Makan — fase 4, e2e
 

@@ -50,6 +50,13 @@
   line-height: 1.4;
 }
 
+.cu-asal {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--c-ink-2);
+}
+
 /* Peta dan pemutar waktunya satu wadah, supaya keduanya ikut ke layar penuh. */
 .cu-peta {
   display: grid;
@@ -932,11 +939,22 @@ main .cu-jawab p {
 }
 
 @media (min-width: 900px) {
+  /* Halamannya yang bergulir, bukan panelnya: peta dan submenu menempel, kolom kiri lewat di sampingnya. */
+  .app-root.cu-halaman {
+    --cu-atas: var(--kepala-h);
+  }
+  :root:has(.bch-submenu) .app-root.cu-halaman {
+    --cu-atas: calc(var(--kepala-h) + var(--tap-min) + 1px);
+  }
+  :root:has(.cu-kerja) .bch-submenu {
+    position: sticky;
+    top: var(--kepala-h);
+    z-index: 24;
+    background: var(--bch-paper);
+  }
   .cu-kerja {
     grid-template: "jawab peta" auto "panel peta" minmax(0, 1fr) / 400px minmax(0, 1fr);
     gap: 0 24px;
-    /* Kepala halaman 175 px, 134 px mulai 1024 px (diukur 29 Des 2026). */
-    height: clamp(560px, calc(100dvh - 175px), 900px);
     padding-left: var(--cu-tepi);
     border-bottom: 1px solid var(--c-line);
   }
@@ -944,17 +962,16 @@ main .cu-jawab p {
     grid-area: jawab;
     padding: 20px 0 0;
   }
-  /* Batang gulir ada di sela panel dan peta, jadi isi panel selebar kartu jawaban di atasnya. */
   .cu-panel {
     grid-area: panel;
-    overflow-y: auto;
-    margin: 18px -20px 0 0;
-    padding: 4px 20px 24px 0;
-    scrollbar-width: none;
+    padding: 22px 0 32px;
   }
   .cu-peta {
     grid-area: peta;
-    position: relative;
+    position: sticky;
+    top: var(--cu-atas);
+    align-self: start;
+    height: clamp(420px, calc(100dvh - var(--cu-atas)), 900px);
   }
   .cu-peta:not([data-fullscreen]) .cu-bidang {
     height: auto;
@@ -988,11 +1005,6 @@ main .cu-jawab p {
   }
   .cu-peta[data-fullscreen] .cu-waktu > :only-child {
     grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1024px) {
-  .cu-kerja {
-    height: clamp(560px, calc(100dvh - 134px), 900px);
   }
 }
 @media (max-height: 480px) and (min-width: 700px) {

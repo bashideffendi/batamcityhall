@@ -161,6 +161,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 33. **Panel menu Infografik** memuat empat poster 9:16 utuh berjajar, judulnya di bawah gambar (pemilik 31 Des 2026: "jelek kali ah tampilan infografik disini").
 > 34. **Mesin pencari boleh, pelatihan AI tidak** (pemilik 31 Des 2026). Daftar robotnya di `lib/robot.ts`, dan nama baru hanya ditambah sesudah dibaca di dokumentasi pemiliknya. Robot pencari dan pratinjau tautan tidak pernah ditolak. Halaman direktori dibatasi 300 per 5 menit per alamat. Pembaca yang alamatnya tidak terbaca tidak dibatasi.
 > 35. **Halaman Dataset** (pemilik 30 Des 2026: "page dataset ini bisa dirapikan dan dipercantik?", disetujui dari contoh gambar). Halaman depan: jumlah dataset dan kotak cari paling atas, Asal Data, Menurut Tema (dua belas kartu bergambar, tanpa contoh judul), Data Pilihan (tiga diagram), lalu Tentang Data Ini. Halaman tema: daftar tema di kiri, kotak cari, saringan penyedia dan tahun, 25 baris sekali tampil, yang terbaru di atas. Halaman satu dataset: empat kotak ringkasan, diagram, tabel, lalu Rincian dan Dataset Serupa di kanan. Diagram hanya untuk tabel yang lolos semua syarat di `features/dataset/diagram.ts`; tabel yang angkanya meragukan, satuannya tidak jelas, atau punya catatan kualitas tampil tanpa diagram. Warna batang `--ds-w1` sampai `--ds-w3` sudah diuji untuk buta warna di dua tema; teksnya selalu warna tinta. Dataset yang judul dan isinya sama persis ditampilkan sekali, dan alamat lamanya dialihkan lewat `data/dataset/alihan.json`.
+> 36. **Halaman peta cuaca dan CCTV** (pemilik 31 Des 2026: "aku gasuka scroll page disini, ada mentok dengan yg dibawahnya", "sumber radar ga dikasih", "tempet berteduh ga perlu"). Di layar lebar hanya halamannya yang bergulir; peta dan submenu menempel, dan panel kiri tidak boleh punya gulir sendiri. Radar Hujan menulis "Sumber radar: Meteorological Service Singapore" di bawah kartu jawaban, sebagai pengecualian dari 1.5, tanpa tautan. Catatan yang merendahkan data sendiri ("kurang akurat", "kadang bukan hujan") tidak ditulis di halaman.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -610,7 +611,7 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
   - Contoh baris: 13.00 · Hujan petir · 33 °C
 - Bagian: **Kondisi Saat Ini**
   - Label: Prakiraan 2 jam · Hujan terdekat · Kualitas udara (PSI) · Indeks UV · Angin
-- Catatan akurasi (di bawah legenda): Radar berpusat di Singapura sehingga pulau-pulau di selatan Batam terpantau kurang akurat. Bercak yang diam di satu tempat kadang bukan hujan.
+- Sumber (di bawah kartu jawaban): Sumber radar: Meteorological Service Singapore
 - Arti status:
   - Langsung: umur citra kurang dari 15 menit.
   - Tertunda: umur citra 15 sampai 30 menit.

@@ -25,7 +25,7 @@ Aturan:
 - [x] /makan (9 route), docs/PARITAS.md semua butir batam-bites lulus kecuali satu sebagian (situs belum punya tombol bahasa, Makan punya tombol sendiri) · batam-bites: semua fitur di daftar paritas berjalan di /makan
 - [x] scripts/konversi-makan.mjs, data/places/17-batam-bites.json · batam-bites: data dipindah ke data/makan/, konversi ke data/places/17-batam-bites.json, kategori `kuliner` ditambahkan
 - [x] features/makan, data/koordinat_perlu_diisi.csv · batam-bites: 117 koordinat perkiraan ditandai perlu_cek_ulang dan masuk CSV koordinat
-- [x] features/direktori/HujanKecamatan.tsx dan Berteduh.tsx di /info/tempat/[id], /makan/tempat/[slug], /cuaca; features/jalan/FeriTerakhir.tsx di Hari Ini dan /makan/tempat/[slug]; hujan per kecamatan di /mural · HujanKecamatan dan Berteduh jalan; feri terakhir (F4) dan mural belum · Widget silang (hujan per kecamatan di kartu, berteduh terdekat, feri terakhir di detail makan, Hari Ini, mural)
+- [x] features/direktori/HujanKecamatan.tsx (Berteduh.tsx dihapus atas permintaan pemilik 31 Des 2026) di /info/tempat/[id], /makan/tempat/[slug], /cuaca; features/jalan/FeriTerakhir.tsx di Hari Ini dan /makan/tempat/[slug]; hujan per kecamatan di /mural · HujanKecamatan dan Berteduh jalan; feri terakhir (F4) dan mural belum · Widget silang (hujan per kecamatan di kartu, berteduh terdekat, feri terakhir di detail makan, Hari Ini, mural)
 - [x] KecamatanLayer, atribusi di peta dan Credit · Batas kecamatan BIG dari hujandibatam dipakai ulang (lisensi dicatat)
 - [x] lib/site.ts · Atribusi gabungan di footer/kolofon
 - [x] lib/redirect-lama.ts (dites tests/unit/redirect-lama.test.ts), deploy/situs-lama/ (vercel.json dan sw.js per situs); eksekusi menunggu izin pemilik · Peta redirect 301 + sw.js pengganti siap (eksekusi hanya setelah izin pemilik proyek)
@@ -153,7 +153,7 @@ Aturan:
     - [x] features/peta/style.ts baseStyle dipakai bersama oleh PetaTempat, PetaLangit, PetaMakan, PetaJalan, PetaKampungTua, PetaDulu, PetaVibe · Domain payung + satu peta dasar bersama (MapLibre + style ilustrasi); semua jadi layer {F1}
     - [-] menunggu pemilik: izin mengubah dan mengalihkan situs lama; peta redirect siap di deploy/situs-lama dan lib/redirect-lama.ts · Fase transisi: kedua situs lama tetap hidup, header bersama, redirect pelan-pelan {F9}
     - [x] lib/data/schema.ts · Data bersama: satu skema "tempat" untuk resto dan tukang (id, nama, koordinat, kategori, kecamatan, sumber, terakhir dicek) {F3}
-    - [x] HujanKecamatan, Berteduh · Widget silang: resto "lagi hujan di sini"; peta hujan "warung kopi terdekat buat berteduh" {F3}
+    - [x] HujanKecamatan (Berteduh dihapus atas permintaan pemilik 31 Des 2026) · Widget silang: resto "lagi hujan di sini"; peta hujan "warung kopi terdekat buat berteduh" {F3}
   - [-] menunggu pemilik: ikon landmark dan ilustrasi dari ilustrator; gaya chart pengganti sudah ada di features/peta/style.ts · 01 › Konsep visual
     - [-] diganti palet chart 05/00 · Gaya line art goyah + palet terbatas (oranye senja, biru Selat, hijau bakau, kuning ruko), satu spot color per section -- DIGANTI palet chart 05/00 {F1}
     - [-] menunggu pemilik: ikon landmark garis dari ilustrator (PLAN butir 9); style kertas OSM sudah ada di features/peta/style.ts · Peta hibrida: vektor OSM di-style "kertas" + ikon landmark garis (bukan menggambar seluruh peta) {F1}

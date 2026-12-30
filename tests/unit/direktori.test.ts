@@ -4,7 +4,6 @@ import nasional from "@/data/darurat/nomor_darurat_09.json";
 import panduan from "@/data/panduan/urusan_tanah.json";
 import stats from "@/data/places_stats.json";
 import { kelengkapan } from "@/features/direktori/angka";
-import { pilihBerteduh } from "@/features/direktori/Berteduh";
 import {
   adalahTerbuka,
   alamatPublik,
@@ -482,24 +481,6 @@ describe("impor koordinat ke Makan", () => {
 
   it("data Makan tetap tanpa rating", () => {
     expect(JSON.stringify(tempatMakan[0])).not.toMatch(/"rating"|"reviews"/);
-  });
-});
-
-describe("berteduh", () => {
-  const b = (id: string, s: string, c: string, k = "kuliner") => ({ id, s, c, k }) as ReturnType<typeof barisIndeks>;
-
-  it("hanya kopitiam dan kafe di kecamatan yang hujan, maksimal tiga", () => {
-    const baris = [
-      b("a", "kopitiam", "Lubuk Baja"),
-      b("b", "cafe", "Lubuk Baja"),
-      b("c", "bakso", "Lubuk Baja"),
-      b("d", "kopitiam", "Nongsa"),
-      b("e", "kopitiam", "Lubuk Baja", "wisata"),
-      b("f", "kopitiam", "Lubuk Baja"),
-      b("g", "cafe", "Lubuk Baja"),
-    ];
-    expect(pilihBerteduh(baris, ["LUBUK BAJA"]).map((x) => x.id)).toEqual(["a", "b", "f"]);
-    expect(pilihBerteduh(baris, [])).toEqual([]);
   });
 });
 

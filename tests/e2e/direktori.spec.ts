@@ -476,13 +476,6 @@ test.describe("pin di peta beranda", () => {
 });
 
 test.describe("widget silang", () => {
-  test("tempat berteduh di Cuaca dan Laut hanya saat hujan di Batam", async ({ page }) => {
-    await page.unrouteAll();
-    await tiruApi(page, "Lubuk Baja");
-    await page.goto("/cuaca/hujan");
-    await expect(page.getByRole("heading", { name: "Tempat Berteduh" })).toBeVisible();
-  });
-
   test("Makan menampilkan hujan di kecamatannya", async ({ page }) => {
     const p = (tempat as { id: string; kategori: string; kecamatan: string | null }[]).find(
       (x) => x.kategori === "kuliner" && x.kecamatan,

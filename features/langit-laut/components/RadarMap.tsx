@@ -43,7 +43,6 @@ import { useRevisit } from "@/features/langit-laut/hooks/usePolling";
 import { useRadar } from "@/features/langit-laut/hooks/useRadar";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
-import Berteduh from "@/features/direktori/Berteduh";
 import CctvLayer from "./CctvLayer";
 import CctvPlayer from "./CctvPlayer";
 import { IconWarn } from "./icons";
@@ -449,6 +448,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
         <div className="cu-jawab">
           <h1 className="sr-only">{JUDUL[mode]}</h1>
           {kartu}
+          {mode === "hujan" && <p className="cu-asal">Sumber radar: Meteorological Service Singapore</p>}
           {mode === "hujan" && cuacaKalimat && (
             <p className="cu-peringatan" data-peringatan-cuaca>
               <Link href="/cuaca/peringatan" prefetch={false}>
@@ -564,12 +564,6 @@ export default function RadarMap({ mode }: { mode: Mode }) {
               </h2>
               <RainOpacity opacity={opacity} onOpacity={onOpacity} />
             </section>
-          )}
-          {mode === "hujan" && <Berteduh echo={radar.echo} segar={rv.fresh} />}
-          {mode === "hujan" && (
-            <p className="cu-catatan">
-              Radarnya di Singapura, jadi pulau di selatan Batam terpantau kurang akurat. Bercak yang diam kadang bukan hujan.
-            </p>
           )}
           <p className="cu-aksi">
             <button type="button" className="bch-btn" data-variant="ghost" onClick={onShare}>

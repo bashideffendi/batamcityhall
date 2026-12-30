@@ -1782,21 +1782,6 @@ a.bch-card:hover {
   line-height: 1.05;
   min-height: 44px;
 }
-.bch-berteduh {
-  margin-block: var(--bch-space-4);
-}
-.bch-berteduh h3 {
-  margin: 0 0 var(--bch-space-2);
-  font-size: var(--bch-text-body);
-}
-.bch-berteduh span,
-.bch-berteduh p {
-  font-size: var(--bch-text-small);
-  color: var(--bch-ink-muted);
-}
-.bch-berteduh p {
-  margin: var(--bch-space-2) 0 0;
-}
 @media (max-width: 640px) {
   .bch-tabel-tumpuk thead {
     position: absolute;

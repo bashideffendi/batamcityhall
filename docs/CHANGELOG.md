@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-31 · Peta cuaca tanpa gulir di dalam panel
+
+Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 36.
+
+- Di laptop, kolom kiri Radar Hujan, Tinggi Gelombang, dan CCTV tidak lagi punya gulir sendiri. Yang bergulir hanya halamannya, sedangkan peta dan submenu tetap terlihat.
+- Radar Hujan menyebut sumber radarnya di bawah kartu jawaban.
+- Tempat Berteduh dan catatan akurasi radar dihapus dari Radar Hujan.
+
 ## 2026-12-31 · Halaman Dataset disusun ulang
 
 Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 35.
