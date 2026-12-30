@@ -7,7 +7,7 @@ Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media
 - Tombol merah Darurat 112 di pojok kanan atas dihapus. Lima nomor darurat tetap ada di kaki semua halaman dan di Layanan Warga.
 - Di ponsel jarak antarnama menu disamakan 20 px, dan menu rubrik mulai dari tepi kiri yang sama dengan logo, tidak lagi dibagi rata sampai tepi kanan. Submenu yang lebih panjang dari layar memudar di tepi kanan, seperti baris hitam.
 - Baris hitam info kota tetap menempel bersama menu rubrik saat halaman digulir, di laptop dan ponsel. Panel samping yang ikut menempel (peta Makan, Direktori, Kartu Pos, Sejarah, editor Jurnal) turun menyesuaikan, dan tidak lagi terpotong menu di laptop.
-- Judul peta di beranda dari Peta Batam menjadi Isometric Batam, dengan huruf miring seperti nama laut di atlas. Judul, Jelajahi Peta, −, dan + pindah ke kanan peta supaya tidak beradu dengan logo; atribusi OpenStreetMap ke kiri bawah.
+- Judul peta di beranda dari Peta Batam menjadi Isometric Batam, dengan huruf yang rebah di laut mengikuti sudut isometrik petanya. Judul, Jelajahi Peta, −, dan + pindah ke kanan peta supaya tidak beradu dengan logo; atribusi OpenStreetMap ke kiri bawah.
 - Pemutar CCTV menutupi seluruh layar termasuk kepala situs, dan tombol tutupnya selalu terlihat di layar pendek.
 - Tes di `tests/e2e/rombak.spec.ts`, `sampul.spec.ts`, `beranda-modul.spec.ts`, dan `langit-laut.spec.ts` disesuaikan. Tes hapus tulisan di `jurnal-admin.spec.ts` menunggu penyegaran beranda, karena sesekali gagal.
 

@@ -24,12 +24,10 @@ test.describe("sampul beranda", () => {
     expect(utama?.y ?? 0).toBeGreaterThanOrEqual((kotak?.y ?? 0) + (kotak?.height ?? 0));
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
     await expect(sampul.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
-    // Judul peta dan tombolnya di kanan, tidak di bawah logo; judul tepat di atas tombol (pemilik 30 Des 2026).
+    // Judul peta dan tombolnya di kanan, tidak di bawah logo; judul di atas tombol (pemilik 30 Des 2026).
     const judul = await sampul.getByRole("heading", { name: SAMPUL }).boundingBox();
     const tombol = await sampul.getByRole("button", { name: "Jelajahi Peta" }).boundingBox();
-    const jarak = (tombol?.y ?? 0) - ((judul?.y ?? 0) + (judul?.height ?? 0));
-    expect(jarak).toBeGreaterThanOrEqual(4);
-    expect(jarak).toBeLessThanOrEqual(16);
+    expect((tombol?.y ?? 0) - ((judul?.y ?? 0) + (judul?.height ?? 0))).toBeGreaterThanOrEqual(-6);
     const logo = await page.locator("header.bch-kepala a").first().boundingBox();
     for (const x of [judul?.x ?? 0, tombol?.x ?? 0]) expect(x).toBeGreaterThan((logo?.x ?? 9999) + (logo?.width ?? 0));
   });
