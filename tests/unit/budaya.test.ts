@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import acara from "@/data/budaya/acara.json";
 import kamus from "@/data/budaya/kamus.json";
-import komunitas from "@/data/budaya/komunitas.json";
+import komunitas from "@/data/komunitas/daftar.json";
 import tradisi from "@/data/budaya/tradisi_melayu.json";
 import tempat from "@/data/places.json";
 import { buatPencariKata, hurufDari } from "@/features/budaya/cari";
@@ -12,12 +12,10 @@ import {
   belumDiperiksaPenutur,
   daftarAcara,
   daftarKata,
-  daftarKomunitas,
   daftarTempatAcara,
   daftarTradisi,
   ISTILAH_ETNIS_LAMA,
   adaKonteksKata,
-  kanalKomunitas,
   PENGANTAR_BUDAYA,
   pisahKurung,
   statusAcara,
@@ -206,7 +204,6 @@ describe("data mentah", () => {
   it("bebas emoji status", () => {
     for (const isi of [
       acara.map((a) => [a.nama, a.lokasi, a.penyelenggara, a.tabel.map((t) => [t.status, t.lokasi])]),
-      komunitas,
       tradisi,
     ]) {
       expect(JSON.stringify(isi)).not.toMatch(IKON);
@@ -321,42 +318,24 @@ describe("budaya Melayu", () => {
 });
 
 describe("komunitas", () => {
-  const daftar = daftarKomunitas();
-
-  it("semua komunitas tampil, termasuk anggota entri gabungan", () => {
-    expect(daftar).toHaveLength(komunitas.length);
-    idSama(daftar, komunitas);
-    for (const k of komunitas) {
-      if (k.anggota) expect(daftar.find((x) => x.id === k.id)?.anggota).toEqual(k.anggota);
-    }
+  it("tiap kartu punya logo di repo dan akun yang tidak berulang", () => {
+    expect(new Set(komunitas.map((k) => k.id)).size).toBe(komunitas.length);
+    expect(new Set(komunitas.map((k) => k.instagram)).size).toBe(komunitas.length);
+    for (const k of komunitas) expect(existsSync(join(process.cwd(), "public", k.logo)), k.nama).toBe(true);
   });
 
-  it("kanal hanya tampil bila status persis terverifikasi", () => {
-    const berkanal = daftar.filter((k) => k.kanal).map((k) => k.id);
-    expect(berkanal).toEqual(["kom-001", "kom-004", "kom-010"]);
-    for (const k of daftar) expect(k.kanal?.href ?? "", k.id).not.toMatch(/\.go\.id/);
-    // Akun Instagram tampil sebagai logo dan nama akun, tanpa kata "Instagram".
-    const akun = daftar.flatMap((k) => (k.kanal?.instagram ? [k.kanal.teks] : []));
-    expect(akun).toEqual(["@sukalaribatam", "@batam_10k"]);
-    expect(kanalKomunitas({ kontak_publik: "IG @akun_belum_dicek", status: "Belum Terverifikasi" })).toBeNull();
-    expect(kanalKomunitas({ kontak_publik: "runningcrews.com", status: "Belum Terverifikasi" })).toBeNull();
-    expect(kanalKomunitas({ kontak_publik: "kebudayaan.kemdikbud.go.id/bpnbkepri", status: "Tercatat" })).toBeNull();
-  });
-
-  it("tidak ada nomor HP, email, atau WhatsApp", () => {
-    const teks = JSON.stringify(daftar);
+  it("tidak ada nomor HP, email, WhatsApp, atau emoji", () => {
+    const teks = JSON.stringify(komunitas.map((k) => [k.nama, k.kegiatan, k.instagram]));
     expect(teks).not.toMatch(/(\+62|\b08)\d{7,}/);
     expect(teks).not.toMatch(/[\w.]+@[\w-]+\.[a-z]{2,}/i);
     expect(teks).not.toMatch(/wa\.me|whatsapp/i);
-  });
-
-  it("bebas ikon", () => {
-    expect(JSON.stringify(daftar)).not.toMatch(IKON);
+    expect(teks).not.toMatch(IKON);
   });
 
   it("sumber_rekomendasi_warga.json tidak dipakai halaman mana pun", () => {
     for (const berkas of [
       "features/budaya/data.ts",
+      "features/komunitas/data.ts",
       "app/komunitas/page.tsx",
       "app/things-to-do/page.tsx",
       "app/cerita/kamus/page.tsx",

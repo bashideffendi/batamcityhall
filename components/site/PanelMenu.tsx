@@ -39,7 +39,7 @@ export default function PanelMenu({ id, path, tutup }: Props) {
   if (!liputan && !kartu?.length) return null;
 
   return (
-    <div className="bch-panel-isi" data-liputan={liputan || undefined}>
+    <div className="bch-panel-isi" data-liputan={liputan || undefined} data-poster={id === "infografik" || undefined}>
       {liputan && (
         <ul className="rubrik">
           {LIPUTAN.map((r) => (
@@ -65,7 +65,7 @@ export default function PanelMenu({ id, path, tutup }: Props) {
             {kartu.map((t) => (
               <li key={t.href}>
                 <Link href={t.href} prefetch={false} onClick={tutup}>
-                  <Image src={t.gambar} alt="" width={180} height={120} unoptimized className={t.utuh && "utuh"} />
+                  <Image src={t.gambar} alt="" width={180} height={120} unoptimized />
                   <span>
                     {t.contoh && <small>Contoh · </small>}
                     {t.judul}

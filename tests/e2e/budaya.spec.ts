@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import acara from "../../data/budaya/acara.json" with { type: "json" };
 import kamus from "../../data/budaya/kamus.json" with { type: "json" };
-import komunitas from "../../data/budaya/komunitas.json" with { type: "json" };
+import komunitas from "../../data/komunitas/daftar.json" with { type: "json" };
 import tradisi from "../../data/budaya/tradisi_melayu.json" with { type: "json" };
 
 const HALAMAN = ["/things-to-do", "/cerita/kamus", "/cerita/budaya", "/komunitas"];
@@ -46,14 +46,6 @@ test.describe("semua item file data tampil", () => {
   test("budaya: jumlah kartu sama dengan tradisi_melayu.json", async ({ page }) => {
     await page.goto("/cerita/budaya");
     samaDengan(await idTampil(page, "data-tradisi"), tradisi);
-  });
-
-  test("komunitas: jumlah kartu sama dengan komunitas.json, anggota ikut tampil", async ({ page }) => {
-    await page.goto("/komunitas");
-    samaDengan(await idTampil(page, "data-komunitas"), komunitas);
-    for (const k of komunitas) {
-      for (const a of k.anggota ?? []) await expect(page.getByText(a, { exact: true })).toBeVisible();
-    }
   });
 });
 
@@ -205,19 +197,35 @@ test.describe("budaya", () => {
 });
 
 test.describe("komunitas", () => {
-  test("kanal hanya yang tercatat, tanpa catatan kerja dan tautan pemerintah", async ({ page }) => {
+  test("kartu logo, nama, dan akun; seluruh kartunya membuka Instagram", async ({ page }) => {
     await page.goto("/komunitas");
-    await expect(page.getByRole("link", { name: "Instagram @sukalaribatam" })).toBeVisible();
-    // Logo, bukan kata "Instagram".
-    await expect(page.getByRole("link", { name: "Instagram @sukalaribatam" })).toHaveText("@sukalaribatam");
-    await expect(page.getByRole("link", { name: "Instagram @sukalaribatam" }).locator("svg")).toHaveCount(1);
-    await expect(page.getByRole("link", { name: "Instagram @batam_10k" })).toBeVisible();
-    await expect(page.locator('[data-komunitas="kom-005"] [data-kanal]')).toHaveCount(0);
-    await expect(page.locator('[data-komunitas="kom-002"] [data-kanal]')).toHaveCount(0);
-    await expect(page.locator('main a[href*=".go.id"]')).toHaveCount(0);
-    const teks = await page.locator("main").innerText();
-    expect(teks).not.toMatch(/BASCOM|Tukang Langganan|wa\.me|(\+62|\b08)\d{7,}/);
-    expect(teks).not.toMatch(/Kanal belum dicek|Sumber:|Terakhir dicek/);
+    // Isinya bisa bertambah dari dashboard (jurnal-admin.spec.ts), jadi yang diperiksa yang dari repo.
+    for (const k of komunitas) {
+      const kartu = page.locator(`[data-komunitas="${k.instagram}"] a`);
+      await expect(kartu).toHaveAttribute("href", `https://www.instagram.com/${k.instagram}/`);
+      await expect(kartu).toContainText(k.nama);
+      await expect(kartu).toContainText(k.kegiatan);
+      await expect(kartu).toContainText(`@${k.instagram}`);
+      await kartu.scrollIntoViewIfNeeded();
+      await expect.poll(() => kartu.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth), { message: k.nama }).toBeGreaterThan(0);
+    }
+    expect(await page.locator("main").innerText()).not.toMatch(/wa\.me|(\+62|\b08)\d{7,}/);
+  });
+
+  test("tidak menghubungi Instagram sebelum kartunya diketuk", async ({ page }) => {
+    const luar: string[] = [];
+    page.on("request", (r) => /instagram|fbcdn|facebook/.test(new URL(r.url()).host) && luar.push(r.url()));
+    await page.goto("/komunitas", { waitUntil: "load" });
+    await page.mouse.wheel(0, 4000);
+    await page.waitForTimeout(500);
+    expect(luar).toEqual([]);
+  });
+
+  test("kartu sebaris sama tinggi dan halaman tidak bergeser ke samping", async ({ page }) => {
+    await page.goto("/komunitas");
+    const kotak = await page.locator(".kom-kartu").evaluateAll((k) => k.map((x) => x.getBoundingClientRect()).map((r) => [Math.round(r.top), Math.round(r.height)]));
+    for (const [atas, tinggi] of kotak) for (const [a, t] of kotak) if (a === atas) expect(t).toBe(tinggi);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 });
 
@@ -324,13 +332,7 @@ test.describe("Tempat dan Kegiatan: daftar bertahap", () => {
   });
 });
 
-test.describe("Komunitas dan Budaya Melayu berbaris", () => {
-  test("komunitas berbaris dan status Tercatat tidak tampil", async ({ page }) => {
-    await page.goto("/komunitas");
-    expect(await page.locator(".bud-baris").count()).toBe(komunitas.length);
-    await expect(page.locator("main")).not.toContainText("Tercatat");
-  });
-
+test.describe("Budaya Melayu berbaris", () => {
   test("budaya Melayu berbaris", async ({ page }) => {
     await page.goto("/cerita/budaya");
     expect(await page.locator(".bud-baris").count()).toBe(tradisi.length);

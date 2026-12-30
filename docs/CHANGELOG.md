@@ -2,12 +2,20 @@
 
 ## 2026-12-31 · Bintik kecil di radar tidak lagi disebut hujan
 
-Rumusan disetujui pemilik. Belum ditayangkan. Aturan dan hasil ujinya di PEDOMAN, blok Tampilan media dan rubrik butir 32.
+Rumusan disetujui pemilik dan ditayangkan 31 Desember 2026. Aturan dan hasil ujinya di PEDOMAN, blok Tampilan media dan rubrik butir 34.
 
 - **Gumpalan radar di bawah 10 km² tidak dihitung hujan dan tidak digambar** (`features/langit-laut/lib/gumpalan.ts`). Sebelumnya dua bintik lepas sudah cukup untuk menyebut satu kecamatan hujan.
 - **Hujan di sebagian kecamatan ditulis "di sebagian"**, di kalimat, daftar, label peta, beranda, halaman tempat, dan mural. Kecamatan baru berwarna merah muda bila setengah daratannya atau lebih kena hujan; legendanya ikut diganti.
 - Catatan di bawah peta hujan sekarang menyebut pantulan kecil tidak ditampilkan.
 - Tes baru di `tests/unit/hujan-kecamatan.test.ts`; tes radar dan beranda disesuaikan.
+
+## 2026-12-31 · Komunitas dan menu Infografik
+
+Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32 dan 33.
+
+- **Halaman Komunitas dibuat ulang.** Daftar lama dibuang. Yang tampil kartu berisi logo, nama, kegiatan, dan akun Instagram, dan seluruh kartunya membuka profil mereka. Isinya 20 komunitas: 12 kiriman pemilik dan 8 hasil pencarian 31 Desember 2026.
+- **Komunitas diatur dari dashboard** di `/admin/komunitas`: tambah, ubah, sembunyikan, hapus, dan unggah logo. Tabelnya `komunitas` (`basisdata/002_komunitas.sql`), diisi sekali dari `data/komunitas/daftar.json`. Sebelum basis data ada, halamannya memakai berkas itu.
+- **Panel menu Infografik** memuat empat poster utuh berjajar dengan judul di bawahnya.
 
 ## 2026-12-31 · Asal-Usul masuk Liputan
 

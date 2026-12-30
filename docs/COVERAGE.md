@@ -1351,10 +1351,10 @@ Aturan:
   - [x] /cerita/kamus · Konteks: BPNB Kepri mencatat 15 dialek Melayu di Kepri, termasuk Dialek Pecong (Kelurahan Pecong, Batam); bahasa Batam campuran Melayu, Minang, "Medan", serapan SG/MY dan Hokkien {F5}
   - [x] features/budaya/data.ts ANGGOTA_KELOMPOK, filter /cerita/kamus · Pengelompokan: istilah kota/administrasi, laut-pesisir, dialek Melayu, serapan SG/MY/Hokkien, dunia kerja industri, budaya & acara (JSON tidak punya kolom kelompok → buat) {F5}
   - [x] /cerita/kamus · Hindari klaim "khas Batam saja" (banyak kata juga di Riau, Johor, Singapura) {F5}
-- [x] /cerita/komunitas, data/budaya/komunitas.json · 13 › 4. Komunitas Kreatif & Budaya Calon Kolaborator
-  - [x] /cerita/komunitas · Tabel 12 komunitas/lembaga: Sukalari Batam, Force Running Club, ABC Runners/Crazy Run/Batam Free Athlete/U Can Run, Batam 10K, SOLMI, SWARA, Komunitas Seniman Kepri, Batam Tamil Sangam, Museum Batam Raja Ali Haji, LAM Kota Batam, BPK Wilayah IV, media lokal {F5}
-  - [x] features/budaya/data.ts kanalKomunitas, /cerita/komunitas · Hanya @sukalaribatam dan @batam_10k berstatus ✅; JANGAN publikasikan akun yang belum dicek langsung {F5}
-  - [x] /cerita/komunitas bagian Belum ketemu sumbernya · Belum ditemukan (riset lanjutan): sanggar seni Melayu, komunitas fotografi, ilustrator/desainer, kolektif seni/galeri, taman baca, komunitas sepeda, "Parade Bunyi'an 2025" (16 musisi lokal); cara tercepat minta daftar peserta KSM/BWR/Pawai HJB ke Disbudpar {F5}
+- [x] /komunitas, data/komunitas/daftar.json; sejak 31 Des 2026 isinya dipilih pemilik, daftar riset ini tidak dipakai lagi · 13 › 4. Komunitas Kreatif & Budaya Calon Kolaborator
+  - [-] Diganti daftar pilihan pemilik 31 Des 2026; Sukalari Batam tetap ada · Tabel 12 komunitas/lembaga: Sukalari Batam, Force Running Club, ABC Runners/Crazy Run/Batam Free Athlete/U Can Run, Batam 10K, SOLMI, SWARA, Komunitas Seniman Kepri, Batam Tamil Sangam, Museum Batam Raja Ali Haji, LAM Kota Batam, BPK Wilayah IV, media lokal {F5}
+  - [x] Akun di /komunitas dibuka satu per satu di Instagram 31 Des 2026 · Hanya @sukalaribatam dan @batam_10k berstatus ✅; JANGAN publikasikan akun yang belum dicek langsung {F5}
+  - [-] Bagian Belum Ada di Daftar dihapus 31 Des 2026 · Belum ditemukan (riset lanjutan): sanggar seni Melayu, komunitas fotografi, ilustrator/desainer, kolektif seni/galeri, taman baca, komunitas sepeda, "Parade Bunyi'an 2025" (16 musisi lokal); cara tercepat minta daftar peserta KSM/BWR/Pawai HJB ke Disbudpar {F5}
 - [x] /cerita/angka, features/sejarah/angka.ts · 13 › 5. Fakta & Angka untuk Infografis
   - [x] /cerita/angka (linimasa pembangunan), /cerita/sejarah#garis-waktu · 13 › Sejarah pembangunan (timeline)
     - [x] /cerita/angka, features/sejarah/angka.ts · 12 titik linimasa: awal 1970-an ±6.000 jiwa/21 dusun; 1970 Keppres 65; 26 Okt 1971 Otorita Batam (Ibnu Sutowo); 22 Nov 1973 Keppres 41; 1976-78 JB Sumarlin; 1978-98 BJ Habibie; 1983 PP 34; 1992 Keppres 28 (Barelang ±715 km²); 1998 JE Habibie/Ismeth Abdullah; 1999 UU 53; 2007 PP 46 BP Batam; 18 Des Hari Jadi (2025 ke-196) {F5}
@@ -1667,7 +1667,7 @@ Aturan:
 - [x] /cerita/budaya: pengantar dicocokkan tes, tabelnya sama dengan tradisi_melayu.json, instruksi penyusun disaring · `data/budaya/budaya_melayu.md`
 - [x] /cerita/angka, features/sejarah/angka.ts · `data/budaya/fakta_infografis.json`
 - [x] /cerita/kamus · `data/budaya/kamus.json`
-- [x] /cerita/komunitas · `data/budaya/komunitas.json`
+- [x] /komunitas · `data/komunitas/daftar.json`
 - [x] /cerita/budaya · `data/budaya/tradisi_melayu.json`
 - [x] /info/darurat (app/info/darurat/page.tsx), /darurat mengalihkan ke sana · `data/darurat/nomor_darurat.json`
 - [x] /info/darurat (app/info/darurat/page.tsx) · `data/darurat/nomor_darurat_09.json`

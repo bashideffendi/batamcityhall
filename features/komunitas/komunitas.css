@@ -1,0 +1,113 @@
+/* Halaman Komunitas: kartu logo, nama, dan akun Instagram. Seluruh kartu membuka profilnya. */
+.kom-kisi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kom-kartu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: var(--sp-5) var(--sp-2) var(--sp-4);
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--bch-paper);
+  color: var(--bch-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color var(--bch-dur-fast) var(--bch-ease);
+}
+.kom-kartu:hover {
+  border-color: var(--bch-ink);
+}
+/* Cincin di luar logo, seperti foto profil. Menjadi kuning saat ditunjuk. */
+.kom-logo {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  box-sizing: border-box;
+  padding: 3px;
+  border: 2px solid var(--bch-rule);
+  border-radius: 50%;
+  transition: border-color var(--bch-dur-fast) var(--bch-ease);
+}
+.kom-kartu:hover .kom-logo {
+  border-color: var(--aksen);
+}
+.kom-logo img,
+.kom-logo b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.kom-logo b {
+  background: var(--aksen);
+  color: #000000;
+  font: 800 2.25rem / 1 var(--bch-font-display);
+}
+.kom-nama {
+  margin-top: var(--sp-3);
+  font: 800 1rem / 1.25 var(--bch-font-display);
+  overflow-wrap: anywhere;
+}
+.kom-kegiatan {
+  margin-top: 4px;
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+/* Akun selalu di dasar kartu, supaya sebaris dengan kartu di sebelahnya. */
+.kom-akun {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.kom-akun span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kom-akun svg {
+  flex: none;
+}
+/* Di ponsel akunnya harus muat sebaris, jadi cukup tanda @ tanpa ikon. */
+@media (max-width: 639px) {
+  .kom-akun svg {
+    display: none;
+  }
+}
+.kom-kisi + .bch-catatan-halaman {
+  margin-top: var(--sp-5);
+}
+@media (min-width: 640px) {
+  .kom-akun {
+    font-size: 0.8125rem;
+  }
+  .kom-kisi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+}
+@media (min-width: 960px) {
+  .kom-kisi {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .kom-logo {
+    width: 124px;
+    height: 124px;
+  }
+}

@@ -10,6 +10,7 @@ const MENU = [
   { href: "/admin/infografik", label: "Infografik" },
   { href: "/admin/makanan", label: "Makanan" },
   { href: "/admin/agenda", label: "Agenda" },
+  { href: "/admin/komunitas", label: "Komunitas" },
   { href: "/admin/loker", label: "Info Loker" },
   { href: "/admin/newsletter", label: "Newsletter" },
   { href: "/admin/cek-ulang", label: "Perlu Dicek Ulang" },

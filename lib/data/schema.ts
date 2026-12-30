@@ -106,7 +106,16 @@ export const penamaanSchema = z.array(z.looseObject({ id: z.string(), nama_tempa
 export const relasiSchema = z.array(z.looseObject({ tokoh_a: z.string(), tokoh_b: z.string() }));
 export const acaraSchema = z.array(z.looseObject({ id: z.string(), nama: z.string() }));
 export const kamusSchema = z.array(z.looseObject({ id: z.string(), kata: z.string(), arti: z.string() }));
-export const komunitasSchema = z.array(z.looseObject({ id: z.string(), nama: z.string() }));
+export const komunitasSchema = z.array(
+  z.strictObject({
+    id: z.uuid(),
+    nama: z.string().min(1),
+    kegiatan: z.string().min(1),
+    instagram: z.string().regex(/^[a-z0-9._]{1,30}$/),
+    logo: z.string().startsWith("/komunitas/").nullable(),
+    terbit: z.boolean(),
+  }),
+);
 export const tradisiSchema = z.array(z.looseObject({ id: z.string(), nama: z.string() }));
 export const faktaSchema = z.looseObject({ angka: z.array(z.looseObject({ id: z.string() })) });
 

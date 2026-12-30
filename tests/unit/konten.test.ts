@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { agendaBelumLewat, gabungInfografik, infografikDariBaris, lokerBelumLewat } from "@/features/konten/baca";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { SkemaNewsletter } from "@/features/tukang/skema";
-import { buatSlug, SkemaAgenda, SkemaAksiKonten, SkemaInfografik, SkemaLoker, SkemaUbahanFoodCourt, SkemaUbahanMakan } from "@/features/konten/skema";
+import { buatSlug, SkemaAgenda, SkemaAksiKonten, SkemaInfografik, SkemaKomunitas, SkemaLoker, SkemaUbahanFoodCourt, SkemaUbahanMakan } from "@/features/konten/skema";
 import { memoriKosong, storeContoh, type BarisAgenda, type BarisLoker } from "@/features/konten/store";
 import { terapkanUbahan, terapkanUbahanFoodCourt } from "@/features/konten/ubahan";
 import type { FoodCourt } from "@/features/makan/lib/foodcourt";
@@ -30,6 +30,21 @@ describe("agenda", () => {
     const a = (id: string, mulai: string, selesai: string | null = null) => ({ ...dasar, id, mulai, selesai }) as BarisAgenda;
     const hasil = agendaBelumLewat([a("lewat", "2026-11-01"), a("nanti", "2026-12-01"), a("jalan", "2026-11-01", "2026-11-10")], "2026-11-06");
     expect(hasil.map((x) => x.id)).toEqual(["jalan", "nanti"]);
+  });
+});
+
+describe("komunitas", () => {
+  const dasar = { nama: "Uji", kegiatan: "Lari", instagram: "uji.batam", terbit: true };
+
+  it("akun Instagram diterima dalam bentuk apa pun yang biasa ditempel", () => {
+    for (const s of ["uji.batam", "@Uji.Batam", "instagram.com/uji.batam", "https://www.instagram.com/uji.batam/", "https://instagram.com/uji.batam?igsh=abc", " https://m.instagram.com/uji.batam/reels/ "])
+      expect(SkemaKomunitas.parse({ ...dasar, instagram: s }).instagram, s).toBe("uji.batam");
+    for (const s of ["", "dua kata", "https://jahat.test/uji", "a".repeat(31)]) expect(SkemaKomunitas.safeParse({ ...dasar, instagram: s }).success, s).toBe(false);
+  });
+
+  it("nama dan kegiatan wajib", () => {
+    expect(SkemaKomunitas.safeParse({ ...dasar, nama: " " }).success).toBe(false);
+    expect(SkemaKomunitas.safeParse({ ...dasar, kegiatan: "" }).success).toBe(false);
   });
 });
 
