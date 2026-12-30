@@ -4,7 +4,8 @@ export const PREF = {
   rainOpacity: "bch-ll-opacity",
   mode: "bch-ll-mode",
   view: "bch-ll-view",
-  collapsed: "bch-ll-collapsed",
+  /** kode kecamatan yang dipilih pembaca di Radar Hujan */
+  kecamatan: "bch-ll-kecamatan",
   detail: "bch-ll-detail",
   recentCams: "bch-ll-cams-recent",
   /** "1" = petunjuk "Ketuk Pin atau Angka…" sudah tidak perlu (kamera pertama sudah dipilih) */

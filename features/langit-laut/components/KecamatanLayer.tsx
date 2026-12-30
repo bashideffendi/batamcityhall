@@ -3,6 +3,7 @@
 import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useMemo, useState } from "react";
 import { arsiranHujan, KOTA_UTAMA, levelRank, MERAH_HUJAN } from "@/features/langit-laut/lib/kecamatan";
+import { muatKecamatan, type KecFeature, type KecGeo } from "@/features/langit-laut/lib/muat-kecamatan";
 import { pikselDunia } from "@/features/peta/urutan-lapisan";
 import { PLACES, type ThemeMode } from "@/features/langit-laut/lib/radar";
 import type { EchoLevel } from "@/features/langit-laut/lib/status";
@@ -12,22 +13,6 @@ import PetaMarker from "@/features/peta/PetaMarker";
 // Batas 52 kecamatan (PEDOMAN 5.2): garis putus-putus tipis, nama kapital. Kecamatan yang hujan ditandai dengan
 // wilayah yang menjadi merah dan label bertulisan kelasnya, supaya makna tidak hanya lewat warna. Geometri (±390 KB)
 // dimuat terpisah.
-
-type KecFeature = {
-  type: "Feature";
-  properties: { code: string; name: string; kab: string; label: [number, number] | null; areaKm2: number };
-  geometry: { type: "MultiPolygon"; coordinates: number[][][][] };
-};
-type KecGeo = { type: "FeatureCollection"; features: KecFeature[] };
-
-let geoPromise: Promise<KecGeo> | null = null;
-const loadGeo = () =>
-  (geoPromise ??= import("@/features/langit-laut/lib/kecamatan-geo.json")
-    .then((m) => m.default as unknown as KecGeo)
-    .catch((e) => {
-      geoPromise = null;
-      throw e;
-    }));
 
 // Angka zoom MapLibre (tile 512 px) = zoom Leaflet (tile 256 px) dikurangi 1.
 /** arsiran & label kecamatan hujan: view "Kepri" di HP kecil jatuh ke zoom 6, jadi tetap tampil */
@@ -59,6 +44,7 @@ const LABEL_GAP = 4;
 
 const FILL_ID = "ll-kec-fill";
 const LINE_ID = "ll-kec-line";
+const SOROT_ID = "ll-kec-sorot";
 
 type Props = {
   /** kode kecamatan yang sedang hujan → kelasnya */
@@ -66,9 +52,11 @@ type Props = {
   /** tandai kecamatan hujan (hanya saat peta menampilkan citra terbaru) */
   showRain: boolean;
   theme: ThemeMode;
+  /** kode kecamatan yang dipilih pembaca: garisnya ditebalkan */
+  sorot?: string | null;
 };
 
-export default function KecamatanLayer({ rainy, showRain, theme }: Props) {
+export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }: Props) {
   const map = usePeta();
   const [geo, setGeo] = useState<KecGeo | null>(null);
   const [zoom, setZoom] = useState(() => map.getZoom());
@@ -83,7 +71,7 @@ export default function KecamatanLayer({ rainy, showRain, theme }: Props) {
 
   useEffect(() => {
     let alive = true;
-    loadGeo()
+    muatKecamatan()
       .then((g) => alive && setGeo(g))
       .catch(() => {});
     return () => {
@@ -126,9 +114,18 @@ export default function KecamatanLayer({ rainy, showRain, theme }: Props) {
       layout: { "line-join": "round" },
       paint: { "line-dasharray": [2, 3] },
     });
+    tambahLayer(map, {
+      id: SOROT_ID,
+      type: "line",
+      source: SUMBER,
+      filter: ["==", ["get", "code"], ""],
+      layout: { "line-join": "round" },
+      paint: { "line-width": 3 },
+    });
     return () => {
       if (map.getLayer(FILL_ID)) map.removeLayer(FILL_ID);
       if (map.getLayer(LINE_ID)) map.removeLayer(LINE_ID);
+      if (map.getLayer(SOROT_ID)) map.removeLayer(SOROT_ID);
       if (map.getSource(SUMBER)) map.removeSource(SUMBER);
     };
   }, [map, geo]);
@@ -138,6 +135,12 @@ export default function KecamatanLayer({ rainy, showRain, theme }: Props) {
     map.setPaintProperty(LINE_ID, "line-color", LINE[theme]);
     map.setPaintProperty(LINE_ID, "line-width", 0.9);
   }, [map, theme, geo]);
+
+  useEffect(() => {
+    if (!map.getLayer(SOROT_ID)) return;
+    map.setFilter(SOROT_ID, ["==", ["get", "code"], sorot ?? ""]);
+    map.setPaintProperty(SOROT_ID, "line-color", theme === "dark" ? "#FFFFFF" : "#111111");
+  }, [map, sorot, theme, geo]);
 
   useEffect(() => {
     if (!map.getLayer(FILL_ID)) return;

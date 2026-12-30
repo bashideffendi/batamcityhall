@@ -27,12 +27,12 @@ export default function BantuanHukum() {
   const obh = angkaResmi("obh_terakreditasi_kepri");
   return (
     <div className="bch-page">
-      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Bantuan Hukum" />
-      <h1 className="mt-2">Bantuan Hukum</h1>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Bantuan Hukum" diMenu />
+      <h1 className="sr-only">Bantuan Hukum</h1>
       <p className="bch-lede">Bantuan hukum gratis ada di pos bantuan hukum pengadilan dan lembaga bantuan hukum.</p>
 
       <section>
-        <h2 className="mt-7 mb-3">Pos Bantuan Hukum di Pengadilan</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Pos Bantuan Hukum di Pengadilan</h2>
         <p className="bch-measure">
           Posbakum memberi informasi hukum, konsultasi, advis, dan bantuan membuat dokumen seperti surat gugatan (PERMA
           1/2014). Umumnya tidak mendampingi di sidang.
@@ -41,7 +41,7 @@ export default function BantuanHukum() {
       </section>
 
       <section>
-        <h2 className="mt-7 mb-3">Lembaga Bantuan Hukum</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Lembaga Bantuan Hukum</h2>
         <p className="bch-measure">
           OBH terakreditasi BPHN mendampingi perkara dan memberi konsultasi, gratis bagi warga miskin. Syaratnya umumnya
           surat keterangan tidak mampu dan dokumen perkara. Penerima bantuan tidak boleh dimintai “uang rokok” atau “uang
@@ -52,7 +52,7 @@ export default function BantuanHukum() {
       </section>
 
       <section>
-        <h2 className="mt-7 mb-3">Organisasi Advokat</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Organisasi Advokat</h2>
         <p className="bch-measure">
           Daftar ini hanya memuat organisasi. Minta rujukan ke organisasinya, lalu pastikan advokatnya punya nomor KTA dan
           sudah disumpah di Pengadilan Tinggi. Peradi di Batam terpecah sehingga keduanya ditampilkan terpisah.
@@ -61,7 +61,7 @@ export default function BantuanHukum() {
       </section>
 
       <section id="profesi">
-        <h2 className="mt-7 mb-3">PPAT dan Notaris</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">PPAT dan Notaris</h2>
         <p className="bch-measure">Daftar ini belum lengkap. Pastikan status praktiknya sebelum memakai jasanya.</p>
         <Daftar isi={disub("ppat", "notaris_ppat", "pejabat_lelang_kelas_ii")} />
       </section>

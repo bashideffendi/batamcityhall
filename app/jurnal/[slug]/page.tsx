@@ -15,7 +15,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const t = await cariTulisan(slug);
-  return t ? { title: t.judul, description: t.ringkasan, authors: [{ name: t.penulis }] } : {};
+  return t
+    ? { title: t.judul, description: t.ringkasan, authors: [{ name: t.penulis }], ...(t.contoh ? { robots: { index: false, follow: false } } : {}) }
+    : {};
 }
 
 export default async function HalamanTulisan({ params }: { params: Promise<{ slug: string }> }) {

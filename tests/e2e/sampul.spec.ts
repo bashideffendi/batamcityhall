@@ -2,45 +2,28 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import rute from "../../data/peta/trans-batam-rute.json" with { type: "json" };
 
-// Peta sampul di puncak beranda, setinggi separuh layar, dengan menu tepat di bawahnya (rancang ulang 28 Des 2026).
+// Peta isometrik di puncak beranda, selebar layar, tepat di bawah menu (pemilik, 30 Des 2026: petanya tetap di atas).
 // Semua /api/* ditiru supaya tes tidak memanggil MSS, BMKG, atau feed berita.
 
-const SAMPUL = "Peta Batam, Rempang, dan Galang";
+const SAMPUL = "Peta Batam";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", (r) => r.fulfill({ status: 503, json: {} }));
 });
 
 test.describe("sampul beranda", () => {
-  test("gambar selebar layar, tanpa judul tulisan, atribusi bertaut, tanpa kepala biasa", async ({ page }) => {
-    await page.goto("/");
-    const sampul = page.getByRole("region", { name: SAMPUL });
-    await expect(sampul.locator("img")).toHaveAttribute("alt", /Peta isometrik/);
-    const kotak = await sampul.boundingBox();
-    expect(Math.round(kotak?.width ?? 0)).toBe(page.viewportSize()?.width);
-    expect(kotak?.y).toBe(0);
-    await expect(sampul.getByRole("heading")).toHaveCount(0);
-    await expect(sampul.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
-    // Kepala biasa tidak tampil di beranda; menunya tepat di bawah peta.
-    await expect(page.locator("header.bch-kepala")).toHaveCount(0);
-    await expect(page.locator('nav[aria-label="Bagian situs"]')).toHaveCount(1);
-  });
-
-  test("menu tepat di bawah peta, Hari Ini di Batam terlihat di layar pertama", async ({ page }, info) => {
+  test("peta tepat di bawah menu, selebar layar, atribusi bertaut, dan judul tulisan terlihat di layar pertama", async ({ page }, info) => {
     await page.setViewportSize(info.project.name === "hp" ? { width: 375, height: 812 } : { width: 1366, height: 850 });
     await page.goto("/");
-    const kotak = async (sel: string) => {
-      const k = await page.locator(sel).boundingBox();
-      return { atas: k?.y ?? 0, bawah: (k?.y ?? 0) + (k?.height ?? 0) };
-    };
-    const [sampul, menu, hari] = [await kotak(".bch-sampul"), await kotak(".bch-pita-menu"), await kotak(".br-ringkas")];
-    expect(Math.abs(menu.atas - sampul.bawah)).toBeLessThanOrEqual(1);
-    expect(hari.atas).toBeLessThanOrEqual(info.project.name === "hp" ? 500 : 600);
-    await expect(page.locator('.br-ringkas [data-baris="hujan"]')).toBeInViewport({ ratio: 1 });
-    await page.locator('.bch-pita-menu').getByRole("link", { name: "Hari Ini", exact: true }).click();
-    await expect(page).toHaveURL(/\/cuaca$/);
-    await expect(page.locator("header.bch-kepala .bch-wordmark")).toBeVisible();
-    await expect(page.getByRole("region", { name: SAMPUL })).toHaveCount(0);
+    const sampul = page.getByRole("region", { name: SAMPUL, exact: true });
+    await expect(sampul.locator("img").first()).toHaveAttribute("alt", /Peta isometrik/);
+    const [kotak, kepala] = [await sampul.boundingBox(), await page.locator("header.bch-kepala").boundingBox()];
+    expect(Math.round(kotak?.width ?? 0)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+    expect(Math.abs((kotak?.y ?? 0) - ((kepala?.y ?? 0) + (kepala?.height ?? 0)))).toBeLessThanOrEqual(1);
+    const utama = await page.locator(".mx-utama").boundingBox();
+    expect(utama?.y ?? 0).toBeGreaterThanOrEqual((kotak?.y ?? 0) + (kotak?.height ?? 0));
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+    await expect(sampul.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
   });
 
   test("Lewati peta memindahkan fokus ke isi beranda", async ({ page }, info) => {
@@ -59,9 +42,11 @@ test.describe("sampul beranda", () => {
     const peta = page.locator(".bch-peta-sampul");
     await expect(peta).toHaveAttribute("data-keadaan", "siap", { timeout: 30_000 });
     await expect(page.locator(".bch-sampul picture")).toHaveCSS("opacity", "0");
-    await page.mouse.move(600, 400);
+    const k = await page.locator(".bch-sampul").boundingBox();
+    const awal = await page.evaluate(() => window.scrollY);
+    await page.mouse.move(600, (k?.y ?? 0) + 150);
     await page.mouse.wheel(0, 300);
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(awal);
   });
 
   test("Jelajahi: layar penuh, posisi di alamat, Esc menutup dan fokus kembali", async ({ page }) => {

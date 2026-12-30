@@ -35,9 +35,9 @@
   --cam-pin-dead: var(--bch-ink-muted);
   --text-dim: var(--text-muted);
   --credit: var(--text-muted);
-  --dot-ringan: #00babf;
-  --dot-sedang: #ffa500;
-  --dot-lebat: #e50000;
+  --dot-ringan: #2ba9b8;
+  --dot-sedang: #ff9b2f;
+  --dot-lebat: #cc2430;
   --r-sheet: var(--bch-radius-2);
   --r-ctl: var(--bch-radius-1);
   --s1: 4px;
@@ -65,10 +65,7 @@ html[data-theme="dark"] .app-root {
   --place-shadow: 0 1px 5px rgba(15, 27, 42, 0.95), 0 0 2px rgba(15, 27, 42, 0.9);
   --cam-pin-ring: rgba(15, 27, 42, 0.55);
 }
-.app-root h1,
-.app-root h2,
-.app-root h3,
-.app-root h4 {
+.app-root :is(h1, h2, h3, h4):not(.bch-judul-seksi) {
   margin: 0;
   font: inherit;
 }
@@ -400,11 +397,6 @@ html[data-theme="dark"] .app-root {
 .panel[data-listing="true"] {
   max-height: 66dvh;
 }
-.d-sec {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 /* hujan per kecamatan: yang hujan berlatar & di atas */
 /* cakupan Kepri: kecamatan dikelompokkan per kab/kota */
 /* petak prakiraan BMKG — hanya di sidebar laptop (HP memakai strip ringkas di panel) */
@@ -439,82 +431,12 @@ html[data-theme="dark"] .app-root {
   font-weight: 500;
   color: var(--text-muted);
 }
-/* kepala sidebar (laptop) */
-.d-note {
-  margin: 0;
-}
-.d-note {
-  color: var(--text-muted);
-}
-.d-note {
-  font-size: 13px;
-  line-height: 18px;
-}
 /* label → nilai */
 /* ketebalan warna radar + legenda hujan */
 .opacity {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--text-muted);
-}
-/* skala tinggi ombak di panel: band diskret (hard stop) + meter */
-/* Sumber Data (dl.kv): tautan berwarna, keterangan edisi di baris kecil di bawahnya */
-
-/* ===== panel mode CCTV ===== */
-.cam-block {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 12px;
-}
-.cam-lab {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--text-muted);
-}
-/* chip kamera terakhir: satu baris geser mendatar */
-.chip-row {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 4px calc(-1 * var(--pad)) 0;
-  padding: 2px var(--pad);
-}
-.chip-row::-webkit-scrollbar {
-  display: none;
-}
-.cam-chip {
-  position: relative;
-  flex: none;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--ctl-border);
-  background: var(--ctl-bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.cam-chip::before {
-  content: "";
-  position: absolute;
-  inset: -2px 0;
-}
-.cam-chip[data-failed] {
-  color: var(--text-muted);
-}
-.cam-chip:focus-visible {
-  outline-offset: -2px;
-}
-.cam-hint {
-  margin: 0;
   font-size: 13px;
   line-height: 18px;
   color: var(--text-muted);
@@ -562,44 +484,6 @@ html[data-theme="dark"] .app-root {
 }
 .cam-row[data-failed] .nm {
   color: var(--text-muted);
-}
-.cam-row-chev {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  color: var(--text-muted);
-}
-
-/* Daftar semua kamera (Detail mode CCTV) */
-.dir-area + .dir-area {
-  margin-top: 8px;
-}
-.dir-area-title {
-  padding: 4px 0;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-.pin-legend {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--text);
-}
-.pin-legend li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.pin-legend .cam-pin {
-  flex: none;
-  margin: 0 4px;
 }
 
 /* ===== CCTV: pin kamera di peta ===== */
@@ -1073,15 +957,6 @@ html[data-theme="dark"] .app-root {
   }
   .fc {
     display: none;
-  }
-
-  .cam-block {
-    margin-top: 20px;
-  }
-
-  .chip-row {
-    flex-wrap: wrap;
-    overflow: visible;
   }
 }
 

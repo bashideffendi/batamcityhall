@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DaftarPeringatan from "@/features/langit-laut/components/DaftarPeringatan";
-import "@/features/langit-laut/cuaca.css";
+import "@/features/langit-laut/papan.css";
 
 export const metadata: Metadata = {
   title: "Peringatan Dini Cuaca",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function PeringatanCuacaHalaman() {
   return (
-    <div className="bch-page cu-halaman-teks">
-      <h1 className="m-0">Peringatan Dini Cuaca</h1>
+    <div className="bch-page">
+      <h1 className="sr-only">Peringatan Dini Cuaca</h1>
       <DaftarPeringatan />
     </div>
   );

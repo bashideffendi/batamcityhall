@@ -463,7 +463,6 @@ test.describe("widget silang", () => {
     await page.unrouteAll();
     await tiruApi(page, "Lubuk Baja");
     await page.goto("/cuaca/hujan");
-    if (test.info().project.name === "hp") await page.getByRole("button", { name: "Buka panel" }).click();
     await expect(page.getByRole("heading", { name: "Tempat Berteduh" })).toBeVisible();
   });
 

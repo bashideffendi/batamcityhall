@@ -221,5 +221,14 @@ export const MAPPED_CAMS = CAMS.filter((c) => c.lat != null && c.lng != null);
 /** Kamera tanpa koordinat → bagian "Belum Ada di Peta" di Daftar, tetap bisa dibuka. */
 export const UNMAPPED_CAMS = CAMS.filter((c) => c.lat == null || c.lng == null);
 
+/** Tiga kamera hidup yang paling dekat, untuk pindah kamera tanpa menutup pemutar. */
+export function kameraDekat(cam: Cam, mati: ReadonlyMap<string, unknown>, n = 3): Cam[] {
+  if (cam.lat == null || cam.lng == null) return [];
+  const jarak = (c: Cam) => Math.hypot((c.lat as number) - (cam.lat as number), (c.lng as number) - (cam.lng as number));
+  return MAPPED_CAMS.filter((c) => c.slug !== cam.slug && !mati.has(c.slug))
+    .sort((a, b) => jarak(a) - jarak(b))
+    .slice(0, n);
+}
+
 export const findCam = (slug: string | null | undefined) =>
   slug ? CAMS.find((c) => c.slug === slug) ?? null : null;

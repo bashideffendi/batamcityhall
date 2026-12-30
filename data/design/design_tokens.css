@@ -58,15 +58,15 @@
   --bch-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* bentuk */
-  --bch-radius-pill: 999px;
-  --bch-radius-panel: 0; /* persegi seperti kotak di sampul beranda (penyelarasan 12 Nov 2026) */
+  --bch-radius-pill: var(--radius-sm); /* tombol dan saringan (30 Des 2026) */
+  --bch-radius-panel: var(--radius-md); /* kartu dan panel (30 Des 2026, sebelumnya persegi) */
   --bch-shadow-panel: 0 10px 30px rgba(0, 0, 0, .12); /* hanya panel yang melayang di atas peta */
   --bch-wrap: 1248px;
 }
 
 [data-theme="dark"] {
   --bch-paper: var(--c-paper);
-  --bch-paper-2: #F6F4EF;        /* alas grafis Riso tetap terang */
+  --bch-paper-2: var(--c-paper-2);
   --bch-ink: var(--c-ink);
   --bch-ink-muted: var(--c-ink-2);
   --bch-ink-faint: #8F8C85;

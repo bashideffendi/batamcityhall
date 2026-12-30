@@ -647,3 +647,124 @@ export function teksStatus(h: HasilFeri): string {
       return "Jadwal belum tersedia";
   }
 }
+
+// ---------- Diagram garis waktu ----------
+
+export type Arah = "dari_batam" | "ke_batam";
+
+/** Satu keberangkatan di garis waktu. `ragu`: jadwalnya belum dipastikan, digambar berongga. */
+export type TitikFeri = { jam: string; menit: number; operator: string | null; ragu: boolean; lewat: boolean; berikut: boolean };
+
+export type JamOperator = { operator: string | null; jam: string[]; catatan: string | null };
+
+export type BarisGaris = {
+  ruteId: string;
+  asal: string;
+  tujuan: string;
+  titik: TitikFeri[];
+  /** Layanan tanpa jam tetap, hanya jam buka dan jeda antarkapal. Digambar sebagai pita. */
+  operasi: { buka: string; tutup: string; interval: string | null; buka_kini: boolean } | null;
+  status: "berjalan" | "habis" | "tidak_hari_ini";
+  berikut: { jam: string; menitLagi: number; ragu: boolean } | null;
+  terakhir: string | null;
+  besok: string | null;
+  hariTeks: string | null;
+  terganggu: boolean;
+  rincian: JamOperator[];
+};
+
+export type PanelGaris = { id: "singapura" | "malaysia" | "pulau"; nama: string; zona: Zona; kini: number; baris: BarisGaris[] };
+
+const PANEL_FERI: { id: PanelGaris["id"]; nama: string; cocok: RegExp }[] = [
+  { id: "singapura", nama: "Singapura", cocok: /HarbourFront|Tanah Merah/i },
+  { id: "malaysia", nama: "Malaysia", cocok: /Stulang|Puteri Harbour/i },
+  { id: "pulau", nama: "Pulau Sekitar", cocok: /./ },
+];
+
+/** 45 menjadi "45 menit lagi", 125 menjadi "2 jam 5 menit lagi". */
+export function teksMenitLagi(menit: number): string {
+  if (menit <= 0) return "berangkat sekarang";
+  const j = Math.floor(menit / 60);
+  const m = menit % 60;
+  return `${[j ? `${j} jam` : "", m ? `${m} menit` : ""].filter(Boolean).join(" ")} lagi`;
+}
+
+/**
+ * Isi diagram jadwal feri: satu panel per tujuan, satu baris per rute, semua operatornya digabung di garis yang sama.
+ * Satu panel hanya satu zona waktu (waktu pelabuhan asal), jadi penanda "sekarang" berlaku untuk semua barisnya. Rute
+ * tanpa jam harian (Pelni, dua kali seminggu, pancung) tidak masuk diagram dan tetap ada di tabel.
+ */
+export function garisWaktu(entri: EntriFeri[], now: Date, arah: Arah): PanelGaris[] {
+  const besokHari = (h: number) => (h + 1) % 7;
+  const panel = new Map<PanelGaris["id"], PanelGaris>();
+  const kelompok = new Map<string, { p: PanelGaris; hari: number; milik: EntriFeri[] }>();
+  for (const e of entri) {
+    if (e.arah !== arah || !e.zona || (e.jenisJadwal !== "jam" && e.jenisJadwal !== "operasi")) continue;
+    const jenis = PANEL_FERI.find((x) => x.cocok.test(`${e.asal} ${e.tujuan}`));
+    if (!jenis) continue;
+    const { menit, hari } = waktuDiZona(now, e.zona);
+    let p = panel.get(jenis.id);
+    if (!p) panel.set(jenis.id, (p = { id: jenis.id, nama: jenis.nama, zona: e.zona, kini: menit, baris: [] }));
+    if (p.zona !== e.zona) continue;
+    const kunci = `${e.ruteId}|${e.asal}|${e.tujuan}`;
+    const k = kelompok.get(kunci);
+    if (k) k.milik.push(e);
+    else kelompok.set(kunci, { p, hari, milik: [e] });
+  }
+
+  for (const { p, hari, milik } of kelompok.values()) {
+    const [e] = milik;
+    const titik: TitikFeri[] = milik
+      .flatMap((m) =>
+        m.trips
+          .filter((t) => !t.hari || t.hari.includes(hari))
+          .map((t) => ({
+            jam: t.jam,
+            menit: keMenit(t.jam),
+            operator: m.operator,
+            ragu: m.perluCek || t.perluCek,
+            lewat: keMenit(t.jam) < p.kini,
+            berikut: false,
+          })),
+      )
+      .sort((a, b) => a.menit - b.menit);
+    const berikut = titik.find((t) => !t.lewat);
+    if (berikut) berikut.berikut = true;
+    const op = milik.find((m) => m.jenisJadwal === "operasi")?.operasi ?? null;
+    const operasi = op && {
+      ...op,
+      buka_kini: p.kini >= keMenit(op.buka) && p.kini <= keMenit(op.tutup),
+    };
+    const besok = milik
+      .flatMap((m) => m.trips)
+      .filter((t) => !t.hari || t.hari.includes(besokHari(hari)))
+      .map((t) => t.jam)
+      .sort((a, b) => keMenit(a) - keMenit(b))[0];
+    const masih = berikut || (operasi && p.kini <= keMenit(operasi.tutup));
+    p.baris.push({
+      ruteId: e.ruteId,
+      asal: e.asal,
+      tujuan: e.tujuan,
+      titik,
+      operasi,
+      status: !titik.length && !operasi ? "tidak_hari_ini" : masih ? "berjalan" : "habis",
+      berikut: berikut ? { jam: berikut.jam, menitLagi: berikut.menit - p.kini, ragu: berikut.ragu } : null,
+      terakhir: titik.at(-1)?.jam ?? null,
+      besok: besok ?? null,
+      hariTeks: milik.find((m) => m.hariTeks)?.hariTeks ?? null,
+      terganggu: milik.some((m) => m.terganggu),
+      rincian: milik.map((m) => ({
+        operator: m.operator,
+        jam: m.trips.filter((t) => !t.hari || t.hari.includes(hari)).map((t) => t.jam),
+        catatan: m.perluCek || dataSudahLama(m.tanggalData, now) ? catatanJadwalLama(m.tanggalData).replace(/\s*Tanyakan kepada operator\.?/, "") : null,
+      })),
+    });
+  }
+
+  const urutan = { berjalan: 0, habis: 1, tidak_hari_ini: 2 };
+  return PANEL_FERI.flatMap(({ id }) => {
+    const p = panel.get(id);
+    // Yang masih berlayar lebih dulu; urutan rute di dalamnya tetap.
+    return p ? [{ ...p, baris: [...p.baris].sort((a, b) => urutan[a.status] - urutan[b.status]) }] : [];
+  });
+}

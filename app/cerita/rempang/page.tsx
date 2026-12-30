@@ -46,8 +46,8 @@ export default function Rempang() {
         memuat batas wilayah, luas, atau status lahan.
       </p>
 
-      <section className="kt-bagian" aria-labelledby="judul-kronologi">
-        <h2 id="judul-kronologi">Peristiwa Bertanggal</h2>
+      <section className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-kronologi">
+        <h2 id="judul-kronologi" className="bch-judul-seksi">Peristiwa Bertanggal</h2>
         <ol className="kt-kronologi" data-kronologi-rempang>
           {KRONOLOGI_REMPANG.map((b) => (
             <Butir key={`${b.tanggal}-${b.teks}`} b={b} />
@@ -55,8 +55,8 @@ export default function Rempang() {
         </ol>
       </section>
 
-      <section className="kt-bagian" aria-labelledby="judul-tanpa-tanggal">
-        <h2 id="judul-tanpa-tanggal">Pernyataan Tanpa Tanggal</h2>
+      <section className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-tanpa-tanggal">
+        <h2 id="judul-tanpa-tanggal" className="bch-judul-seksi">Pernyataan Tanpa Tanggal</h2>
         <p className="bch-measure">Tiap pihak menyebut angka berbeda tentang skala dampak.</p>
         <ul className="kt-kronologi" data-tanpa-tanggal>
           {TANPA_TANGGAL.map((b) => (
@@ -65,8 +65,8 @@ export default function Rempang() {
         </ul>
       </section>
 
-      <section className="kt-bagian bch-prose" aria-labelledby="judul-kampung">
-        <h2 id="judul-kampung">Enam Belas Kampung Versi Ombudsman RI</h2>
+      <section className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-kampung">
+        <h2 id="judul-kampung" className="bch-judul-seksi">Enam Belas Kampung Versi Ombudsman RI</h2>
         <p>Kartunya hanya memuat sejarah dan budaya.</p>
         <ul data-kampung-rempang>
           {kampung.map((k) => (

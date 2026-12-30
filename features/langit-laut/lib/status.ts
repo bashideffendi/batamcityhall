@@ -363,7 +363,7 @@ export const KAB_LIST = joinNames([...KAB_ORDER]);
 
 // ---- prakiraan BMKG (kelurahan) -------------------------------------------
 export type ForecastStripView = {
-  slots: { time: string; t: number | null; desc: string }[];
+  slots: { utc: string; time: string; t: number | null; desc: string }[];
   /** versi satu baris untuk layar pendek */
   inline: string | null;
   /** catatan untuk Detail kalau strip tidak bisa tampil */
@@ -379,7 +379,7 @@ export function forecastStrip(fc: ForecastResponse | null, error: boolean, now: 
   const slots = fc.slots
     .filter((s) => Date.parse(s.utc) > now)
     .slice(0, n)
-    .map((s) => ({ time: s.time, t: s.t, desc: titleCase(s.desc) }));
+    .map((s) => ({ utc: s.utc, time: s.time, t: s.t, desc: titleCase(s.desc) }));
   if (!slots.length) return { slots, inline: null, note: "Prakiraan cuaca belum diperbarui.", hasHaze: false };
   return {
     slots,

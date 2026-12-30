@@ -159,11 +159,27 @@ test.describe("peta transportasi", () => {
 });
 
 test.describe("feri terakhir", () => {
-  test("siang hari: per operator, jam lokal, dan konversi WIB", async ({ page }) => {
+  test("diagram: rute, keberangkatan berikutnya, rincian per operator, dan arah pulang", async ({ page }) => {
     await bekukan(page, "12:00");
     await page.goto("/jalan/feri");
     const w = page.locator(".jl-feri");
-    await expect(w.getByRole("heading", { level: 2, name: "Feri Terakhir Hari Ini" })).toBeVisible();
+    await expect(w.getByRole("heading", { level: 2, name: "Feri Hari Ini" })).toBeVisible();
+    for (const p of ["Singapura", "Malaysia", "Pulau Sekitar"]) await expect(w.getByRole("region", { name: p, exact: true })).toBeVisible();
+    const btc = w.locator('[data-rute-garis="btc-hfc"]');
+    await expect(btc).toContainText("terakhir 20.35");
+    await expect(btc.locator("summary")).toContainText("menit lagi");
+    await btc.locator("summary").click();
+    await expect(btc).toContainText("BatamFast");
+    await expect(btc).toContainText("Majestic");
+    await w.getByRole("button", { name: "Ke Batam" }).click();
+    await expect(w).toContainText("waktu Singapura");
+  });
+
+  test("tabel: per operator, jam lokal, dan konversi WIB", async ({ page }) => {
+    await bekukan(page, "12:00");
+    await page.goto("/jalan/feri");
+    const w = page.locator(".jl-feri");
+    await w.getByText("Lihat sebagai Tabel").click();
     await expect(w.getByRole("heading", { level: 3, name: "Dari Batam" })).toBeVisible();
     await expect(w.getByRole("heading", { level: 3, name: "Ke Batam" })).toBeVisible();
     for (const kolom of ["Rute", "Operator", "Terakhir Hari Ini"]) {
@@ -185,20 +201,22 @@ test.describe("feri terakhir", () => {
     await expect(dariSg).toContainText("21.40 waktu Singapura");
     await expect(dariSg).toContainText("20.40 WIB");
 
-    await expect(w.locator('[data-rute="tpg-tpi"]')).toContainText("sekitar 17.30");
-    await expect(w.locator('[data-rute="skp-tbk"]')).toContainText("07.20");
-    await expect(w.locator('[data-rute="skp-tbk"]')).toContainText("Sudah lewat");
-    await expect(w.locator('[data-rute="b99-pelni"]').first()).toContainText("Bukan jadwal harian");
-    await expect(w.locator('[data-rute="wfc-hfc"]').first()).toContainText("Tidak berlayar hari ini");
+    const t = w.locator("[data-tabel-feri]");
+    await expect(t.locator('[data-rute="tpg-tpi"]')).toContainText("sekitar 17.30");
+    await expect(t.locator('[data-rute="skp-tbk"]')).toContainText("07.20");
+    await expect(t.locator('[data-rute="skp-tbk"]')).toContainText("Sudah lewat");
+    await expect(t.locator('[data-rute="b99-pelni"]').first()).toContainText("Bukan jadwal harian");
+    await expect(t.locator('[data-rute="wfc-hfc"]').first()).toContainText("Tidak berlayar hari ini");
     await expect(w).toContainText("Jadwal dapat berubah. Tanyakan kepada operator sebelum berangkat.");
 
-    await w.locator(".jl-feri-kosong summary").click();
+    await w.getByText(/^Rute Tanpa Jadwal/).click();
     await expect(w.locator('.jl-feri-kosong [data-rute="hb-nirup"]')).toContainText("jadwal belum tersedia");
   });
 
   test("batas zona waktu: 20:45 WIB, Singapura sudah 21:45", async ({ page }) => {
     await bekukan(page, "20:45");
     await page.goto("/jalan/feri");
+    await page.getByText("Lihat sebagai Tabel").click();
     const dariSg = page.locator(".jl-feri-baris", { hasText: "HarbourFront—Batam Centre" });
     await expect(dariSg.filter({ hasText: "BatamFast" })).toContainText("Sudah lewat");
     await expect(dariSg.filter({ hasText: "Sindo" })).toContainText("Masih ada");
@@ -228,8 +246,10 @@ test.describe("feri terakhir", () => {
     await page.goto("/makan/tempat/abun-cha-kue");
     const w = page.locator(".jl-feri");
     await expect(w).toContainText("Harbour Bay", { timeout: 30_000 });
-    await expect(w).toContainText("20.30 WIB");
-    await expect(w.locator('[data-rute="hb-hfc"]')).toContainText("Horizon");
+    const rute = w.locator('[data-rute-garis="hb-hfc"]');
+    await expect(rute).toContainText("terakhir 20.30");
+    await rute.locator("summary").click();
+    await expect(rute).toContainText("Horizon");
   });
 });
 
@@ -237,9 +257,10 @@ test.describe("halaman feri dan pompong", () => {
   test("kartu rute: kolom naskah, jadwal lama satu baris, tautan operator, banner Gold Coast", async ({ page }) => {
     await page.goto("/jalan/feri");
     const btc = page.locator('.jl-kartu-rute[data-rute="btc-hfc"]');
+    // Sebaris: nama, harga awal, dan lama perjalanan. Rincian dan jadwalnya dibuka dulu.
+    await expect(btc.locator("summary")).toContainText("mulai SGD 28");
+    await btc.locator("summary").click();
     await expect(btc).toContainText("Harga Mulai dari");
-    // Jadwal per rute dilipat: dibuka dulu.
-    await btc.getByText("Lihat Jadwal").click();
     for (const kolom of ["Rute", "Operator", "Jam Berangkat", "Lama Perjalanan"]) {
       await expect(btc.getByRole("columnheader", { name: kolom })).toBeVisible();
     }
@@ -303,7 +324,7 @@ test.describe("halaman pembuka", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Transportasi" })).toBeVisible();
     await expect(page.locator("#isi .bch-pintu > li")).toHaveCount(5);
     await expect(page.locator(".bch-page")).toContainText("Panduan Menyeberang");
-    await expect(page.getByRole("heading", { level: 2, name: "Feri Terakhir Hari Ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Feri Hari Ini" })).toBeVisible();
     await expect(page.locator(".bch-page")).not.toContainText("Jalan-jalan");
   });
 });

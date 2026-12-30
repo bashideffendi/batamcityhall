@@ -1,0 +1,159 @@
+/* Peta radar hujan di beranda dan halaman Cuaca. */
+.br-peta-hari {
+  margin: 0;
+  --br-garis-feri: #4e6473;
+}
+.br-kepala-peta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  color: var(--c-ink);
+}
+.br-kepala-peta b {
+  font: 700 var(--fs-ui) / var(--lh-ui) var(--bch-font-sans);
+}
+.br-kepala-peta span {
+  font: 500 var(--fs-caption) / 1.3 var(--bch-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-2);
+}
+.br-bingkai {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  line-height: 1.4;
+}
+.br-citra-radar,
+.br-garis-peta {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.br-garis-peta {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:root[data-theme="dark"] .br-bingkai {
+  background: var(--bch-paper-2);
+}
+.br-lbl {
+  position: absolute;
+  transform: translate(10px, -50%);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: #161616;
+  white-space: nowrap;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 4px #fff;
+}
+.br-lbl::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--br-garis-feri);
+  box-shadow: 0 0 0 1.5px #fff;
+}
+.br-catatan-peta {
+  position: absolute;
+  background: #fff;
+  border: 1.5px solid #161616;
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #161616;
+}
+.br-catatan-peta[data-feri] {
+  border-color: var(--br-garis-feri);
+}
+.br-catatan-peta[data-feri] > span:first-child {
+  color: #161616;
+}
+.br-skala {
+  position: absolute;
+  left: 3%;
+  bottom: 3%;
+  color: #161616;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+.br-skala i {
+  display: block;
+  height: 5px;
+  border: 1.5px solid #161616;
+  border-top: 0;
+  background: linear-gradient(90deg, #161616 50%, #fff 50%);
+}
+.br-peta-hari figcaption {
+  margin-top: var(--bch-space-2);
+  font-size: var(--fs-caption);
+  color: var(--bch-ink-muted);
+}
+.br-legenda-peta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--bch-space-1) var(--bch-space-3);
+}
+.br-peta-hari figcaption > a {
+  display: inline-block;
+  padding-block: 3px;
+}
+.br-legenda-peta > :is(a, .br-kunci-peta) {
+  align-self: center;
+}
+.br-status-radar {
+  color: var(--bch-ink);
+  font-weight: 600;
+  flex-basis: 100%;
+}
+.br-kunci-peta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.br-skala-radar {
+  flex: 0 1 189px;
+  min-width: 189px;
+  font-size: var(--fs-caption);
+}
+.br-batang-radar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  outline: 1px solid var(--bch-rule);
+}
+.br-batang-radar i {
+  flex: 1;
+}
+.br-kelas-radar {
+  display: grid;
+  grid-template-columns: 4fr 2fr 3fr;
+  margin-top: 3px;
+}
+.br-kelas-radar > :nth-child(2) {
+  justify-self: center;
+}
+.br-kelas-radar > :last-child {
+  justify-self: end;
+}
+.br-sampel-feri {
+  flex: none;
+  width: 19px;
+  border-top: 2px dashed var(--br-garis-feri);
+}
+:root[data-theme="dark"] .br-sampel-feri {
+  border-color: #a2b6c5;
+}

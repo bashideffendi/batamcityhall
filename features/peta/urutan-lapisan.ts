@@ -11,7 +11,7 @@ export const AWALAN = "ll-";
 // tidak ikut berwarna. Bidang merah muda kecamatan yang hujan di BAWAH radar (pemilik 16 Nov 2026: "radar yang harus
 // berada di atas, kalau areanya ketutup ya sudah biarkan ketutup warna radarnya"). Garis pantai (GarisAtas) dan
 // batas kecamatan paling atas, supaya bentuk pulau tetap terbaca.
-const URUTAN = ["ll-ofs", "ll-land", "ll-kec-fill", "ll-radar", "ll-pantai", "ll-kec-line"];
+const URUTAN = ["ll-ofs", "ll-land", "ll-kec-fill", "ll-radar", "ll-pantai", "ll-kec-line", "ll-kec-sorot"];
 
 export function peringkat(id: string): number {
   const i = URUTAN.findIndex((u) => id === u || id.startsWith(`${u}-`));

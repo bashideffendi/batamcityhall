@@ -1,6 +1,7 @@
 // Identitas situs, menu, dan teks wajib. Struktur menu: koreksi pemilik 5 November 2026. Nama Barelang.co: keputusan pemilik 11 November 2026 (sebelumnya Batam City Hall).
 
-import { versiIlustrasi } from "@/lib/ilustrasi";
+import { LIPUTAN } from "@/lib/rubrik";
+
 export const SITE_NAME = "Barelang.co";
 /** Logo di kepala, sampul, dan kaki: BARELANG huruf besar tanpa .co, Plus Jakarta Sans (pemilik, 11 Nov 2026). */
 export const SITE_LOGO = "Barelang";
@@ -22,6 +23,8 @@ export const HALAMAN_TERSEMBUNYI = [
   "/cerita/kampung-tua/legalitas",
 ] as const;
 export const ROBOTS_TERSEMBUNYI = { index: false, follow: false } as const;
+/** Rubrik yang belum punya tulisan tetap bisa dibuka dari menu, tetapi belum perlu masuk mesin pencari. */
+export const ROBOTS_KOSONG = { index: false, follow: true } as const;
 
 /** SITE_PRATINJAU=1 saat build: situs pratinjau (mis. Railway) tidak diindeks mesin pencari. */
 export const SITE_PRATINJAU = process.env.SITE_PRATINJAU === "1";
@@ -41,8 +44,10 @@ export type Bagian = {
   lede: string;
   /** Awalan alamat yang menandai bagian ini aktif di menu. */
   aktifDi: string[];
-  /** Ilustrasi di public/grafis. */
-  grafis: string;
+  /** Ikon di public/grafis/komik. */
+  ikon: string;
+  /** Nama halaman depannya di submenu, supaya tidak mengulang nama bagian yang sudah menyala di atasnya. */
+  depan?: string;
   /** Submenu. Kosong bila bagian hanya satu halaman. */
   isi: { label: string; href: string; /** Kata pencarian tambahan. */ kata?: string }[];
 };
@@ -54,7 +59,7 @@ const BAGIAN_LOKER: Bagian = {
   href: "/loker",
   lede: "Lowongan kerja di Batam",
   aktifDi: ["/loker"],
-  grafis: versiIlustrasi("/grafis/bagian/loker.webp"),
+  ikon: "loker",
   isi: [],
 };
 
@@ -66,7 +71,8 @@ export const BAGIAN: Bagian[] = [
     href: "/cuaca",
     lede: "Radar hujan, gelombang, peringatan dini, kualitas udara, dan gempa",
     aktifDi: ["/cuaca"],
-    grafis: versiIlustrasi("/grafis/loket-cuaca.webp"),
+    ikon: "cerah-berawan",
+    depan: "Sekarang",
     isi: [
       { label: "Radar Hujan", href: "/cuaca/hujan" },
       { label: "Tinggi Gelombang", href: "/cuaca/gelombang" },
@@ -81,7 +87,7 @@ export const BAGIAN: Bagian[] = [
     href: "/cctv",
     lede: "Kamera lalu lintas di jalan utama Batam",
     aktifDi: ["/cctv"],
-    grafis: versiIlustrasi("/grafis/bagian/cctv.webp"),
+    ikon: "cctv",
     isi: [],
   },
   {
@@ -90,7 +96,8 @@ export const BAGIAN: Bagian[] = [
     href: "/jalan",
     lede: "Trans Batam, feri, dan pompong",
     aktifDi: ["/jalan"],
-    grafis: versiIlustrasi("/grafis/loket-transportasi.webp"),
+    ikon: "bus",
+    depan: "Hari Ini",
     isi: [
       { label: "Trans Batam", href: "/jalan/trans-batam" },
       { label: "Feri", href: "/jalan/feri" },
@@ -105,7 +112,8 @@ export const BAGIAN: Bagian[] = [
     href: "/info",
     lede: "Nomor darurat, direktori, dan panduan urusan",
     aktifDi: ["/info"],
-    grafis: versiIlustrasi("/grafis/loket-informasi.webp"),
+    ikon: "dokumen",
+    depan: "Semua Layanan",
     isi: [
       { label: "Nomor Darurat", href: "/info/darurat" },
       { label: "Direktori", href: "/info/direktori" },
@@ -116,11 +124,12 @@ export const BAGIAN: Bagian[] = [
   },
   {
     id: "makanan",
-    nama: "Makanan",
+    nama: "Tempat Makan",
     href: "/makan",
     lede: "117 tempat makan, dari kopitiam sampai gonggong",
     aktifDi: ["/makan"],
-    grafis: versiIlustrasi("/grafis/loket-makan.webp"),
+    ikon: "makan",
+    depan: "Pilihan",
     isi: [
       { label: "Hidangan", href: "/makan/hidangan" },
       { label: "Kawasan", href: "/makan/kawasan" },
@@ -133,29 +142,30 @@ export const BAGIAN: Bagian[] = [
   },
   {
     id: "kegiatan",
-    nama: "Tempat dan Kegiatan",
+    nama: "Things to Do",
     href: "/things-to-do",
     lede: "Acara sepanjang tahun dan tempat untuk dikunjungi",
-    aktifDi: ["/things-to-do"],
-    grafis: versiIlustrasi("/grafis/bagian/agenda.webp"),
-    isi: [],
+    aktifDi: ["/things-to-do", "/kartu-pos"],
+    ikon: "acara",
+    depan: "Acara dan Tempat",
+    isi: [{ label: "Kartu Pos", href: "/kartu-pos" }],
   },
   {
     id: "berita",
-    nama: "Dari Media Lain",
+    nama: "Berita",
     href: "/berita",
-    lede: "Judul terbaru tentang Batam dari media lokal",
+    lede: "Berita Batam dan judul terbaru dari media lokal",
     aktifDi: ["/berita"],
-    grafis: versiIlustrasi("/grafis/bagian/berita.webp"),
+    ikon: "berita",
     isi: [],
   },
   {
-    id: "jurnal",
-    nama: "Jurnal",
+    id: "tulisan",
+    nama: "Tulisan Terbaru",
     href: "/jurnal",
-    lede: "Tulisan tentang Batam",
+    lede: "Semua tulisan Barelang.co",
     aktifDi: ["/jurnal"],
-    grafis: versiIlustrasi("/grafis/bagian/jurnal.webp"),
+    ikon: "tulisan",
     isi: [],
   },
   {
@@ -164,7 +174,8 @@ export const BAGIAN: Bagian[] = [
     href: "/infografik",
     lede: "Data Batam dalam satu gambar",
     aktifDi: ["/infografik"],
-    grafis: versiIlustrasi("/grafis/bagian/infografik.webp"),
+    ikon: "infografik",
+    depan: "Semua Infografik",
     isi: [],
   },
   {
@@ -173,16 +184,17 @@ export const BAGIAN: Bagian[] = [
     href: "/dataset",
     lede: "Data tentang Kota Batam dari lima portal data, dalam satu tempat",
     aktifDi: ["/dataset"],
-    grafis: versiIlustrasi("/grafis/bagian/dataset.webp"),
+    ikon: "dataset",
     isi: [],
   },
   {
-    id: "budaya",
-    nama: "Sejarah dan Budaya",
+    id: "asal-usul",
+    nama: "Asal-Usul",
     href: "/cerita",
-    lede: "Sejarah, kampung tua, nama jalan, kamus, dan kartu pos",
-    aktifDi: ["/cerita", "/kartu-pos"],
-    grafis: versiIlustrasi("/grafis/loket-cerita.webp"),
+    lede: "Sejarah, kampung tua, nama jalan, dan budaya Melayu",
+    aktifDi: ["/cerita"],
+    ikon: "sejarah",
+    depan: "Semua Cerita",
     isi: [
       { label: "Sejarah Batam", href: "/cerita/sejarah" },
       { label: "Kampung Tua", href: "/cerita/kampung-tua" },
@@ -190,7 +202,6 @@ export const BAGIAN: Bagian[] = [
       { label: "Budaya Melayu", href: "/cerita/budaya" },
       { label: "Kamus", href: "/cerita/kamus" },
       { label: "Batam dalam Angka", href: "/cerita/angka" },
-      { label: "Kartu Pos", href: "/kartu-pos" },
     ],
   },
   {
@@ -199,7 +210,7 @@ export const BAGIAN: Bagian[] = [
     href: "/komunitas",
     lede: "Komunitas kreatif, olahraga, dan budaya di Batam",
     aktifDi: ["/komunitas"],
-    grafis: versiIlustrasi("/grafis/bagian/komunitas.webp"),
+    ikon: "komunitas",
     isi: [],
   },
   {
@@ -208,7 +219,7 @@ export const BAGIAN: Bagian[] = [
     href: "/tukang",
     lede: "Jasa yang direkomendasikan warga",
     aktifDi: ["/tukang"],
-    grafis: versiIlustrasi("/grafis/loket-tukang.webp"),
+    ikon: "tukang",
     isi: [
       { label: "Daftar Tukang", href: "/tukang" },
       ...(KIRIMAN_AKTIF ? [{ label: "Kirim Rekomendasi", href: "/tukang/rekomendasi" }] : []),
@@ -237,48 +248,52 @@ const tautan = (id: string): ButirMenu => {
 };
 const isiBagian = (id: string): ButirMenu[] => bagianDari(id).isi.map(({ label, href }) => ({ label, href, induk: id }));
 const ALAMAT_ANGKA = "/cerita/angka";
+/** Kamus tidak masuk menu (pemilik, 30 Des 2026). Jalannya dari halaman Asal-Usul dan Kata Hari Ini di beranda. */
+const ALAMAT_KAMUS = "/cerita/kamus";
 
-/**
- * Menu utama: enam kelompok (brief rancang ulang 28 Des 2026, menggantikan 13 bagian dan tombol Lainnya). Hanya
- * pengelompokan: alamat tidak berubah, dan setiap halaman yang dulu ada di menu tetap ada di salah satu kelompok.
- */
-export const MENU: Menu[] = [
-  {
-    id: "hari-ini",
-    nama: "Hari Ini",
-    href: "/cuaca",
-    isi: [tautan("cuaca"), ...isiBagian("cuaca"), tautan("cctv"), tautan("transportasi"), ...isiBagian("transportasi")],
-  },
-  { id: "makan", nama: "Makan", href: "/makan", isi: [{ label: "Semua Tempat", href: "/makan" }, ...isiBagian("makanan")] },
-  {
-    id: "jelajah",
-    nama: "Jelajah",
-    href: "/things-to-do",
-    isi: [tautan("kegiatan"), tautan("komunitas")],
-  },
-  {
-    id: "layanan",
-    nama: "Layanan",
-    href: "/info",
-    isi: [tautan("layanan"), ...isiBagian("layanan"), tautan("tukang"), ...isiBagian("tukang").slice(1), ...(KIRIMAN_AKTIF ? [tautan("loker")] : [])],
-  },
-  {
-    id: "baca",
-    nama: "Baca",
-    href: "/jurnal",
-    isi: [tautan("jurnal"), tautan("berita"), tautan("budaya"), ...isiBagian("budaya").filter((s) => s.href !== ALAMAT_ANGKA)],
-  },
-  {
-    id: "data",
-    nama: "Data",
-    href: "/infografik",
-    isi: [tautan("infografik"), tautan("dataset"), { label: "Batam dalam Angka", href: ALAMAT_ANGKA }],
-  },
+const menuBagian = (id: string, isi: ButirMenu[] = isiBagian(id)): Menu => {
+  const b = bagianDari(id);
+  return { id, nama: b.nama, href: b.href, isi: [{ label: b.depan ?? b.nama, href: b.href }, ...isi] };
+};
+
+/** Baris hitam di puncak halaman: info kota, tanpa dropdown (pemilik, 30 Des 2026). Darurat ada di ujung kanannya. */
+export const MENU_INFO: Menu[] = [
+  menuBagian("cuaca"),
+  menuBagian("cctv"),
+  menuBagian("transportasi"),
+  menuBagian("makanan"),
+  menuBagian("kegiatan"),
+  menuBagian("komunitas"),
+  menuBagian("layanan", [
+    ...isiBagian("layanan"),
+    tautan("tukang"),
+    ...isiBagian("tukang").slice(1),
+    ...(KIRIMAN_AKTIF ? [tautan("loker")] : []),
+  ]),
+  menuBagian(
+    "asal-usul",
+    isiBagian("asal-usul").filter((s) => s.href !== ALAMAT_ANGKA && s.href !== ALAMAT_KAMUS),
+  ),
 ];
+
+/** Menu utama di sebelah logo: rubrik. Hanya Liputan yang punya dropdown (pemilik, 30 Des 2026). */
+export const MENU_RUBRIK: Menu[] = [
+  menuBagian("berita"),
+  {
+    id: "liputan",
+    nama: "Liputan",
+    href: "/liputan",
+    isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.map((r) => ({ label: r.nama, href: r.href }))],
+  },
+  { id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] },
+  menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }, tautan("dataset")]),
+];
+
+export const MENU: Menu[] = [...MENU_INFO, ...MENU_RUBRIK];
 
 const cocokAlamat = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-/** Kelompok menu dan butir yang memuat alamat ini. Yang menang alamat terpanjang, jadi /cerita/angka masuk Data. */
+/** Menu dan butir yang memuat alamat ini. Yang menang alamat terpanjang, jadi /cerita/angka masuk Infografik. */
 export function menuDiAlamat(path: string): { menu: Menu; href: string } | undefined {
   return MENU.flatMap((menu) => menu.isi.map((s) => ({ menu, href: s.href })))
     .filter((x) => cocokAlamat(path, x.href))
@@ -286,12 +301,12 @@ export function menuDiAlamat(path: string): { menu: Menu; href: string } | undef
 }
 
 /**
- * Isi submenu di halaman ini: butir utama kelompoknya, ditambah halaman di dalam bagian yang sedang dibuka saja.
- * Kelompok Hari Ini punya 13 halaman; semuanya sekaligus tidak muat dalam satu baris, bahkan di layar lebar.
+ * Isi submenu di halaman ini: butir utama menunya, ditambah halaman di dalam bagian yang sedang dibuka saja, supaya
+ * Layanan Warga muat satu baris. Menu yang hanya punya satu halaman tidak punya submenu.
  */
 export function submenuDi(path: string): { menu: Menu; href: string; isi: ButirMenu[] } | undefined {
   const kini = menuDiAlamat(path);
-  if (!kini) return undefined;
+  if (!kini || kini.menu.isi.length < 2) return undefined;
   const bagian = bagianDiAlamat(path)?.id;
   return { ...kini, isi: kini.menu.isi.filter((s) => !s.induk || s.induk === bagian) };
 }

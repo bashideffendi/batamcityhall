@@ -1,6 +1,7 @@
-/* Sampul beranda: peta isometrik selebar layar, setinggi separuh layar, supaya menu dan awal Hari Ini di Batam terlihat
-   di layar pertama (brief rancang ulang 28 Des 2026; sebelumnya setinggi layar penuh dengan judul Jurnal di atasnya). */
+/* Peta isometrik di puncak beranda, selebar layar, tepat di bawah menu (30 Des 2026). */
 .bch-sampul {
+  /* Sejajar dengan tepi isi halaman walau petanya selebar layar. */
+  --pita-tepi: max(var(--bch-gutter), calc((100% - var(--bch-wrap)) / 2 + var(--bch-gutter)));
   position: relative;
   height: var(--hero-h);
   overflow: hidden;
@@ -88,7 +89,8 @@
 }
 .bch-peta-tombol:hover,
 .bch-peta-jelajahi:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 /* Semua kendali di atas peta isometrik (nama peta, cari, Lapisan, +, −, Jelajahi Peta, Keluar Peta) adalah kotak putih
    persegi tanpa garis dan tanpa bayangan, sama dengan nama situs di sampul (penyelarasan 12 Nov 2026). */
@@ -210,81 +212,22 @@ main .bch-peta-gagal {
   color: var(--bch-ink);
   transform: translate(-50%, -50%);
 }
-.bch-sampul-atas {
+/* Judul pita peta: kotak putih seperti kendali peta lainnya. */
+main .bch-sampul-judul {
   position: absolute;
   top: var(--sp-4);
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding-inline: var(--bch-gutter);
-}
-.bch-sampul-merek {
-  display: inline-block;
-  padding: 8px 14px 9px;
+  left: var(--pita-tepi);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
   background: var(--bch-paper);
   color: var(--bch-ink);
-  font-family: var(--bch-font-sans);
-  font-weight: 800;
-  font-size: clamp(22px, 2.2vw, 32px);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.bch-sampul-merek:hover {
-  color: var(--bch-ink);
-}
-.bch-sampul-kanan {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-/* Tanggal di kiri bawah, di atas tombol Jelajahi Peta. */
-.bch-sampul-tanggal {
-  position: absolute;
-  left: var(--bch-gutter);
-  bottom: calc(var(--sp-4) + var(--tap-min) + 6px);
-  padding: 6px 10px;
-  background: var(--bch-paper);
-  color: var(--bch-ink);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-ui);
-}
-.bch-sampul-tanggal > .bch-data {
-  display: none;
-}
-/* Tanggal baru terisi di peramban: sebelum itu kotaknya tidak tampil. */
-.bch-sampul-tanggal:has(> span:first-child:empty) {
-  visibility: hidden;
-}
-.bch-sampul-alat {
-  background: var(--bch-paper);
-}
-.bch-sampul-darurat {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  padding-inline: var(--sp-3);
-  box-sizing: border-box;
-  background: var(--c-danger-bg);
-  color: #fff;
-  font-size: var(--fs-small);
-  font-weight: 700;
-  text-decoration: none;
-}
-.bch-sampul-darurat:hover {
-  color: #fff;
-  text-decoration: underline;
+  font: 800 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
 }
 /* Di sampul (bukan Jelajahi) tombol + dan − di kanan bawah, Jelajahi Peta di kiri bawah. */
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
   top: auto;
   right: auto;
-  left: var(--bch-gutter);
+  left: var(--pita-tepi);
   bottom: var(--sp-4);
   display: flex;
   flex-direction: row-reverse;
@@ -297,7 +240,7 @@ main .bch-peta-atribusi {
 }
 .bch-sampul-atribusi {
   position: absolute;
-  right: var(--bch-gutter);
+  right: var(--pita-tepi);
   bottom: var(--sp-2);
 }
 .bch-sampul-atribusi a {
@@ -571,7 +514,8 @@ main .bch-peta-atribusi {
 }
 .bch-poi-cari-hasil button:hover,
 .bch-poi-cari-hasil button:focus-visible {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-poi-cari-hasil .bch-poi-titik {
   flex: none;
@@ -766,7 +710,8 @@ main .bch-peta-atribusi {
   color: var(--bch-ink);
 }
 .bch-poi-panel-atas .bch-poi-teks:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-poi-ringkas {
   color: var(--bch-ink-muted);
@@ -774,7 +719,8 @@ main .bch-peta-atribusi {
 }
 .bch-poi-panel-tutup:hover,
 .bch-poi-teks:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-poi-selesai {
   min-height: 40px;
@@ -897,7 +843,8 @@ main .bch-tempat-deret-judul {
   cursor: pointer;
 }
 .bch-tempat-deret-lipat:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-tempat-baris {
   display: flex;
@@ -941,7 +888,8 @@ main .bch-tempat-deret-judul {
   font: 600 13px / 1.25 var(--bch-font-sans);
 }
 .bch-tempat-kartu:hover .bch-tempat-kartu-nama {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-tempat-kartu[aria-pressed="true"] {
   border-bottom-color: var(--bch-riso-blue);
@@ -1007,7 +955,7 @@ main .bch-tempat-panel-jenis {
 /* Paragraf sesudah judul sudah diberi margin-top oleh aturan global (main h2 + p). */
 main .bch-tempat-panel-nama {
   margin: 0 32px 0 0;
-  font: 500 27px / 1.12 var(--bch-font-display);
+  font: 700 27px / 1.12 var(--bch-font-display);
   letter-spacing: -0.01em;
 }
 main .bch-tempat-panel-ringkas {
@@ -1074,7 +1022,8 @@ main .bch-tempat-panel-asal {
   color: var(--bch-paper);
 }
 .bch-tempat-tombol:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   border-color: var(--bch-link);
 }
 .bch-tempat-tombol-utama:hover {

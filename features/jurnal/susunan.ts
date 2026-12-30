@@ -1,32 +1,8 @@
-// Susunan halaman Jurnal dan halaman Infografik dari tulisan dan infografik yang sudah terbit.
+// Hubungan tulisan dan infografik yang sudah terbit, dan isi halaman Infografik.
 import type { Infografik } from "@/features/infografik/data";
 import type { Tulisan } from "./data";
 import { infografikDok } from "./dok";
-import { labelTulisan, RUBRIK, type Rubrik } from "./rubrik";
-
-/** Banyaknya tulisan sebelum satu rubrik punya baris sendiri, supaya barisnya selalu penuh. */
-export const MIN_BARIS = 3;
-
-export type BarisRubrik = { rubrik: Rubrik; tulisan: Tulisan[] };
-
-/**
- * Susunan halaman Jurnal: tulisan terbaru, baris per rubrik, lalu tulisan dari rubrik yang belum punya baris. Selebihnya
- * ada di halaman rubriknya, jadi tidak ada tulisan yang tidak terjangkau. Tulisan terbaru tidak diulang di baris
- * rubriknya, kecuali bila barisnya jadi tidak penuh.
- */
-export function susunJurnal(tulisan: Tulisan[]): { terbaru: Tulisan[]; baris: BarisRubrik[]; lain: Tulisan[] } {
-  const terbaru = tulisan.slice(0, 1);
-  const baris = RUBRIK.flatMap((rubrik): BarisRubrik[] => {
-    const isi = tulisan.filter((t) => t.rubrik === rubrik.nama);
-    const sisa = isi.filter((t) => t.slug !== terbaru[0].slug);
-    return isi.length < MIN_BARIS
-      ? []
-      : [{ rubrik, tulisan: (sisa.length < MIN_BARIS ? isi : sisa).slice(0, MIN_BARIS) }];
-  });
-  if (!baris.length) return { terbaru: tulisan, baris, lain: [] };
-  const berbaris = new Set<string>(baris.map((b) => b.rubrik.nama));
-  return { terbaru, baris, lain: tulisan.slice(1).filter((t) => !berbaris.has(t.rubrik)) };
-}
+import { labelTulisan } from "./rubrik";
 
 /** Infografik terbit yang dimuat satu tulisan, menurut urutannya. */
 const isiInfografik = (t: Tulisan, menurutSlug: ReadonlyMap<string, Infografik>) =>

@@ -79,7 +79,7 @@ export default async function Subkategori({ params }: Props) {
         </p>
       ) : (
         <>
-          <h2 className="mt-5 mb-1">Daftar Tempat</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Daftar Tempat</h2>
           <p className="bch-data m-0">{h.tempat.length} tempat</p>
           <DaftarBertahap className="bch-daftar-baris mt-3" kolom={2}>
             {h.tempat.map((p) => (
@@ -92,7 +92,7 @@ export default async function Subkategori({ params }: Props) {
       )}
       {osm.length > 0 && (
         <section data-daftar-osm>
-          <h2 className="mt-7 mb-2">Menurut OpenStreetMap</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Menurut OpenStreetMap</h2>
           <p className="bch-note">
             Ada {osm.length} nama per {tanggalIndonesia(poi.ditarik)}, di luar hitungan direktori. Sebagian mungkin sudah
             tutup atau pindah.

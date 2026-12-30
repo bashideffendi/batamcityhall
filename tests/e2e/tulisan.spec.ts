@@ -22,7 +22,7 @@ test("tulisan: penulis, keterangan gambar, Rujukan tanpa tautan, dan Baca Juga",
   await page.goto(TULISAN);
   await expect(page.locator(".bch-tulisan-byline")).toContainText("Terbit 5 November 2026");
   await expect(page.locator(".bch-tulisan-byline").getByRole("link")).toHaveAttribute("href", "/tentang");
-  await expect(page.locator("article figcaption")).toHaveText("Ilustrasi cat air, dibuat dengan AI.");
+  await expect(page.locator("article figcaption")).toHaveText("Ilustrasi dibuat dengan AI.");
   const rujukan = page.locator(".bch-rujukan");
   expect(await rujukan.getByRole("listitem").count()).toBeGreaterThanOrEqual(3);
   await expect(rujukan.getByRole("link")).toHaveCount(0);
@@ -55,7 +55,7 @@ test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kiri", async ({ p
 test("tulisan: ponsel mengambil gambar kecil", async ({ page }, info) => {
   test.skip(info.project.name !== "hp");
   await page.goto(TULISAN);
-  await expect(page.locator("article figure img")).toHaveAttribute("srcset", /kecil\/cerita-nongsa\.webp 768w/);
+  await expect(page.locator("article figure img")).toHaveAttribute("srcset", /kecil\/cerita-nongsa\.webp(\?v=[\w-]+)? 768w/);
 });
 
 test("infografik: teks poster terbaca, angkanya ada dalam tabel", async ({ page }) => {
@@ -122,7 +122,7 @@ test("papan ketik: elemen yang difokus tidak tertutup menu lengket", async ({ pa
     const tertutup = await page.evaluate(() => {
       const e = document.activeElement!;
       const r = e.getBoundingClientRect();
-      const nav = document.querySelector('nav[aria-label="Bagian situs"]')!;
+      const nav = document.querySelector("header.bch-kepala")!;
       if (nav.contains(e) || r.height < 2) return null;
       return r.bottom <= nav.getBoundingClientRect().bottom ? e.textContent : null;
     });

@@ -2,7 +2,8 @@
 import { z } from "zod";
 import { DOK_KOSONG, gambarDok, infografikDok, SkemaDok, SkemaGambar, tautanDok, teksBersih, teksDok } from "@/features/jurnal/dok";
 import { tanggalTulisan } from "@/features/jurnal/data";
-import { atasNamaRedaksi, NAMA_RUBRIK, OPINI, TOPIK } from "@/features/jurnal/rubrik";
+import { atasNamaRedaksi, TOPIK } from "@/features/jurnal/rubrik";
+import { diKelompok, NAMA_RUBRIK } from "@/lib/rubrik";
 import { KECAMATAN } from "@/lib/data/konstanta";
 import { POLA_SLUG } from "./skema";
 
@@ -137,7 +138,7 @@ export function periksaTerbit(isi: IsiJurnal, infografikTerbit: readonly string[
   const alamatDiRujukan = isi.rujukan.findIndex((r) => /https?:|www\./i.test(r));
   const butir = (id: string, nama: string, pesan: string): HasilPeriksa => ({ id, nama, lolos: !pesan, pesan });
   const wajib = (ada: unknown, pesan: string) => (ada ? "" : pesan);
-  const opini = isi.rubrik === OPINI;
+  const opini = diKelompok(isi.rubrik, "opini");
   const belumTerbit = infografikDok(isi.dok).filter((s) => !infografikTerbit.includes(s));
 
   return [

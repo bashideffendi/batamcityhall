@@ -46,7 +46,7 @@ export default function KampungTua() {
 
   return (
     <div className="bch-page">
-      <PembukaHalaman judul="Kampung Tua" gambar="kampung-tua">
+      <PembukaHalaman judul="Kampung Tua">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>
       <p className="bch-note mt-3">Halaman ini tidak memuat batas wilayah, luas, atau status lahan.</p>
@@ -54,8 +54,8 @@ export default function KampungTua() {
 
       <PetaKampungTuaMuat penanda={penanda} lapisan={infoLapisan} />
 
-      <section id="apa-itu" className="kt-bagian bch-prose" aria-labelledby="judul-apa-itu">
-      <h2 id="judul-apa-itu">Apa Itu Kampung Tua</h2>
+      <section id="apa-itu" className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-apa-itu">
+      <h2 id="judul-apa-itu" className="bch-judul-seksi">Apa Itu Kampung Tua</h2>
       <p>
         Perda No. 2/2004 (RTRW 2004—2014), menurut kajian STPN dan Batam Pos: “kelompok rumah yang berfungsi sebagai
         lingkungan tempat tinggal penduduk asli Kota Batam sebelum tahun 1970 saat Batam mulai dibangun, yang
@@ -73,8 +73,8 @@ export default function KampungTua() {
       </ul>
       </section>
 
-      <section id="daftar" className="kt-bagian" aria-labelledby="judul-daftar">
-        <h2 id="judul-daftar">Semua Kampung</h2>
+      <section id="daftar" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-daftar">
+        <h2 id="judul-daftar" className="bch-judul-seksi">Semua Kampung</h2>
         <p className="bch-measure">
           Daftar {KAMPUNG.length} kampung, {penanda.length} di antaranya ada di peta. Sebagian besar titiknya masih perkiraan.
         </p>
@@ -117,8 +117,8 @@ export default function KampungTua() {
         })}
       </section>
 
-      <section id="jumlah" className="kt-bagian" aria-labelledby="judul-jumlah">
-        <h2 id="judul-jumlah">Mengapa Jumlahnya Berbeda</h2>
+      <section id="jumlah" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-jumlah">
+        <h2 id="judul-jumlah" className="bch-judul-seksi">Mengapa Jumlahnya Berbeda</h2>
         <p className="bch-measure">
           Jumlah kampung tua bergantung pada siapa yang menghitung, kapan, dan wilayah mana yang dihitung.
         </p>
@@ -171,8 +171,8 @@ export default function KampungTua() {
         </div>
       </section>
 
-      <section id="kisah-nama" className="kt-bagian bch-prose" aria-labelledby="judul-kisah">
-        <h2 id="judul-kisah">Kisah Nama Tempat</h2>
+      <section id="kisah-nama" className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-kisah">
+        <h2 id="judul-kisah" className="bch-judul-seksi">Kisah Nama Tempat</h2>
         <p>
           Toponim lama ini sering disebut kampung tua, tetapi tidak ada di daftar 37. Karena itu tidak kami beri penanda
           di peta.
@@ -192,8 +192,8 @@ export default function KampungTua() {
         </div>
       </section>
 
-      <section id="etika" className="kt-bagian bch-prose" aria-labelledby="judul-etika">
-        <h2 id="judul-etika">Etika Berkunjung</h2>
+      <section id="etika" className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-etika">
+        <h2 id="judul-etika" className="bch-judul-seksi">Etika Berkunjung</h2>
         <p>Kampung adalah rumah orang, bukan lokasi wisata.</p>
         <ul>
           {ETIKA.map((e) => (

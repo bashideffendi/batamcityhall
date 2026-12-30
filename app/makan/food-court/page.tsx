@@ -1,7 +1,7 @@
 import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IkonLingkaran, KATEGORI_DIREKTORI } from "@/components/map/icons";
+import { KATEGORI_DIREKTORI } from "@/components/map/icons";
 import PetaKategori from "@/features/direktori/PetaKategori";
 import { places } from "@/features/makan/lib/data";
 import { FOOD_COURT, kelompokFoodCourt, tautanFoodCourt } from "@/features/makan/lib/foodcourt";
@@ -19,11 +19,8 @@ export default function HalamanFoodCourt() {
   const berTitik = FOOD_COURT.filter((f) => f.lat !== null && f.lng !== null);
   return (
     <div className="bch-page">
-      <Remah jejak={[{ nama: "Makanan", href: "/makan" }]} kini="Food Court" />
-      <div className="mk-fc-kepala">
-        {ikon && <IkonLingkaran glyph={ikon.glyph} warna={ikon.warna} ukuran={40} />}
-        <h1 className="m-0">Food Court</h1>
-      </div>
+      <Remah jejak={[{ nama: "Tempat Makan", href: "/makan" }]} kini="Food Court" diMenu />
+      <h1 className="sr-only">Food Court</h1>
       <p className="bch-lede">
         {FOOD_COURT.length} food court dan pujasera di Batam, per kecamatan.
       </p>

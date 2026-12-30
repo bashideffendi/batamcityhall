@@ -1,12 +1,14 @@
 // Pembacaan konten untuk halaman publik. Hanya di server. Bila basis data bermasalah, situs tetap tampil: lihat aman().
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
+import { PAKAI_CONTOH, TULISAN_CONTOH } from "@/features/jurnal/contoh";
 import { KET_ILUSTRASI, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import type { Foto } from "@/features/makan/lib/foto";
 import { ketDanKredit, teksDok } from "@/features/jurnal/dok";
+import { diKelompok, type Kelompok } from "@/lib/rubrik";
 import { sudahTayang, tanggalWib, type BarisJurnal, type IsiJurnal } from "./jurnal";
 import { ambilKonten, AWALAN_BERKAS, type BarisAgenda, type BarisInfografik, type BarisLoker, type KontenStore } from "./store";
 
-const GAMBAR_JURNAL = "/grafis/bagian/jurnal.webp";
+const GAMBAR_JURNAL = "/grafis/sampul-komik/tulisan.webp";
 
 type GlobalBacaan = typeof globalThis & { __bchBacaan?: Map<string, unknown> };
 const bacaanTerakhir = () => ((globalThis as GlobalBacaan).__bchBacaan ??= new Map());
@@ -66,10 +68,21 @@ export function gabungTulisan(repo: Tulisan[], db: Tulisan[]): Tulisan[] {
   return [...db, ...repo.filter((t) => !slugDb.has(t.slug))].sort((a, b) => waktuTerbit(b).localeCompare(waktuTerbit(a)));
 }
 
-export async function semuaTulisan(): Promise<Tulisan[]> {
+/** Tulisan yang benar-benar terbit. Dipakai sitemap, RSS, dan dashboard. */
+export async function tulisanTerbit(): Promise<Tulisan[]> {
   const db = await aman("jurnal", (s) => s.jurnal());
   return gabungTulisan(TULISAN, tulisanTayang(db, new Date()));
 }
+
+/** Tulisan untuk halaman pembaca. Di laptop bisa ditambah tulisan contoh, lihat features/jurnal/contoh.ts. */
+export async function semuaTulisan(): Promise<Tulisan[]> {
+  const terbit = await tulisanTerbit();
+  return PAKAI_CONTOH ? gabungTulisan(TULISAN_CONTOH, terbit) : terbit;
+}
+
+/** Tulisan satu kelompok rubrik, terbaru lebih dulu. */
+export const tulisanKelompok = async (kelompok: Kelompok) =>
+  (await semuaTulisan()).filter((t) => diKelompok(t.rubrik, kelompok));
 
 /** Gambar untuk kartu bagikan. Unggahan yang disajikan situs ini sendiri dibaca langsung dari penyimpanannya. */
 export async function sumberGambar(src: string): Promise<string | Buffer> {

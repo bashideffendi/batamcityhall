@@ -38,8 +38,8 @@ export default function DaftarDataset() {
         </ul>
       </section>
 
-      <section aria-labelledby="ds-penyedia-judul" className="bch-prose">
-        <h2 id="ds-penyedia-judul">Penyedia</h2>
+      <section aria-labelledby="ds-penyedia-judul" className="bch-seksi-rapat bch-prose">
+        <h2 id="ds-penyedia-judul" className="bch-judul-seksi">Penyedia</h2>
         <ul>
           {PENYEDIA.map((p) => (
             <li key={p.nama}>

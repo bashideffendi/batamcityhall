@@ -48,11 +48,11 @@ const bukaSekarang = (b: BarisIndeks, sekarang: number | null) =>
 const statusIndeks = (b: BarisIndeks, sekarang: number | null) =>
   bukaSekarang(b, sekarang) ? "Buka Sekarang" : b.i ? "IGD 24 Jam" : b.jt;
 
-type Props = { kategori: { kategori: string; nama: string }[]; kepala: ReactNode; ilustrasi: ReactNode; children?: ReactNode };
+type Props = { kategori: { kategori: string; nama: string }[]; kepala: ReactNode; children?: ReactNode };
 
 // Pencarian dan saringan seluruh direktori di browser. Indeks ringkas dimuat sekali dari route statis. Kolom cari
 // ada di atas daftar kategori (children), dan daftar kategori disembunyikan selama hasil pencarian tampil.
-export default function Penjelajah({ kategori, kepala, ilustrasi, children }: Props) {
+export default function Penjelajah({ kategori, kepala, children }: Props) {
   const [baris, setBaris] = useState<BarisIndeks[] | null>(null);
   const [gagal, setGagal] = useState(false);
   const [f, setF] = useState<Filter>(KOSONG);
@@ -130,10 +130,7 @@ export default function Penjelajah({ kategori, kepala, ilustrasi, children }: Pr
   if (gagal) {
     return (
       <>
-        <div className="bch-pembuka-cari">
-          <div>{kepala}</div>
-          {ilustrasi}
-        </div>
+        {kepala}
         <p className="bch-catatan-halaman">Data tidak dapat dimuat. Coba muat ulang.</p>
         {children}
       </>
@@ -215,7 +212,6 @@ export default function Penjelajah({ kategori, kepala, ilustrasi, children }: Pr
             </p>
           </div>
         </div>
-        {ilustrasi}
       </div>
 
       {!ada && children}

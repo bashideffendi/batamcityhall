@@ -124,7 +124,7 @@ export default async function Kategori({ params }: Props) {
           )}
           {k.kategori === "kuliner" && (
             <p className="bch-catatan-halaman">
-              Saringan dan panduan kuliner ada di <Link href="/makan">Makanan</Link>.
+              Saringan dan panduan kuliner ada di <Link href="/makan">Tempat Makan</Link>.
             </p>
           )}
           {k.kategori === "kampung_tua" && (

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: ${SITE_TAGLINE}`, template: `%s · ${SITE_NAME}` },
   description: DESC,
   openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, description: DESC },
-  alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `${SITE_NAME}: Jurnal dan Infografik` }] } },
+  alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `${SITE_NAME}: Tulisan dan Infografik` }] } },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
   ...(SITE_PRATINJAU ? { robots: { index: false, follow: false } } : {}),
 };
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#121417" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
   ],
   width: "device-width",
   initialScale: 1,

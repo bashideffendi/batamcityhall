@@ -24,13 +24,13 @@ export default async function PetaJalanHalaman() {
   return (
     <>
       <div className="bch-page jl-page-atas">
-        <h1 className="m-0">Peta Transportasi</h1>
+        <h1 className="sr-only">Peta Transportasi</h1>
         <p className="bch-lede">Lihat koridor bus, terminal feri, dan pelabuhan rakyat di Batam.</p>
       </div>
       <PetaJalanMuat titik={titik} rute={rute} osm={osm} />
       <div className="bch-page jl-page-bawah">
         <div className="bch-prose">
-          <h2>Tentang Garis di Peta</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Tentang Garis di Peta</h2>
           <p>
             Garis Koridor 1, jalur feri, dan titik kecil halte berasal dari OpenStreetMap, yang diisi relawan. Jalur
             feri hanya menggambarkan arah pelayaran.
@@ -60,7 +60,7 @@ export default async function PetaJalanHalaman() {
           </ul>
           </details>
 
-          <h2>Terminal di Luar Batam</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Terminal di Luar Batam</h2>
           <p>Tujuan feri ini tidak ditandai di peta.</p>
           <ul className="jl-daftar-rapat">
             {TERMINAL_LUAR_BATAM.map((t) => (

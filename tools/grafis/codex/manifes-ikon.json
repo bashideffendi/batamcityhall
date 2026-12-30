@@ -1,0 +1,114 @@
+[
+  {
+    "nama": "ikon-1",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) plain mustard sun with short thick rays; 2) crescent moon with two small stars; 3) sun half hidden behind a cream cloud; 4) crescent moon half hidden behind a slate cloud; 5) two overlapping clouds, cream and light slate; 6) one heavy dark slate cloud over a smaller grey one; 7) light grey cloud with three short blue raindrops; 8) mid grey cloud with six blue raindrops; 9) dark slate cloud with many long thick blue rain streaks.",
+    "butir": [
+      "cerah",
+      "cerah-malam",
+      "cerah-berawan",
+      "cerah-berawan-malam",
+      "berawan",
+      "mendung",
+      "hujan-ringan",
+      "hujan-sedang",
+      "hujan-lebat"
+    ]
+  },
+  {
+    "nama": "ikon-2",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) dark cloud with a yellow lightning bolt and raindrops; 2) one yellow lightning bolt coming out of a dark cloud, no rain; 3) three stacked wavy bands of fog in cream and grey in front of a small hill; 4) a brown-grey plume of smoke rising from dry burning grass; 5) a bent palm tree blown sideways with two simple curled wind lines; 6) one big teal sea wave with cream foam; 7) a glass thermometer with red liquid; 8) one large teal water drop with a smaller drop beside it; 9) a pair of sunglasses resting on a sun.",
+    "butir": [
+      "hujan-petir",
+      "petir",
+      "kabut",
+      "asap",
+      "angin",
+      "gelombang",
+      "suhu",
+      "lembap",
+      "uv"
+    ]
+  },
+  {
+    "nama": "ikon-3",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) a leafy green tree with one curled breeze line; 2) a small house tilted on cracked ground; 3) an orange megaphone; 4) an open umbrella standing dry on the ground; 5) a round radar dish antenna on a short tower; 6) a wall-mounted security camera, mustard yellow; 7) a passenger ferry seen from the side; 8) a small wooden Malay motorboat with a canopy; 9) a city bus seen from the side, teal and cream.",
+    "butir": [
+      "udara",
+      "gempa",
+      "peringatan",
+      "aman",
+      "radar",
+      "cctv",
+      "feri",
+      "pompong",
+      "bus"
+    ]
+  },
+  {
+    "nama": "ikon-4",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) a small old boxy car, sea green; 2) a scooter, brick red; 3) a two-lane road bending into the distance with a street lamp; 4) a folded paper map with a red pin; 5) a red map pin; 6) a bowl of noodle soup with chopsticks; 7) an ambulance seen from the side with a red cross-free plain stripe and a siren; 8) a stack of papers with a rubber stamp; 9) a balance scale.",
+    "butir": [
+      "mobil",
+      "motor",
+      "jalan",
+      "peta",
+      "penanda",
+      "makan",
+      "darurat",
+      "dokumen",
+      "hukum"
+    ]
+  },
+  {
+    "nama": "ikon-5",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) a simple house with an orange tiled roof; 2) a toolbox with a hammer and a wrench; 3) an open drawer of a filing cabinet with folders; 4) a brown leather briefcase; 5) three people of different ages sitting on one bench seen from behind; 6) a football and a badminton racket; 7) a woven market basket full of vegetables; 8) a park bench under a tree; 9) a beach with a leaning palm tree and an umbrella.",
+    "butir": [
+      "rumah",
+      "tukang",
+      "direktori",
+      "loker",
+      "komunitas",
+      "olahraga",
+      "belanja",
+      "taman",
+      "pantai"
+    ]
+  },
+  {
+    "nama": "ikon-6",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) an old building with columns and steps; 2) an old sailing ship; 3) a Malay wooden stilt house over water; 4) a tanjak, the folded Malay cloth headdress, dull gold and red; 5) a thick old open book with a ribbon; 6) a postcard with a small sea picture and a stamp; 7) a wall calendar with one day circled in red; 8) a simple bar chart of four bars drawn on paper; 9) a stack of three round storage drums.",
+    "butir": [
+      "museum",
+      "sejarah",
+      "kampung",
+      "budaya",
+      "kamus",
+      "kartu-pos",
+      "acara",
+      "angka",
+      "dataset"
+    ]
+  },
+  {
+    "nama": "ikon-7",
+    "rasio": "1:1",
+    "isi": "Nine drawings: 1) an acoustic guitar; 2) a film clapperboard; 3) a smartphone; 4) a passport booklet, brick red, without any marking; 5) a folded newspaper without readable text, only simple line blocks; 6) a fountain pen lying on a sheet of paper; 7) a poster on a stand showing a simple pie chart; 8) a wooden street-speaker box with a microphone stand on top; 9) a bookmark ribbon sticking out of a closed notebook.",
+    "butir": [
+      "musik",
+      "film",
+      "ponsel",
+      "paspor",
+      "berita",
+      "tulisan",
+      "infografik",
+      "opini",
+      "simpan"
+    ]
+  }
+]

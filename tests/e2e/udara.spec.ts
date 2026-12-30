@@ -45,8 +45,9 @@ test.describe("halaman Kualitas Udara", () => {
     await expect(kartu).toContainText("Pukul 19.00 WIB");
     await expect(kartu).toContainText("AQI 57");
     await expect(kartu).toContainText("Sedang");
-    await expect(kartu).toContainText("11,2 µg/m³");
-    await expect(kartu).toContainText("AQI 54—57");
+    const debu = page.locator('section[aria-labelledby="udara-partikel"]');
+    await expect(debu).toContainText("11,2 µg/m³");
+    await expect(debu).toContainText("AQI 54—57");
     const baris = page.locator("[data-udara-jam]");
     await expect(baris).toHaveCount(8);
     await expect(baris.nth(0)).toContainText("21.00");

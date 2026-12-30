@@ -50,10 +50,10 @@
   line-height: var(--lh-ui);
 }
 .jr-lembar #kolom-judul {
-  font: 600 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
 }
 .jr-lembar #kolom-ringkasan {
-  font: 400 var(--fs-lead) / 1.45 var(--bch-font-display);
+  font: 400 var(--fs-lead) / 1.45 var(--bch-font-baca);
 }
 .jr-lembar :is(.bch-textarea, .bch-select),
 .jr-samping .bch-input {

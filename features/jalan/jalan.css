@@ -82,8 +82,7 @@
   border-radius: 2px;
   background: var(--warna);
 }
-[data-rencana] .jl-chip-warna,
-.jl-chip-tautan[data-rencana] .jl-chip-warna {
+[data-rencana] .jl-chip-warna {
   background: none;
   border-top: 2px dashed var(--bch-ink-muted);
   height: 0;
@@ -644,18 +643,90 @@
   gap: var(--bch-space-1);
 }
 
-/* ---------- Kartu rute ---------- */
+/* ---------- Baris rute: nama, harga, lama perjalanan ---------- */
 .jl-daftar-rute {
-  display: grid;
-  gap: var(--bch-space-4);
-  margin-top: var(--bch-space-4);
+  margin-top: var(--sp-5);
 }
-.jl-kartu-rute h3 {
-  margin-top: var(--bch-space-1);
+.jl-daftar-rute > h3 {
+  margin: 0;
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--bch-rule-strong);
+  font: 800 var(--fs-h3) / 1.3 var(--bch-font-display);
+}
+.jl-kartu-rute {
+  border-bottom: 1px solid var(--bch-rule);
+  scroll-margin-top: var(--sp-5);
+}
+.jl-kartu-rute summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px 136px 20px;
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 56px;
+  padding-block: var(--sp-2);
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-small);
+  list-style: none;
+  cursor: pointer;
+}
+.jl-kartu-rute summary::-webkit-details-marker {
+  display: none;
+}
+.jl-kartu-rute h4 {
+  margin: 0;
+  color: var(--bch-ink);
+  font: 700 var(--fs-ui) / 1.35 var(--bch-font-sans);
   overflow-wrap: anywhere;
 }
-.jl-kartu-fakta {
-  margin-block: var(--bch-space-2);
+.jl-kartu-rute summary:hover h4 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jl-kartu-rute summary b {
+  color: var(--bch-ink);
+  font-weight: 700;
+}
+.jl-kartu-rute summary b[data-nada="danger"] {
+  color: var(--bch-danger);
+}
+.jl-kartu-rute summary svg {
+  color: var(--bch-ink);
+  transition: transform var(--bch-dur-fast) var(--bch-ease);
+}
+.jl-kartu-rute[open] summary svg {
+  transform: rotate(180deg);
+}
+.jl-kartu-rute .isi {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0 var(--sp-5);
+}
+.jl-kartu-rute .isi > * {
+  max-width: 100%;
+  margin: 0;
+}
+.jl-kartu-rute .isi > .bch-table-wrap {
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .jl-kartu-rute summary {
+    grid-template: "nama panah" auto "harga panah" auto / minmax(0, 1fr) 20px;
+    gap: 2px var(--sp-3);
+  }
+  .jl-kartu-rute h4 {
+    grid-area: nama;
+  }
+  .jl-kartu-rute .harga {
+    grid-area: harga;
+  }
+  .jl-kartu-rute .lama {
+    grid-area: harga;
+    justify-self: end;
+  }
+  .jl-kartu-rute summary svg {
+    grid-area: panah;
+  }
 }
 .jl-kartu-catatan {
   margin: var(--bch-space-2) 0 0;
@@ -731,9 +802,6 @@
 }
 
 /* Feri Terakhir: tabel Rute · Operator · Terakhir hari ini (PEDOMAN 3.6) */
-.jl-feri h2 {
-  margin: 0 0 var(--bch-space-3);
-}
 .jl-feri h3 {
   margin: var(--bch-space-5) 0 var(--bch-space-2);
 }
@@ -749,8 +817,9 @@
 }
 .jl-feri-tabel .jl-feri-jam {
   font-family: var(--bch-font-display);
-  font-size: 1.375rem;
-  line-height: 1.2;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
   margin-right: var(--bch-space-3);
 }
@@ -815,20 +884,6 @@
   }
 }
 
-.jl-jadwal-lipat {
-  margin-top: var(--bch-space-2);
-}
-.jl-jadwal-lipat > summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--bch-link);
-  font-weight: 600;
-  cursor: pointer;
-}
-.jl-kartu-rute {
-  scroll-margin-top: var(--bch-space-4);
-}
 .jl-caption {
   display: block;
   width: auto;
@@ -836,6 +891,6 @@
 }
 .jl-tabel-lipat > summary {
   min-height: 44px;
-  font: 500 1.25rem/1.25 var(--bch-font-display);
+  font: 700 1.25rem/1.25 var(--bch-font-display);
   cursor: pointer;
 }

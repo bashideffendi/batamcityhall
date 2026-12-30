@@ -3,12 +3,12 @@ import koridorData from "@/data/trans_batam/koridor.json";
 import { DATASET, TEMA as TEMA_DATASET } from "@/features/dataset/data";
 import { DAFTAR_KATEGORI, punyaHalaman, slugKategori, slugKecamatan, TEMPAT } from "@/features/direktori/data";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
-import { susunJurnal } from "@/features/jurnal/susunan";
-import { semuaTulisan } from "@/features/konten/baca";
+import { tulisanTerbit } from "@/features/konten/baca";
 import { categoryCounts, kawasanBerisi, places } from "@/features/makan/lib/data";
 import { semuaSlugHidangan } from "@/features/makan/lib/hidangan";
 import { panduan } from "@/features/makan/lib/panduan";
 import { KECAMATAN } from "@/lib/data/schema";
+import { diKelompok, RUBRIK } from "@/lib/rubrik";
 import { BAGIAN, KIRIMAN_AKTIF, SITE_URL } from "@/lib/site";
 
 type Ubah = "hourly" | "weekly" | "monthly";
@@ -18,7 +18,7 @@ export const revalidate = 300;
 
 /** Menu dan submenu sumber utamanya, jadi alamat baru tidak perlu ditulis dua kali. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const tulisan = await semuaTulisan();
+  const tulisan = await tulisanTerbit();
   const baris = (daftar: string[], changeFrequency: Ubah, priority: number) =>
     daftar.map((alamat) => ({ url: `${SITE_URL}${alamat}`, changeFrequency, priority }));
 
@@ -37,7 +37,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...baris(TEMPAT.filter(punyaHalaman).map((p) => `/info/tempat/${p.id}`), "monthly", 0.4),
     ...baris(koridorData.koridor.map((k) => `/jalan/trans-batam/${k.id.toLowerCase()}`), "weekly", 0.5),
     ...baris(tulisan.map((t) => `/jurnal/${t.slug}`), "monthly", 0.6),
-    ...baris(susunJurnal(tulisan).baris.map((b) => `/jurnal/rubrik/${b.rubrik.id}`), "weekly", 0.5),
+    // Rubrik yang belum punya tulisan tidak didaftarkan.
+    ...baris(tulisan.some((t) => diKelompok(t.rubrik, "liputan")) ? ["/liputan"] : [], "weekly", 0.7),
+    ...baris(RUBRIK.filter((r) => tulisan.some((t) => t.rubrik === r.nama)).map((r) => r.href), "weekly", 0.6),
     ...baris(INFOGRAFIK_REPO.map((i) => `/infografik/${i.slug}`), "monthly", 0.6),
     ...baris(TEMA_DATASET.map((t) => `/dataset/tema/${t.id}`), "monthly", 0.5),
     ...baris(DATASET.map((d) => `/dataset/${d.slug}`), "monthly", 0.4),

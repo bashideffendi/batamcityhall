@@ -1,8 +1,7 @@
-// Ganti versi ini saat grafis cat air diperbarui agar browser mengambil berkas baru.
-const VERSI_ILUSTRASI = "cat-air-1";
-const ILUSTRASI_CAT_AIR =
-  /^\/grafis\/(?:bagian\/[^/?#]+|hidangan\/(?:kecil\/)?[^/?#]+|panduan\/[^/?#]+|loket-(?:cerita|cuaca|informasi|makan|transportasi|tukang)|sub-(?:radar|gelombang)|cerita-nongsa)\.webp$/;
+// Ganti versi ini saat ilustrasi diperbarui dengan nama berkas yang sama, supaya peramban mengambil berkas baru.
+const VERSI_ILUSTRASI = "komik-1";
+const ILUSTRASI = /^\/grafis\/(?:hidangan\/(?:kecil\/)?[^/?#]+|panduan\/[^/?#]+|(?:kecil\/)?cerita-nongsa)\.webp$/;
 
 export function versiIlustrasi(path: string): string {
-  return ILUSTRASI_CAT_AIR.test(path) ? `${path}?v=${VERSI_ILUSTRASI}` : path;
+  return ILUSTRASI.test(path) ? `${path}?v=${VERSI_ILUSTRASI}` : path;
 }

@@ -25,10 +25,10 @@ test.describe("halaman tempat dari data Google", () => {
     await expect(page.locator("main")).not.toContainText(/\bAnda\b/);
   });
 
-  test("tempat makan dari data Google tidak menaut ke bagian Makanan", async ({ page }) => {
+  test("tempat makan dari data Google tidak menaut ke Tempat Makan", async ({ page }) => {
     await page.goto(`/info/tempat/${MAKAN.id}`);
     await expect(page.getByRole("heading", { level: 1, name: MAKAN.nama })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Lihat di Makanan" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Lihat di Tempat Makan" })).toHaveCount(0);
   });
 
   test("kartu bagikan dibuat saat diminta", async ({ request }) => {

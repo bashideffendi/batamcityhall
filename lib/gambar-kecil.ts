@@ -7,7 +7,8 @@ import { versiIlustrasi } from "./ilustrasi";
 /** Alamat salinan kecilnya, atau null untuk gambar yang belum punya salinan. */
 export function salinanKecil(path: string): string | null {
   if (unggahanBerukuran(path)) return versiUkuran(path, "sedang");
-  const kecil = `/grafis/kecil/${path.split("/").at(-1)}`;
+  const nama = path.split("/").at(-1);
+  const kecil = path.startsWith("/grafis/sampul-komik/") ? `/grafis/sampul-komik/kecil/${nama}` : `/grafis/kecil/${nama}`;
   return path.startsWith("/grafis/") && existsSync(join(process.cwd(), "public", kecil)) ? versiIlustrasi(kecil) : null;
 }
 

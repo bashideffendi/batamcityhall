@@ -65,7 +65,7 @@ export default async function Kecamatan({ params }: Props) {
         if (isi.length === 0) return null;
         return (
           <section key={b.judul}>
-            <h2 className="mt-7 mb-4">{b.judul}</h2>
+            <h2 className="bch-judul-seksi bch-judul-lepas">{b.judul}</h2>
             <ul className="bch-daftar-baris" data-kolom="2">
               {isi.map((p) => (
                 <li key={p.id}>
@@ -77,7 +77,7 @@ export default async function Kecamatan({ params }: Props) {
         );
       })}
 
-      <h2 className="mt-7 mb-4">Kelurahan</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Kelurahan</h2>
       <div className="bch-prose">
         <ul>
           {kelurahan.map((k) => {
@@ -99,7 +99,7 @@ export default async function Kecamatan({ params }: Props) {
 
       {tulisan.length > 0 && (
         <section aria-labelledby="tulisan-kecamatan">
-          <h2 id="tulisan-kecamatan" className="mt-7 mb-4">
+          <h2 id="tulisan-kecamatan" className="bch-judul-seksi bch-judul-lepas">
             Tulisan tentang {nama}
           </h2>
           <ul className="bch-daftar-baris">

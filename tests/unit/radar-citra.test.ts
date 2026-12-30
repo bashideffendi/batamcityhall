@@ -1,6 +1,6 @@
 import { PNG } from "pngjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { LEGEND } from "@/features/langit-laut/lib/radar";
+import { LEGEND, WARNA_RADAR } from "@/features/langit-laut/lib/radar";
 
 const timestamp = (offset = 0) => {
   const d = new Date(Date.UTC(2026, 10, 16, 12, 0) - offset * 300000);
@@ -17,7 +17,7 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("proxy citra radar", () => {
-  it("mengirim citra yang dihaluskan dengan warna MSS, transparansi, dan cache", async () => {
+  it("mengirim citra yang dihaluskan dengan warna situs, transparansi, dan cache", async () => {
     // Blok pantulan 6x6 berwarna satu kunci LEGEND di tengah citra 16x16.
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(LEGEND[4].slice(i, i + 2), 16));
     const png = new PNG({ width: 16, height: 16 });
@@ -35,9 +35,10 @@ describe("proxy citra radar", () => {
     const { data, info } = await sharp(Buffer.from(await res.arrayBuffer())).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     expect(info.width).toBe(16 * SKALA_HALUS);
     const piksel = (x: number, y: number) => [...data.subarray((y * info.width + x) * 4, (y * info.width + x) * 4 + 4)];
-    // Tengah blok: warna kunci yang sama, tidak tembus pandang. Pojok citra: tetap tanpa pantulan.
+    // Tengah blok: warna situs di langkah skala yang sama, tidak tembus pandang. Pojok citra: tetap tanpa pantulan.
+    const tampil = [1, 3, 5].map((i) => parseInt(WARNA_RADAR[4].slice(i, i + 2), 16));
     const tengah = piksel(8 * SKALA_HALUS, 8 * SKALA_HALUS);
-    [r, g, b].forEach((v, i) => expect(Math.abs(tengah[i] - v)).toBeLessThanOrEqual(12));
+    tampil.forEach((v, i) => expect(Math.abs(tengah[i] - v)).toBeLessThanOrEqual(12));
     expect(tengah[3]).toBe(255);
     expect(piksel(0, 0)[3]).toBe(0);
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=2592000, immutable");
@@ -145,13 +146,14 @@ describe("penghalusan citra radar", () => {
     return { h, alfa, S: SKALA_HALUS };
   };
 
-  it("posisi warna dan warna di posisi saling berbalik untuk tiap warna skala", async () => {
+  it("tiap langkah skala MSS digambar dengan warna situs di langkah yang sama", async () => {
     const { posisiWarna, warnaDiPosisi } = await import("@/features/langit-laut/lib/halus-radar");
     LEGEND.forEach((hex, i) => {
       const t = posisiWarna(...warna(hex));
       expect(t).toBeCloseTo(i / (LEGEND.length - 1), 5);
-      expect(warnaDiPosisi(t)).toEqual(warna(hex));
+      expect(warnaDiPosisi(t)).toEqual(warna(WARNA_RADAR[i]));
     });
+    expect(WARNA_RADAR).toHaveLength(LEGEND.length);
   });
 
   it("citra tanpa pantulan tetap kosong seluruhnya", async () => {
@@ -177,7 +179,7 @@ describe("penghalusan citra radar", () => {
   it("warna di dalam daerah hujan tidak memudar ke kelas lebih ringan di tepinya", async () => {
     // Blok merah (lebat) berbatasan langsung dengan daerah tanpa pantulan: semua piksel yang tampil tetap merah.
     const { h, S } = await baca(buat((x, y) => (x >= 8 && x < 16 && y >= 8 && y < 16 ? LEGEND[7] : null)));
-    const [r, g, b] = warna(LEGEND[7]);
+    const [r, g, b] = warna(WARNA_RADAR[7]);
     for (let i = 0; i < h.data.length; i += 4) {
       if (h.data[i + 3] === 0) continue;
       expect([h.data[i], h.data[i + 1], h.data[i + 2]]).toEqual([r, g, b]);

@@ -262,7 +262,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 2px solid var(--bch-rule-strong);
 }
 .bud-baris {
   display: grid;
@@ -274,7 +273,7 @@
 }
 .bud-nama {
   margin: 0;
-  font: 500 1.25rem/1.25 var(--bch-font-display);
+  font: 700 1.25rem/1.25 var(--bch-font-display);
 }
 .bud-bidang {
   margin: 2px 0 0;
@@ -374,7 +373,7 @@
 }
 .bud-judul-bulan {
   margin: var(--bch-space-6) 0 var(--bch-space-2);
-  font: 500 1.5rem/1.2 var(--bch-font-display);
+  font: 700 1.5rem/1.2 var(--bch-font-display);
 }
 @media (max-width: 720px) {
   .bud-baris {
@@ -397,7 +396,7 @@
   color: var(--bch-ink-muted);
 }
 .bud-tombol {
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
 }
 .bud-bulan {
   border: 0;
@@ -424,5 +423,5 @@
   background: var(--bch-paper);
 }
 .bud-huruf a {
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
 }

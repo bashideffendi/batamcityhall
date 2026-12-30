@@ -65,7 +65,7 @@ test.describe("data terstruktur", () => {
     expect(ld.some((n) => n["@type"] === "WebSite")).toBe(true);
   });
 
-  test("Jurnal: artikel dengan tanggal dan penerbit", async ({ page }) => {
+  test("tulisan: artikel dengan tanggal dan penerbit", async ({ page }) => {
     await page.goto("/jurnal/nongsa-dan-mandat-1829");
     const art = (await ambilLd(page)).find((n) => n["@type"] === "NewsArticle");
     expect(art?.datePublished).toBe("2026-11-05");
@@ -82,7 +82,7 @@ test.describe("data terstruktur", () => {
   });
 });
 
-test("RSS memuat Jurnal dan Infografik", async ({ request }) => {
+test("RSS memuat tulisan dan infografik", async ({ request }) => {
   const r = await request.get("/rss.xml");
   expect(r.status()).toBe(200);
   expect(r.headers()["content-type"]).toContain("application/rss+xml");

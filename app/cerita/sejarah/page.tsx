@@ -50,7 +50,7 @@ export default function Sejarah() {
       <JsonLd
         data={grafLd(artikel({ judul: "Sejarah Batam", ringkasan: LEDE, alamat: "/cerita/sejarah", penulis: `Redaksi ${SITE_NAME}` }), organisasi())}
       />
-      <PembukaHalaman judul="Sejarah Batam" gambar="sejarah">
+      <PembukaHalaman judul="Sejarah Batam">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>
 
@@ -69,23 +69,23 @@ export default function Sejarah() {
         ))}
       </nav>
 
-      <section id="esai" className="sj-jangkar mt-7" aria-labelledby="judul-esai">
-        <h2 id="judul-esai" className="mb-4">
+      <section id="esai" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-esai">
+        <h2 id="judul-esai" className="bch-judul-seksi">
           Dua Poros
         </h2>
         <EsaiGulir langkah={ESAI} />
       </section>
 
-      <section id="garis-waktu" className="sj-jangkar mt-8" aria-labelledby="judul-garis">
-        <h2 id="judul-garis" className="mb-2">
+      <section id="garis-waktu" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-garis">
+        <h2 id="judul-garis" className="bch-judul-seksi">
           Garis Waktu
         </h2>
         <p className="bch-measure mt-0">Diurutkan menurut tahun.</p>
         <GarisWaktu entri={GARIS_WAKTU} kategori={LABEL_KATEGORI} />
       </section>
 
-      <section id="asal-nama" className="sj-jangkar mt-8" aria-labelledby="judul-nama">
-        <h2 id="judul-nama" className="mb-2">
+      <section id="asal-nama" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-nama">
+        <h2 id="judul-nama" className="bch-judul-seksi">
           Asal Nama Batam
         </h2>
         <p className="bch-lede mt-0">Belum ada etimologi yang terbukti.</p>
@@ -126,8 +126,8 @@ export default function Sejarah() {
         </ul>
       </section>
 
-      <section id="perubahan-fisik" className="sj-jangkar mt-8" aria-labelledby="judul-fisik">
-        <h2 id="judul-fisik" className="mb-2">
+      <section id="perubahan-fisik" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-fisik">
+        <h2 id="judul-fisik" className="bch-judul-seksi">
           Perubahan Fisik Kota
         </h2>
         <p className="bch-measure mt-0">Daftar {KARTU_DULU.length} lokasi yang berubah sejak Batam dibangun.</p>
@@ -155,8 +155,8 @@ export default function Sejarah() {
         </div>
       </section>
 
-      <section id="penduduk" className="sj-jangkar mt-8" aria-labelledby="judul-penduduk">
-        <h2 id="judul-penduduk" className="mb-2">
+      <section id="penduduk" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-penduduk">
+        <h2 id="judul-penduduk" className="bch-judul-seksi">
           Penduduk, dari Sekitar 6.000 Jiwa
         </h2>
         <p className="bch-measure mt-0">Tiap metode punya garis sendiri karena yang dihitung berbeda.</p>
@@ -189,8 +189,8 @@ export default function Sejarah() {
         </div>
       </section>
 
-      <section id="wisman" className="sj-jangkar mt-8" aria-labelledby="judul-wisman">
-        <h2 id="judul-wisman" className="mb-2">
+      <section id="wisman" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-wisman">
+        <h2 id="judul-wisman" className="bch-judul-seksi">
           Wisatawan Mancanegara
         </h2>
         <p className="bch-measure mt-0">
@@ -224,8 +224,8 @@ export default function Sejarah() {
         </div>
       </section>
 
-      <section id="bacaan" className="sj-jangkar mt-8" aria-labelledby="judul-bacaan">
-        <h2 id="judul-bacaan" className="mb-2">
+      <section id="bacaan" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-bacaan">
+        <h2 id="judul-bacaan" className="bch-judul-seksi">
           Bacaan Lanjutan
         </h2>
         <ul className="sj-linimasa" data-bacaan={bacaan.length}>

@@ -9,7 +9,7 @@ const T: Tulisan = {
   judul: "Satu",
   penulis: "Redaksi Barelang.co",
   tanggal: "2026-12-01",
-  rubrik: "Sejarah",
+  rubrik: "Asal-Usul",
   ringkasan: "",
   gambar: "",
   isi: ["A"],
@@ -30,7 +30,7 @@ describe("Baca Juga", () => {
   ];
 
   it("mendahulukan pilihan redaksi, lalu rubrik yang sama, tanpa tulisan itu sendiri", () => {
-    const semua = [T, { ...T, slug: "dua", rubrik: "Makanan" }, { ...T, slug: "tiga" }];
+    const semua = [T, { ...T, slug: "dua", rubrik: "Kuliner" }, { ...T, slug: "tiga" }];
     const pilihan = { judul: "Kampung Tua", href: "/cerita/kampung-tua", jenis: "Kampung Tua" };
     expect(bacaJuga({ ...T, terkait: [pilihan] }, semua, info).map((b) => b.href)).toEqual([
       "/cerita/kampung-tua",
@@ -46,8 +46,8 @@ describe("Baca Juga", () => {
 
   it("pilihan yang sudah ditarik tidak tampil, dan yang berganti judul memakai judul terbaru", () => {
     const pilihan = [
-      { judul: "Sudah Ditarik", href: "/jurnal/hilang", jenis: "Sejarah" },
-      { judul: "Judul Lama", href: "/jurnal/dua", jenis: "Sejarah" },
+      { judul: "Sudah Ditarik", href: "/jurnal/hilang", jenis: "Asal-Usul" },
+      { judul: "Judul Lama", href: "/jurnal/dua", jenis: "Asal-Usul" },
     ];
     const semua = [T, { ...T, slug: "dua", judul: "Judul Baru" }];
     expect(bacaJuga({ ...T, terkait: pilihan }, semua, []).map((b) => b.judul)).toEqual(["Judul Baru"]);

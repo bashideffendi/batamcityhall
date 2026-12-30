@@ -133,8 +133,8 @@ export default function TersimpanMakan() {
 
   return (
     <div className="bch-page">
-      <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("saved_title") }]} />
-      <h1 className="mk-judul">{t("saved_title")}</h1>
+      <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("saved_title") }]} diMenu />
+      <h1 className="sr-only">{t("saved_title")}</h1>
       <p className="bch-lede">{t("saved_local")}</p>
       <TawaranTautan />
 

@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const PANDUAN = [
-  { href: "/info/urusan-tanah", nama: "Urusan Tanah dan Rumah", ket: "Sertifikat, UWT, dan kantor yang dituju" },
-  { href: "/info/bantuan-hukum", nama: "Bantuan Hukum", ket: "Bantuan gratis dan cara mengajukannya" },
-  { href: "/info/jasa-dokumen", nama: "Jasa Dokumen dan Usaha", ket: "Pajak, izin usaha, dan penerjemah" },
+  { href: "/info/urusan-tanah", nama: "Urusan Tanah dan Rumah", ikon: "rumah", ket: "Sertifikat, UWT, dan kantor yang dituju" },
+  { href: "/info/bantuan-hukum", nama: "Bantuan Hukum", ikon: "hukum", ket: "Bantuan gratis dan cara mengajukannya" },
+  { href: "/info/jasa-dokumen", nama: "Jasa Dokumen dan Usaha", ikon: "dokumen", ket: "Pajak, izin usaha, dan penerjemah" },
 ];
 
 const telepon = nasional.filter((n) => n.jenis === "telepon");

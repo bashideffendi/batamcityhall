@@ -6,14 +6,15 @@
 // tepi lurus tidak bergeser, undakan satu piksel menjadi lengkung, dan luas daerah hujan besar praktis tetap.
 //
 // Yang dijaga supaya citra tetap jujur:
-//   - Skala warna tidak berubah: warna tiap titik diambil dari skala MSS yang sama (LEGEND).
+//   - Tingkat hujannya tidak berubah: tiap titik dibaca di skala MSS (LEGEND), lalu digambar dengan warna situs di posisi
+//     yang sama (WARNA_RADAR). Batas ringan, sedang, dan lebat jatuh di langkah yang sama.
 //   - Intensitas dirata-ratakan hanya di antara piksel yang berpantulan, jadi tidak memudar di tepi dan tidak
 //     "bocor" ke daerah tanpa hujan.
 //   - Pantulan kecil (titik sendirian, garis selebar satu piksel) akan hilang bila hanya dikaburkan. Piksel seperti
 //     itu digambar lewat jalur kedua yang hanya memperbesar tanpa mengaburkan, jadi tetap terlihat di tempatnya.
 //   - Hitungan hujan per kecamatan (lib/echo.ts) tetap memakai citra asli, bukan citra ini.
 import { PNG } from "pngjs";
-import { LEGEND } from "./radar";
+import { LEGEND, WARNA_RADAR } from "./radar";
 
 /**
  * Perbesaran citra: 480 menjadi 960 piksel per sisi. Sesudah dikaburkan, bentuknya sudah halus pada skala satu piksel
@@ -41,7 +42,11 @@ const TETANGGA_KECIL = 2;
  */
 const TINGKAT_WARNA = 17;
 
-const KUNCI = LEGEND.map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] as const);
+const keRgb = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] as const;
+/** Skala MSS, untuk membaca citra. */
+const KUNCI = LEGEND.map(keRgb);
+/** Skala situs, untuk menggambar. Pasangannya satu per satu dengan KUNCI. */
+const TAMPIL = WARNA_RADAR.map(keRgb);
 const RUAS = KUNCI.length - 1;
 
 /** Posisi sebuah warna di skala MSS, 0 (paling ringan) sampai 1 (paling lebat): titik terdekat di jalur LEGEND. */
@@ -64,13 +69,13 @@ export function posisiWarna(r: number, g: number, b: number): number {
   return terbaik;
 }
 
-/** Warna skala MSS di posisi t (0 sampai 1), kebalikan posisiWarna. */
+/** Warna yang digambar untuk posisi t di skala (0 sampai 1). */
 export function warnaDiPosisi(t: number): [number, number, number] {
   const x = Math.max(0, Math.min(1, t)) * RUAS;
   const i = Math.min(RUAS - 1, Math.floor(x));
   const u = x - i;
-  const a = KUNCI[i];
-  const b = KUNCI[i + 1];
+  const a = TAMPIL[i];
+  const b = TAMPIL[i + 1];
   return [Math.round(a[0] + u * (b[0] - a[0])), Math.round(a[1] + u * (b[1] - a[1])), Math.round(a[2] + u * (b[2] - a[2]))];
 }
 

@@ -1,8 +1,6 @@
 import Remah from "@/components/site/Remah";
-import { versiIlustrasi } from "@/lib/ilustrasi";
 import { kaidahJudul } from "@/lib/judul";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { IkonLingkaran, KATEGORI_DIREKTORI } from "@/components/map/icons";
 import CatatanData from "@/features/direktori/CatatanData";
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
   description: "Daftar tempat di Batam menurut keperluan, tanpa bayaran untuk masuk daftar.",
 };
 
-const ikonKategori = (nama: string) => KATEGORI_DIREKTORI.find((k) => k.nama === nama);
+const ikonKategori = (nama: string) => KATEGORI_DIREKTORI.find((k) => k.nama === kaidahJudul(nama));
 
 export default function Direktori() {
   return (
@@ -24,15 +22,14 @@ export default function Direktori() {
         kategori={DAFTAR_KATEGORI.map(({ kategori, nama }) => ({ kategori, nama }))}
         kepala={
           <>
-            <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Direktori" />
-            <h1 className="mt-2">Direktori</h1>
+            <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Direktori" diMenu />
+            <h1 className="sr-only">Direktori</h1>
             <p className="bch-lede">
               Sebanyak {TEMPAT.length.toLocaleString("id-ID")} tempat di Batam tercatat, tanpa bayaran untuk masuk
               daftar.
             </p>
           </>
         }
-        ilustrasi={<Image className="bch-grafis" src={versiIlustrasi("/grafis/loket-informasi.webp")} alt="" width={480} height={480} priority unoptimized />}
       >
         <section className="bch-seksi" aria-labelledby="dir-keperluan">
           <h2 id="dir-keperluan" className="bch-judul-seksi">

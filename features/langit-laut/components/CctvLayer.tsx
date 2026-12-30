@@ -64,6 +64,8 @@ type Props = {
   onPick: (cam: Cam) => void;
   /** slug → lastSeen (ms) kamera yang tidak aktif. */
   dead: ReadonlyMap<string, number | null>;
+  /** slug kamera yang sedang ditunjuk di daftar: pinnya dibesarkan */
+  sorot?: string | null;
 };
 
 const onKey = (e: KeyboardEvent, activate: () => void) => {
@@ -74,7 +76,7 @@ const onKey = (e: KeyboardEvent, activate: () => void) => {
   }
 };
 
-export default function CctvLayer({ onPick, dead }: Props) {
+export default function CctvLayer({ onPick, dead, sorot = null }: Props) {
   const map = usePeta();
   const [kecil, setKecil] = useState(() => map.getZoom() < ZOOM_PENUH);
 
@@ -95,7 +97,7 @@ export default function CctvLayer({ onPick, dead }: Props) {
         const [dx, dy] = off;
         const cls = ["cam-pin", cam.approx ? "is-approx" : "", failed ? "is-mati" : ""].filter(Boolean).join(" ");
         return (
-          <PetaMarker key={cam.slug} posisi={pos} geser={off} className={kecil ? "cam-marker cam-kecil" : "cam-marker"}>
+          <PetaMarker key={cam.slug} posisi={pos} geser={off} className={["cam-marker", kecil ? "cam-kecil" : "", sorot === cam.slug ? "cam-sorot" : ""].filter(Boolean).join(" ")}>
             <button
               type="button"
               className="cam-hit"

@@ -92,12 +92,27 @@ export const LEGEND: string[] = [
   "#e50000",
   "#d200a5",
 ];
+// Skala di atas hanya untuk MEMBACA citra MSS (lib/halus-radar.ts, lib/echo.ts). Yang tampil di peta dan legenda memakai
+// warna di bawah: urutan dan jumlah langkahnya sama satu per satu, hanya nadanya disesuaikan dengan situs (pemilik
+// 30 Des 2026: "ganti tone warnanya agar masuk ke desain web kita, tapi tetap tidak mengurangi fungsi sama sekali, hijau ya
+// hijau"). Diukur di OKLab x100: jarak dua langkah berurutan paling kecil 13 (skala MSS 9), untuk buta warna 8 (skala MSS 3).
+export const WARNA_RADAR: string[] = [
+  "#6bd8e4",
+  "#2ba9b8",
+  "#1b8560",
+  "#46c85a",
+  "#ffdd2d",
+  "#ff9b2f",
+  "#f95a38",
+  "#cc2430",
+  "#8f2488",
+];
 export const LEGEND_LABELS = ["Ringan", "Sedang", "Lebat"] as const;
 
 /** URL asli citra MSS. Browser memakainya lewat app/api/radar-citra (lihat komentar di sana). */
 export const radarUrl = (ts: string) => `${MSS_FILE_BASE}/dpsri_240km_${ts}0000dBR.dpsri.png`;
-// Versi URL memisahkan cache peramban dari citra lama (biru); kebijakan cache proxy tetap sama.
-export const radarCitra = (ts: string) => `/api/radar-citra/${ts}?v=halus`;
+// Versi URL memisahkan cache peramban dari citra berwarna lama; kebijakan cache proxy tetap sama.
+export const radarCitra = (ts: string) => `/api/radar-citra/${ts}?v=serasi`;
 
 // "YYYYMMDDHHMM" (SGT) → instant UTC (ms). SGT = UTC+8.
 export function tsToInstant(ts: string): number | null {

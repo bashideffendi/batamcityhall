@@ -43,7 +43,7 @@ function redaksi(req: APIRequestContext, baseURL?: string) {
     judul,
     slug,
     penulis: "Redaksi Barelang.co",
-    rubrik: "Sejarah",
+    rubrik: "Asal-Usul",
     topik: "Kota",
     wilayah: "",
     ringkasan: "Ringkasan uji otomatis.",
@@ -94,7 +94,7 @@ test("menulis dari kosong sampai terbit, lalu mengubah dan menarik", async ({ pa
   await page.getByLabel("Judul", { exact: true }).fill(judul);
   await expect(page.getByLabel("Alamat", { exact: true })).toHaveValue(slug);
   await page.getByLabel("Ringkasan", { exact: true }).fill("Ringkasan dermaga uji.");
-  await page.getByLabel("Rubrik", { exact: true }).selectOption("Sejarah");
+  await page.getByRole("combobox", { name: "Rubrik", exact: true }).selectOption("Asal-Usul");
   await page.getByLabel("Topik", { exact: true }).selectOption("Kota");
 
   const utama = page.getByRole("region", { name: "Gambar Utama" });
@@ -252,7 +252,7 @@ test("infografik disisipkan di tulisan, dan tulisannya terkumpul di halaman Info
   await expect(sisipan).toContainText("Data dari Dokumen Uji, 2026");
   await sisipan.getByText("Isi Infografik dalam Teks").click();
   await expect(sisipan.getByText("Tiga batang uji.")).toBeVisible();
-  await expect(page.locator(".bch-remah")).toContainText("Berita · Ekonomi");
+  await expect(page.locator(".bch-remah")).toContainText("Berita");
 
   // Halaman yang sedang dirender saat tulisan terbit disegarkan ulang beberapa detik kemudian.
   await expect(async () => {
@@ -262,8 +262,8 @@ test("infografik disisipkan di tulisan, dan tulisannya terkumpul di halaman Info
     await expect(kartu).toHaveAttribute("href", `/jurnal/${slug}`);
     await page.goto("/info/kecamatan/bengkong");
     await expect(page.getByRole("link", { name: `Berinfografik ${kode}` })).toHaveAttribute("href", `/jurnal/${slug}`);
-    await page.goto("/jurnal/rubrik/berita");
-    await expect(page.locator(".bch-jurnal-daftar li", { hasText: kode })).toContainText("Dengan Infografik");
+    await page.goto("/berita");
+    await expect(page.locator(".jd-daftar li", { hasText: kode })).toContainText("Dengan Infografik");
     await page.goto(`/infografik/${grafik.slug}`);
     await expect(page.getByText("Dibahas di tulisan")).toContainText(`Berinfografik ${kode}`);
   }).toPass({ timeout: 20_000 });
@@ -293,30 +293,28 @@ test("Opini: penulis atas nama orang, tanpa rujukan, dengan keterangan untuk pem
   expect(await page.content()).toContain('"OpinionNewsArticle"');
 });
 
-test("rubrik mendapat barisnya sendiri setelah tiga tulisan", async ({ page, baseURL }) => {
+test("tulisan Liputan tampil di rubriknya, di Liputan, di beranda, dan di dropdown", async ({ page, baseURL }) => {
   const r = redaksi(page.request, baseURL);
-  for (let n = 0; n < 3; n++) {
-    const slug = `kuliner-${n}-${acak()}`;
-    await r.terbitkan((await r.simpan(await r.isi(`Kuliner ${slug}`, slug, { rubrik: "Kuliner", topik: "Makanan" }))).keadaan);
-  }
+  const slug = `kuliner-${acak()}`;
+  await r.terbitkan((await r.simpan(await r.isi(`Kuliner ${slug}`, slug, { rubrik: "Kuliner", topik: "Makanan" }))).keadaan);
   await expect(async () => {
-    await page.goto("/jurnal");
-    await expect(page.getByRole("region", { name: "Kuliner" }).locator(".jd-kartu li")).toHaveCount(3);
+    for (const h of ["/liputan/kuliner", "/liputan", "/jurnal", "/"]) {
+      await page.goto(h);
+      await expect(page.locator(`main a[href="/jurnal/${slug}"]`).first(), h).toBeVisible();
+    }
+    const menu = await (await page.request.get("/api/menu")).json();
+    expect(menu.kuliner.map((k: { href: string }) => k.href)).toContain(`/jurnal/${slug}`);
+    expect(menu.otomotif.map((k: { href: string }) => k.href)).not.toContain(`/jurnal/${slug}`);
   }).toPass({ timeout: 20_000 });
-  const nav = page.getByRole("navigation", { name: "Rubrik Jurnal" });
-  await expect(nav.getByRole("link", { name: "Terbaru" })).toHaveAttribute("aria-current", "page");
-  await nav.getByRole("link", { name: "Kuliner" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kuliner");
-  expect(await page.locator(".bch-jurnal-daftar li").count()).toBeGreaterThanOrEqual(3);
-  await expect(nav.getByRole("link", { name: "Kuliner" })).toHaveAttribute("aria-current", "page");
-  for (const h of ["/jurnal", "/jurnal/rubrik/kuliner", "/infografik"]) {
+  await page.goto("/liputan/kuliner");
+  await expect(page.locator(".jd-kosong")).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  for (const h of ["/jurnal", "/liputan/kuliner", "/infografik"]) {
     await page.goto(h);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     expect(violations.map((v) => `${h} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), h).toBeLessThanOrEqual(0);
   }
-  // Rubrik yang masih kosong belum punya halaman.
-  expect((await page.request.get("/jurnal/rubrik/bukan-rubrik")).status()).toBe(404);
 });
 
 test("riwayat versi bisa dilihat dan dikembalikan", async ({ page, baseURL }) => {

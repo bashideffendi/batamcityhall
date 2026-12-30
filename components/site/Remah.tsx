@@ -9,14 +9,19 @@ export default function Remah({
   jejak,
   kini,
   tampil = kini,
+  diMenu = false,
 }: {
   jejak: Required<Jejak>[];
   kini: string;
   tampil?: string | null;
+  /** Halaman ini sudah menyala di submenu: jejaknya cukup untuk mesin pencari. */
+  diMenu?: boolean;
 }) {
+  const data = <JsonLd data={grafLd(remahLd([...jejak, { nama: kini }]))} />;
+  if (diMenu) return data;
   return (
     <nav className="bch-remah" aria-label="Lokasi Halaman">
-      <JsonLd data={grafLd(remahLd([...jejak, { nama: kini }]))} />
+      {data}
       {jejak.map((j, i) => (
         <Fragment key={j.href}>
           {i > 0 && " / "}

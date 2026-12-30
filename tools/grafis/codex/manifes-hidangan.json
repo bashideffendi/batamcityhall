@@ -1,0 +1,102 @@
+[
+  {
+    "nama": "hidangan-1",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) a whole chili crab in glossy red sauce on an oval plate with grilled prawns and a small dish of clams; 2) a bowl of clear Batam fish soup with thick white fish slices, tomato wedges, mustard greens and fried garlic, a small dish of cut chili in soy beside it; 3) a plate of mie tarempa: flat wide reddish noodles stir-fried with shredded tuna, bean sprouts and chives, half a calamansi lime; 4) a plate of nasi padang: rice with dark beef rendang, cassava leaves, green chili sambal and yellow curry gravy, a small plate of fried chicken beside it.",
+    "butir": [
+      "seafood",
+      "sop-ikan",
+      "mie-tarempa",
+      "makanan-padang"
+    ]
+  },
+  {
+    "nama": "hidangan-2",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) gudeg on a banana leaf over a woven plate: rice, brown young jackfruit stew, a brown braised egg, chicken and krecek; 2) a round bamboo tray lined with banana leaf: nasi timbel wrapped in banana leaf, fried chicken, fried tofu and tempeh, raw cucumber and cabbage, a stone bowl of red sambal; 3) a bowl of dark coto makassar beef soup with sliced beef, spring onion and fried shallots, two diamond-shaped woven ketupat beside it; 4) an oval plate of arsik: a whole carp braised in yellow turmeric spice with andaliman and long beans, and a small bowl of rice.",
+    "butir": [
+      "makanan-jawa",
+      "makanan-sunda",
+      "makanan-sulawesi",
+      "lapo-batak"
+    ]
+  },
+  {
+    "nama": "hidangan-3",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) a plate of pempek: a large one cut in half showing the egg inside, round and long ones, cucumber cubes, a small bowl of dark cuko sauce; 2) a black stone mortar with smashed fried chicken covered in red sambal, fried tofu, tempeh, cucumber and basil; 3) a bowl of yellow soto ayam with shredded chicken, glass noodles, half a boiled egg, celery and fried shallots, a lime wedge; 4) a plate lined with banana leaf with ten chicken satay skewers under brown peanut sauce, rice cake cubes, sliced shallots and chili.",
+    "butir": [
+      "pempek",
+      "penyetan",
+      "soto",
+      "sate"
+    ]
+  },
+  {
+    "nama": "hidangan-4",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) a bowl of yellow noodles with braised chicken, mustard greens and three beef meatballs, and a crisp dumpling skin; 2) a plate of dark nasi goreng topped with a fried egg, prawn crackers, cucumber and tomato slices; 3) a plate of gado-gado: boiled vegetables, tofu, tempeh, half eggs, thick peanut sauce poured over and crackers on top; 4) a plate of glossy sweet and sour fish pieces with peppers and onion, and a small plate of stir-fried greens with garlic.",
+    "butir": [
+      "bakso-mie-ayam",
+      "nasi-mie-goreng",
+      "gado-pecel",
+      "chinese-food"
+    ]
+  },
+  {
+    "nama": "hidangan-5",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) two bamboo steamer baskets with siomay, har gow and a white bun, a small dish of chili sauce, chopsticks; 2) a plate of Hainanese chicken rice: sliced poached chicken with pale skin, a dome of rice, cucumber slices, and small dishes of chili and ginger sauce; 3) a thick kopitiam coffee cup and saucer with black coffee, a plate of kaya toast with butter, and two soft-boiled eggs in a small bowl; 4) a bowl of chicken rice porridge with shredded chicken, fried soybeans, cakwe slices, spring onion and fried shallots.",
+    "butir": [
+      "dimsum",
+      "nasi-ayam-hainan",
+      "kopitiam",
+      "bubur"
+    ]
+  },
+  {
+    "nama": "hidangan-6",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) nasi lemak on banana leaf with fried anchovies, peanuts, half an egg, cucumber and red sambal, and a glass mug of teh tarik; 2) a plate of golden cut egg martabak and a flaky folded roti prata, with a small bowl of curry; 3) a banana leaf plate of chicken biryani with long yellow and white rice, a chicken leg, a papadum and a small bowl of dal; 4) a bowl of ramen with sliced pork, half an egg, nori and noodles, and a small wooden board with three salmon sushi.",
+    "butir": [
+      "sarapan-pagi",
+      "martabak-prata",
+      "makanan-india",
+      "makanan-jepang"
+    ]
+  },
+  {
+    "nama": "hidangan-7",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) a black stone bowl of bibimbap with rows of vegetables, beef and a fried egg, and a small dish of kimchi; 2) a sizzling iron plate on a wooden board with a grilled steak with grill marks, fries, carrots and beans, and a small jug of brown sauce; 3) a round tabletop grill with sliced beef cooking on it, a plate of raw beef slices and a small pot of broth with mushrooms; 4) a plate of stir-fried mushrooms, tofu, broccoli, carrot and baby corn, and a small bowl of clear vegetable soup.",
+    "butir": [
+      "makanan-korea",
+      "western-steak",
+      "ayce",
+      "vegetarian"
+    ]
+  },
+  {
+    "nama": "hidangan-8",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) a croissant, a round sourdough loaf cut open, and a slice of green pandan cake; 2) a cafe latte in a cup with leaf latte art, a tall iced coffee in a clear glass with layers of milk and coffee; 3) a waffle cone with two scoops of ice cream and a glass bowl of es campur with shaved ice, jelly and fruit; 4) a small bamboo tray of kue: layered pink and white kue lapis, green klepon with coconut, dadar gulung cut open and fried risoles.",
+    "butir": [
+      "bakery",
+      "coffee-shop",
+      "ice-cream",
+      "kue-jajanan"
+    ]
+  },
+  {
+    "nama": "hidangan-9",
+    "folder": "panduan",
+    "rasio": "1:1",
+    "isi": "Four dishes: 1) a wooden table at the edge of a pier with a plate of grilled fish and a young coconut drink, a low orange sun over flat sea in a small vignette shape behind it; 2) a plate of kaya toast and a cup of coffee on a small table with a passenger ferry at a pier in a small vignette shape behind it; 3) a plate of nasi campur with fried chicken, sambal, vegetables and a cracker next to a glass of iced tea; 4) a plain brown paper bag with an open cardboard box of layered cake slices and a clear bag of fish crackers beside it.",
+    "butir": [
+      "barelang-sunset",
+      "dekat-feri",
+      "halal-nagoya",
+      "oleh-oleh-run"
+    ]
+  }
+]

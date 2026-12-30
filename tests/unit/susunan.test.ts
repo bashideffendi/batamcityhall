@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
 import { TULISAN, type Tulisan } from "@/features/jurnal/data";
 import { bersihkanDok } from "@/features/jurnal/dok";
-import { labelTulisan, NAMA_RUBRIK, RUBRIK, TOPIK } from "@/features/jurnal/rubrik";
-import { berinfografik, kartuInfografik, susunJurnal, tulisanPemuat } from "@/features/jurnal/susunan";
+import { labelTulisan, TOPIK } from "@/features/jurnal/rubrik";
+import { berinfografik, kartuInfografik, tulisanPemuat } from "@/features/jurnal/susunan";
 import { KECAMATAN } from "@/lib/data/konstanta";
+import { cariRubrik, diKelompok, LIPUTAN, NAMA_RUBRIK, RUBRIK } from "@/lib/rubrik";
 
 const t = (slug: string, rubrik: string, hari: number, isi: string[] = []): Tulisan => ({
   slug,
@@ -38,47 +39,23 @@ describe("daftar tetap", () => {
     for (const i of INFOGRAFIK_REPO) expect(TOPIK, i.slug).toContain(i.topik);
   });
 
-  it("alamat rubrik unik", () => expect(new Set(RUBRIK.map((r) => r.id)).size).toBe(RUBRIK.length));
+  it("rubrik: Berita, delapan rubrik Liputan, Opini, dan Asal-Usul; alamatnya unik", () => {
+    expect(LIPUTAN).toHaveLength(8);
+    expect(RUBRIK).toHaveLength(11);
+    expect(new Set(RUBRIK.map((r) => r.id)).size).toBe(RUBRIK.length);
+    expect(new Set(RUBRIK.map((r) => r.href)).size).toBe(RUBRIK.length);
+    expect(cariRubrik("Kuliner")?.href).toBe("/liputan/kuliner");
+    expect(cariRubrik("Telaah")).toBeUndefined();
+    expect(diKelompok("Musik & Film", "liputan")).toBe(true);
+    expect(diKelompok("Opini", "liputan")).toBe(false);
+  });
 
-  it("topik yang tersirat dari rubriknya tidak diulang", () => {
+  it("topik hanya disebut bila rubriknya belum menyebutnya", () => {
     expect(labelTulisan({ rubrik: "Kuliner", topik: "Makanan" })).toBe("Kuliner");
-    expect(labelTulisan({ rubrik: "Cerita Kota", topik: "Kota" })).toBe("Cerita Kota");
+    expect(labelTulisan({ rubrik: "Asal-Usul", topik: "Kota" })).toBe("Asal-Usul");
     expect(labelTulisan({ rubrik: "Berita", topik: "Makanan" })).toBe("Berita · Makanan");
-    expect(labelTulisan({ rubrik: "Sejarah" })).toBe("Sejarah");
-  });
-});
-
-describe("susunan halaman Jurnal", () => {
-  it("tanpa tulisan tidak gagal", () => expect(susunJurnal([])).toEqual({ terbaru: [], baris: [], lain: [] }));
-
-  it("selama isinya sedikit, semuanya satu daftar tanpa baris rubrik", () => {
-    const semua = [t("a", "Opini", 9), t("b", "Sejarah", 8), t("c", "Opini", 7)];
-    expect(susunJurnal(semua)).toEqual({ terbaru: semua, baris: [], lain: [] });
-  });
-
-  it("tiga tulisan membuka baris, dan barisnya tetap penuh", () => {
-    const s = susunJurnal([t("k3", "Kuliner", 9), t("s1", "Sejarah", 8), t("k2", "Kuliner", 7), t("k1", "Kuliner", 6)]);
-    expect(slug(s.terbaru)).toEqual(["k3"]);
-    expect(s.baris.map((b) => [b.rubrik.id, slug(b.tulisan)])).toEqual([["kuliner", ["k3", "k2", "k1"]]]);
-    expect(slug(s.lain)).toEqual(["s1"]);
-  });
-
-  it("tulisan terbaru tidak diulang bila barisnya sudah penuh tanpa itu", () => {
-    const s = susunJurnal([4, 3, 2, 1].map((n) => t(`k${n}`, "Kuliner", n)));
-    expect(slug(s.terbaru)).toEqual(["k4"]);
-    expect(slug(s.baris[0].tulisan)).toEqual(["k3", "k2", "k1"]);
-    expect(s.lain).toEqual([]);
-  });
-
-  it("setiap tulisan tampil di halaman ini atau ada di halaman rubrik yang punya baris", () => {
-    const semua = Array.from({ length: 28 }, (_, n) => t(`x${n}`, NAMA_RUBRIK[(n * n) % 6], 28 - n));
-    const s = susunJurnal(semua);
-    const terjangkau = new Set([
-      ...slug(s.terbaru),
-      ...slug(s.lain),
-      ...slug(semua.filter((x) => s.baris.some((b) => b.rubrik.nama === x.rubrik))),
-    ]);
-    expect(terjangkau.size).toBe(semua.length);
+    expect(labelTulisan({ rubrik: "Opini", topik: "Transportasi" })).toBe("Opini · Transportasi");
+    expect(labelTulisan({ rubrik: "Berita" })).toBe("Berita");
   });
 });
 

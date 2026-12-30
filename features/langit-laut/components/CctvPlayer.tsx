@@ -44,6 +44,9 @@ type Props = {
   autoStart?: boolean;
   /** Perkiraan dari pemeriksaan server (app/api/cctv-status). null = belum diketahui. */
   mbPerMenit?: number | null;
+  /** Kamera hidup terdekat. Memilih salah satunya mengganti siaran: tetap satu siaran saja. */
+  dekat?: Cam[];
+  onPilih?: (cam: Cam) => void;
 };
 
 type State =
@@ -77,7 +80,7 @@ function deadTitle(verdict: Verdict, lastSeen: number | null): string {
   return "Kamera tidak aktif";
 }
 
-export default function CctvPlayer({ cam, onClose, onDead, autoStart = true, mbPerMenit = null }: Props) {
+export default function CctvPlayer({ cam, onClose, onDead, autoStart = true, mbPerMenit = null, dekat = [], onPilih }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -719,6 +722,16 @@ export default function CctvPlayer({ cam, onClose, onDead, autoStart = true, mbP
           </span>
           {mb !== null && <span className="cctv-credit">{teksMbPerMenit(mb)}</span>}
         </div>
+        {dekat.length > 0 && onPilih && (
+          <div className="cctv-dekat" role="group" aria-label="Kamera terdekat">
+            <span>Kamera Terdekat</span>
+            {dekat.map((c) => (
+              <button key={c.slug} type="button" onClick={() => onPilih(c)}>
+                {c.name}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="sr-only" role="status" aria-live="polite">
           {statusText}
         </div>

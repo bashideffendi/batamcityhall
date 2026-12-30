@@ -16,7 +16,7 @@ export default function HalamanKamus() {
   const entri = daftarKata();
   return (
     <div className="bch-page">
-      <PembukaHalaman judul="Kamus Melayu Kepri dan Bahasa Batam" gambar="kamus">
+      <PembukaHalaman judul="Kamus Melayu Kepri dan Bahasa Batam" diMenu={false}>
         <p className="bch-lede">{judulLede(entri.length)}</p>
       </PembukaHalaman>
       <p className="bch-note" data-keterangan-bintang>

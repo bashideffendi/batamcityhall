@@ -55,7 +55,7 @@ describe("RSS", () => {
       alamatUmpan: "/rss.xml",
       item: [
         { judul: "Lama", ringkasan: "a < b", tanggal: "2026-01-01", alamat: "/jurnal/lama" },
-        { judul: "Baru", ringkasan: "R", tanggal: "2026-11-05", alamat: "/jurnal/baru", rubrik: "Sejarah" },
+        { judul: "Baru", ringkasan: "R", tanggal: "2026-11-05", alamat: "/jurnal/baru", rubrik: "Asal-Usul" },
       ],
     });
     expect(xml).toContain("<title>Situs &amp; Kota</title>");
@@ -63,7 +63,7 @@ describe("RSS", () => {
     expect(xml.indexOf("Baru")).toBeLessThan(xml.indexOf("Lama"));
     expect(xml).toContain("<link>https://contoh.test/jurnal/baru</link>");
     expect(xml).toContain("<pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>");
-    expect(xml).toContain("<category>Sejarah</category>");
+    expect(xml).toContain("<category>Asal-Usul</category>");
   });
 });
 

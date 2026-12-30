@@ -9,9 +9,9 @@ import "./jalan.css";
 const Widget = dynamic(() => import("./FeriTerakhir"), {
   ssr: false,
   loading: () => (
-    <section className="jl-feri" aria-label="Feri Terakhir Hari Ini">
-      <h2>Feri Terakhir Hari Ini</h2>
-      <p>Memuat data</p>
+    <section className="jl-feri" aria-label="Feri Hari Ini">
+      <h2 className="bch-judul-seksi">Feri Hari Ini</h2>
+      <p className="jl-feri-muat">Memuat data</p>
     </section>
   ),
 });

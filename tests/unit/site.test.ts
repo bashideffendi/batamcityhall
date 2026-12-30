@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { cariDi, halamanSitus, menuCocok } from "@/features/cari/cocok";
 import { placeSchema, statsSchema } from "@/lib/data/schema";
 import { KATA_TUGAS_EN, kaidahJudul } from "@/lib/judul";
-import { BAGIAN, bagianDiAlamat, KAKI_KETERANGAN, MENU, menuDiAlamat } from "@/lib/site";
+import { LIPUTAN } from "@/lib/rubrik";
+import { BAGIAN, bagianDiAlamat, KAKI_KETERANGAN, MENU, MENU_INFO, MENU_RUBRIK, menuDiAlamat, submenuDi } from "@/lib/site";
 
 const baca = (p: string): unknown => JSON.parse(readFileSync(join(process.cwd(), p), "utf8"));
 
@@ -15,21 +16,44 @@ describe("teks wajib", () => {
 });
 
 describe("menu", () => {
-  it("enam kelompok, berlabel pendek supaya muat di ponsel", () => {
-    expect(MENU.map((m) => m.nama)).toEqual(["Hari Ini", "Makan", "Jelajah", "Layanan", "Baca", "Data"]);
-    for (const m of MENU) expect(m.nama.length, m.nama).toBeLessThanOrEqual(8);
+  it("info kota di baris atas, rubrik di sebelah logo (pemilik, 30 Des 2026)", () => {
+    expect(MENU_INFO.map((m) => m.nama)).toEqual([
+      "Cuaca",
+      "CCTV",
+      "Transportasi",
+      "Tempat Makan",
+      "Things to Do",
+      "Komunitas",
+      "Layanan Warga",
+      "Asal-Usul",
+    ]);
+    expect(MENU_RUBRIK.map((m) => m.nama)).toEqual(["Berita", "Liputan", "Opini", "Infografik"]);
+    expect(MENU_RUBRIK.find((m) => m.id === "liputan")?.isi.map((s) => s.label)).toEqual([
+      "Semua Liputan",
+      "Batam Arus Bawah",
+      "Ekonomi & Bisnis",
+      "Teknologi",
+      "Otomotif",
+      "Olahraga",
+      "Kuliner",
+      "Seni & Budaya",
+      "Musik & Film",
+    ]);
   });
 
-  it("semua halaman yang ada di 13 bagian lama tetap ada di menu, masing-masing sekali", () => {
-    const lama = BAGIAN.flatMap((b) => [b.href, ...b.isi.map((s) => s.href)]);
+  it("semua halaman bagian ada di menu, masing-masing sekali, kecuali Kamus dan Tulisan Terbaru", () => {
+    const bagian = BAGIAN.flatMap((b) => [b.href, ...b.isi.map((s) => s.href)]);
     const menu = MENU.flatMap((m) => m.isi.map((s) => s.href));
-    expect([...menu].sort()).toEqual([...new Set(lama)].sort());
     expect(new Set(menu).size).toBe(menu.length);
+    expect([...new Set(bagian)].filter((h) => !menu.includes(h)).sort()).toEqual(["/cerita/kamus", "/jurnal"]);
   });
 
   it("setiap alamat di menu punya halaman", () => {
     for (const s of MENU.flatMap((m) => m.isi)) {
-      expect(existsSync(join(process.cwd(), "app", ...s.href.split("/").filter(Boolean), "page.tsx")), s.href).toBe(true);
+      const ruas = s.href.split("/").filter(Boolean);
+      // Delapan rubrik Liputan memakai satu berkas.
+      if (ruas[0] === "liputan" && ruas[1]) ruas[1] = LIPUTAN.some((r) => r.id === ruas[1]) ? "[rubrik]" : ruas[1];
+      expect(existsSync(join(process.cwd(), "app", ...ruas, "page.tsx")), s.href).toBe(true);
     }
   });
 
@@ -38,15 +62,24 @@ describe("menu", () => {
       const x = menuDiAlamat(p);
       return x && [x.menu.id, x.href];
     };
-    expect(di("/cuaca/hujan")).toEqual(["hari-ini", "/cuaca/hujan"]);
-    expect(di("/jalan/feri/panduan")).toEqual(["hari-ini", "/jalan/feri/panduan"]);
-    expect(di("/makan/tempat/golden-prawn")).toEqual(["makan", "/makan"]);
-    expect(di("/cerita/sejarah")).toEqual(["baca", "/cerita/sejarah"]);
-    expect(di("/cerita/angka")).toEqual(["data", "/cerita/angka"]);
-    expect(di("/berita")).toEqual(["baca", "/berita"]);
+    expect(di("/cuaca/hujan")).toEqual(["cuaca", "/cuaca/hujan"]);
+    expect(di("/jalan/feri/panduan")).toEqual(["transportasi", "/jalan/feri/panduan"]);
+    expect(di("/makan/tempat/golden-prawn")).toEqual(["makanan", "/makan"]);
+    expect(di("/kartu-pos")).toEqual(["kegiatan", "/kartu-pos"]);
+    expect(di("/cerita/sejarah")).toEqual(["asal-usul", "/cerita/sejarah"]);
+    expect(di("/cerita/angka")).toEqual(["infografik", "/cerita/angka"]);
+    expect(di("/dataset/tema/penduduk")).toEqual(["infografik", "/dataset"]);
+    expect(di("/berita")).toEqual(["berita", "/berita"]);
+    expect(di("/liputan/kuliner")).toEqual(["liputan", "/liputan/kuliner"]);
     expect(di("/info/darurat")).toEqual(["layanan", "/info/darurat"]);
     expect(di("/makanan-lain")).toBeUndefined();
     expect(di("/")).toBeUndefined();
+  });
+
+  it("submenu hanya di menu yang punya lebih dari satu halaman", () => {
+    for (const p of ["/berita", "/opini", "/cctv", "/komunitas", "/"]) expect(submenuDi(p), p).toBeUndefined();
+    expect(submenuDi("/liputan/otomotif")?.isi.length).toBe(9);
+    expect(submenuDi("/cerita")?.isi.map((s) => s.label)).not.toContain("Kamus");
   });
 
   it("urutan bagian sesuai keputusan pemilik", () => {
@@ -56,13 +89,13 @@ describe("menu", () => {
       "CCTV",
       "Transportasi",
       "Layanan Warga",
-      "Makanan",
-      "Tempat dan Kegiatan",
-      "Dari Media Lain",
-      "Jurnal",
+      "Tempat Makan",
+      "Things to Do",
+      "Berita",
+      "Tulisan Terbaru",
       "Infografik",
       "Dataset",
-      "Sejarah dan Budaya",
+      "Asal-Usul",
       "Komunitas",
       "Tukang Langganan",
       "Info Loker",
@@ -71,7 +104,8 @@ describe("menu", () => {
 
   it("setiap nama menu dan submenu memakai Title Case", () => {
     for (const b of BAGIAN) {
-      expect(kaidahJudul(b.nama), b.nama).toBe(b.nama);
+      // Things to Do nama berbahasa Inggris, jadi "to" kecil.
+      expect(kaidahJudul(b.nama, b.id === "kegiatan" ? KATA_TUGAS_EN : undefined), b.nama).toBe(b.nama);
       for (const s of b.isi) expect(kaidahJudul(s.label), s.label).toBe(s.label);
     }
   });
@@ -86,7 +120,7 @@ describe("menu", () => {
   it("alamat menunjuk bagian yang benar", () => {
     expect(bagianDiAlamat("/cuaca/hujan")?.id).toBe("cuaca");
     expect(bagianDiAlamat("/cctv")?.id).toBe("cctv");
-    expect(bagianDiAlamat("/kartu-pos")?.id).toBe("budaya");
+    expect(bagianDiAlamat("/kartu-pos")?.id).toBe("kegiatan");
     expect(bagianDiAlamat("/jalan/feri/panduan")?.id).toBe("transportasi");
     expect(bagianDiAlamat("/makanan-lain")).toBeUndefined();
     expect(bagianDiAlamat("/")).toBeUndefined();

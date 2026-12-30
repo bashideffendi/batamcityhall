@@ -32,13 +32,13 @@ const BAGIAN = [
 export default function JasaDokumen() {
   return (
     <div className="bch-page">
-      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Jasa Dokumen dan Usaha" />
-      <h1 className="mt-2">Jasa Dokumen dan Usaha</h1>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Jasa Dokumen dan Usaha" diMenu />
+      <h1 className="sr-only">Jasa Dokumen dan Usaha</h1>
       <p className="bch-lede">Cari konsultan pajak, penilai properti, dan layanan izin usaha di Batam.</p>
 
       {BAGIAN.map((b) => (
         <section key={b.judul}>
-          <h2 className="mt-7 mb-3">{b.judul}</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">{b.judul}</h2>
           <p className="bch-measure">{b.lede}</p>
           <ul className="bch-daftar-baris" data-kolom="2">
             {b.isi.map((p) => (
@@ -51,7 +51,7 @@ export default function JasaDokumen() {
       ))}
 
       <section className="bch-prose">
-        <h2>Jasa Lain</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Jasa Lain</h2>
         <h3>Penerjemah Tersumpah</h3>
         <p>
           Minta nomor SK pengangkatannya (format AHU-xx.AH.03.07.tahun), cocokkan pasangan bahasanya, dan konfirmasikan ke

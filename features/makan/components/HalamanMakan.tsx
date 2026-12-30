@@ -95,12 +95,12 @@ function EntriPanduan({ g, utama = false }: { g: Panduan; utama?: boolean }) {
   const durasi = g.durasi(lang);
   return (
     <Link href={`/makan/panduan/${g.id}`} className="mk-entri" data-utama={utama || undefined}>
-      <span className="mk-entri-gambar" data-persegi={g.berurut ? undefined : ""}>
+      <span className="mk-entri-gambar">
         <Image
           src={versiIlustrasi(g.grafis)}
           alt=""
-          width={g.berurut ? 1440 : 960}
-          height={960}
+          width={720}
+          height={720}
           loading={utama ? undefined : "lazy"}
           priority={utama}
           unoptimized
@@ -171,10 +171,7 @@ function BerandaIsi() {
     <div className="bch-page mk-beranda">
       <div className="mk-sampul">
         <div className="mk-sampul-kiri">
-          <p className="mk-data-baris">
-            {t("home_data", { n: places.length, h: categories.length, k: kawasanBerisi.length })}
-          </p>
-          <h1>{t("home_title")}</h1>
+          <h1 className="sr-only">{t("home_title")}</h1>
           <SearchBar besar />
           <div className="mk-chips">
             {chips.map((c) => (
@@ -285,7 +282,7 @@ export function PetaSemua() {
   const { t } = useI18n();
   return (
     <FilterProvider>
-      <HalamanDaftar penuh kepala={<h1>{t("nav_map")}</h1>} />
+      <HalamanDaftar penuh kepala={<h1 className="sr-only">{t("nav_map")}</h1>} />
     </FilterProvider>
   );
 }
@@ -301,7 +298,7 @@ function KepalaHidangan({ kategori }: { kategori: string }) {
         <h1 className="mk-judul">{nama}</h1>
         <p className="bch-lede">{miring(DEK_HIDANGAN[kategori]?.[lang] ?? "")}</p>
       </div>
-      <Image className="bch-grafis" src={versiIlustrasi(grafisHidangan(kategori))} alt="" width={960} height={960} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(grafisHidangan(kategori))} alt="" width={720} height={720} priority unoptimized />
     </div>
   );
 }
@@ -321,8 +318,8 @@ export function KawasanIndeks() {
   const { t } = useI18n();
   return (
     <div className="bch-page">
-      <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("nav_area") }]} />
-      <h1 className="mk-judul">{t("nav_area")}</h1>
+      <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("nav_area") }]} diMenu />
+      <h1 className="sr-only">{t("nav_area")}</h1>
       <div className="mk-kawasan mk-kawasan-halaman">
         <div className="mk-kawasan-peta">
           <PetaCetak />
@@ -370,10 +367,10 @@ function KepalaFeri({ aktif }: { aktif: string }) {
   const { t } = useI18n();
   const { set } = useFilters();
   return (
-    <div className="mk-kepala-gambar" data-lebar>
+    <div className="mk-kepala-gambar">
       <div>
-        <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("nav_ferry") }]} />
-        <h1 className="mk-judul">{t("nav_ferry")}</h1>
+        <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("nav_ferry") }]} diMenu />
+        <h1 className="sr-only">{t("nav_ferry")}</h1>
         <p className="bch-lede">{t("near_dek", { km: RADIUS_FERI_KM })}</p>
         <div className="mk-terminal mk-terminal-datar" role="group" aria-label={t("near_terminal")}>
           {ferries.map((f) => (
@@ -383,7 +380,7 @@ function KepalaFeri({ aktif }: { aktif: string }) {
           ))}
         </div>
       </div>
-      <Image className="bch-grafis" src={versiIlustrasi("/grafis/panduan/dekat-feri.webp")} alt="" width={1440} height={960} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi("/grafis/panduan/dekat-feri.webp")} alt="" width={720} height={720} priority unoptimized />
     </div>
   );
 }
@@ -416,8 +413,8 @@ export function PanduanIndeks() {
   const { t } = useI18n();
   return (
     <div className="bch-page">
-      <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("nav_guides") }]} />
-      <h1 className="mk-judul">{t("nav_guides")}</h1>
+      <Remah isi={[{ teks: t("nav_home"), href: "/makan" }, { teks: t("nav_guides") }]} diMenu />
+      <h1 className="sr-only">{t("nav_guides")}</h1>
       <div className="mk-entri-kisi mk-bagian">
         {panduan.map((g) => (
           <EntriPanduan key={g.id} g={g} />
@@ -441,7 +438,7 @@ function KepalaPanduan({ g }: { g: Panduan }) {
           {durasi && ` · ${durasi}`}
         </p>
       </div>
-      <Image className="bch-grafis" src={versiIlustrasi(g.grafis)} alt="" width={g.berurut ? 1440 : 960} height={960} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(g.grafis)} alt="" width={720} height={720} priority unoptimized />
     </div>
   );
 }

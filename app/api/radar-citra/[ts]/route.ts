@@ -1,4 +1,4 @@
-// Citra radar MSS lewat route sendiri, dengan warna aslinya dan tepi yang dihaluskan (lib/halus-radar.ts: citra asli
+// Citra radar MSS lewat route sendiri, dengan warna situs dan tepi yang dihaluskan (lib/halus-radar.ts: citra asli
 // 1 km per piksel tampak kotak-kotak di peta). MSS hanya mengizinkan CORS dari
 // weather.gov.sg, sedangkan peta WebGL butuh izin itu untuk memakai gambar sebagai tekstur. PNG per timestamp
 // tidak pernah berubah, jadi hasilnya boleh di-cache panjang. Citra yang belum atau tidak terbit tetap 404,

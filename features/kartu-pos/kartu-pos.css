@@ -107,7 +107,7 @@
   max-width: 47cqw;
   margin: 0;
   color: #25302b;
-  font: 550 10.8cqw/0.94 var(--bch-font-display, Georgia, serif);
+  font: 550 10.8cqw/0.94 var(--bch-font-baca, Georgia, serif);
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
@@ -152,7 +152,7 @@
 }
 .kp-pesan {
   inset: 18cqw 49cqw 9.5cqw 7cqw;
-  font: 400 2.85cqw/1.4 var(--bch-font-display, Georgia, serif);
+  font: 400 2.85cqw/1.4 var(--bch-font-baca, Georgia, serif);
   white-space: pre-wrap;
 }
 .kp-pesan[data-rapat] { font-size: 2.15cqw; line-height: 1.2; }

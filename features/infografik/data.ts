@@ -70,11 +70,11 @@ export const INFOGRAFIK_REPO: Infografik[] = [
   {
     slug: "peta-rasa-batam",
     judul: "Peta Rasa Batam",
-    ringkasan: "Tempat makan di Barelang.co menurut kategori, dari data Makanan.",
+    ringkasan: "Tempat makan di Barelang.co menurut kategori, dari halaman Tempat Makan.",
     topik: "Makanan",
     tanggal: "2026-11-07",
     penulis: REDAKSI,
     poster: "makan",
-    terkait: { href: "/makan/hidangan", teks: "Semua kategori Makanan" },
+    terkait: { href: "/makan/hidangan", teks: "Semua kategori Tempat Makan" },
   },
 ];

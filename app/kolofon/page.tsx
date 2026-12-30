@@ -40,9 +40,8 @@ export default function Kolofon() {
 
         <h2>Grafis</h2>
         <p>
-          Ilustrasi kartu situs, hidangan, dan koleksi Kartu Pos dibuat dengan AI dalam gaya sketsa tinta dan cat air.
-          Bentuk Pulau Batam pada kartu cuaca mengikuti data peta. Kartu Radar Hujan memakai contoh citra dari
-          Meteorological Service Singapore.
+          Ikon, ilustrasi tulisan, hidangan, dan koleksi Kartu Pos dibuat dengan AI. Orang di dalam ilustrasi tulisan
+          adalah tokoh rekaan.
         </p>
         <p>
           Peta isometrik Barelang di sampul beranda dibuat dengan AI dari data OpenStreetMap dan ditampilkan dengan

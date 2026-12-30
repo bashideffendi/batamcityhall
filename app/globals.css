@@ -5,7 +5,9 @@
 /* Huruf self-host lewat next/font: variabel --font-* dipasang di <html> (app/layout.tsx). PEDOMAN 4.3.
    Warna ada di design_tokens.css (4.2). Token tata letak di bawah ini dipakai CSS tiap loket. */
 :root {
-  --bch-font-display: var(--font-display), "Newsreader", Georgia, serif;
+  /* Judul memakai Plus Jakarta Sans tebal; Newsreader hanya untuk teks yang dibaca panjang (30 Des 2026). */
+  --bch-font-display: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bch-font-baca: var(--font-display), "Newsreader", Georgia, serif;
   --bch-font-serif: var(--bch-font-display);
   /* Newsreader miring ada di berkas terpisah: elemen serif yang miring harus menyebutnya sendiri. */
   --bch-font-miring: var(--font-display-miring), "Newsreader", Georgia, serif;
@@ -54,7 +56,7 @@
   --bch-radius-0: 0;
   --bch-radius-1: 0;
   --bch-radius-2: 4px;
-  --bch-garis-isian: #d6d3cc;
+  --bch-garis-isian: #cfcfcf;
 
   --bch-ease: ease;
   --bch-ease-in-out: ease;
@@ -161,8 +163,7 @@ h4 {
   text-wrap: balance;
   overflow-wrap: break-word;
   font-family: var(--bch-font-display);
-  font-optical-sizing: auto;
-  font-weight: 500;
+  font-weight: 800;
 }
 h1 {
   font-size: var(--bch-text-h1);
@@ -204,6 +205,12 @@ h4 {
   font-variant-numeric: tabular-nums;
   font-size: var(--bch-text-data);
   line-height: var(--bch-leading-data);
+}
+/* Di dalam tabel dan daftar, angka seukuran teks di sebelahnya. */
+:is(.bch-table, .bch-daftar, .bch-kartu-fakta) :is(td, dd).bch-data,
+:is(.bch-table, .bch-daftar, .bch-kartu-fakta) :is(td, dd) .bch-data {
+  font-size: inherit;
+  line-height: inherit;
 }
 .bch-lede {
   font-size: var(--bch-text-lede);
@@ -285,178 +292,122 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Kepala halaman (PEDOMAN 3.1, 4.5) ---------- */
-/* ---------- Baris darurat di puncak setiap halaman ---------- */
-.bch-darurat {
-  background: var(--bch-paper);
-  border-bottom: 1px solid var(--bch-rule);
+/* ---------- Baris info kota di puncak setiap halaman ---------- */
+.bch-info {
+  background: var(--c-hitam);
+  color: var(--c-di-hitam);
 }
-.bch-darurat-dalam {
+.bch-info-dalam {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: stretch;
+  gap: var(--sp-4);
   width: 100%;
   max-width: var(--bch-wrap);
   margin-inline: auto;
   padding-inline: var(--bch-gutter);
   box-sizing: border-box;
-  min-height: 34px;
 }
-.bch-darurat-tanda {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex: none;
-  min-height: 24px;
-  padding: 3px 9px 3px 7px;
-  background: var(--bch-status-danger);
-  border-radius: 999px;
-  color: var(--bch-paper);
-  font: 800 var(--fs-caption)/1.3 var(--bch-font-sans);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-.bch-darurat-tanda:hover {
-  color: var(--bch-paper);
-  text-decoration: underline;
-}
-.bch-darurat ul {
+.bch-info-gulir {
   display: flex;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  flex: 1;
+  gap: var(--sp-5);
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
-.bch-darurat li a {
+.bch-info-gulir::-webkit-scrollbar {
+  display: none;
+}
+.bch-info a {
   display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  padding-block: 7px;
-  color: var(--bch-ink-muted);
-  font-size: var(--fs-caption);
+  align-items: center;
+  flex: none;
+  min-height: var(--tap-min);
+  color: var(--c-di-hitam);
+  font-size: var(--fs-small);
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
-.bch-darurat li a b {
-  color: var(--bch-ink);
-  font: 700 0.84375rem/1 var(--bch-font-mono);
-  font-variant-numeric: tabular-nums;
+.bch-info-gulir a:hover,
+.bch-info-gulir a[aria-current="page"] {
+  color: var(--aksen);
 }
-.bch-darurat li a:hover,
-.bch-darurat li a:hover b {
-  color: var(--bch-status-danger);
+.bch-info a:focus-visible {
+  outline-color: var(--aksen);
+  outline-offset: -2px;
 }
-/* Ponsel: nama tiap nomor tetap tampil, kecil di bawah nomornya (pemilik 12 Nov 2026: "org gatau itu nomer apa").
-   Lima nomor dibagi rata selebar baris; tiap nomor tetap target sentuh 44 px. */
-@media (max-width: 560px) {
-  .bch-darurat-dalam {
-    gap: 10px;
-  }
-  .bch-darurat ul {
-    flex: 1;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .bch-darurat li a {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    min-height: 44px;
-    padding-block: 4px;
-    box-sizing: border-box;
-  }
-  .bch-darurat li a b {
-    font-size: 0.9375rem;
-  }
-  .bch-darurat li a span {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-  }
+.bch-info .bch-info-darurat {
+  padding-inline: var(--sp-3);
+  background: var(--c-danger-bg);
+  font-weight: 800;
 }
-/* Di bawah 360 px tanda Darurat cukup ikonnya; namanya tetap dibaca pembaca layar. */
-@media (max-width: 359px) {
-  .bch-darurat-tanda {
-    padding: 4px 6px;
+.bch-info .bch-info-darurat:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1023px) {
+  .bch-info-dalam {
+    gap: 0;
+    padding-inline: 0;
   }
-  .bch-darurat-tanda-teks {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  /* Tepi kanan memudar sebagai tanda masih ada isi lain. */
+  .bch-info-gulir {
+    padding-inline: var(--bch-gutter) 28px;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--bch-gutter);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
   }
 }
 
 /* ---------- Kepala situs ----------
-   Halaman selain beranda (sampul beranda ada di components/site/sampul.css). Layar lebar: nama situs, menu, dan tombol
-   tema satu baris yang menempel saat digulir (29 Des 2026; sebelumnya nama situs di baris sendiri). Di bawah 1024 px
-   nama situs satu baris di atas menu, dan top negatif membuat hanya menunya yang menempel. */
+   Layar lebar: logo, menu rubrik, cari, dan tema satu baris yang menempel saat digulir. Di bawah 1024 px logo satu baris
+   di atas menu, dan top negatif membuat hanya menunya yang menempel. */
 .bch-kepala {
-  --merek-h: var(--tap-min);
+  --merek-h: 56px;
   position: sticky;
   top: calc(-1 * var(--merek-h));
   z-index: 25;
   background: var(--bch-paper);
+  border-bottom: 2px solid var(--bch-rule-strong);
 }
 .bch-kepala-utama {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: var(--merek-h) auto;
   align-items: center;
+  width: 100%;
+  max-width: var(--bch-wrap);
+  margin-inline: auto;
+  padding-inline: var(--bch-gutter);
+  box-sizing: border-box;
 }
 .bch-kepala .bch-wordmark {
   justify-self: start;
-  margin-left: var(--bch-gutter);
 }
 .bch-kepala .bch-nav-tools {
   grid-area: 1 / 2;
-  margin-right: calc(var(--bch-gutter) - 12px);
+  margin-right: -12px;
 }
-.bch-kepala .bch-pita-menu {
-  position: static;
+.bch-pita-menu {
   grid-area: 2 / 1 / auto / -1;
   min-width: 0;
-}
-/* Mulai 720 px ikon cari di ujung menu sudah terlihat tanpa menggeser, jadi yang di sebelah nama situs tidak perlu. */
-@media (min-width: 720px) {
-  .bch-kepala .bch-kepala-cari {
-    display: none;
-  }
 }
 @media (min-width: 1024px) {
   .bch-kepala {
     top: 0;
-    border-bottom: var(--hairline);
   }
   .bch-kepala-utama {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: auto;
-    column-gap: var(--sp-6);
-    max-width: var(--bch-wrap);
-    margin-inline: auto;
-    padding-inline: var(--bch-gutter);
-    box-sizing: border-box;
+    column-gap: 40px;
   }
-  .bch-kepala .bch-wordmark {
-    margin-left: 0;
-  }
-  .bch-kepala .bch-pita-menu {
+  .bch-pita-menu {
     grid-area: 1 / 2;
-    border-block: 0;
-  }
-  .bch-kepala .bch-menu {
-    max-width: none;
-    padding-inline: 0;
   }
   .bch-kepala .bch-nav-tools {
     grid-area: 1 / 3;
-    margin: 0 -12px 0 calc(-1 * var(--sp-4));
   }
 }
 .bch-wordmark {
@@ -465,7 +416,7 @@ h4 {
   min-height: var(--tap-min);
   font-family: var(--bch-font-sans);
   font-weight: 800;
-  font-size: 26px;
+  font-size: 30px;
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -476,11 +427,15 @@ h4 {
 .bch-wordmark:hover {
   color: var(--bch-ink);
 }
+@media (min-width: 1024px) {
+  .bch-wordmark {
+    font-size: 34px;
+  }
+}
 .bch-nav-tools {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--bch-space-1);
 }
 .bch-icon-btn {
   width: 44px;
@@ -495,60 +450,36 @@ h4 {
   cursor: pointer;
 }
 .bch-icon-btn:hover {
-  color: var(--bch-link);
+  background: var(--bch-ink);
+  color: var(--bch-paper);
 }
-/* Menu utama: Beranda, enam kelompok, Cari. Pita selebar layar yang menempel di atas saat halaman digulir; isinya
-   sebatas wadah halaman (brief rancang ulang 28 Des 2026). Tidak ada tombol burger (pemilik 12 Nov 2026). */
-.bch-pita-menu {
-  position: sticky;
-  top: 0;
-  z-index: 25;
-  width: 100%;
-  background: var(--bch-paper);
-  border-block: var(--hairline);
-}
+
+/* Menu rubrik. Garis tebal di bawah nama yang sedang dibuka memakai warna rubriknya. */
 .bch-menu {
-  width: 100%;
-  max-width: var(--bch-wrap);
-  margin-inline: auto;
-  padding-inline: var(--bch-gutter);
-  box-sizing: border-box;
-}
-.bch-menu-gulir {
   display: flex;
   align-items: stretch;
   gap: var(--sp-5);
 }
-/* position: relative menahan teks sr-only di dalam baris yang digeser; tanpa itu halaman ikut melebar di ponsel. */
-.bch-menu-gulir > a,
+.bch-menu-butir {
+  display: flex;
+  flex: none;
+}
 .bch-menu-butir > a {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  flex: none;
   min-height: var(--nav-h);
-  min-width: 24px;
   box-sizing: border-box;
-  border-block: 2px solid transparent;
+  border-block: 5px solid transparent;
   color: var(--bch-ink);
   font-size: var(--fs-ui);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
-.bch-menu-gulir > a:hover,
 .bch-menu-butir > a:hover,
-.bch-menu-buka:hover {
-  color: var(--bch-link);
-}
-.bch-menu-gulir > a[aria-current="page"],
+.bch-menu-butir[data-terbuka] > a,
 .bch-menu-butir > a[aria-current="page"] {
-  border-bottom-color: var(--bch-link);
-}
-.bch-menu-butir {
-  position: relative;
-  display: flex;
-  flex: none;
+  border-bottom-color: var(--aksen);
 }
 .bch-menu-buka {
   display: inline-flex;
@@ -559,7 +490,7 @@ h4 {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--bch-ink-muted);
+  color: var(--bch-ink);
   cursor: pointer;
 }
 .bch-menu-buka svg {
@@ -568,41 +499,112 @@ h4 {
 .bch-menu-buka[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
-.bch-menu-cari {
-  margin-left: auto;
+@media (min-width: 1024px) {
+  .bch-kepala {
+    --nav-h: 72px;
+  }
+  .bch-menu {
+    gap: var(--sp-6);
+  }
 }
-.bch-menu-panel:not([hidden]) {
+
+/* Panel di bawah rubrik yang ditunjuk: tulisan terbaru dengan gambar kecil. Semua panel mulai dari tepi kiri menu. */
+.bch-menu {
+  position: relative;
+}
+.bch-menu-panel:not([hidden]):has(> *) {
   position: absolute;
-  top: calc(100% + 1px);
+  top: 100%;
   left: calc(-1 * var(--sp-4));
   z-index: 1;
-  min-width: 232px;
-  max-height: calc(100vh - var(--nav-h) - var(--sp-5));
-  margin: 0;
-  padding: var(--sp-2) 0;
-  overflow-y: auto;
-  box-sizing: border-box;
-  list-style: none;
-  background: var(--bch-paper);
+  width: min(680px, calc(100vw - 2 * var(--bch-gutter)));
+  overflow: hidden;
   border: var(--hairline);
+  border-top: 4px solid var(--aksen);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--bch-paper);
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.14);
+  box-sizing: border-box;
 }
-.bch-menu-panel a {
+.bch-menu-panel:has(> [data-liputan]) {
+  width: min(860px, calc(100vw - 2 * var(--bch-gutter)));
+}
+.bch-panel-isi[data-liputan] {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+.bch-panel-isi ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bch-panel-isi .rubrik {
+  padding-block: var(--sp-2);
+  border-right: var(--hairline);
+}
+.bch-panel-isi .rubrik a {
   display: flex;
   align-items: center;
   min-height: var(--tap-min);
   padding-inline: var(--sp-4);
   color: var(--bch-ink);
   font-size: var(--fs-ui);
-  font-weight: 500;
+  font-weight: 700;
   text-decoration: none;
 }
-.bch-menu-panel a:hover {
-  background: color-mix(in srgb, var(--bch-ink) 6%, var(--bch-paper));
+.bch-panel-isi .rubrik a[data-ditunjuk] {
+  background: var(--aksen);
+  color: #000000;
 }
-.bch-menu-panel a[aria-current="page"] {
-  color: var(--bch-link);
-  font-weight: 700;
+.bch-panel-isi .tulisan {
+  min-width: 0;
+  padding: var(--sp-4);
 }
+.bch-panel-isi .tulisan ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.bch-panel-isi .tulisan a {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2);
+  border-radius: var(--radius-sm);
+  color: var(--bch-ink);
+  font: 700 var(--fs-ui) / 1.35 var(--bch-font-sans);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.bch-panel-isi .tulisan a:hover {
+  background: var(--c-paper-2);
+}
+.bch-panel-isi .tulisan a span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.bch-panel-isi .tulisan img {
+  width: 104px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.bch-panel-isi .tulisan p {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: 48ch;
+  margin: 0;
+  padding: var(--sp-2);
+  color: var(--bch-ink-muted);
+}
+.bch-panel-isi .tulisan p b {
+  color: var(--bch-ink);
+  font: 800 var(--fs-h3) / var(--lh-heading) var(--bch-font-sans);
+}
+
 /* Submenu: isi kelompok yang sedang dibuka, satu baris. */
 .bch-submenu {
   border-bottom: var(--hairline);
@@ -638,33 +640,15 @@ h4 {
 .bch-submenu a[aria-current="page"] {
   color: var(--bch-ink);
   text-decoration: underline;
-  text-decoration-color: var(--bch-link);
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
 @media (max-width: 700px) {
-  /* Satu baris yang digeser; tepi kanan memudar sebagai tanda masih ada isi lain. */
+  /* Di ponsel Liputan membuka halamannya; rubriknya tampil sebagai submenu di sana. */
   .bch-menu {
-    padding-inline: 0;
+    justify-content: space-between;
+    gap: var(--sp-4);
   }
-  .bch-menu-gulir {
-    gap: var(--sp-5);
-    padding-inline: var(--bch-gutter) 28px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--bch-gutter);
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-  }
-  .bch-menu-gulir::-webkit-scrollbar {
-    display: none;
-  }
-  .bch-menu-gulir > * {
-    scroll-snap-align: start;
-  }
-  /* Isi kelompok tampil sebagai submenu di halamannya, jadi panah pembuka tidak dipakai di ponsel. */
   .bch-menu-buka,
   .bch-menu-panel:not([hidden]) {
     display: none;
@@ -675,9 +659,11 @@ h4 {
 .bch-footer {
   margin-top: var(--bch-space-7);
   font-size: var(--fs-small);
-  color: var(--bch-ink-muted);
-  border-top: 1px solid var(--bch-rule);
-  background: color-mix(in srgb, var(--bch-paper) 97%, var(--bch-ink));
+  color: var(--c-di-hitam-2);
+  background: var(--c-hitam);
+}
+.bch-footer :focus-visible {
+  outline-color: var(--aksen);
 }
 .bch-footer-inner {
   max-width: var(--bch-wrap);
@@ -687,14 +673,14 @@ h4 {
 }
 .bch-footer-atas {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.5fr);
   gap: var(--bch-space-5) 40px;
   padding-bottom: var(--bch-space-5);
-  border-bottom: 1px solid var(--bch-rule);
+  border-bottom: 1px solid var(--c-garis-hitam);
 }
 .bch-footer-judul {
   margin: 0 0 var(--bch-space-2);
-  color: var(--bch-ink);
+  color: var(--c-di-hitam);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -703,12 +689,18 @@ h4 {
   align-content: start;
 }
 .bch-footer-tautan a {
-  color: var(--bch-ink-muted);
+  color: var(--c-di-hitam-2);
   text-decoration: none;
   padding-block: 4px;
 }
 .bch-footer-tautan a:hover {
-  color: var(--bch-ink);
+  color: var(--c-di-hitam);
+}
+.bch-footer-tautan b {
+  display: inline-block;
+  min-width: 2.6em;
+  color: var(--c-di-hitam);
+  font-variant-numeric: tabular-nums;
 }
 .bch-footer-newsletter {
   display: grid;
@@ -717,7 +709,7 @@ h4 {
 }
 .bch-footer-label {
   margin-top: var(--bch-space-1);
-  color: var(--bch-ink);
+  color: var(--c-di-hitam);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -746,12 +738,12 @@ h4 {
 .bch-footer-merek {
   margin: 0 0 2px;
   font-family: var(--bch-font-sans);
-  font-size: var(--fs-lead);
+  font-size: 34px;
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--bch-ink);
+  color: var(--c-di-hitam);
 }
 .bch-footer-identitas p:not(.bch-footer-merek),
 .bch-footer-newsletter p:not(.bch-footer-judul),
@@ -762,13 +754,13 @@ h4 {
   gap: 2px 18px;
 }
 .bch-footer-bawah a {
-  color: var(--bch-ink-muted);
+  color: var(--c-di-hitam-2);
   text-decoration: none;
   display: inline-block;
   padding-block: 0.25rem;
 }
 .bch-footer-bawah a:hover {
-  color: var(--bch-ink);
+  color: var(--c-di-hitam);
 }
 @media (max-width: 1000px) {
   .bch-footer-atas {
@@ -789,48 +781,14 @@ h4 {
   color: var(--bch-link);
 }
 
-/* ---------- Pembuka loket (PEDOMAN 4.6) ---------- */
-.bch-pembuka {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
-  gap: var(--bch-space-5);
-  align-items: center;
-}
-.bch-pembuka h1 {
-  margin: 0;
-}
-.bch-pembuka .bch-lede {
-  margin-top: var(--bch-space-1);
+/* Judul yang namanya sudah menyala di menu tidak tampil, jadi isi pertama tidak perlu jarak ke judul. */
+main h1.sr-only + :is(.bch-lede, .bch-prose, .bch-seksi-rapat, .bch-note, .jd-daftar, .bch-sub-nav, .bch-judul-lepas) {
+  margin-top: 0;
 }
 .bch-grafis {
   display: block;
   width: 100%;
   height: auto;
-}
-:root[data-theme="dark"] .bch-grafis {
-  background: var(--bch-paper-2);
-  border-radius: 4px;
-}
-:root[data-theme="dark"] .bch-grafis:is(
-  [src^="/grafis/loket-"],
-  [src^="/grafis/jelajahi-"],
-  [src^="/grafis/bagian/"],
-  [src^="/grafis/hidangan/"],
-  [src^="/grafis/panduan/"],
-  [src^="/grafis/cerita-nongsa.webp"]
-) {
-  background: transparent;
-}
-@media (max-width: 800px) {
-  .bch-pembuka {
-    grid-template-columns: minmax(0, 1fr) 72px;
-    gap: var(--bch-space-3);
-  }
-  /* Kolomnya sempit di samping ilustrasi: rata kanan-kiri membuat jarak kata renggang. */
-  main .bch-pembuka .bch-lede {
-    text-align: start;
-    hyphens: manual;
-  }
 }
 
 /* Baris tempat: nama, metadata, satu status di kanan */
@@ -843,14 +801,15 @@ h4 {
 }
 .bch-baris .nama {
   font-family: var(--bch-font-display);
-  font-size: 1.4375rem;
-  line-height: 1.2;
-  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 700;
   color: var(--bch-ink);
   text-decoration: none;
 }
 .bch-baris a.nama:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-baris .meta {
   grid-column: 1;
@@ -866,7 +825,8 @@ h4 {
   text-decoration: none;
 }
 .bch-baris .nama a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-baris > .bch-status,
 .bch-baris > .bch-badge {
@@ -1032,7 +992,7 @@ h4 {
   padding: 0 15px;
   box-sizing: border-box;
   border: 1.5px solid var(--bch-ink);
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
   background: var(--bch-paper);
   color: var(--bch-ink);
   font: 600 0.875rem/1 var(--bch-font-sans);
@@ -1111,12 +1071,13 @@ h4 {
 .bch-daftar-kategori .nama {
   grid-column: 2;
   font-family: var(--bch-font-display);
-  font-size: 1.4375rem;
-  line-height: 1.2;
-  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 700;
 }
 .bch-daftar-kategori a:hover .nama {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-daftar-kategori .jumlah {
   font-size: 0.8125rem;
@@ -1147,7 +1108,8 @@ h4 {
   text-decoration: none;
 }
 .bch-daftar-kecamatan a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 800px) {
   .bch-daftar-kategori {
@@ -1231,7 +1193,8 @@ h4 {
   text-decoration: none;
 }
 .bch-kicker a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Label status: titik 7 px dan teks, tanpa latar dan tanpa bingkai */
@@ -1311,7 +1274,7 @@ h4 {
   font-family: var(--bch-font-display);
   font-size: var(--bch-text-h2);
   line-height: 1.1;
-  font-weight: 500;
+  font-weight: 700;
 }
 .bch-daftar-polos {
   list-style: none;
@@ -1356,7 +1319,8 @@ h4 {
 }
 a.bch-card:hover h2,
 a.bch-card:hover h3 {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 a.bch-card:hover {
   color: var(--bch-ink);
@@ -1366,7 +1330,7 @@ a.bch-card:hover {
   margin: var(--bch-space-1) 0 0;
   font-size: var(--bch-text-h3);
   line-height: 1.2;
-  font-weight: 500;
+  font-weight: 800;
 }
 .bch-card-rule {
   border: 0;
@@ -1473,7 +1437,7 @@ a.bch-card:hover {
   min-height: 44px;
   background: var(--bch-paper);
   border: 1.5px solid var(--bch-garis-isian);
-  border-radius: 22px;
+  border-radius: 0;
   padding: var(--bch-space-2) var(--bch-space-4);
   color: var(--bch-ink);
   font: inherit;
@@ -1481,7 +1445,7 @@ a.bch-card:hover {
   box-sizing: border-box;
 }
 .bch-textarea {
-  border-radius: 14px;
+  border-radius: 0;
 }
 .bch-input:focus,
 .bch-select:focus,
@@ -1491,7 +1455,7 @@ a.bch-card:hover {
 .bch-cari-besar {
   height: 58px;
   border: 2px solid var(--bch-ink);
-  border-radius: 29px;
+  border-radius: 0;
   padding-inline: var(--bch-space-5);
   font-size: 1.0625rem;
 }
@@ -1533,9 +1497,19 @@ a.bch-card:hover {
   text-decoration: none;
 }
 .bch-btn:hover {
-  background: var(--bch-link);
-  border-color: var(--bch-link);
-  color: var(--bch-paper);
+  background: var(--bch-paper);
+  border-color: var(--bch-ink);
+  color: var(--bch-ink);
+}
+/* Di kaki situs yang hitam tombolnya putih. */
+.bch-footer .bch-btn {
+  background: var(--c-di-hitam);
+  border-color: var(--c-di-hitam);
+  color: var(--c-hitam);
+}
+.bch-footer .bch-btn:hover {
+  background: var(--c-hitam);
+  color: var(--c-di-hitam);
 }
 .bch-btn[data-variant="ghost"] {
   background: var(--bch-paper);
@@ -1543,7 +1517,8 @@ a.bch-card:hover {
   border-color: var(--bch-ink);
 }
 .bch-btn[data-variant="ghost"]:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   border-color: var(--bch-link);
   background: var(--bch-paper);
 }
@@ -1577,7 +1552,8 @@ a.bch-card:hover {
   cursor: pointer;
 }
 .bch-sub-nav a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   border-color: var(--bch-link);
 }
 .bch-sub-nav a[aria-current="page"] {
@@ -1670,7 +1646,8 @@ a.bch-card:hover {
   text-decoration: none;
 }
 .bch-remah a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .bch-aksi {
@@ -1679,6 +1656,8 @@ a.bch-card:hover {
 }
 .bch-aksi:hover {
   color: var(--bch-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Daftar label di kiri, keterangan di kanan */
@@ -1785,7 +1764,7 @@ a.bch-card:hover {
   display: block;
   font-family: var(--bch-font-display);
   font-size: var(--bch-text-h1);
-  font-weight: 500;
+  font-weight: 800;
   line-height: 1.05;
   min-height: 44px;
 }
@@ -1827,6 +1806,10 @@ a.bch-card:hover {
     border: 0;
     padding: var(--bch-space-1) 0;
   }
+  /* Sel tanpa isi tidak perlu disebut di ponsel. */
+  .bch-tabel-tumpuk td:is(:empty, [data-kosong]) {
+    display: none;
+  }
   .bch-tabel-tumpuk td::before {
     content: attr(data-label);
     display: block;
@@ -1847,37 +1830,58 @@ a.bch-card:hover {
 
 /* ---------- Komponen halaman bagian ---------- */
 .bch-seksi-rapat {
-  margin-top: var(--bch-space-6);
+  margin-top: var(--section-gap);
 }
+/* Judul bagian di semua halaman sama dengan di beranda: nama di kiri, tautan di kanan, garis tegas di bawahnya, lalu satu
+   jarak --sp-5 ke isinya. */
 .bch-judul-seksi {
-  margin: 0;
-  padding-bottom: var(--bch-space-2);
-  font-size: 1.5rem;
-  line-height: 1.2;
+  margin: 0 0 var(--sp-5);
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px solid var(--bch-rule-strong);
+  font: 800 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
+  letter-spacing: var(--bch-tracking-heading);
+}
+/* Judul bagian yang tidak berada di dalam section sendiri. */
+.bch-judul-lepas {
+  margin-top: var(--section-gap);
 }
 .bch-judul-baris {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--bch-space-4);
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-5);
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px solid var(--bch-rule-strong);
 }
-.bch-judul-seksi + *,
-.bch-judul-baris + * {
-  border-top: 2px solid var(--bch-rule-strong);
-  padding-top: var(--bch-space-3);
+.bch-judul-baris > .bch-judul-seksi {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-/* Garis menempel pada judulnya: jarak hanya ada di bawah garis. */
 main :is(.bch-judul-seksi, .bch-judul-baris) + * {
   margin-top: 0;
 }
-/* Daftar memberi jarak di tiap barisnya sendiri. */
-:is(.bch-judul-seksi, .bch-judul-baris) + :is(ul, ol, dl, table) {
-  padding-top: 0;
-}
-/* Tautan di samping judul berada di dalam baris judul: bukan isi, jadi tanpa garis sendiri. */
-.bch-judul-baris > .bch-judul-seksi + * {
+/* Garis judul bagian sudah menutup bagian atas tabel dan daftar, jadi garis keduanya tidak diulang. */
+.bch-judul-seksi ~ .bch-daftar-baris,
+.bch-judul-seksi ~ .bch-table,
+.bch-judul-seksi ~ .bch-table-wrap > .bch-table,
+.bch-judul-baris ~ .bch-daftar-baris,
+main h1.sr-only ~ .bch-daftar-baris {
   border-top: 0;
-  padding-top: 0;
+}
+main p + :is(.bch-daftar-baris, .bch-table, .bch-table-wrap) {
+  margin-top: var(--sp-4);
+}
+/* Judul bagian selebar halaman walau isinya teks sekolom. */
+.bch-prose:has(> .bch-judul-seksi) {
+  max-width: none;
+}
+.bch-prose:has(> .bch-judul-seksi) > :not(.bch-judul-seksi) {
+  max-width: var(--bch-measure);
+}
+.bch-lede + .bch-measure {
+  margin-top: var(--sp-4);
 }
 /* Judul ke isinya diberi napas. Pasangan nama dan keterangan singkat tetap rapat. */
 main :is(h2, h3):not(.bch-judul-seksi, .bud-nama) + :is(p, ul, ol, .bch-note):not(.mk-fc-alamat, .bud-bidang, .mk-baris-meta) {
@@ -1886,59 +1890,101 @@ main :is(h2, h3):not(.bch-judul-seksi, .bud-nama) + :is(p, ul, ol, .bch-note):no
 main h1 + .bch-note {
   margin-top: var(--bch-space-2);
 }
+/* Kisi pintu: kotak berikon besar ke halaman di dalam bagian */
 .bch-pintu {
   display: grid;
-  gap: 0 40px;
+  grid-template-columns: repeat(var(--kolom, 3), minmax(0, 1fr));
+  gap: var(--sp-5);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 2px solid var(--bch-rule-strong);
-}
-.bch-pintu[data-kolom="1"] {
-  grid-template-columns: minmax(0, 1fr);
 }
 .bch-pintu[data-kolom="2"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.bch-pintu[data-kolom="3"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --kolom: 2;
 }
 .bch-pintu[data-kolom="4"] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --kolom: 4;
 }
-.bch-pintu li {
-  border-bottom: 1px solid var(--bch-rule);
+/* Dua kotak sisa di baris terakhir melebar berdua, satu kotak sisa melebar sendiri, supaya kisinya tidak berlubang. */
+@media (min-width: 1001px) {
+  .bch-pintu[data-kolom="3"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .bch-pintu[data-kolom="3"] > li {
+    grid-column: span 2;
+  }
+  .bch-pintu[data-kolom="3"] > li:nth-last-child(-n + 2):nth-child(3n + 1):not(:last-child),
+  .bch-pintu[data-kolom="3"] > li:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+  .bch-pintu[data-kolom="3"] > li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1000px) {
+  .bch-pintu > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 .bch-pintu a {
   display: grid;
-  gap: 2px;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--sp-4);
   height: 100%;
-  padding-block: 12px;
+  min-height: 128px;
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--bch-paper-2);
   color: var(--bch-ink);
   text-decoration: none;
   box-sizing: border-box;
 }
-.bch-pintu .nama {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--bch-space-3);
-  font: 500 1.3125rem/1.2 var(--bch-font-display);
+.bch-pintu .ikon-komik {
+  grid-row: 1 / -1;
+  align-self: center;
 }
-.bch-pintu .panah {
-  color: var(--bch-link);
-  font: 700 1rem/1.5 var(--bch-font-sans);
+.bch-pintu .nama {
+  grid-row: 2;
+  font: 800 var(--fs-h3) / 1.25 var(--bch-font-display);
 }
 .bch-pintu .ket {
+  grid-row: 3;
+  margin-top: var(--sp-1);
   color: var(--bch-ink-muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
 }
-.bch-pintu a:hover .nama {
-  color: var(--bch-link);
+.bch-pintu a:not(:has(.ikon-komik)) {
+  grid-template-columns: minmax(0, 1fr);
 }
-@media (max-width: 800px) {
-  .bch-pintu[data-kolom] {
-    grid-template-columns: minmax(0, 1fr);
+.bch-pintu a:hover .nama {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .bch-pintu {
+    --kolom: 2;
+  }
+}
+@media (max-width: 640px) {
+  .bch-pintu {
+    gap: var(--sp-3);
+  }
+  .bch-pintu a {
+    grid-template: auto auto 1fr / minmax(0, 1fr);
+    min-height: 0;
+    padding: var(--sp-3);
+  }
+  .bch-pintu .ikon-komik {
+    grid-row: 1;
+    justify-self: start;
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--sp-2);
+  }
+  .bch-pintu .nama {
+    font-size: var(--fs-ui);
   }
 }
 .bch-darurat-besar {
@@ -1957,7 +2003,7 @@ main h1 + .bch-note {
   text-decoration: none;
 }
 .bch-darurat-besar b {
-  font: 500 2.5rem/1 var(--bch-font-display);
+  font: 700 2.5rem/1 var(--bch-font-display);
   color: var(--bch-status-danger);
   font-variant-numeric: tabular-nums;
 }
@@ -1988,11 +2034,12 @@ main h1 + .bch-note {
   border-bottom: 1px solid var(--bch-rule);
   color: var(--bch-ink);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
 }
 .bch-kategori-ringkas a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-kategori-ringkas .bch-data {
   color: var(--bch-ink-muted);
@@ -2028,52 +2075,6 @@ main h1 + .bch-note {
   }
 }
 
-/* ---------- Jurnal ---------- */
-.bch-jurnal-daftar {
-  margin: var(--bch-space-4) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 2px solid var(--bch-rule-strong);
-}
-.bch-jurnal-daftar li {
-  border-bottom: 1px solid var(--bch-rule);
-}
-.bch-jurnal-daftar a {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 36px;
-  align-items: center;
-  padding-block: var(--bch-space-4);
-  color: var(--bch-ink);
-  text-decoration: none;
-}
-.bch-jurnal-daftar .teks {
-  display: grid;
-  gap: 6px;
-}
-.bch-jurnal-daftar .bch-kicker {
-  color: var(--bch-link);
-}
-.bch-jurnal-daftar .judul {
-  font: 500 clamp(1.5rem, 1.25rem + 1vw, 2.125rem)/1.12 var(--bch-font-display);
-  letter-spacing: -0.01em;
-}
-.bch-jurnal-daftar a:hover .judul {
-  color: var(--bch-link);
-}
-.bch-jurnal-daftar .ringkas {
-  color: var(--bch-ink-muted);
-}
-.bch-jurnal-daftar .bch-data {
-  color: var(--bch-ink-muted);
-}
-@media (max-width: 700px) {
-  .bch-jurnal-daftar a {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--bch-space-3);
-  }
-}
-
 /* ---------- Cari ---------- */
 .bch-cari-hasil {
   display: grid;
@@ -2098,12 +2099,13 @@ main h1 + .bch-note {
   box-sizing: border-box;
   color: var(--bch-ink);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
   text-decoration: none;
 }
 .bch-cari-daftar a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-cari-daftar .polos {
   font-weight: 400;
@@ -2136,7 +2138,7 @@ main h1 + .bch-note {
   padding: 0 12px;
   background: none;
   border: 1px solid var(--bch-rule);
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
   color: var(--bch-ink-muted);
   font: inherit;
   font-size: 0.8125rem;
@@ -2149,8 +2151,7 @@ main h1 + .bch-note {
 }
 
 /* ---------- Baris dan tabel ringkas ---------- */
-.bch-remah + h1,
-.bch-remah + .bch-pembuka h1 {
+.bch-remah + h1 {
   margin-top: var(--bch-space-2);
 }
 .bch-baris > .bch-status {
@@ -2183,7 +2184,7 @@ main h1 + .bch-note {
   .bch-tabel-ringkas td:first-child {
     color: var(--bch-ink);
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 700;
   }
   .bch-tabel-ringkas td::before {
     display: none;
@@ -2241,12 +2242,13 @@ main h1 + .bch-note {
   box-sizing: border-box;
   color: var(--bch-ink);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
   text-decoration: none;
 }
 .bch-sejenis a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-sejenis .ket {
   flex: none;
@@ -2267,10 +2269,15 @@ main h1 + .bch-note {
   .bch-tabel-padat td:first-child {
     color: var(--bch-ink);
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 700;
   }
   .bch-tabel-padat td::before {
     display: none;
+  }
+  .bch-tabel-padat td:nth-child(n + 3)::before {
+    content: attr(data-label) ": ";
+    display: inline;
+    color: var(--bch-ink);
   }
 }
 

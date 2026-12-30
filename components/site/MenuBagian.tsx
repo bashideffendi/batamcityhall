@@ -2,49 +2,37 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { MENU, menuDiAlamat } from "@/lib/site";
+import PanelMenu from "@/components/site/PanelMenu";
+import { MENU_RUBRIK, menuDiAlamat } from "@/lib/site";
 
-const RUMAH = "M3 11 12 4l9 7M5.5 9.5V20h5v-6h3v6h5V9.5";
 const PANAH = "m6 9 6 6 6-6";
-const KACA = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4";
-
-const Ikon = ({ d, ukuran = 20 }: { d: string; ukuran?: number }) => (
-  <svg
-    width={ukuran}
-    height={ukuran}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d={d} />
-  </svg>
-);
+/** Jeda sebelum panel menutup, supaya tetikus sempat pindah dari namanya ke panel di bawahnya. */
+const JEDA_TUTUP = 180;
 
 /**
- * Menu utama: Beranda, enam kelompok, dan Cari (brief rancang ulang 28 Des 2026). Sama di beranda dan di kepala halaman
- * lain, menempel di atas layar saat halaman digulir. Ponsel: satu baris yang bisa digeser, isi kelompok tampil sebagai
- * submenu di halamannya. Layar lebar: tombol panah di samping nama membuka isi kelompok; Esc menutup.
+ * Menu rubrik di sebelah logo: Berita, Liputan, Opini, Infografik. Rubrik yang ditunjuk memunculkan tulisan terbarunya
+ * dengan gambar kecil (pemilik, 30 Des 2026). Hanya Liputan yang punya isi lain, yaitu delapan rubriknya, jadi hanya
+ * Liputan yang punya tombol panah untuk keyboard. Esc menutup. Di ponsel panel tidak dipakai: tiap rubrik membuka
+ * halamannya, dan rubrik Liputan tampil sebagai submenu di sana.
  */
 export default function MenuBagian({ path }: { path: string }) {
-  const beranda = path === "/";
-  const aktif = menuDiAlamat(path);
-  const awalan = useId();
+  const aktif = menuDiAlamat(path)?.menu.id;
+  const idPanel = useId();
   const nav = useRef<HTMLElement>(null);
-  const gulir = useRef<HTMLDivElement>(null);
-  // Panel terbuka hanya untuk alamat tempat ia dibuka, jadi pindah halaman otomatis menutupnya.
-  const [buka, setBuka] = useState<{ path: string; id: string } | null>(null);
-  const terbuka = buka?.path === path ? buka.id : null;
+  const tombol = useRef<HTMLButtonElement>(null);
+  const jeda = useRef<number | undefined>(undefined);
+  // Panel terbuka hanya untuk alamat tempat ia dibuka, jadi pindah halaman otomatis menutupnya. `tetap`: dibuka dengan
+  // tombol, jadi tidak ikut menutup saat tetikus pergi.
+  const [buka, setBuka] = useState<{ id: string; path: string; tetap: boolean } | null>(null);
+  const kini = buka?.path === path ? buka : null;
+  const terbuka = kini !== null;
 
   useEffect(() => {
     if (!terbuka) return;
     const tutup = (e: Event) => {
       if (e instanceof KeyboardEvent) {
         if (e.key !== "Escape") return;
-        nav.current?.querySelector<HTMLElement>('button[aria-expanded="true"]')?.focus();
+        if (nav.current?.contains(document.activeElement)) tombol.current?.focus();
         setBuka(null);
       } else if (!nav.current?.contains(e.target as Node)) setBuka(null);
     };
@@ -55,61 +43,71 @@ export default function MenuBagian({ path }: { path: string }) {
       document.removeEventListener("pointerdown", tutup);
     };
   }, [terbuka]);
+  useEffect(() => () => window.clearTimeout(jeda.current), []);
 
-  // Di ponsel barisnya lebih lebar dari layar: kelompok yang sedang dibuka digeser ke dalam layar.
-  const idAktif = aktif?.menu.id;
-  useEffect(() => {
-    const wadah = gulir.current;
-    const el = wadah?.querySelector<HTMLElement>('[data-kelompok] > [aria-current="page"]');
-    if (!wadah || !el || wadah.scrollWidth <= wadah.clientWidth) return;
-    const [k, w] = [el.getBoundingClientRect(), wadah.getBoundingClientRect()];
-    wadah.scrollLeft += k.left - w.left - (w.width - k.width) / 2;
-  }, [idAktif]);
+  const masuk = (id: string) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(jeda.current);
+    setBuka((b) => (b?.path === path && b.id === id ? b : { id, path, tetap: false }));
+  };
+  const keluar = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(jeda.current);
+    jeda.current = window.setTimeout(() => setBuka((b) => (b?.tetap ? b : null)), JEDA_TUTUP);
+  };
 
   return (
-    <nav ref={nav} className="bch-menu" aria-label="Bagian situs">
-      <div ref={gulir} className="bch-menu-gulir">
-        <Link href="/" className="bch-menu-beranda" aria-current={beranda ? "page" : undefined} title="Beranda">
-          <Ikon d={RUMAH} />
-          <span className="sr-only">Beranda</span>
-        </Link>
-        {MENU.map((m) => (
-          <div key={m.id} className="bch-menu-butir" data-kelompok={m.id}>
-            <Link href={m.href} aria-current={m.id === idAktif ? "page" : undefined}>
+    <nav ref={nav} className="bch-menu" aria-label="Rubrik">
+      {MENU_RUBRIK.map((m) => {
+        const ini = kini?.id === m.id;
+        const berpanah = m.id === "liputan";
+        return (
+          <div
+            key={m.id}
+            className="bch-menu-butir"
+            data-rubrik={m.id}
+            data-terbuka={ini || undefined}
+            onPointerEnter={masuk(m.id)}
+            onPointerLeave={keluar}
+          >
+            <Link href={m.href} aria-current={m.id === aktif ? "page" : undefined} onClick={() => setBuka(null)}>
               {m.nama}
             </Link>
-            <button
-              type="button"
-              className="bch-menu-buka"
-              aria-expanded={terbuka === m.id}
-              aria-controls={`${awalan}-${m.id}`}
-              aria-label={`Isi ${m.nama}`}
-              onClick={() => setBuka(terbuka === m.id ? null : { path, id: m.id })}
-            >
-              <Ikon d={PANAH} ukuran={16} />
-            </button>
-            {/* Selalu ada di halaman supaya aria-controls menunjuk elemen yang ada; isinya hanya tampil saat dibuka. */}
-            <ul id={`${awalan}-${m.id}`} className="bch-menu-panel" hidden={terbuka !== m.id}>
-              {m.isi.map((s) => (
-                <li key={s.href}>
-                  <Link
-                    href={s.href}
-                    prefetch={false}
-                    aria-current={aktif?.menu.id === m.id && aktif.href === s.href ? "page" : undefined}
-                    onClick={() => setBuka(null)}
-                  >
-                    {s.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {berpanah && (
+              <button
+                ref={tombol}
+                type="button"
+                className="bch-menu-buka"
+                aria-expanded={ini}
+                aria-controls={idPanel}
+                aria-label="Isi Liputan"
+                // Klik pada panel yang terbuka karena tetikus menahannya tetap terbuka, bukan malah menutupnya.
+                onClick={() => setBuka(ini && kini.tetap ? null : { id: m.id, path, tetap: true })}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={PANAH} />
+                </svg>
+              </button>
+            )}
+            {/* Selalu ada di halaman supaya aria-controls menunjuk elemen yang ada; isinya hanya dibuat saat dibuka. */}
+            {(berpanah || ini) && (
+              <div id={berpanah ? idPanel : undefined} className="bch-menu-panel" hidden={!ini}>
+                {ini && <PanelMenu id={m.id} path={path} tutup={() => setBuka(null)} />}
+              </div>
+            )}
           </div>
-        ))}
-        <Link href="/cari" prefetch={false} className="bch-menu-cari" aria-current={path === "/cari" ? "page" : undefined} title="Cari">
-          <Ikon d={KACA} />
-          <span className="sr-only">Cari</span>
-        </Link>
-      </div>
+        );
+      })}
     </nav>
   );
 }

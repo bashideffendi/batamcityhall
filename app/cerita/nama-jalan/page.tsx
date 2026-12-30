@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default function NamaJalan() {
   return (
     <div className="bch-page">
-      <PembukaHalaman judul="Siapa di Balik Nama Jalan" gambar="nama-jalan">
+      <PembukaHalaman judul="Siapa di Balik Nama Jalan">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>
       <p className="bch-note mt-3">
@@ -42,8 +42,8 @@ export default function NamaJalan() {
         <a href="#bacaan">Bacaan</a>
       </nav>
 
-      <section id="tokoh" className="nj-bagian" aria-labelledby="judul-tokoh">
-        <h2 id="judul-tokoh">Tokoh</h2>
+      <section id="tokoh" className="nj-bagian bch-seksi-rapat" aria-labelledby="judul-tokoh">
+        <h2 id="judul-tokoh" className="bch-judul-seksi">Tokoh</h2>
         <DaftarTokoh
           tokoh={TOKOH.map(barisTokoh)}
           kelompok={KELOMPOK}
@@ -52,8 +52,8 @@ export default function NamaJalan() {
         />
       </section>
 
-      <section id="penamaan" className="nj-bagian" aria-labelledby="judul-penamaan">
-        <h2 id="judul-penamaan">Daftar Nama Tempat</h2>
+      <section id="penamaan" className="nj-bagian bch-seksi-rapat" aria-labelledby="judul-penamaan">
+        <h2 id="judul-penamaan" className="bch-judul-seksi">Daftar Nama Tempat</h2>
         <p className="bch-measure">
           Daftar ruas jalan berasal dari rilis Dishub 2011. Sebagian nama mungkin sudah berganti.
         </p>
@@ -96,8 +96,8 @@ export default function NamaJalan() {
         </div>
       </section>
 
-      <section id="relasi" className="nj-bagian" aria-labelledby="judul-relasi">
-        <h2 id="judul-relasi">Silsilah dan Hubungan</h2>
+      <section id="relasi" className="nj-bagian bch-seksi-rapat" aria-labelledby="judul-relasi">
+        <h2 id="judul-relasi" className="bch-judul-seksi">Silsilah dan Hubungan</h2>
         <p className="bch-note" data-catatan-raja-ali>
           Nama “Raja Ali” berulang di keluarga ini. Raja Ali (YDM V, ayah Nong Isa) berbeda orang dari Raja Ali Haji dan
           Raja Ali Kelana.
@@ -117,8 +117,8 @@ export default function NamaJalan() {
         </div>
       </section>
 
-      <section id="penetapan" className="nj-bagian bch-prose" aria-labelledby="judul-penetapan">
-        <h2 id="judul-penetapan">Penamaan Resmi</h2>
+      <section id="penetapan" className="nj-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-penetapan">
+        <h2 id="judul-penetapan" className="bch-judul-seksi">Penamaan Resmi</h2>
         <dl className="bch-kartu-fakta" data-penamaan-resmi>
           {PENAMAAN_RESMI.map((p) => (
             <div key={p.judul}>
@@ -129,8 +129,8 @@ export default function NamaJalan() {
         </dl>
       </section>
 
-      <section id="bacaan" className="nj-bagian bch-prose" aria-labelledby="judul-bacaan">
-        <h2 id="judul-bacaan">Bacaan Lanjutan</h2>
+      <section id="bacaan" className="nj-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-bacaan">
+        <h2 id="judul-bacaan" className="bch-judul-seksi">Bacaan Lanjutan</h2>
         <ul data-bacaan>
           {BACAAN.map((b) => (
             <li key={b}>{b}</li>

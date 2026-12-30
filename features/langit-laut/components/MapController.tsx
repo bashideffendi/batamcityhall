@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import type { Cam } from "@/features/langit-laut/lib/cctv";
 import { reduceMotion } from "@/features/langit-laut/lib/client";
+import { kotakKecamatan, muatKecamatan } from "@/features/langit-laut/lib/muat-kecamatan";
 import { keLngLatBounds, kePaddingMapLibre, type Padding } from "@/features/peta/urutan-lapisan";
 import {
   CCTV_MAX_ZOOM,
@@ -15,6 +17,8 @@ import {
 import { usePeta } from "@/features/peta/PetaKerja";
 
 export type { Padding };
+/** Tujuan terbang peta: satu kecamatan atau sekumpulan kamera. */
+export type Fokus = { code: string } | { cams: Cam[] };
 
 // Batas zoom per mode + fit peta ke bounding box view, dengan padding dinamis sesuai
 // tinggi panel/topbar asli. Fit ulang saat rotasi layar — bukan tiap resize kecil.
@@ -22,20 +26,19 @@ export default function MapController({
   view,
   mode,
   getPadding,
-  collapsed,
+  fokus,
 }: {
   view: ViewKey;
   mode: Mode;
   getPadding: () => Padding;
-  collapsed: boolean;
+  /** Objek baru = terbang lagi. null sesudah terisi = kembali ke wilayah yang dipilih. */
+  fokus: Fokus | null;
 }) {
   const map = usePeta();
   const mounted = useRef(false);
   const viewRef = useRef(view);
-  const modeRef = useRef(mode);
   useEffect(() => {
     viewRef.current = view;
-    modeRef.current = mode;
   });
 
   const fit = useCallback(
@@ -65,18 +68,37 @@ export default function MapController({
     fit(view, true);
   }, [mode, view, map, fit]);
 
-  // panel ditutup/dibuka -> tinggi panel berubah -> re-frame halus pakai ruang baru.
-  // KECUALI di CCTV: di sana pengguna menjelajah dengan zoom sendiri, dan membuka panel
-  // karena gelembung diketuk tidak boleh menerbangkan peta balik ke kotak kamera.
-  const firstCollapse = useRef(true);
+  const pernahFokus = useRef(false);
   useEffect(() => {
-    if (firstCollapse.current) {
-      firstCollapse.current = false;
+    if (!fokus) {
+      if (pernahFokus.current) fit(viewRef.current, true);
+      pernahFokus.current = false;
       return;
     }
-    if (modeRef.current === "cctv") return;
-    fit(viewRef.current, true, 400);
-  }, [collapsed, fit]);
+    pernahFokus.current = true;
+    const terbang = (kotak: [[number, number], [number, number]]) =>
+      map.fitBounds(kotak, {
+        padding: kePaddingMapLibre(getPadding()),
+        maxZoom: 15,
+        ...(reduceMotion() ? { animate: false } : { duration: 700 }),
+      });
+    if ("cams" in fokus) {
+      const x = fokus.cams.map((c) => c.lng as number);
+      const y = fokus.cams.map((c) => c.lat as number);
+      if (x.length) terbang([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]]);
+      return;
+    }
+    let hidup = true;
+    muatKecamatan()
+      .then((g) => {
+        const f = g.features.find((k) => k.properties.code === fokus.code);
+        if (hidup && f) terbang(kotakKecamatan(f));
+      })
+      .catch(() => {});
+    return () => {
+      hidup = false;
+    };
+  }, [fokus, map, getPadding, fit]);
 
   // resize: fit ulang HANYA kalau lebar berubah banyak (rotasi/split-screen) — toolbar browser
   // muncul/hilang atau keluar fullscreen video CCTV jangan sampai membuang pan/zoom pengguna.

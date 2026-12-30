@@ -1,11 +1,18 @@
-/* Beranda di bawah peta sampul (rancang ulang "Editorial Clean", 28 Desember 2026). Urutan di HTML adalah urutan
-   ponsel. Mulai 1024 px isinya ditata dalam 12 kolom. Ukuran huruf, warna, dan jarak hanya dari styles/tokens.css. */
+/* Beranda (rekonstruksi 30 Desember 2026): dua wadah .mx berisi bagian-bagian. Jarak antarbagian selalu --section-gap,
+   jarak judul ke isinya selalu --sp-5, dan jarak antarkartu selalu --sp-5. Urutan di HTML adalah urutan ponsel. Mulai 1024 px isinya ditata dalam 12 kolom. Ukuran huruf, warna, dan jarak hanya dari styles/tokens.css. */
 .mx {
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
-  padding-block: var(--sp-4) 0;
+  padding-block: var(--sp-5) var(--sp-6);
   color: var(--bch-ink);
+}
+/* Wadah kedua menyambung wadah pertama: jaraknya satu --section-gap, bukan dua bantalan. */
+.mx-atas {
+  padding-bottom: 0;
+}
+.mx-atas + .mx {
+  padding-top: var(--section-gap);
 }
 .mx:focus {
   outline: none;
@@ -19,18 +26,18 @@
   margin: 0;
 }
 
-/* Judul bagian: garis tegas di atas, huruf serif, tautan di kanan. */
+/* Judul bagian: nama di kiri, tautan di kanan, garis tegas di bawahnya. */
 .mx-label,
 .mx .br-modul > h2 {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--sp-3);
-  margin: 0;
-  padding: var(--sp-3) 0;
-  border-top: 2px solid var(--bch-rule-strong);
-  border-bottom: 0;
-  font: 500 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
+  margin: 0 0 var(--sp-5);
+  padding: 0 0 var(--sp-3);
+  border-top: 0;
+  border-bottom: 2px solid var(--bch-rule-strong);
+  font: 800 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
   letter-spacing: var(--bch-tracking-heading);
 }
 .mx-label .bch-aksi,
@@ -56,13 +63,14 @@
   margin-block: calc((var(--tap-min) - 1.4em) / -2);
 }
 
-/* Kotak cari tepat di bawah menu (29 Des 2026): isinya mengarah ke halaman Cari. */
+/* Kotak cari di Jelajahi Batam: isinya mengarah ke halaman Cari. */
 .mx-cari {
   display: flex;
   gap: var(--sp-2);
 }
-.mx > .mx-cari {
-  margin-bottom: calc(var(--sp-4) - var(--section-gap));
+.mx-cari {
+  max-width: 640px;
+  margin-bottom: var(--sp-5);
 }
 .mx-cari .bch-input {
   flex: 1;
@@ -70,7 +78,7 @@
   height: 48px;
   padding-inline: var(--sp-5);
   border: 2px solid var(--bch-ink);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: var(--fs-ui);
   text-overflow: ellipsis;
 }
@@ -88,51 +96,70 @@
   }
 }
 
-/* Pilihan Redaksi: satu tulisan, judul terbesar di halaman. */
-.mx-utama > .mx-label {
-  padding: 0 0 var(--sp-3);
-  border-top: 0;
-  color: var(--bch-link);
-  font: 700 var(--fs-small) / var(--lh-ui) var(--bch-font-sans);
-  letter-spacing: 0;
-}
+/* Tulisan utama: judul terbesar di halaman, di atas gambarnya. Gambar mengisi kotaknya, dan kotaknya ikut meninggi bila
+   judulnya panjang, jadi judul tidak pernah terpotong. */
 .mx-utama > a {
+  position: relative;
   display: grid;
-  gap: var(--sp-3);
+  align-items: end;
+  aspect-ratio: 1;
+  min-height: min-content;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000000;
+  color: #ffffff;
 }
 .mx-utama .bch-grafis {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
 }
-.mx-utama p {
-  margin: 0;
-}
-.mx-utama .bch-kicker {
-  color: var(--bch-ink-muted);
+.mx-utama .teks {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  padding: 96px var(--sp-4) var(--sp-4);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.76) 62%, transparent);
 }
 .mx-judul-utama {
   margin: 0;
-  font: 500 var(--fs-display) / 1.08 var(--bch-font-display);
+  color: inherit;
+  font: 800 var(--fs-display) / var(--lh-tight) var(--bch-font-display);
   letter-spacing: -0.022em;
   text-wrap: balance;
   /* Judul dari dashboard bisa memuat kata yang lebih lebar dari layar ponsel. */
   overflow-wrap: anywhere;
 }
 .mx-utama > a:hover .mx-judul-utama {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
 }
 .mx-ringkas {
-  max-width: var(--measure);
-  font: 400 var(--fs-lead) / 1.45 var(--bch-font-display);
+  max-width: 56ch;
+  font: 400 var(--fs-ui) / 1.45 var(--bch-font-sans);
 }
-.mx-utama .bch-data {
-  color: var(--bch-ink-muted);
+.mx-utama .jd-kaki,
+.mx-utama .jd-kaki b {
+  color: #ffffff;
 }
+
+/* Terbaru: baris bergambar kecil, dua kolom di layar lebar. */
+.mx-terbaru ul {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Agenda Mendatang */
 .mx-terkait {
   display: grid;
-  margin: var(--sp-4) 0 0;
+  margin: 0;
   padding: 0;
   border-top: var(--hairline);
   list-style: none;
@@ -148,7 +175,8 @@
   font: 600 var(--fs-ui) / var(--lh-ui) var(--bch-font-sans);
 }
 .mx-terkait a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mx-terkait .bch-data {
   font-weight: 500;
@@ -164,7 +192,7 @@
 }
 /* Tautan di ujungnya setinggi 44 px, jadi jarak ke bagian berikutnya dikurangi. */
 .mx > .br-ringkas {
-  margin-bottom: calc(-1 * var(--sp-5));
+  margin-bottom: calc(-1 * var(--sp-3));
 }
 .br-ringkas .br-hari {
   order: 1;
@@ -181,12 +209,15 @@
   flex: 1 1 100%;
 }
 .br-ringkas .mx-label {
-  padding-block: var(--sp-2);
+  margin-bottom: 0;
+}
+.br-ringkas .br-peringatan {
+  margin: var(--sp-4) 0 var(--sp-2);
 }
 .br-ringkas .br-angka dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: var(--hairline);
+  border-top: 0;
 }
 .br-ringkas .br-angka dl > div {
   grid-template-columns: minmax(0, 1fr);
@@ -257,6 +288,7 @@
   text-align: center;
 }
 .mx-alat img {
+  border-radius: var(--radius-md);
   width: 100%;
   height: auto;
   aspect-ratio: 1;
@@ -265,7 +297,8 @@
   font: 600 var(--fs-caption) / 1.3 var(--bch-font-sans);
 }
 .mx-alat a:hover b {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mx-alat span {
   display: none;
@@ -306,10 +339,11 @@
   gap: 2px;
 }
 .mx-makan-daftar .judul {
-  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
 }
 .mx-makan-daftar a:hover .judul {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mx-makan-daftar :is(.ket, .buka, .kosong) {
   font-size: var(--fs-small);
@@ -324,46 +358,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Dari Media Lain */
-.mx .bch-berita-widget[data-fase="memuat"] {
-  min-height: 420px;
-}
-.mx .bch-berita-daftar {
-  max-width: none;
-  margin: 0;
-}
-.mx .bch-berita-topik {
-  padding-bottom: var(--sp-3);
-}
-.mx .bch-berita-topik h3 {
-  margin: 0;
-  padding-bottom: var(--sp-2);
-  color: var(--bch-link);
-  font: 700 var(--fs-small) / var(--lh-ui) var(--bch-font-sans);
-  letter-spacing: 0;
-}
-.mx .bch-berita-daftar li {
-  padding: 0;
-  border-top: var(--hairline);
-  border-bottom: 0;
-}
-.mx .bch-berita-daftar a {
-  min-height: 0;
-  padding-block: var(--sp-3) var(--sp-1);
-  font-size: var(--fs-body);
-  line-height: var(--lh-heading);
-}
-.mx .bch-berita-meta {
-  padding-bottom: var(--sp-3);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-ui);
-}
-
 /* Infografik: cuplikannya di features/infografik/infografik.css, judul di bawah sebagai teks. */
 .mx-igs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-4);
+  gap: var(--sp-5) var(--sp-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -371,12 +370,14 @@
 .mx-ig {
   display: grid;
   gap: var(--sp-3);
+  align-content: start;
 }
 .mx-ig .judul {
-  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-ui) / 1.35 var(--bch-font-sans);
 }
 .mx-ig:hover .judul {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Seri Sejarah: kartu bab, digeser ke samping di ponsel. */
@@ -407,6 +408,7 @@
   height: 100%;
   min-height: 160px;
   padding: var(--sp-4);
+  border-radius: var(--radius-md);
   background: var(--ubin-bata);
   color: #ffffff;
   box-sizing: border-box;
@@ -434,7 +436,7 @@
 .mx-seri .judul {
   margin-top: auto;
   padding-top: var(--sp-3);
-  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
 }
 .mx-seri a:hover .judul {
   text-decoration: underline;
@@ -475,6 +477,19 @@
 }
 
 @media (min-width: 640px) {
+  .mx-utama > a {
+    aspect-ratio: 3 / 2;
+  }
+  .mx-utama .teks {
+    padding: 128px var(--sp-6) var(--sp-6);
+  }
+  .mx-terbaru ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mx-igs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-5);
+  }
   .mx-makan-daftar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--sp-5);
@@ -499,31 +514,42 @@
     grid-auto-flow: row dense;
     align-items: start;
     gap: var(--section-gap) var(--sp-5);
-    padding-block: var(--sp-5) 0;
+    padding-block: var(--sp-6);
   }
   .mx > * {
     grid-column: 1 / -1;
   }
-  .mx > .mx-utama {
+  /* Hari Ini di Batam dengan peta radarnya di kolom kanan, setinggi tulisan utama dan daftar Terbaru. */
+  .mx-atas {
+    grid-template-rows: auto 1fr;
+    row-gap: var(--sp-6);
+  }
+  .mx-atas > :is(.mx-utama, .mx-terbaru) {
     grid-column: 1 / span 8;
-    padding-right: var(--sp-4);
+  }
+  /* Setinggi sisa layar di bawah kepala dan peta Batam, supaya judulnya sudah terbaca di layar pertama. */
+  .mx-utama > a {
+    aspect-ratio: auto;
+    height: clamp(24rem, calc(60svh - 9.5rem), 36rem);
+  }
+  /* Kotaknya lebih pendek dari gambarnya: bagian atas, tempat wajah biasanya, jangan ikut terpotong. */
+  .mx-utama .bch-grafis {
+    object-position: 50% 20%;
   }
   .mx > .br-ringkas {
     grid-column: 9 / span 4;
+    grid-row: 1 / span 2;
     margin-bottom: 0;
   }
-  .mx > .bch-berita-widget {
-    grid-column: 1 / span 7;
-    padding-right: var(--sp-4);
-  }
-  .mx > .mx-infografik {
+  /* Cari Tempat di kiri, Kata Hari Ini dan Agenda Mendatang di kanannya. */
+  .mx > :is(.mx-agenda, .br-modul) {
     grid-column: 8 / span 5;
   }
   .mx > .mx-tempat:not(:has(.app-root)) {
-    grid-column: 1 / span 8;
+    grid-column: 1 / span 7;
   }
-  .mx > .br-modul:not(.bch-berita-widget) {
-    grid-column: 9 / span 4;
+  .mx:has(> .mx-agenda) > .mx-tempat:not(:has(.app-root)) {
+    grid-row: span 2;
   }
   /* Label kiri, angka kanan. */
   .br-ringkas .br-angka dl {

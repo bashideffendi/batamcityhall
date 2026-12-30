@@ -1,4 +1,4 @@
-import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
+import { semuaInfografik, tulisanTerbit } from "@/features/konten/baca";
 import { umpanRss } from "@/features/konten/rss";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -6,9 +6,9 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 export const revalidate = 300;
 
 export async function GET() {
-  const [tulisan, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
+  const [tulisan, infografik] = await Promise.all([tulisanTerbit(), semuaInfografik()]);
   const isi = umpanRss({
-    judul: `${SITE_NAME}: Jurnal dan Infografik`,
+    judul: `${SITE_NAME}: Tulisan dan Infografik`,
     deskripsi: "Tulisan dan infografik terbaru tentang Kota Batam.",
     situs: SITE_URL,
     alamatUmpan: "/rss.xml",

@@ -1,20 +1,4 @@
-/* Berita Batam: widget beranda dan halaman /berita. Warna hanya dari token. */
-.bch-berita-widget {
-  margin-block: var(--bch-space-6);
-  padding: var(--bch-space-4);
-  background: var(--bch-paper);
-  border: var(--bch-stroke-base) solid var(--bch-rule);
-  border-radius: var(--bch-radius-1);
-  max-width: var(--bch-measure);
-}
-.bch-berita-widget h2 {
-  margin: 0;
-  font-size: var(--bch-text-h3);
-}
-/* Menahan tempat selagi judul dimuat, supaya daftar loket di bawahnya tidak melompat. */
-.bch-berita-widget[data-fase="memuat"] {
-  min-height: 20rem;
-}
+/* Berita Batam: halaman /berita. Warna hanya dari token. */
 .bch-berita-pesan {
   margin: var(--bch-space-3) 0;
   color: var(--bch-ink-muted);
@@ -38,13 +22,15 @@
   padding-block: var(--bch-space-2);
   overflow-wrap: anywhere;
   font-family: var(--bch-font-display);
-  font-size: var(--fs-lead);
-  line-height: 1.3;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.35;
   color: var(--bch-ink);
   text-decoration: none;
 }
 .bch-berita-daftar a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .bch-berita-meta {
   display: block;
@@ -84,7 +70,7 @@
   break-inside: avoid;
   padding-bottom: var(--sp-6);
 }
-.bch-berita-topik h2 {
+.bch-berita-topik h3 {
   margin: 0;
   padding: var(--sp-3) 0;
   border-top: 2px solid var(--bch-rule-strong);
@@ -132,19 +118,4 @@
     columns: 2;
     column-gap: var(--sp-7);
   }
-}
-
-.bch-berita-widget.br-modul {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-}
-.bch-berita-widget.br-modul[data-fase="memuat"] {
-  min-height: 0;
-}
-.bch-berita-widget.br-modul h2 {
-  font-size: var(--fs-h2);
 }

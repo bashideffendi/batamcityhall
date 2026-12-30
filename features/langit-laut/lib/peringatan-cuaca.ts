@@ -211,6 +211,26 @@ export function waktuWib(isoStr: string, now: number): string {
   return tanggalWib(ms) === tanggalWib(now) ? `${jam} WIB` : `${tanggalWib(ms)}, ${jam} WIB`;
 }
 
+/** "1 jam 20 menit", "45 menit". Kurang dari satu menit ditulis "1 menit". */
+export function lamaTeks(ms: number): string {
+  const menit = Math.max(1, Math.ceil(ms / 60_000));
+  const jam = Math.floor(menit / 60);
+  const sisa = menit % 60;
+  return [jam ? `${jam} jam` : "", sisa || !jam ? `${sisa} menit` : ""].filter(Boolean).join(" ");
+}
+
+export type Bahaya = { ikon: string; nama: string };
+const BAHAYA: [RegExp, Bahaya][] = [
+  [/hujan\s+(?:dengan\s+intensitas\s+)?(?:sedang\s+(?:hingga|sampai)\s+)?lebat/i, { ikon: "hujan-lebat", nama: "Hujan lebat" }],
+  [/petir|kilat|guntur/i, { ikon: "petir", nama: "Petir" }],
+  [/angin\s+kencang/i, { ikon: "angin", nama: "Angin kencang" }],
+];
+/** Bahaya yang disebut di teks peringatan. Tidak ada yang ditambahkan dari luar teksnya. */
+export function bahayaDisebut(p: Pick<PeringatanCuaca, "kejadian" | "judul" | "deskripsi">): Bahaya[] {
+  const teks = [p.kejadian, p.judul, p.deskripsi].join(" ");
+  return BAHAYA.filter(([pola]) => pola.test(teks)).map(([, b]) => b);
+}
+
 /** "Batu Aji, Sagulung, dan Sekupang" */
 export function daftarNama(nama: string[]): string {
   if (nama.length < 2) return nama.join("");

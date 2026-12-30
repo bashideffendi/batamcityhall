@@ -1,37 +1,25 @@
-/* Halaman Jurnal: baris per rubrik, nama dan keterangannya di kiri, tiga tulisan di kanan. Daftar besarnya memakai
-   .bch-jurnal-daftar di app/globals.css. */
+/* Kartu tulisan (30 Des 2026, susunan dari contoh pemilik): dipakai beranda, halaman rubrik, Berita, dan Asal-Usul. */
 
-/* Gambar unggahan boleh berbentuk apa saja. Di daftar semuanya 3:2, supaya judulnya sejajar. */
-:is(.jd-kartu, .bch-jurnal-daftar) .bch-grafis {
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+/* Label rubrik di sudut gambar: hitam dengan huruf kuning, sama untuk semua rubrik supaya kartu tidak ramai warna. */
+.bch-label {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: #111111;
+  color: var(--aksen);
+  font: 700 var(--fs-caption) / 1.3 var(--bch-font-sans);
+}
+.jd-contoh {
+  padding: 3px 8px;
+  border: 1px dashed #111111;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: #111111;
+  font: 600 var(--fs-caption) / 1.2 var(--bch-font-sans);
 }
 
-.jd-baris {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-  gap: var(--sp-5);
-  margin-top: var(--sp-7);
-  padding-top: var(--sp-4);
-  border-top: 2px solid var(--bch-rule-strong);
-}
-.jd-kepala {
-  display: grid;
-  gap: var(--sp-2);
-  align-content: start;
-}
-.jd-kepala h2 {
-  margin: 0;
-  font-size: var(--fs-h2);
-  line-height: var(--lh-heading);
-}
-.jd-kepala p {
-  margin: 0;
-  color: var(--bch-ink-muted);
-  font-size: var(--fs-ui);
-  line-height: 1.5;
-}
-.jd-kartu {
+/* Kisi tiga kolom. data-utama: tulisan pertama selebar kisi. */
+.jd-daftar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-5);
@@ -39,51 +27,237 @@
   padding: 0;
   list-style: none;
 }
-.jd-kartu a {
-  display: grid;
-  gap: var(--sp-3);
-  align-content: start;
-  color: var(--bch-ink);
+.jd-daftar[data-utama] {
+  margin-top: var(--sp-5);
+}
+.jd-daftar[data-utama] > li:first-child {
+  grid-column: 1 / -1;
+}
+.jd-kartu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--c-paper);
+  color: var(--c-ink);
   text-decoration: none;
+  box-sizing: border-box;
+}
+.jd-kartu:hover {
+  border-color: var(--c-ink);
+}
+/* Gambar unggahan boleh berbentuk apa saja. Di kartu semuanya 3:2, sama dengan ilustrasinya,
+   supaya tidak terpotong dan judulnya sejajar. */
+.jd-kartu .gambar {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--c-paper-2);
+}
+.jd-kartu .bch-grafis {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.jd-kartu .bch-label {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+}
+.jd-kartu .jd-contoh {
+  position: absolute;
+  right: var(--sp-3);
+  top: var(--sp-3);
 }
 .jd-kartu .teks {
-  display: grid;
-  gap: var(--sp-1);
-  align-content: start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
 }
-.jd-kartu .bch-kicker {
-  color: var(--bch-link);
+:is(.jd-kartu, .jd-baris) .judul {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 700 var(--fs-ui) / 1.35 var(--bch-font-sans);
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 .jd-kartu .judul {
-  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font-size: var(--fs-body);
+  font-weight: 800;
 }
-.jd-kartu a:hover .judul {
-  color: var(--bch-link);
+:is(.jd-kartu, .jd-baris):hover .judul {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
-.jd-kartu .bch-data {
-  color: var(--bch-ink-muted);
-  font-size: var(--fs-caption);
+/* Penulis dan tanggal selalu di dasar kartu, jadi garis putus-putusnya sejajar sebaris. */
+.jd-kaki {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--sp-2);
+  color: var(--c-ink-2);
+  font: 400 var(--fs-small) / 1.4 var(--bch-font-sans);
 }
-.jd-baris > .ig-kisi {
-  gap: var(--sp-5);
-  margin: 0;
+.jd-kaki b {
+  color: var(--c-ink);
+  font-weight: 700;
 }
-.jd-lain {
-  margin-top: var(--sp-7);
+.jd-kaki > * + *::before {
+  content: "•";
+  margin-right: var(--sp-2);
 }
-@media (max-width: 900px) {
-  .jd-baris {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-4);
+.jd-kartu .jd-kaki {
+  margin-top: auto;
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--c-line);
+}
+
+/* Tulisan pertama di halaman rubrik: gambar di kiri, teks besar di kanan. */
+.jd-kartu[data-utama] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.jd-kartu[data-utama] .bch-grafis {
+  height: 100%;
+}
+.jd-kartu[data-utama] .teks {
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+.jd-kartu[data-utama] .judul {
+  font: 800 var(--fs-h2) / 1.2 var(--bch-font-display);
+  letter-spacing: -0.02em;
+  -webkit-line-clamp: 5;
+}
+.jd-kartu .ringkas {
+  font: 400 var(--fs-body) / 1.5 var(--bch-font-baca);
+}
+.jd-kartu[data-utama] .jd-kaki {
+  margin-top: 0;
+}
+
+/* Baris bergambar kecil */
+.jd-baris {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  height: 100%;
+  padding: var(--sp-3);
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.jd-baris:hover {
+  border-color: var(--c-ink);
+}
+.jd-baris .bch-grafis {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.jd-baris .teks {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.jd-baris .rubrik {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--c-ink-2);
+  font: 700 var(--fs-caption) / 1.4 var(--bch-font-sans);
+}
+.jd-baris .jd-contoh {
+  padding: 0 6px;
+}
+.jd-kosong {
+  max-width: var(--measure);
+  margin: var(--sp-5) 0 0;
+}
+
+@media (max-width: 1023px) {
+  .jd-daftar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Tiga kartu di dua kolom: yang ketiga dibuat selebar kisi supaya tidak ada petak kosong. */
+  .jd-daftar:not([data-utama]) > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
-/* Di ponsel gambarnya di samping teks, sama dengan daftar infografik. */
 @media (max-width: 700px) {
-  .jd-kartu {
+  .jd-daftar {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .jd-kartu a {
-    grid-template-columns: 36% minmax(0, 1fr);
     gap: var(--sp-4);
+  }
+  .jd-kartu[data-utama] {
+    display: flex;
+  }
+  .jd-kartu[data-utama] .teks {
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .jd-baris {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+  /* Kartu kedua dan seterusnya mendatar dengan gambar kecil, supaya satu bagian tidak sepanjang tiga layar. */
+  .jd-daftar > li:not(:first-child) .jd-kartu {
+    display: grid;
+    grid-template: "gambar label" auto "gambar teks" 1fr / 104px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-3);
+  }
+  .jd-daftar > li:not(:first-child) .gambar {
+    display: contents;
+  }
+  .jd-daftar > li:not(:first-child) .bch-grafis {
+    grid-area: gambar;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+  }
+  .jd-daftar > li:not(:first-child) .bch-label {
+    position: static;
+    grid-area: label;
+    justify-self: start;
+    padding: 0;
+    background: none;
+    color: var(--c-ink-2);
+  }
+  .jd-daftar > li:not(:first-child) .jd-contoh {
+    position: static;
+    grid-area: label;
+    justify-self: end;
+    padding: 0 6px;
+  }
+  .jd-daftar > li:not(:first-child) .teks {
+    grid-area: teks;
+    gap: var(--sp-1);
+    padding: 0;
+  }
+  .jd-daftar > li:not(:first-child) .judul {
+    font-size: var(--fs-ui);
+    font-weight: 700;
+  }
+  .jd-daftar > li:not(:first-child) .jd-kaki {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 }

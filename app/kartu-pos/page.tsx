@@ -11,7 +11,7 @@ export default function HalamanKartuPos() {
   return (
     <div className="bch-page kp-halaman">
       <header className="kp-kepala">
-        <h1 className="kp-judul">Kartu Pos</h1>
+        <h1 className="sr-only">Kartu Pos</h1>
         <p className="bch-lede">Enam ilustrasi dari Batam. Pilih gambarnya, tulis pesan, lalu cetak kartu dua sisi ukuran A6.</p>
       </header>
       <KartuPos />

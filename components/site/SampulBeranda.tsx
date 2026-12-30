@@ -1,11 +1,6 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
-import MenuBagian from "@/components/site/MenuBagian";
-import { AlatSampul } from "@/components/site/MenuSampul";
 import PetaSampul from "@/components/site/PetaSampul";
-import Tanggal from "@/components/site/Tanggal";
 import { PETA_SAMPUL } from "@/lib/peta-sampul";
-import { SITE_LOGO } from "@/lib/site";
 import "./sampul.css";
 
 // Gambar sampul = Batam, Rempang, dan Galang dari peta isometrik Barelang (sama dengan bingkai di lib/peta-sampul.ts),
@@ -16,9 +11,8 @@ const LEBAR = [800, 1280, 1920, 2560];
 const srcset = (nama: string, lebar: number[]) => lebar.map((w) => `/grafis/sampul/${nama}-${w}.webp ${w}w`).join(", ");
 
 /**
- * Sampul beranda: peta setinggi separuh layar, lalu menu tepat di bawahnya (brief rancang ulang 28 Des 2026). Judul
- * tulisan tidak lagi ditaruh di atas peta, supaya judul utama hanya muncul sekali, di Pilihan Redaksi. Menu berada di
- * luar bingkai peta karena ia menempel di atas layar sepanjang halaman digulir.
+ * Peta isometrik di puncak beranda, tepat di bawah menu dan selebar layar (pemilik, 30 Des 2026: petanya tetap di atas).
+ * Tingginya dibatasi supaya judul tulisan utama sudah terlihat di layar pertama.
  */
 export default function SampulBeranda() {
   return (
@@ -28,7 +22,7 @@ export default function SampulBeranda() {
       </a>
       <section
         className="bch-sampul"
-        aria-label="Peta Batam, Rempang, dan Galang"
+        aria-labelledby="sampul-judul"
         style={{ "--bch-peta-laut": PETA_SAMPUL.latar } as CSSProperties}
       >
         <picture>
@@ -46,15 +40,9 @@ export default function SampulBeranda() {
         </picture>
         {/* Peta interaktif di atas gambar sampul; muncul setelah ubinnya selesai digambar. */}
         <PetaSampul />
-        <div className="bch-sampul-atas">
-          <Link href="/" className="bch-sampul-merek">
-            {SITE_LOGO}
-          </Link>
-          <div className="bch-sampul-kanan">
-            <AlatSampul />
-          </div>
-        </div>
-        <Tanggal className="bch-sampul-tanggal" />
+        <h2 id="sampul-judul" className="bch-sampul-judul">
+          Peta Batam
+        </h2>
         {/* Atribusi OpenStreetMap wajib (ODbL). Keterangan AI dan sumber lain di Kolofon (pemilik 11 Nov 2026). */}
         <p className="bch-sampul-atribusi">
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
@@ -62,9 +50,6 @@ export default function SampulBeranda() {
           </a>
         </p>
       </section>
-      <div className="bch-pita-menu">
-        <MenuBagian path="/" />
-      </div>
     </>
   );
 }

@@ -48,7 +48,6 @@
 
 /* Daftar: alternatif peta untuk keyboard dan pembaca layar. */
 .kt-bagian {
-  margin-top: var(--bch-space-6);
   scroll-margin-top: var(--bch-space-5);
 }
 .kt-kecamatan {
@@ -139,6 +138,7 @@
 .kt-pita-tanggal {
   font-family: var(--bch-font-serif);
   font-size: var(--bch-text-h3);
+  font-weight: 700;
   line-height: 1.3;
 }
 

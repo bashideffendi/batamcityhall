@@ -28,8 +28,8 @@ export default function Darurat() {
   const telepon = nasional.filter((n) => n.jenis === "telepon");
   return (
     <div className="bch-page">
-      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Nomor Darurat" />
-      <h1 className="mt-2">Nomor Darurat</h1>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Nomor Darurat" diMenu />
+      <h1 className="sr-only">Nomor Darurat</h1>
       <p className="bch-lede">Dalam keadaan darurat, hubungi 112.</p>
 
       <ul className="bch-nomor-daftar" aria-label="Nomor darurat">
@@ -44,7 +44,7 @@ export default function Darurat() {
       </ul>
 
       <section>
-        <h2 className="mt-7 mb-4">Pos Pemadam Kebakaran</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Pos Pemadam Kebakaran</h2>
         <div className="bch-table-wrap">
           <table className="bch-table bch-tabel-tumpuk bch-tabel-ringkas" role="table">
             <thead>
@@ -78,7 +78,7 @@ export default function Darurat() {
       </section>
 
       <section>
-        <h2 className="mt-7 mb-4">Layanan Pengaduan</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Layanan Pengaduan</h2>
         <div className="bch-table-wrap">
           <table className="bch-table bch-tabel-tumpuk bch-tabel-ringkas" role="table" data-tabel-pengaduan>
             <thead>

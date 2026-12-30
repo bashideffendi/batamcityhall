@@ -83,7 +83,7 @@ export default function DuluVsSekarang({
         </label>
       </div>
 
-      <h2 className="mt-7 mb-2">Di Peta</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Di Peta</h2>
       <p className="bch-measure mt-0">
         Peta memuat {titik.length} titik dari {punyaTitik.size} lokasi. Semua lokasi ada di daftar.
       </p>
@@ -100,7 +100,7 @@ export default function DuluVsSekarang({
       </p>
       <PetaDulu titik={titik} keadaan={keadaan} dipilih={dipilih} onPilih={pilihDariPeta} />
 
-      <h2 className="mt-7 mb-2">Pasangan Dulu dan Sekarang</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Pasangan Dulu dan Sekarang</h2>
       <p className="sj-kecil mt-0" data-jumlah-dulu={tampil.length}>
         {tampil.length} dari {kartu.length} lokasi
       </p>

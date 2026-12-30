@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 export default function TransBatam() {
   return (
     <div className="bch-page">
-      <h1 className="m-0">Trans Batam</h1>
+      <h1 className="sr-only">Trans Batam</h1>
       <p className="bch-lede">
         Sembilan koridor beroperasi, satu direncanakan. Tarif Rp5.000, pelajar Rp2.500, nontunai.
       </p>
 
-      <h2 className="mt-7 mb-4">Peta Bus</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Peta Bus</h2>
       <PetaBus />
       <p className="jl-catatan-kecil pb-kredit">
         Garis disederhanakan; letak halte tidak sesuai peta. Tata letak dan sebagian nama halte mengikuti{" "}
@@ -37,10 +37,10 @@ export default function TransBatam() {
         .
       </p>
 
-      <h2 className="mt-7 mb-3">Posisi Bus</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Posisi Bus</h2>
       <p>Lihat di aplikasi SIP TB. Situs ini tidak melacak bus.</p>
 
-      <h2 className="mt-7 mb-4">Semua Koridor</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Semua Koridor</h2>
       <ul className="bch-grid jl-grid-koridor">
         {KORIDOR.map((k) => {
           const jam = teksJam(k);

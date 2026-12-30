@@ -1,27 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as PE } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ConditionsResponse, ForecastResponse, PeringatanResponse } from "@/features/langit-laut/lib/api-types";
 import {
   CCTV_HOST,
   MAPPED_CAMS,
+  kameraDekat,
   kameraTidakAktif,
   loadHls,
   type Cam,
   type JawabanStatusKamera,
   type StatusKamera,
 } from "@/features/langit-laut/lib/cctv";
-import { reduceMotion, saveData } from "@/features/langit-laut/lib/client";
+import { saveData } from "@/features/langit-laut/lib/client";
 import { SUMBER_GELOMBANG, type SumberGelombang } from "@/features/langit-laut/lib/copernicus";
+import { ikonHujan, latarCuaca } from "@/features/langit-laut/lib/ikon-cuaca";
 import { readInitialState } from "@/features/langit-laut/lib/initial-state";
 import { aktifPada, kalimatPeringatan } from "@/features/langit-laut/lib/peringatan-cuaca";
+import { currentSlot } from "@/features/langit-laut/lib/perairan";
 import { PREF, bmkgBaruGagal, catatBmkgGagal, readPref, readRainOpacity, writePref } from "@/features/langit-laut/lib/prefs";
 import { VIEW_KEYS, defaultViewFor, type Mode, type ViewKey } from "@/features/langit-laut/lib/radar";
 import {
   RADAR_OLD_MIN,
   cctvAnswer,
   forecastStrip,
+  kecTable,
   ofsAnswer,
   ofsCaption,
   ofsView,
@@ -42,24 +46,28 @@ import { useSiteTheme } from "@/components/site/useSiteTheme";
 import Berteduh from "@/features/direktori/Berteduh";
 import CctvLayer from "./CctvLayer";
 import CctvPlayer from "./CctvPlayer";
+import { IconWarn } from "./icons";
 import IosInstallHint from "./IosInstallHint";
 import KecamatanLayer, { TempatLayer } from "./KecamatanLayer";
 import LandMask from "./LandMask";
-import MapController, { type Padding } from "./MapController";
+import MapController, { type Fokus, type Padding } from "./MapController";
 import OfsField from "./OfsField";
 import PetaKerja from "@/features/peta/PetaKerja";
 import GarisAtas from "./GarisAtas";
 import RadarLayer from "./RadarLayer";
 import CamDirectory from "./panel/CamDirectory";
-import CctvBlock from "./panel/CctvBlock";
 import KondisiSaatIni from "./panel/Conditions";
-import { Cakupan, PilihanSumber, Sakelar, Transport } from "./panel/Controls";
-import { HujanPerKecamatan, PerairanInfo, PrakiraanCuaca } from "./panel/DetailSections";
-import { KategoriGelombang, LegendaGelombang, LegendaHujan, RainOpacity } from "./panel/Legends";
-import { Ringkasan } from "./panel/Status";
+import { Cakupan, ChipLapisan, PilihanSumber, Transport } from "./panel/Controls";
+import { HujanPerKecamatan, PerairanInfo } from "./panel/DetailSections";
+import { KategoriGelombang, LegendaGelombang, LegendaHujan, LegendaKamera, RainOpacity } from "./panel/Legends";
+import { KartuJawaban } from "./panel/Status";
+import StripPrakiraan from "./panel/StripPrakiraan";
+import ZoomPeta from "./ZoomPeta";
+import "../papan.css";
 
 // ---------------------------------------------------------------------------
-// Orkestrator satu halaman peta cuaca (PEDOMAN 3.3, 4.6): panel kiri, peta kanan, data di bawah.
+// Orkestrator satu halaman peta cuaca (PEDOMAN 3.3, 4.6): jawaban, peta, lalu panel. Di layar lebar jawaban dan panel
+// di kiri dan peta memenuhi sisa layar; di ponsel ketiganya berurutan ke bawah.
 // Logika data ada di hook, aturan tampilan + salinan ada di lib/status.ts.
 // ---------------------------------------------------------------------------
 
@@ -67,25 +75,10 @@ const TICK_MS = 30 * 1000; // label "X menit lalu" dihitung ulang
 const CONDITIONS_MS = 2 * 60 * 1000;
 const FORECAST_MS = 30 * 60 * 1000; // prakiraan 3-jaman; server menahan 15–30 menit
 const PERINGATAN_MS = 2 * 60 * 1000; // server menahan 1 menit
-/** "Perbesar peta ke sini" dari daftar kelompok: cukup dekat untuk memisahkan pin. */
 /** Batas kepekatan warna gelombang. Dulu 0,4 (PEDOMAN 5.2), dinaikkan atas koreksi pemilik 7 Nov 2026: terlalu pudar. 0,8 terlalu pekat dan menutupi peta. */
 const REDAM_GELOMBANG = 0.65;
-const SERET_PX = 36;
 
-const NASKAH: Record<Mode, { judul: string; penjelas: string }> = {
-  hujan: {
-    judul: "Radar Hujan",
-    penjelas: "Hujan dalam 2,5 jam terakhir, diperbarui setiap 5 menit.",
-  },
-  ombak: {
-    judul: "Tinggi Gelombang",
-    penjelas: "Prakiraan di perairan Batam dan sekitarnya, diperbarui setiap 3 jam.",
-  },
-  cctv: {
-    judul: "CCTV Lalu Lintas",
-    penjelas: `Siaran langsung dari ${MAPPED_CAMS.length} titik jalan utama Batam.`,
-  },
-};
+const JUDUL: Record<Mode, string> = { hujan: "Radar Hujan", ombak: "Tinggi Gelombang", cctv: "CCTV Lalu Lintas" };
 
 type Lapisan = { radar: boolean; gelombang: boolean; kamera: boolean; batas: boolean };
 const LAPISAN_AWAL: Record<Mode, Lapisan> = {
@@ -93,22 +86,17 @@ const LAPISAN_AWAL: Record<Mode, Lapisan> = {
   ombak: { radar: false, gelombang: true, kamera: false, batas: false },
   cctv: { radar: false, gelombang: false, kamera: true, batas: false },
 };
-/** Sakelar "Tampilkan juga di peta" per halaman, urutan persis PEDOMAN 3.3. */
-const SAKELAR: Record<Mode, { kunci: keyof Lapisan; label: string }[]> = {
-  hujan: [
-    { kunci: "batas", label: "Batas Kecamatan" },
-    { kunci: "gelombang", label: "Tinggi Gelombang" },
-    { kunci: "kamera", label: "Kamera Lalu Lintas" },
-  ],
-  ombak: [
-    { kunci: "radar", label: "Radar Hujan" },
-    { kunci: "kamera", label: "Kamera Lalu Lintas" },
-    { kunci: "batas", label: "Batas Kecamatan" },
-  ],
-  cctv: [
-    { kunci: "radar", label: "Radar Hujan" },
-    { kunci: "gelombang", label: "Tinggi Gelombang" },
-  ],
+/** Lapisan tambahan per halaman, urutannya PEDOMAN 3.3. */
+const LAPIS: Record<keyof Lapisan, { label: string; ikon: string }> = {
+  radar: { label: "Radar Hujan", ikon: "radar" },
+  gelombang: { label: "Tinggi Gelombang", ikon: "gelombang" },
+  kamera: { label: "Kamera Lalu Lintas", ikon: "cctv" },
+  batas: { label: "Batas Kecamatan", ikon: "peta" },
+};
+const SAKELAR: Record<Mode, (keyof Lapisan)[]> = {
+  hujan: ["batas", "gelombang", "kamera"],
+  ombak: ["radar", "kamera", "batas"],
+  cctv: ["radar", "gelombang"],
 };
 
 /** Param URL tampilan sekarang (?view=&cam=), hanya yang bukan bawaan. */
@@ -131,7 +119,10 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   const [init] = useState(() => readInitialState(mode));
   const [view, setView] = useState<ViewKey>(init.view);
   const [playing, setPlaying] = useState(false);
-  const [collapsed, setCollapsed] = useState(init.collapsed);
+  // Kecamatan yang dipilih pembaca (diingat), dan tujuan terbang peta: objek baru = terbang lagi.
+  const [kec, setKec] = useState<string | null>(() => readPref(PREF.kecamatan));
+  const [fokus, setFokus] = useState<Fokus | null>(null);
+  const [sorotCam, setSorotCam] = useState<string | null>(null);
   const [lapisan, setLapisan] = useState<Lapisan>(() => LAPISAN_AWAL[mode]);
   // Sumber peta gelombang pilihan pembaca (bawaan BMKG). Bila ubin BMKG gagal dimuat, peta memakai
   // Copernicus sampai pembaca memilih BMKG lagi.
@@ -150,9 +141,6 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   // Status semua kamera dari server (app/api/cctv-status): kamera mati ditandai sebelum diketuk.
   const [statusCams, setStatusCams] = useState<Record<string, StatusKamera>>({});
   const [recentCams, setRecentCams] = useState<Cam[]>(init.recentCams);
-
-  const panelRef = useRef<HTMLElement>(null);
-  const seret = useRef<number | null>(null);
 
   const tampilRadar = lapisan.radar;
   const tampilGelombang = lapisan.gelombang;
@@ -191,23 +179,17 @@ export default function RadarMap({ mode }: { mode: Mode }) {
     }
   });
 
-  // Padding fit: lembar bawah menutup peta di ponsel; di desktop hanya kendali waktu yang menutup.
+  // Ruang yang tertutup kendali di atas peta. Di ponsel pemutar waktu ada di bawah peta, bukan di atasnya.
   const getPadding = useCallback((): Padding => {
-    if (full) {
-      const controls = container.current?.querySelector<HTMLElement>(".cu-full-controls")?.offsetHeight ?? 240;
-      return { paddingTopLeft: [16, 64], paddingBottomRight: [16, Math.min(controls + 40, window.innerHeight * 0.55)] };
-    }
-    if (window.matchMedia("(min-width: 900px)").matches) {
-      return { paddingTopLeft: [24, 24], paddingBottomRight: [24, mode === "cctv" ? 24 : 110] };
-    }
-    const tinggi = panelRef.current?.offsetHeight ?? 160;
-    return { paddingTopLeft: [14, 14], paddingBottomRight: [14, Math.min(tinggi, window.innerHeight * 0.5) + 14] };
-  }, [mode, full, container]);
+    const lebar = window.matchMedia("(min-width: 900px)").matches;
+    if (mode === "cctv") return { paddingTopLeft: [28, 28], paddingBottomRight: [lebar ? 72 : 28, 28] };
+    if (lebar && !full) return { paddingTopLeft: [24, 76], paddingBottomRight: [72, 132] };
+    return { paddingTopLeft: [12, 64], paddingBottomRight: [12, 16] };
+  }, [mode, full]);
 
   useEffect(() => {
     writePref(PREF.view, view);
-    writePref(PREF.collapsed, collapsed ? "1" : "0");
-  }, [view, collapsed]);
+  }, [view]);
 
   // URL mencerminkan keadaan (bisa dibagikan); param lain dipertahankan.
   useEffect(() => {
@@ -321,27 +303,16 @@ export default function RadarMap({ mode }: { mode: Mode }) {
       return n;
     });
   }, []);
-  const toggleBuka = () => {
-    setCollapsed((c) => {
-      const tutup = !c;
-      if (!tutup) {
-        window.setTimeout(() => panelRef.current?.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }), 40);
-      }
-      return tutup;
-    });
+  const pilihKec = (kode: string) => {
+    setKec(kode);
+    writePref(PREF.kecamatan, kode);
+    setFokus({ code: kode });
   };
-  // Lembar bawah bisa ditarik: seret ke atas membuka, ke bawah menutup, ketuk membalik.
-  const mulaiSeret = (e: PE<HTMLButtonElement>) => {
-    seret.current = e.clientY;
+  const pilihView = (v: ViewKey) => {
+    setView(v);
+    setFokus(null); // peta kembali ke wilayah yang dipilih, juga bila wilayahnya tetap sama
   };
-  const akhirSeret = (e: PE<HTMLButtonElement>) => {
-    if (seret.current === null) return;
-    const dy = e.clientY - seret.current;
-    seret.current = null;
-    if (dy < -SERET_PX) setCollapsed(false);
-    else if (dy > SERET_PX) setCollapsed(true);
-    else toggleBuka();
-  };
+  const pilihWilayah = useCallback((cams: Cam[] | null) => setFokus(cams ? { cams } : null), []);
 
   // ---- turunan tampilan ----
   const now = Math.max(tick, radar.loadedAt);
@@ -357,7 +328,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   const scope = scopeOf(view);
   const rain = rainAnswer({ echo: radar.echo, frames: radar.frames, rv, status: radar.status, offline, now, scope });
   const rainCap = rainCaption(rv, now);
-  const tiles = forecastStrip(forecast.data, forecast.error, now, 4);
+  const tiles = forecastStrip(forecast.data, forecast.error, now, 8);
   const rainyKecs = rainyMap(radar.echo);
   // Terputus: citra lebih tua dari 30 menit tidak ditampilkan (PEDOMAN 3.3).
   const radarTerputus = rv.latestAge !== null && rv.latestAge > RADAR_OLD_MIN;
@@ -381,6 +352,8 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   const statRadar = statusRadar(rv.latestAge);
   const nadaRadar = statRadar === "Langsung" ? "ok" : statRadar === "Tertunda" ? "caution" : "danger";
   const jamRadar = rv.current?.time ?? "";
+  const barisKec = kec && mode === "hujan" ? kecTable(radar.echo, "kepri").flatMap((g) => g.rows).find((r) => r.code === kec) : undefined;
+  const gelombangKini = currentSlot(ofs.perairan, now).entry?.waveM ?? null;
   const peringatanGelombang = mode === "ombak" ? ombak.warning : null;
 
   // Pembaca layar: hanya keadaan terbaru (bukan tiap frame animasi atau geseran).
@@ -404,7 +377,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   const modalOpen = !!activeCam;
   const firstTime = radar.frames[0]?.time;
 
-  const cakupan = mode !== "cctv" && <Cakupan keys={VIEW_KEYS[mode]} view={view} onChange={setView} />;
+  const cakupan = mode !== "cctv" && <Cakupan keys={VIEW_KEYS[mode]} view={view} onChange={pilihView} />;
   const waktu =
     mode === "hujan" ? (
       <Transport
@@ -440,163 +413,187 @@ export default function RadarMap({ mode }: { mode: Mode }) {
       />
     ) : null;
 
+  const kartu =
+    mode === "hujan" ? (
+      <KartuJawaban
+        ikon={radar.echo ? ikonHujan(rain.dot) : "radar"}
+        latar={radar.echo ? latarCuaca(ikonHujan(rain.dot)) : "netral"}
+        kalimat={rain.headline}
+        baris={rain.context}
+        nada={nadaRadar}
+        onRetry={rain.retry && !offline ? radar.load : undefined}
+      >
+        {barisKec && (
+          <button type="button" className="pc-kartu-kec" onClick={() => pilihKec(barisKec.code)}>
+            {barisKec.name}: <b>{barisKec.text.toLowerCase()}</b>
+          </button>
+        )}
+      </KartuJawaban>
+    ) : mode === "ombak" ? (
+      <KartuJawaban
+        ikon="gelombang"
+        latar="laut"
+        kalimat={ombak.headline}
+        baris={ombak.context}
+        onRetry={ombak.retry ? () => ofs.load(true) : undefined}
+      />
+    ) : (
+      <KartuJawaban ikon="cctv" latar="kamera" kalimat={cctv.headline} baris="Ketuk titik di peta atau pilih dari daftar">
+        {kameraMati.size > 0 && <p className="cu-masalah">{cctv.context}</p>}
+      </KartuJawaban>
+    );
+
   return (
     <div className="app-root cu-halaman" data-mode={mode}>
-
       <div className="cu-kerja" inert={modalOpen}>
-        <section
-          ref={panelRef}
-          className="cu-panel"
-          aria-label={NASKAH[mode].judul}
-          data-tutup={collapsed && !wide ? "" : undefined}
-        >
-          {!wide && (
-            <button
-              type="button"
-              className="cu-pegangan"
-              onPointerDown={mulaiSeret}
-              onPointerUp={akhirSeret}
-              aria-label={collapsed ? "Buka panel" : "Tutup panel"}
-              aria-expanded={!collapsed}
-              aria-controls="cu-isi"
-            >
-              <i aria-hidden />
-            </button>
-          )}
-          <h1>{NASKAH[mode].judul}</h1>
-          <p className="cu-penjelas">{NASKAH[mode].penjelas}</p>
-
-          {mode === "hujan" && (
-            <Ringkasan
-              kalimat={rain.headline}
-              baris={rain.context}
-              nada={nadaRadar}
-              onRetry={rain.retry && !offline ? radar.load : undefined}
-            />
-          )}
-          {mode === "ombak" && (
-            <Ringkasan kalimat={ombak.headline} baris={ombak.context} onRetry={ombak.retry ? () => ofs.load(true) : undefined} />
-          )}
-          {mode === "cctv" && <p className="cu-petunjuk">Ketuk titik di peta atau pilih dari daftar.</p>}
-
-
-          <div id="cu-isi" className="cu-isi">
-            {mode === "hujan" && cuacaKalimat && (
-              <p className="bch-note cu-peringatan" data-tone="danger" data-peringatan-cuaca>
-                <Link href="/cuaca/peringatan" prefetch={false}>
-                  {cuacaKalimat}
-                </Link>
-              </p>
-            )}
-            {peringatanGelombang && (
-              <p className="bch-note cu-peringatan" data-tone="danger" data-peringatan-gelombang>
-                {peringatanGelombang}
-              </p>
-            )}
-            {mode === "ombak" && ov.problem && <p className="cu-masalah">{ov.problem}</p>}
-            {mode === "cctv" && kameraMati.size > 0 && <p className="cu-masalah">{cctv.context}</p>}
-
-            {!wide && !full && cakupan && <div className="cu-kendali-ponsel">{cakupan}</div>}
-            {!wide && !full && waktu && <div className="cu-kendali-ponsel">{waktu}</div>}
-
-            {tampilRadar && <RainOpacity opacity={opacity} onOpacity={onOpacity} />}
-            {mode === "hujan" && <LegendaHujan />}
-            {mode === "ombak" && <LegendaGelombang />}
-            {mode === "ombak" && <PilihanSumber pilihan={SUMBER_GELOMBANG} aktif={sumberAktif} onChange={pilihSumber} />}
-
-            <section className="cu-sakelar-grup" aria-labelledby="cu-sakelar-judul">
-              <h2 id="cu-sakelar-judul" className="cu-sub">
-                Tampilkan Juga di Peta
-              </h2>
-              {SAKELAR[mode].map((s) => (
-                <Sakelar
-                  key={s.kunci}
-                  label={s.label}
-                  nyala={lapisan[s.kunci]}
-                  onUbah={(v) => setLapisan((l) => ({ ...l, [s.kunci]: v }))}
-                />
-              ))}
-            </section>
-
-            {mode === "hujan" && radar.frames.length > 0 && <HujanPerKecamatan echo={radar.echo} scope={scope} />}
-            {mode === "hujan" && <Berteduh echo={radar.echo} segar={rv.fresh} />}
-
-            {mode === "cctv" && (
-              <>
-                <CctvBlock recent={recentCams} dead={kameraMati} onPick={pickCam} showHint={false} />
-                <CamDirectory dead={kameraMati} status={statusCams} onPick={pickCam} />
-              </>
-            )}
-
-            <p className="cu-aksi">
-              <button type="button" className="bch-btn" data-variant="ghost" onClick={onShare}>
-                Bagikan
-              </button>
-              {canInstall && (
-                <button type="button" className="bch-btn" data-variant="ghost" onClick={install}>
-                  Pasang Aplikasi
-                </button>
-              )}
+        <div className="cu-jawab">
+          <h1 className="sr-only">{JUDUL[mode]}</h1>
+          {kartu}
+          {mode === "hujan" && cuacaKalimat && (
+            <p className="cu-peringatan" data-peringatan-cuaca>
+              <Link href="/cuaca/peringatan" prefetch={false}>
+                <IconWarn />
+                <span>{cuacaKalimat}</span>
+              </Link>
             </p>
-          </div>
+          )}
+          {peringatanGelombang && (
+            <p className="cu-peringatan" data-peringatan-gelombang>
+              <IconWarn />
+              <span>{peringatanGelombang}</span>
+            </p>
+          )}
+          {mode === "ombak" && ov.problem && <p className="cu-masalah">{ov.problem}</p>}
           <div className="sr-only" role="status" aria-live="polite">
             {liveText}
           </div>
-        </section>
-
-        <div ref={container} className="cu-peta" data-fullscreen={full || undefined}
-          role={full ? "dialog" : undefined} aria-modal={full || undefined}
-          aria-label={full ? NASKAH[mode].judul : undefined}>
-          <PetaKerja theme={theme} opsi={{ koperatif: wide && !full, ikutiUbin: true, netral: mode !== "cctv" }}>
-            {tampilRadar && (
-              <RadarLayer
-                url={rv.current && !rv.currentBroken && !radarTerputus ? rv.current.url : null}
-                opacity={opacity}
-                onBroken={radar.markBroken}
-              />
-            )}
-            {mode !== "cctv" && <GarisAtas theme={theme} />}
-            {lapisan.batas && <KecamatanLayer rainy={rainyKecs} showRain={showKec && tampilRadar} theme={theme} />}
-            {mode === "hujan" && <TempatLayer />}
-            {/* Daftar waktu harus milik sumber yang aktif: waktu Copernicus bukan run BMKG. */}
-            {tampilGelombang && ofs.ofs?.baserun && ov.valid && (ofs.ofs.source === "copernicus") === (sumberAktif === "copernicus") && (
-              <OfsField
-                sumber={sumberAktif}
-                baserun={ofs.ofs.baserun}
-                valid={ov.valid}
-                opacity={Math.min(ov.opacity, REDAM_GELOMBANG)}
-                onTilesDown={ubinDown}
-              />
-            )}
-            {/* Mask daratan di atas field: warna gelombang hanya di laut. */}
-            {tampilGelombang && <LandMask theme={theme} onStatus={ofs.setMaskOk} />}
-            {tampilKamera && (
-              <CctvLayer onPick={pickCam} dead={kameraMati} />
-            )}
-            <MapController view={view} mode={mode} getPadding={getPadding} collapsed={collapsed} />
-          </PetaKerja>
-          {mode !== "cctv" && <button ref={button} type="button" className="cu-fullscreen"
-            aria-expanded={full} onClick={() => setFull(!full)}>{full ? "Tutup" : "Layar Penuh"}</button>}
-          {full && <div className="cu-full-controls">
-            {waktu}
-            {mode === "hujan" ? <LegendaHujan compact /> : <LegendaGelombang />}
-            {tampilRadar && <RainOpacity opacity={opacity} onOpacity={onOpacity} />}
-          </div>}
-          {wide && !full && cakupan && <div className="cu-cakupan">{cakupan}</div>}
-          {wide && !full && waktu && <div className="cu-waktu">{waktu}</div>}
         </div>
+
+        <div
+          ref={container}
+          className="cu-peta"
+          data-fullscreen={full || undefined}
+          role={full ? "dialog" : undefined}
+          aria-modal={full || undefined}
+          aria-label={full ? JUDUL[mode] : undefined}
+        >
+          <div className="cu-bidang">
+            <PetaKerja theme={theme} opsi={{ koperatif: !full, ikutiUbin: true, netral: mode !== "cctv" }}>
+              {tampilRadar && (
+                <RadarLayer
+                  url={rv.current && !rv.currentBroken && !radarTerputus ? rv.current.url : null}
+                  opacity={opacity}
+                  onBroken={radar.markBroken}
+                />
+              )}
+              {mode !== "cctv" && <GarisAtas theme={theme} />}
+              {lapisan.batas && (
+                <KecamatanLayer rainy={rainyKecs} showRain={showKec && tampilRadar} theme={theme} sorot={mode === "hujan" ? kec : null} />
+              )}
+              {mode === "hujan" && <TempatLayer />}
+              {/* Daftar waktu harus milik sumber yang aktif: waktu Copernicus bukan run BMKG. */}
+              {tampilGelombang && ofs.ofs?.baserun && ov.valid && (ofs.ofs.source === "copernicus") === (sumberAktif === "copernicus") && (
+                <OfsField
+                  sumber={sumberAktif}
+                  baserun={ofs.ofs.baserun}
+                  valid={ov.valid}
+                  opacity={Math.min(ov.opacity, REDAM_GELOMBANG)}
+                  onTilesDown={ubinDown}
+                />
+              )}
+              {/* Mask daratan di atas field: warna gelombang hanya di laut. */}
+              {tampilGelombang && <LandMask theme={theme} onStatus={ofs.setMaskOk} />}
+              {tampilKamera && <CctvLayer onPick={pickCam} dead={kameraMati} sorot={sorotCam} />}
+              <MapController view={view} mode={mode} getPadding={getPadding} fokus={fokus} />
+              <ZoomPeta />
+            </PetaKerja>
+            <button ref={button} type="button" className="cu-fullscreen" aria-expanded={full} onClick={() => setFull(!full)}>
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d={full ? "M6 6l12 12M18 6L6 18" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
+              </svg>
+              <span>{full ? "Tutup" : "Layar Penuh"}</span>
+            </button>
+            {cakupan && <div className="cu-cakupan">{cakupan}</div>}
+            {mode === "hujan" && <LegendaHujan />}
+            {mode === "ombak" && <LegendaGelombang />}
+            {mode === "cctv" && <LegendaKamera adaMati={kameraMati.size > 0} />}
+          </div>
+          {waktu && (
+            <div className="cu-waktu">
+              {waktu}
+              {full && tampilRadar && <RainOpacity opacity={opacity} onOpacity={onOpacity} />}
+            </div>
+          )}
+        </div>
+
+        <section className="cu-panel" aria-label={`Panel ${JUDUL[mode]}`}>
+          {mode === "cctv" && (
+            <CamDirectory
+              dead={kameraMati}
+              status={statusCams}
+              recent={recentCams}
+              onPick={pickCam}
+              onSorot={setSorotCam}
+              onWilayah={pilihWilayah}
+            />
+          )}
+          {mode === "hujan" && radar.frames.length > 0 && (
+            <HujanPerKecamatan echo={radar.echo} scope={scope} pilih={kec} onPilih={pilihKec} />
+          )}
+          {mode === "ombak" && <PilihanSumber pilihan={SUMBER_GELOMBANG} aktif={sumberAktif} onChange={pilihSumber} />}
+          <section aria-labelledby="cu-lapisan-judul">
+            <h2 id="cu-lapisan-judul" className="cu-sub">
+              Tampilkan Juga di Peta
+            </h2>
+            <div className="cu-lapisan-kisi">
+              {SAKELAR[mode].map((k) => (
+                <ChipLapisan
+                  key={k}
+                  label={LAPIS[k].label}
+                  ikon={LAPIS[k].ikon}
+                  nyala={lapisan[k]}
+                  onUbah={(v) => setLapisan((l) => ({ ...l, [k]: v }))}
+                />
+              ))}
+            </div>
+          </section>
+          {tampilRadar && !full && (
+            <section aria-labelledby="cu-tebal-judul">
+              <h2 id="cu-tebal-judul" className="cu-sub">
+                Ketebalan Warna Radar
+              </h2>
+              <RainOpacity opacity={opacity} onOpacity={onOpacity} />
+            </section>
+          )}
+          {mode === "hujan" && <Berteduh echo={radar.echo} segar={rv.fresh} />}
+          {mode === "hujan" && (
+            <p className="cu-catatan">
+              Radarnya di Singapura, jadi pulau di selatan Batam terpantau kurang akurat. Bercak yang diam kadang bukan hujan.
+            </p>
+          )}
+          <p className="cu-aksi">
+            <button type="button" className="bch-btn" data-variant="ghost" onClick={onShare}>
+              Bagikan
+            </button>
+            {canInstall && (
+              <button type="button" className="bch-btn" data-variant="ghost" onClick={install}>
+                Pasang Aplikasi
+              </button>
+            )}
+          </p>
+        </section>
       </div>
 
       {mode === "hujan" && (
         <div className="cu-data">
-          <PrakiraanCuaca fc={forecast.data} tiles={tiles} />
-          <KondisiSaatIni data={conditions.data} error={conditions.error} echo={radar.echo} />
+          <StripPrakiraan fc={forecast.data} tiles={tiles} now={now} />
+          <KondisiSaatIni data={conditions.data} error={conditions.error} />
         </div>
       )}
       {mode === "ombak" && (
         <div className="cu-data">
           <PerairanInfo p={ofs.perairan} error={ofs.perairanError} now={now} />
-          <KategoriGelombang />
+          <KategoriGelombang kini={gelombangKini} />
         </div>
       )}
 
@@ -608,6 +605,8 @@ export default function RadarMap({ mode }: { mode: Mode }) {
           onDead={onDead}
           autoStart={camAutoStart}
           mbPerMenit={statusCams[activeCam.slug]?.mbPerMenit ?? null}
+          dekat={kameraDekat(activeCam, kameraMati)}
+          onPilih={pickCam}
         />
       )}
       {toast && (

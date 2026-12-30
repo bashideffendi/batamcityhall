@@ -18,14 +18,14 @@ export default function UrusanTanah() {
   const ppatMpp = tempatPerId.get("ppat-yulianti");
   return (
     <div className="bch-page">
-      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Urusan Tanah dan Rumah" />
-      <h1 className="mt-2">Urusan Tanah dan Rumah</h1>
+      <Remah jejak={[{ nama: "Layanan Warga", href: "/info" }]} kini="Urusan Tanah dan Rumah" diMenu />
+      <h1 className="sr-only">Urusan Tanah dan Rumah</h1>
       <p className="bch-lede">Cari tempat mengurus pembayaran UWT, sertifikat, dan jual beli di Batam.</p>
       <p className="bch-measure">
         <Teks isi={panduan.pengantar} />
       </p>
 
-      <h2 className="mt-7 mb-4">Keperluan yang Paling Sering Diurus</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Keperluan yang Paling Sering Diurus</h2>
       <div className="bch-table-wrap">
         <table className="bch-table bch-tabel-tumpuk" role="table" data-tabel-tanah>
           <thead>
@@ -61,7 +61,7 @@ export default function UrusanTanah() {
       </div>
 
       <div className="bch-prose">
-        <h2>Urutan Jual Beli Rumah</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Urutan Jual Beli Rumah</h2>
         <ol data-langkah-jual-beli>
           {panduan.urutan_jual_beli_rumah.langkah.map((l) => (
             <li key={l}>{l.charAt(0).toUpperCase() + l.slice(1)}.</li>
@@ -70,7 +70,7 @@ export default function UrusanTanah() {
 
         {mpp && (
           <>
-            <h2>MPP: Satu Gedung untuk Banyak Loket</h2>
+            <h2 className="bch-judul-seksi bch-judul-lepas">MPP: Satu Gedung untuk Banyak Loket</h2>
             <p>
               <Link href={`/info/tempat/${mpp.id}`}>{mpp.nama}</Link> menampung beberapa instansi
               {instansi.length > 0 && `: ${instansi.join(", ")}`}. Layanan pajak dari KPP tersedia bergiliran.

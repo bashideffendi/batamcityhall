@@ -1,16 +1,14 @@
-import { versiIlustrasi } from "@/lib/ilustrasi";
-import Image from "next/image";
 import type { ReactNode } from "react";
 
-/** Kepala halaman di dalam bagian: judul, keterangan, ilustrasi kecil. */
-export default function PembukaHalaman({ judul, gambar, children }: { judul: string; gambar: string; children?: ReactNode }) {
+/**
+ * Judul halaman di dalam bagian. `diMenu`: namanya sudah menyala di submenu, jadi judulnya hanya untuk pembaca layar dan
+ * mesin pencari. Halaman yang namanya tidak ada di menu tetap menulis judulnya.
+ */
+export default function PembukaHalaman({ judul, diMenu = true, children }: { judul: string; diMenu?: boolean; children?: ReactNode }) {
   return (
-    <header className="bch-pembuka">
-      <div>
-        <h1>{judul}</h1>
-        {children}
-      </div>
-      <Image className="bch-grafis" src={versiIlustrasi(`/grafis/bagian/${gambar}.webp`)} alt="" width={320} height={320} priority unoptimized />
-    </header>
+    <>
+      <h1 className={diMenu ? "sr-only" : "m-0"}>{judul}</h1>
+      {children}
+    </>
   );
 }

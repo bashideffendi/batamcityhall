@@ -1,6 +1,27 @@
 # CHANGELOG
 
+## 2026-12-30 · Tampilan media: hitam putih, menu rubrik, dan peta tetap di atas (belum ditayangkan)
+
+Permintaan pemilik: rubrik ditonjolkan, model seperti Mojok, warna hitam putih seperti Museum MACAN dengan aksen. Aturannya di `docs/PEDOMAN.md`, blok Tampilan media dan rubrik.
+
+- **Kepala baru di semua halaman:** baris hitam info kota dengan Darurat 112, lalu logo dan menu Berita, Liputan, Opini, Infografik. Menunjuk rubrik memunculkan empat tulisan terbarunya dengan gambar kecil, dan panel Liputan juga memuat delapan rubriknya (`/api/menu`, baru diambil saat ditunjuk).
+- **Rubrik baru** di `lib/rubrik.ts`, menggantikan enam rubrik lama yang belum pernah tayang. Halaman baru: `/liputan`, `/liputan/<rubrik>`, dan `/opini`. `/jurnal/rubrik/<nama>` dihapus. Tulisan Nongsa 1829 pindah dari Sejarah ke Asal-Usul.
+- **Beranda:** peta Batam tepat di bawah menu dan sedikit lebih pendek, tulisan utama dengan judul di atas gambar, Hari Ini di Batam dan peta radar di sampingnya, Terbaru, lalu satu bagian per rubrik dengan empat infografik. Kotak cari pindah ke Jelajahi Batam. Judul dari media lain hanya ada di halaman Berita.
+- **Nama halaman:** Makanan menjadi Tempat Makan, Sejarah dan Budaya menjadi Asal-Usul, Tempat dan Kegiatan kembali menjadi Things to Do. `/berita` bernama Berita dan memuat tulisan sendiri di atas Dari Media Lain.
+- **Judul** memakai Plus Jakarta Sans tebal, bacaan tetap Newsreader. Tombol dan kartu bersudut sedikit membulat. Kaki situs hitam dan memuat lima nomor darurat.
+- **Pencarian** ikut menemukan rubrik Liputan dan Opini.
+- **Nama halaman tidak lagi ditulis dua kali:** yang sudah menyala di menu tidak diulang sebagai judul besar.
+- **Cuaca** menjadi papan bergambar: keadaan sekarang, peta, prakiraan per tiga jam, lalu laut, udara, dan gempa dalam kotak berikon. **Peringatan Dini** menjadi poster dengan sisa waktu dan peta kecamatan yang terdampak.
+- **Radar Hujan dan CCTV** ditata ulang: jawaban di atas, kendali lebih besar, keadaan per kecamatan, dan daftar kamera yang bisa diketuk. Warna radar diserasikan dengan situs tanpa mengubah urutan dan batas kelasnya.
+- **Feri Hari Ini** menjadi diagram garis waktu per rute dengan kapal berikutnya. Tabel lama ada di Lihat sebagai Tabel. Harga dan lama perjalanan satu baris per rute.
+- **Semua ilustrasi baru** buatan Codex dalam gaya komik editorial: 63 ikon, 32 hidangan, 4 panduan makan, dan sampul Nongsa 1829. Ikon dan ilustrasi cat air yang tidak dipakai dihapus dari `public/grafis/`.
+- **Jarak, garis judul, sudut, dan kisi** disamakan di semua halaman, juga untuk tampilan gelap dan ponsel.
+- **Tulisan contoh** untuk melihat susunan di komputer pengembang (`TULISAN_CONTOH=1`); di server tidak pernah tampil.
+- `features/berita/BeritaWidget.tsx` dan gaya yang tidak dipakai dihapus.
+
 ## 2026-12-30 · Rubrik Jurnal dan infografik di dalam tulisan (belum ditayangkan)
+
+Enam rubrik dan halaman Jurnal di bawah ini sudah diganti oleh Tampilan media di atas; sisanya masih berlaku.
 
 Permintaan pemilik sesudah melihat Tirto dan Katadata: rubrik berita, opini, dan kuliner, serta infografik di dalam tulisan yang juga terkumpul di bagiannya sendiri. Yang dicontoh susunannya, bukan isinya. Aturannya di `docs/PEDOMAN.md`, blok Susunan Jurnal.
 

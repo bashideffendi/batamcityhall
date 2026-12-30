@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { BarisIndeks } from "@/features/direktori/data";
+import { RUBRIK } from "@/lib/rubrik";
 import { BAGIAN } from "@/lib/site";
 import { cariDi, HASIL_MAKS, halamanSitus, menuCocok } from "./cocok";
 
-const HALAMAN = halamanSitus(BAGIAN);
+// Rubrik Liputan dan Opini bukan bagian situs, tetapi halamannya juga dicari orang.
+const HALAMAN = [
+  ...halamanSitus(BAGIAN),
+  { nama: "Liputan", href: "/liputan", bagian: "Cerita Batam dari delapan rubrik" },
+  ...RUBRIK.filter((r) => r.kelompok === "liputan" || r.kelompok === "opini").map((r) => ({ nama: r.nama, href: r.href, bagian: r.ket })),
+];
 
 // Pencarian di peramban: halaman situs dan seluruh direktori. Indeksnya berkas statis, jadi tidak ada yang dikirim ke server.
 const tanpaLangganan = () => () => {};

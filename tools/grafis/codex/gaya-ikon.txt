@@ -1,0 +1,5 @@
+A sheet of nine separate spot drawings arranged in an exact 3 by 3 grid, one drawing centred in each equal square cell, in the reading order listed (left to right, top to bottom). All nine have the same visual size and fill about 62% of their cell. Wide empty space between them; nothing touches or crosses a cell edge.
+Drawing: hand-drawn by the same house illustrator with a black brush-pen outline of medium-thick, slightly wobbly weight, closed outlines. Simplified, a little clumsy, charming, never cute-kawaii: no faces or eyes on objects.
+Colour: flat, warm, slightly earthy colours (mustard yellow, brick red, orange, dull teal, slate blue, leaf green, cream, brown). No gradients, no shine, no glow, no shadow, no halftone, no hatching.
+Background: completely plain pure white (#FFFFFF) with no grid lines, no frames, no ground shadow. Any part of an object that is white must be cream instead, so it can be told apart from the background.
+Text: absolutely no letters, numbers, words, logos, flags, watermark, or signature, including on signs, papers, and screens.

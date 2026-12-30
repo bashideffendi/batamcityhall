@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PembukaBagian from "@/components/site/PembukaBagian";
-import { IsiCuaca } from "@/features/langit-laut/components/PembukaCuaca";
-import "@/features/langit-laut/cuaca.css";
+import PapanCuaca from "@/features/langit-laut/components/PapanCuaca";
+import "@/features/langit-laut/papan.css";
 
 export const metadata: Metadata = {
   title: "Cuaca",
@@ -12,9 +11,8 @@ export const metadata: Metadata = {
 export default function Cuaca() {
   return (
     <div className="bch-page">
-      {/* Keadaan sekarang ada di IsiCuaca, di luar kepala, supaya garisnya selebar halaman dan datanya diambil sekali. */}
-      <PembukaBagian id="cuaca" />
-      <IsiCuaca />
+      <h1 className="sr-only">Cuaca</h1>
+      <PapanCuaca />
     </div>
   );
 }

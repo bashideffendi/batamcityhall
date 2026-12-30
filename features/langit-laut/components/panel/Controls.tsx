@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import IkonKomik from "@/components/site/IkonKomik";
 import type { SumberGelombang } from "@/features/langit-laut/lib/copernicus";
 import { VIEWS, type ViewKey } from "@/features/langit-laut/lib/radar";
 import type { Caption } from "@/features/langit-laut/lib/status";
@@ -14,11 +15,32 @@ export function Sakelar({ label, nyala, onUbah }: { label: string; nyala: boolea
   );
 }
 
+/** Lapisan peta sebagai ubin bergambar. Tetap sakelar bagi pembaca layar. */
+export function ChipLapisan({
+  label,
+  ikon,
+  nyala,
+  onUbah,
+}: {
+  label: string;
+  ikon: string;
+  nyala: boolean;
+  onUbah: (v: boolean) => void;
+}) {
+  return (
+    <button type="button" className="cu-lapisan" role="switch" aria-checked={nyala} onClick={() => onUbah(!nyala)}>
+      <IkonKomik nama={ikon} ukuran={40} />
+      <span>{label}</span>
+      <i aria-hidden />
+    </button>
+  );
+}
+
 /** Pilihan segmen Cakupan. */
 export function Cakupan({ keys, view, onChange }: { keys: ViewKey[]; view: ViewKey; onChange: (v: ViewKey) => void }) {
   return (
     <div className="cu-cakupan-isi">
-      <span id="cu-cakupan-label" className="cu-label">
+      <span id="cu-cakupan-label" className="sr-only">
         Cakupan
       </span>
       <div className="bch-segmen" role="group" aria-labelledby="cu-cakupan-label">
@@ -74,7 +96,7 @@ type TransportProps = {
   onToNow: () => void;
 };
 
-/** Putar atau jeda, penggeser waktu, dan jam citra yang sedang tampil. */
+/** Pemutar waktu: tombol putar besar, penggeser, dan jam citra yang sedang tampil. */
 export function Transport({
   playing,
   ready,
@@ -93,10 +115,15 @@ export function Transport({
   const rangeRef = useRef<HTMLInputElement>(null);
   return (
     <div className="cu-transport">
-      <button type="button" className="bch-btn cu-putar" onClick={onTogglePlay} disabled={!ready} aria-label={playing ? "Jeda" : playLabel}>
+      <button type="button" className="cu-putar" onClick={onTogglePlay} disabled={!ready} aria-label={playing ? "Jeda" : playLabel}>
         {playing ? <IconPause /> : <IconPlay />}
-        {playing ? "Jeda" : "Putar"}
       </button>
+      {jam && (
+        <p className="cu-jam">
+          <b>{jam}</b>
+          <span>WIB, {ketJam.toLowerCase()}</span>
+        </p>
+      )}
       <div className="cu-geser">
         <input
           ref={rangeRef}
@@ -107,6 +134,7 @@ export function Transport({
           min={0}
           max={max}
           value={value}
+          style={{ "--isi": `${max ? (value / max) * 100 : 0}%` } as React.CSSProperties}
           disabled={!ready}
           onChange={(e) => onScrub(Number(e.target.value))}
         />
@@ -129,12 +157,6 @@ export function Transport({
           )}
         </div>
       </div>
-      {jam && (
-        <div className="cu-jam">
-          <b className="bch-data">{jam} WIB</b>
-          <span>{ketJam}</span>
-        </div>
-      )}
     </div>
   );
 }

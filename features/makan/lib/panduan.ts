@@ -21,6 +21,9 @@ export interface Panduan {
   tempat: PlaceWithGeo[];
 }
 
+/** Panduan yang isinya satu jenis hidangan memakai gambar hidangan itu. */
+const GRAFIS_HIDANGAN: Record<string, string> = { "seafood-classics": "seafood", "chinese-eats": "chinese-food" };
+
 const hitungan = (
   id: string,
   judul: Tri,
@@ -44,7 +47,7 @@ export const panduan: Panduan[] = [
       judul: (l) => trailTitle(l, t),
       dek: (l) => trailSubtitle(l, t),
       durasi: (l) => trailDuration(l, t),
-      grafis: `/grafis/panduan/${t.id}.webp`,
+      grafis: GRAFIS_HIDANGAN[t.id] ? grafisHidangan(GRAFIS_HIDANGAN[t.id]) : `/grafis/panduan/${t.id}.webp`,
       berurut: true,
       tempat: trailStops(t),
     }),

@@ -18,7 +18,7 @@ const isi = (t: string | null) => (t ? kapital(t) : BELUM);
 export default function Pompong() {
   return (
     <div className="bch-page">
-      <h1 className="m-0">Pompong</h1>
+      <h1 className="sr-only">Pompong</h1>
       <p className="bch-lede">
         Perahu kayu bermesin ke pulau sekitar Batam, tarifnya ditentukan pemilik dan dapat ditawar.
       </p>
@@ -27,7 +27,7 @@ export default function Pompong() {
 
       {utama && (
         <>
-          <h2 className="mt-7 mb-3">Sekupang ke Belakang Padang</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Sekupang ke Belakang Padang</h2>
           <dl className="bch-daftar" data-rute={utama.id}>
             <dt>Dari</dt>
             <dd>{utama.dari}</dd>
@@ -45,7 +45,7 @@ export default function Pompong() {
         </>
       )}
 
-      <h2 className="mt-7 mb-3">Rute Lain</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Rute Lain</h2>
       <div className="bch-table-wrap">
         <table className="bch-table bch-tabel-tumpuk bch-tabel-padat jl-tabel-pompong">
           <thead>
@@ -65,21 +65,21 @@ export default function Pompong() {
                   {b.kecamatan && <span className="jl-catatan-kecil jl-blok">{b.kecamatan}</span>}
                 </td>
                 <td data-label="Tujuan">{kapital(b.tujuan)}</td>
-                <td data-label="Jadwal">{isi(b.jam)}</td>
-                <td data-label="Tarif">
+                <td data-label="Jadwal" data-kosong={b.jam ? undefined : ""}>{isi(b.jam)}</td>
+                <td data-label="Tarif" data-kosong={b.tarif || b.catatan ? undefined : ""}>
                   {isi(b.tarif)}
                   {b.catatan && <span className="jl-catatan-kecil jl-blok">{b.catatan}</span>}
                 </td>
-                <td data-label="Lama Perjalanan">{isi(b.durasi)}</td>
+                <td data-label="Lama Perjalanan" data-kosong={b.durasi ? undefined : ""}>{isi(b.durasi)}</td>
               </tr>
             ))}
             {POMPONG_TANPA_ASAL.map((b) => (
               <tr key={b.tujuan}>
-                <td data-label="Dari">{BELUM}</td>
+                <td data-label="Dari">Asal belum tercatat</td>
                 <td data-label="Tujuan">{b.tujuan}</td>
                 <td data-label="Jadwal">Sekali sehari</td>
                 <td data-label="Tarif">{b.keterangan}</td>
-                <td data-label="Lama Perjalanan">{BELUM}</td>
+                <td data-label="Lama Perjalanan" data-kosong="">{BELUM}</td>
               </tr>
             ))}
           </tbody>
@@ -88,7 +88,7 @@ export default function Pompong() {
 
       {PELANTAR_KOSONG.length > 0 && (
         <>
-          <h2 className="mt-7 mb-3">Pelantar Lain</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Pelantar Lain</h2>
           <p>Tujuan, jadwal, dan tarifnya belum tercatat.</p>
           <ul className="jl-daftar-rapat">
             {PELANTAR_KOSONG.map((p) => (

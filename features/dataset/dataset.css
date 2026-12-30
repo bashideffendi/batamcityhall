@@ -5,25 +5,29 @@
 .ds-tema {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--bch-space-4);
-  margin: var(--bch-space-4) 0 var(--bch-space-7);
+  gap: var(--sp-5);
+  margin: 0;
 }
-/* Blok bergaris atas, tanpa bingkai: teks tidak terkurung kotak (PEDOMAN, skor tampilan butir 1). */
 .ds-tema-kartu {
   display: grid;
   gap: var(--bch-space-1);
+  align-content: start;
   height: 100%;
-  padding-top: var(--bch-space-3);
-  border-top: 2px solid var(--bch-rule-strong);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--bch-paper-2);
+  box-sizing: border-box;
   color: inherit;
   text-decoration: none;
 }
 .ds-tema-kartu:hover .ds-tema-nama {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .ds-tema-nama {
   font-family: var(--bch-font-display);
   font-size: var(--bch-text-h3);
+  font-weight: 700;
   line-height: 1.2;
 }
 .ds-tema-contoh {

@@ -11,86 +11,55 @@ export const metadata: Metadata = {
   description: "Jadwal feri dari Batam ke Singapura, Johor, dan pulau sekitar, memakai waktu setempat pelabuhan asal.",
 };
 
-const internasional = KARTU_FERI.filter((k) => k.jenis === "internasional");
-const domestik = KARTU_FERI.filter((k) => k.jenis === "domestik");
-const lainnya = KARTU_FERI.filter((k) => k.jenis === "lainnya");
+const KELOMPOK = [
+  { id: "internasional", nama: "Internasional" },
+  { id: "domestik", nama: "Domestik" },
+  { id: "lainnya", nama: "Rute Lain" },
+]
+  .map((k) => ({ ...k, isi: KARTU_FERI.filter((r) => r.jenis === k.id) }))
+  .filter((k) => k.isi.length > 0);
 
 export default function Feri() {
   return (
     <div className="bch-page">
-      <h1 className="m-0">Feri</h1>
-      <p className="bch-lede">Jadwal ke Singapura, Johor, dan pulau sekitar memakai waktu setempat pelabuhan asal.</p>
+      <h1 className="sr-only">Feri</h1>
 
-      <nav aria-label="Bagian halaman feri" className="bch-sub-nav jl-nav-halaman">
-        <a href="#terakhir">Feri Terakhir</a>
-        <a href="#internasional">Internasional</a>
-        <a href="#domestik">Domestik</a>
-        <a href="#operator">Jadwal Operator</a>
-      </nav>
-
-      <div className="mt-6" id="terakhir">
+      <div id="terakhir">
         <FeriTerakhirMuat />
       </div>
 
-      <h2 className="mt-7 mb-3" id="internasional">
-        Internasional
+      <h2 id="harga" className="bch-judul-seksi bch-judul-lepas">
+        Harga dan Lama Perjalanan
       </h2>
-      <p className="bch-note">
-        Sejak Juli 2026 semua feri HarbourFront memakai Singapore Cruise Centre, 5 HarbourFront Avenue, sekitar 70 m
-        dari gedung lama. Rute dan jadwal tidak berubah. Status keberangkatan ada di{" "}
-        <a href={PAPAN_SCC} target="_blank" rel="noopener">
-          papan Singapore Cruise Centre
-        </a>
-        .
-      </p>
-      <p className="mt-3">
+      <p>
         Harga belum tentu termasuk biaya terminal dan bahan bakar. Rinciannya ada di{" "}
         <Link href="/jalan/feri/panduan#biaya" prefetch={false}>
           Panduan Menyeberang
         </Link>
         .
       </p>
-      <div className="jl-daftar-rute">
-        {internasional.map((r) => (
-          <KartuRuteFeri key={r.id} r={r} />
-        ))}
-      </div>
-
-      <h2 className="mt-7 mb-3" id="domestik">
-        Domestik
-      </h2>
-      <p className="bch-note">Rute reguler Batam—Natuna belum tercatat.</p>
-      <div className="jl-daftar-rute">
-        {domestik.map((r) => (
-          <KartuRuteFeri key={r.id} r={r} />
-        ))}
-      </div>
-
-      {lainnya.length > 0 && (
-        <>
-          <h2 className="mt-7 mb-3" id="lainnya">
-            Rute Lain
-          </h2>
-          <div className="jl-daftar-rute">
-            {lainnya.map((r) => (
-              <KartuRuteFeri key={r.id} r={r} />
-            ))}
-          </div>
-        </>
-      )}
-
-      <h2 className="mt-7 mb-3" id="pompong">
-        Pompong
-      </h2>
-      <p>
-        Perahu ke pulau sekitar Batam ada di halaman{" "}
+      {KELOMPOK.map((k) => (
+        <section key={k.id} id={k.id} className="jl-daftar-rute" aria-labelledby={`${k.id}-judul`}>
+          <h3 id={`${k.id}-judul`}>{k.nama}</h3>
+          {k.isi.map((r) => (
+            <KartuRuteFeri key={r.id} r={r} />
+          ))}
+        </section>
+      ))}
+      <p className="bch-catatan-halaman">
+        Semua feri HarbourFront memakai Singapore Cruise Centre sejak Juli 2026, sekitar 70 m dari gedung lama. Status
+        keberangkatan ada di{" "}
+        <a href={PAPAN_SCC} target="_blank" rel="noopener">
+          papan Singapore Cruise Centre
+        </a>
+        . Rute reguler Batam—Natuna belum tercatat. Perahu ke pulau sekitar ada di halaman{" "}
         <Link href="/jalan/pompong" prefetch={false}>
           Pompong
         </Link>
         .
       </p>
 
-      <h2 className="mt-7 mb-3" id="operator">
+      <h2 id="operator" className="bch-judul-seksi bch-judul-lepas">
         Jadwal Operator
       </h2>
       <p>Klook, KKday, dan Traveloka hanya menjual ulang tiket. Jadwal terbaru ada di situs operator.</p>
@@ -105,7 +74,7 @@ export default function Feri() {
         ))}
       </ul>
 
-      <p className="jl-catatan-kecil mt-7">
+      <p className="bch-catatan-halaman">
         Data dihimpun pada {teksTanggal(DATA_PER.slice(0, 7))}.{" "}
         <TautanKirim href="/koreksi" prefetch={false}>
           Kirim Koreksi

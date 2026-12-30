@@ -32,8 +32,8 @@ export default function BatamDulu() {
         <DuluVsSekarang kartu={KARTU_DULU} titik={TITIK_DULU} kini={TAHUN_KINI} />
       </div>
 
-      <section id="arsip" className="sj-jangkar mt-8" aria-labelledby="judul-arsip">
-        <h2 id="judul-arsip" className="mb-2">
+      <section id="arsip" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-arsip">
+        <h2 id="judul-arsip" className="bch-judul-seksi">
           Arsip
         </h2>
         <p className="bch-measure mt-0">
@@ -65,8 +65,8 @@ export default function BatamDulu() {
         </ul>
       </section>
 
-      <section id="kirim-foto" className="sj-jangkar mt-8" aria-labelledby="judul-kirim">
-        <h2 id="judul-kirim" className="mb-2">
+      <section id="kirim-foto" className="sj-jangkar bch-seksi-rapat" aria-labelledby="judul-kirim">
+        <h2 id="judul-kirim" className="bch-judul-seksi">
           Kirim Foto Lama Batam
         </h2>
         {modeFoto === "mati" ? (

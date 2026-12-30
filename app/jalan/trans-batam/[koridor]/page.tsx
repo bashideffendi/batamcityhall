@@ -87,7 +87,7 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
           Koridor Tembesi—Barelang dan Galang masih disiapkan. Bus pengumpan ditargetkan mulai pertengahan 2027,
           menunggu pengesahan anggaran 2027.
         </p>
-        <h2 className="mt-7 mb-4">Peta Bus</h2>
+        <h2 className="bch-judul-seksi bch-judul-lepas">Peta Bus</h2>
         <PetaBus sorot={k.id} />
       </div>
     );
@@ -147,10 +147,10 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
         )}
       </dl>
 
-      <h2 className="mt-7 mb-3">Urutan Halte</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Urutan Halte</h2>
       <StripMap arah={pola.map(arahStrip)} gaya={gayaKoridor(k)} />
 
-      <h2 className="mt-7 mb-3">Titik Transit</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Titik Transit</h2>
       {pindah.length > 0 && (
         <ul className="jl-pindah">
           {pindah.map((p) => {
@@ -198,7 +198,7 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
 
       {konektivitas.length > 0 && (
         <>
-          <h2 className="mt-7 mb-3">Tujuan Penting</h2>
+          <h2 className="bch-judul-seksi bch-judul-lepas">Tujuan Penting</h2>
           <div className="bch-table-wrap">
             <table className="bch-table bch-tabel-tumpuk">
               <thead>
@@ -220,7 +220,7 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
         </>
       )}
 
-      <h2 className="mt-7 mb-4">Peta Bus</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Peta Bus</h2>
       <PetaBus sorot={k.id} />
 
       <div className="mt-7">

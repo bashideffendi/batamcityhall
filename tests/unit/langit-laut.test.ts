@@ -81,7 +81,7 @@ describe("citra radar", () => {
   });
 
   it("browser memakai route sendiri, server memakai URL asli MSS", () => {
-    expect(radarCitra("202611050015")).toBe("/api/radar-citra/202611050015?v=halus");
+    expect(radarCitra("202611050015")).toBe("/api/radar-citra/202611050015?v=serasi");
     expect(radarUrl("202611050015")).toMatch(/^https:\/\/www\.weather\.gov\.sg\/.*202611050015.*\.png$/);
   });
 

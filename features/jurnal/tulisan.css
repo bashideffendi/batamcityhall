@@ -13,7 +13,7 @@
 .bch-tulisan-dek {
   margin: var(--sp-3) 0 0;
   color: var(--bch-ink-muted);
-  font: 400 var(--fs-lead) / 1.45 var(--bch-font-display);
+  font: 400 var(--fs-lead) / 1.45 var(--bch-font-baca);
   text-wrap: pretty;
 }
 .bch-tulisan-byline {
@@ -59,7 +59,7 @@
   margin-top: var(--sp-5);
   /* Paling lebar 66 karakter, dan tidak lebih lebar dari judul dan gambarnya. */
   max-width: min(var(--measure), 40.5rem);
-  font-family: var(--bch-font-display);
+  font-family: var(--bch-font-baca);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   text-align: start;
@@ -159,10 +159,11 @@
   font-size: var(--fs-caption);
 }
 .bch-baca-juga .judul {
-  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
 }
 .bch-baca-juga a:hover .judul {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (min-width: 700px) {
   .bch-baca-juga ul {

@@ -65,14 +65,14 @@ export default async function Tukang({ searchParams }: Props) {
           <KisiPintu
             kolom={2}
             isi={[
-              { href: "/info/direktori/jasa", nama: "Jasa di Direktori", ket: "Pusat servis, ekspedisi, dan penukaran uang" },
-              { href: "/info/direktori/belanja", nama: "Toko dan Pasar", ket: "Bahan bangunan, pasar, dan pusat belanja" },
+              { href: "/info/direktori/jasa", ikon: "tukang", nama: "Jasa di Direktori", ket: "Pusat servis, ekspedisi, dan penukaran uang" },
+              { href: "/info/direktori/belanja", ikon: "belanja", nama: "Toko dan Pasar", ket: "Bahan bangunan, pasar, dan pusat belanja" },
             ]}
           />
         </section>
       ) : (
         <>
-      <h2 className="bch-judul-seksi bch-seksi-rapat">Jenis Jasa</h2>
+      <h2 className="bch-judul-seksi bch-judul-lepas">Jenis Jasa</h2>
       <nav aria-label="Jenis Jasa" className="bch-saring-baris">
         <Link href={tautanJasa()} prefetch={false} className="bch-pil" aria-current={jasa ? undefined : "page"}>
           Semua

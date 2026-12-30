@@ -2,11 +2,13 @@ import { salinanKecil } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import Form from "next/form";
 import Image from "next/image";
+import IkonKomik from "@/components/site/IkonKomik";
 import Link from "next/link";
 import { preload } from "react-dom";
 import JsonLd from "@/components/site/JsonLd";
+import LabelRubrik from "@/components/site/LabelRubrik";
 import SampulBeranda from "@/components/site/SampulBeranda";
-import BeritaWidget from "@/features/berita/BeritaWidget";
+import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import { daftarKata } from "@/features/budaya/data";
 import { tempatDiKategori } from "@/features/direktori/data";
 import HariIniMuat from "@/features/hari-ini/HariIniMuat";
@@ -14,7 +16,8 @@ import { ringkasKata } from "@/features/hari-ini/kata-hari-ini";
 import ModulKata from "@/features/hari-ini/ModulKata";
 import { BATAS_SATU_KOLOM, GAMBAR_DESKTOP } from "@/features/hari-ini/peta-dasar";
 import Cuplikan from "@/features/infografik/Cuplikan";
-import { tanggalTulisan } from "@/features/jurnal/data";
+import { BarisTulisan, KartuTulisan } from "@/features/jurnal/DaftarTulisan";
+import { tanggalKartu, tanggalTulisan, type Tulisan } from "@/features/jurnal/data";
 import { agendaMendatang, semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
 import MakanSekarang, { type TempatRingkas } from "@/features/makan/components/MakanSekarang";
@@ -26,6 +29,7 @@ import PetaMuat from "@/features/peta/PetaMuat";
 import { ESAI } from "@/features/sejarah/esai";
 import { grafLd, organisasi, situsWeb } from "@/lib/data-terstruktur";
 import { kaidahJudul } from "@/lib/judul";
+import { diKelompok, type Kelompok } from "@/lib/rubrik";
 import "@/features/hari-ini/beranda.css";
 import "@/features/hari-ini/media.css";
 import "@/features/infografik/infografik.css";
@@ -33,18 +37,29 @@ import "@/features/infografik/infografik.css";
 // Jumlah dihitung dari data saat build (PEDOMAN 5.3).
 const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;
 
-// Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026. Ikonnya ubin berwarna dari
-// tools/grafis/ubin.py, 320 px dengan latar yang sudah menyatu.
+// Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026. Ikonnya sama dengan yang
+// dipakai halaman tujuannya.
 const JELAJAHI = [
   { href: "/cuaca/hujan", nama: "Radar Hujan", ket: "Per Kecamatan", ikon: "radar" },
   { href: "/cuaca/gelombang", nama: "Tinggi Gelombang", ket: "Perairan Batam", ikon: "gelombang" },
   { href: "/cctv", nama: "CCTV", ket: `${MAPPED_CAMS.length} Kamera`, ikon: "cctv" },
-  { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", ikon: "transportasi" },
-  { href: "/makan", nama: "Makanan", ket: `${places.length} Tempat`, ikon: "makanan" },
-  { href: "/things-to-do", nama: "Kegiatan", ket: "Acara dan Tempat", ikon: "kegiatan" },
-  { href: "/info", nama: "Layanan Warga", ket: "Direktori", ikon: "layanan" },
+  { href: "/jalan", nama: "Transportasi", ket: "Bus, Feri, Pompong", ikon: "bus" },
+  { href: "/makan", nama: "Tempat Makan", ket: `${places.length} Tempat`, ikon: "makan" },
+  { href: "/things-to-do", nama: "Things to Do", ket: "Acara dan Tempat", ikon: "acara" },
+  { href: "/info", nama: "Layanan Warga", ket: "Direktori", ikon: "dokumen" },
 ];
 
+/** Daftar Terbaru di bawah tulisan utama: dua kolom, tiga baris. */
+const JUMLAH_TERBARU = 6;
+const JUMLAH_INFOGRAFIK = 4;
+/** Kartu dalam satu deret di bagian per rubrik. */
+const SEDERET = 3;
+
+/** Paling banyak `deret` baris kartu, dan hanya baris yang penuh. Kurang dari satu baris berarti bagiannya tidak tampil. */
+const barisPenuh = (sisa: Tulisan[], kelompok: Kelompok, deret: number) => {
+  const isi = sisa.filter((t) => diKelompok(t.rubrik, kelompok));
+  return isi.slice(0, Math.min(deret, Math.floor(isi.length / SEDERET)) * SEDERET);
+};
 const SERI = ESAI.slice(0, 5);
 const KATA = daftarKata().map(ringkasKata);
 
@@ -63,38 +78,44 @@ const MAKAN: TempatRingkas[] = urutkan(places, "featured", null)
 
 export const revalidate = 300;
 
-// Urutan di sini adalah urutan ponsel dan pembaca layar. Desktop menatanya dalam 12 kolom lewat features/hari-ini/media.css.
+/** Satu bagian berisi kartu tulisan satu kelompok rubrik. */
+function SeksiTulisan({ id, nama, href, tulisan }: { id: string; nama: string; href: string; tulisan: Tulisan[] }) {
+  if (!tulisan.length) return null;
+  return (
+    <section className="mx-seksi" aria-labelledby={id}>
+      <h2 id={id} className="mx-label">
+        <span>{nama}</span>
+        <TautanSelengkapnya href={href} tentang={nama} />
+      </h2>
+      <ul className="jd-daftar">
+        {tulisan.map((t) => (
+          <li key={t.slug}>
+            <KartuTulisan t={t} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Susunan ala media (30 Des 2026): peta Batam di puncak, tulisan utama berdampingan dengan Hari Ini di Batam dan peta
+// radarnya, daftar Terbaru, lalu satu bagian per rubrik. Isinya tulisan sendiri; judul dari media lain hanya ada di
+// halaman Berita (pemilik, 30 Des 2026). Tulisan yang sudah tampil di atas tidak diulang di bawahnya. Urutan di sini adalah urutan ponsel dan pembaca layar. Desktop menatanya dalam 12 kolom lewat features/hari-ini/media.css.
 export default async function Beranda() {
   // Peta Hari Ini hanya tampil di layar lebar; di ponsel cukup empat angka.
   preload(GAMBAR_DESKTOP, { as: "image", media: `not all and ${BATAS_SATU_KOLOM}` });
-  const [[utama], infografik, agenda] = await Promise.all([semuaTulisan(), semuaInfografik(), agendaMendatang()]);
+  const [tulisan, infografik, agenda] = await Promise.all([semuaTulisan(), semuaInfografik(), agendaMendatang()]);
+  const [utama, ...lain] = tulisan;
+  const terbaru = lain.slice(0, JUMLAH_TERBARU);
+  const sisa = lain.slice(JUMLAH_TERBARU);
 
   return (
     <>
       <SampulBeranda />
-      <div id="isi-beranda" tabIndex={-1} className="br-halaman mx">
+      <div id="isi-beranda" tabIndex={-1} className="br-halaman mx mx-atas">
         <JsonLd data={grafLd(organisasi(), situsWeb())} />
-        {/* Tanpa JavaScript tetap jalan: formulir biasa menuju /cari?q=. */}
-        <Form action="/cari" prefetch={false} role="search" className="mx-cari">
-          <input
-            className="bch-input"
-            type="search"
-            name="q"
-            enterKeyHint="search"
-            autoComplete="off"
-            placeholder="Cari tempat atau makanan"
-            aria-label="Cari tempat, makanan, atau layanan"
-          />
-          <button type="submit" className="bch-btn">
-            Cari
-          </button>
-        </Form>
-
-        <HariIniMuat ringkas />
-
         {utama && (
           <article className="mx-utama">
-            <p className="mx-label">Pilihan Redaksi</p>
             <Link href={`/jurnal/${utama.slug}`} prefetch={false}>
               <Image
                 className="bch-grafis"
@@ -103,67 +124,53 @@ export default async function Beranda() {
                 width={1200}
                 height={800}
                 unoptimized
+                loading="eager"
               />
-              <p className="bch-kicker">Jurnal · {utama.rubrik}</p>
-              <h1 className="mx-judul-utama">{utama.judul}</h1>
-              <p className="mx-ringkas">{utama.ringkasan}</p>
-              <p className="bch-data">
-                {utama.penulis} · {tanggalTulisan(utama.tanggal)}
-              </p>
+              <span className="teks">
+                <LabelRubrik nama={utama.rubrik} />
+                <h1 className="mx-judul-utama">{utama.judul}</h1>
+                <span className="mx-ringkas">{utama.ringkasan}</span>
+                <span className="jd-kaki bch-data">
+                  <b>{utama.penulis}</b>
+                  <span>{tanggalKartu(utama.tanggal)}</span>
+                  {utama.contoh && <span>Contoh</span>}
+                </span>
+              </span>
             </Link>
-            {agenda.length > 0 && (
-              <ul className="mx-terkait" aria-label="Agenda Mendatang">
-                {agenda.slice(0, 3).map((a) => (
-                  <li key={a.id}>
-                    <Link href="/things-to-do" prefetch={false}>
-                      {kaidahJudul(a.nama)}
-                      <span className="bch-data">{tanggalTulisan(a.mulai)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
           </article>
         )}
 
-        <section className="mx-seksi mx-bagian-alat" aria-labelledby="mx-jelajahi">
-          <h2 id="mx-jelajahi" className="mx-label">
-            Jelajahi Batam
-          </h2>
-          <ul className="mx-alat">
-            {JELAJAHI.map((j) => (
-              <li key={j.href}>
-                <Link href={j.href} prefetch={false}>
-                  <Image
-                    src={`/grafis/ubin/${j.ikon}.webp`}
-                    alt=""
-                    width={320}
-                    height={320}
-                    unoptimized
-                    loading="lazy"
-                  />
-                  <b>{j.nama}</b>
-                  <span>{j.ket}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <HariIniMuat ringkas />
 
-        <MakanSekarang daftar={MAKAN} total={places.length} />
+        {terbaru.length > 0 && (
+          <section className="mx-seksi mx-terbaru" aria-labelledby="mx-terbaru">
+            <h2 id="mx-terbaru" className="mx-label">
+              <span>Terbaru</span>
+              <TautanSelengkapnya href="/jurnal" tentang="Terbaru" />
+            </h2>
+            <ul>
+              {terbaru.map((x) => (
+                <li key={x.slug}>
+                  <BarisTulisan t={x} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
 
-        <BeritaWidget judul="Dari Media Lain" />
+      <div className="br-halaman mx">
+        <SeksiTulisan id="mx-berita" nama="Berita" href="/berita" tulisan={barisPenuh(sisa, "berita", 1)} />
+        <SeksiTulisan id="mx-liputan" nama="Liputan" href="/liputan" tulisan={barisPenuh(sisa, "liputan", 2)} />
 
         {infografik.length > 0 && (
           <section className="mx-seksi mx-infografik" aria-labelledby="mx-infografik">
             <h2 id="mx-infografik" className="mx-label">
               <span>Infografik</span>
-              <Link className="bch-aksi" href="/infografik" prefetch={false}>
-                Semua →
-              </Link>
+              <TautanSelengkapnya href="/infografik" tentang="Infografik" />
             </h2>
             <ul className="mx-igs">
-              {infografik.slice(0, 2).map((i) => (
+              {infografik.slice(0, JUMLAH_INFOGRAFIK).map((i) => (
                 <li key={i.slug}>
                   <Link className="mx-ig" href={`/infografik/${i.slug}`} prefetch={false}>
                     <Cuplikan i={i} />
@@ -174,6 +181,68 @@ export default async function Beranda() {
             </ul>
           </section>
         )}
+        <SeksiTulisan id="mx-opini" nama="Opini" href="/opini" tulisan={barisPenuh(sisa, "opini", 1)} />
+
+        <section className="mx-seksi mx-bagian-alat" aria-labelledby="mx-jelajahi">
+          <h2 id="mx-jelajahi" className="mx-label">
+            Jelajahi Batam
+          </h2>
+          {/* Tanpa JavaScript tetap jalan: formulir biasa menuju /cari?q=. */}
+          <Form action="/cari" prefetch={false} role="search" className="mx-cari">
+            <input
+              className="bch-input"
+              type="search"
+              name="q"
+              enterKeyHint="search"
+              autoComplete="off"
+              placeholder="Cari tempat atau makanan"
+              aria-label="Cari tempat, makanan, atau layanan"
+            />
+            <button type="submit" className="bch-btn">
+              Cari
+            </button>
+          </Form>
+          <ul className="mx-alat">
+            {JELAJAHI.map((j) => (
+              <li key={j.href}>
+                <Link href={j.href} prefetch={false}>
+                  <IkonKomik nama={j.ikon} ukuran={120} />
+                  <b>{j.nama}</b>
+                  <span>{j.ket}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <MakanSekarang daftar={MAKAN} total={places.length} />
+
+        <ModulKata daftar={KATA} />
+
+        {agenda.length > 0 && (
+          <section className="mx-seksi mx-agenda" aria-labelledby="mx-agenda">
+            <h2 id="mx-agenda" className="mx-label">
+              Agenda Mendatang
+            </h2>
+            <ul className="mx-terkait">
+              {agenda.slice(0, 3).map((a) => (
+                <li key={a.id}>
+                  <Link href="/things-to-do" prefetch={false}>
+                    {kaidahJudul(a.nama)}
+                    <span className="bch-data">{tanggalTulisan(a.mulai)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="mx-seksi mx-tempat" aria-labelledby="br-tempat">
+          <h2 id="br-tempat" className="mx-label">
+            Cari Tempat di Batam
+          </h2>
+          <PetaMuat jumlahTanpaTitik={{ hotel: JUMLAH_HOTEL }} />
+        </section>
 
         <section className="mx-seksi mx-bagian-seri" aria-labelledby="mx-seri">
           <h2 id="mx-seri" className="mx-label">
@@ -192,15 +261,6 @@ export default async function Beranda() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <ModulKata daftar={KATA} />
-
-        <section className="mx-seksi mx-tempat" aria-labelledby="br-tempat">
-          <h2 id="br-tempat" className="mx-label">
-            Cari Tempat di Batam
-          </h2>
-          <PetaMuat jumlahTanpaTitik={{ hotel: JUMLAH_HOTEL }} />
         </section>
       </div>
     </>

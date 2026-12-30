@@ -1,6 +1,5 @@
 /* Siapa di Balik Nama Jalan. Warna hanya dari token. */
 .nj-bagian {
-  margin-top: var(--bch-space-7);
   scroll-margin-top: var(--bch-space-5);
 }
 .nj-filter {

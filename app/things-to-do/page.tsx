@@ -10,7 +10,7 @@ import { agendaMendatang } from "@/features/konten/baca";
 import "@/features/budaya/budaya.css";
 
 export const metadata: Metadata = {
-  title: "Tempat dan Kegiatan",
+  title: "Things to Do",
   description: "Acara di Batam sepanjang tahun dan tempat untuk dikunjungi.",
 };
 
@@ -22,12 +22,12 @@ const ARTI_STATUS = [
 ] as const;
 
 const TEMPAT = [
-  { kategori: "wisata", nama: "Wisata" },
-  { kategori: "ruang_publik", nama: "Ruang Publik" },
-  { kategori: "budaya", nama: "Museum dan Budaya" },
-  { kategori: "landmark", nama: "Penanda Kota" },
-  { kategori: "olahraga", nama: "Olahraga" },
-  { kategori: "belanja", nama: "Belanja" },
+  { kategori: "wisata", nama: "Wisata", ikon: "pantai" },
+  { kategori: "ruang_publik", nama: "Ruang Publik", ikon: "taman" },
+  { kategori: "budaya", nama: "Museum dan Budaya", ikon: "museum" },
+  { kategori: "landmark", nama: "Penanda Kota", ikon: "penanda" },
+  { kategori: "olahraga", nama: "Olahraga", ikon: "olahraga" },
+  { kategori: "belanja", nama: "Belanja", ikon: "belanja" },
 ] as const;
 
 export const revalidate = 300;
@@ -48,6 +48,7 @@ export default async function ThingsToDo() {
           isi={TEMPAT.map((t) => ({
             href: `/info/direktori/${slugKategori(t.kategori)}`,
             nama: t.nama,
+            ikon: t.ikon,
             ket: `${tempatDiKategori(t.kategori).length.toLocaleString("id-ID")} tempat`,
           }))}
         />

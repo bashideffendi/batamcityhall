@@ -56,7 +56,20 @@ node tools/grafis/hidangan.mjs --kontak <folder>
 
 `ikon.json` memuat glyph ikon garis (24 × 24), kelompok dan warna penanda peta, emoji untuk gaya B, dan kategori direktori. Ubah menjadi komponen di `components/map/icons.tsx`.
 
-## Gambar Kartu dan Ikon Buatan Codex (16 Nov 2026)
+## Ilustrasi Komik Buatan Codex (30 Des 2026, yang dipakai sekarang)
+
+Semua ikon, hidangan, dan ilustrasi tulisan bergaya komik editorial (PEDOMAN blok "Tampilan media dan rubrik" butir 17 dan 18). Uraian gayanya `codex/gaya-komik.txt` (ilustrasi tulisan), `codex/gaya-ikon.txt` (ikon), dan `codex/gaya-makanan.txt` (hidangan). Isi gambarnya di `codex/manifes-*.json`.
+
+1. Buat gambarnya: `GAYA_FILE=tools/grafis/codex/gaya-ikon.txt node tools/grafis/codex/gambar-codex.mjs tools/grafis/codex/manifes-ikon.json <folder hasil> 4`. Ikon dan hidangan dibuat beberapa sekaligus dalam satu lembar supaya senada dan hemat kuota.
+2. Potong lembarnya: `python tools/grafis/potong-ikon.py ikon <folder hasil>` atau `... hidangan <folder hasil>`. Hasilnya di `public/grafis/komik/`, `public/grafis/hidangan/`, dan `public/grafis/panduan/`.
+3. Buat salinan kecil: `node scripts/buat-varian-gambar.mjs`. Skrip ini juga menulis ulang `public/kartu-pos/layar/`; kembalikan bila tidak sengaja berubah.
+4. Naikkan `VERSI_ILUSTRASI` di `lib/ilustrasi.ts` supaya peramban tidak memakai gambar lama.
+
+Ganti satu set sekaligus, jangan mencampur gaya lama dan baru.
+
+## Gambar Kartu dan Ikon Buatan Codex (16 Nov 2026, sudah diganti)
+
+Bagian ini catatan lama. Gambar cat airnya sudah dihapus dari `public/grafis/`, kecuali Kartu Pos.
 
 Pemilik meminta gambar kartu dan ikon dirancang ulang dengan Codex, bergaya sketsa tinta dengan cat air, dan padu bila dilihat bersamaan (PEDOMAN blok "Peta cuaca, menu ponsel, dan gambar kartu, 16 Nov 2026" butir 8).
 
@@ -70,4 +83,4 @@ GAYA_FILE=tools/grafis/codex/gaya-sketsa.txt node tools/grafis/codex/gambar-code
 
 Hasil mentah PNG disimpan di luar repo. Set 61 grafis di `public/grafis/` diganti pada 2 Desember 2026. Simpan ilustrasi hidangan tanpa bingkai dan pertahankan latar transparan pada varian kecilnya. Pastikan kartu Radar Hujan dan Tinggi Gelombang memakai ukuran, bingkai, dan geometri Batam yang sama. Ambil bentuk pulau dari geometri proyek. Gunakan contoh citra asli untuk lapisan hujan. Kredit ilustrasi AI dan citra radar ada di Kolofon.
 
-`ubin.py` memotong lembar ikon Codex (`codex/manifes-ubin.json`, gaya `codex/gaya-ubin.txt`) menjadi ubin berwarna untuk beranda (`public/grafis/ubin/`).
+`ubin.py` (tidak dipakai lagi) memotong lembar ikon Codex (`codex/manifes-ubin.json`, gaya `codex/gaya-ubin.txt`) menjadi ubin berwarna untuk beranda (`public/grafis/ubin/`).

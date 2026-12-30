@@ -42,10 +42,11 @@
   color: var(--bch-link);
 }
 .ig-kartu-judul {
-  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
 }
 .ig-kartu:hover .ig-kartu-judul {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .ig-kartu-ringkas {
   font-size: var(--fs-ui);
@@ -261,7 +262,7 @@
 }
 .ig-judul {
   max-width: 78%;
-  font: 400 7.6cqi/1.04 var(--bch-font-display);
+  font: 400 7.6cqi/1.04 var(--bch-font-baca);
   letter-spacing: -0.015em;
 }
 .ig-angka {

@@ -75,7 +75,7 @@ export default function DaftarBerita() {
             const penuh = Boolean(topik) || terbuka.includes(t.id) || t.item.length <= AWAL + 1;
             return (
               <section key={t.id} className="bch-berita-topik" aria-labelledby={`topik-${t.id}`} data-topik={t.id}>
-                <h2 id={`topik-${t.id}`}>{t.nama}</h2>
+                <h3 id={`topik-${t.id}`}>{t.nama}</h3>
                 <ul className="bch-berita-daftar">
                   {(penuh ? t.item : t.item.slice(0, AWAL)).map((b) => (
                     <ItemBerita key={b.tautan} berita={b} waktu={waktuLengkap} />

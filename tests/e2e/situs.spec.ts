@@ -44,7 +44,7 @@ test.describe("teks wajib", () => {
       const footer = page.locator("footer");
       await expect(footer).toContainText(KAKI);
       await expect(footer.locator(".bch-footer-atas")).toBeVisible();
-      // Kaki situs berisi tentang situs, kebijakan, dan newsletter, bukan menu.
+      // Kaki situs berisi tentang situs, nomor darurat, kebijakan, dan newsletter, bukan menu.
       await expect(footer.getByRole("link", { name: "Radar Hujan" })).toHaveCount(0);
       await expect(footer.getByText("Newsletter", { exact: true })).toBeVisible();
       await expect(footer.locator(".bch-footer-bawah")).toBeVisible();
@@ -89,10 +89,11 @@ test.describe("halaman", () => {
 
   test("font situs benar-benar terpasang, bukan fallback", async ({ page }) => {
     await page.goto("/tentang");
-    const serif = await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily);
-    expect(serif).toMatch(/Newsreader/);
-    const sans = await page.locator("body").evaluate((el) => getComputedStyle(el).fontFamily);
-    expect(sans).toMatch(/Plus_Jakarta_Sans|Plus Jakarta Sans/);
+    // Judul dan antarmuka Plus Jakarta Sans, teks panjang Newsreader (30 Des 2026).
+    for (const sel of ["h1", "body"])
+      expect(await page.locator(sel).evaluate((el) => getComputedStyle(el).fontFamily), sel).toMatch(/Plus_Jakarta_Sans|Plus Jakarta Sans/);
+    await page.goto("/jurnal/nongsa-dan-mandat-1829");
+    expect(await page.locator(".bch-tulisan-isi p").first().evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Newsreader/);
   });
 });
 

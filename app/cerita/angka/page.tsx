@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AngkaBatam() {
   return (
     <div className="bch-page">
-      <PembukaHalaman judul="Batam dalam Angka" gambar="angka">
+      <PembukaHalaman judul="Batam dalam Angka">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>
 
@@ -42,8 +42,8 @@ export default function AngkaBatam() {
       </ul>
 
       {KELOMPOK_FAKTA.filter((k) => k.baris.length > 0).map((k) => (
-        <section key={k.topik} className="mt-7" aria-labelledby={`fakta-${k.topik}`}>
-          <h2 id={`fakta-${k.topik}`} className="mb-2">
+        <section key={k.topik} className="bch-seksi-rapat" aria-labelledby={`fakta-${k.topik}`}>
+          <h2 id={`fakta-${k.topik}`} className="bch-judul-seksi">
             {k.judul}
           </h2>
           {k.lede && <p className="bch-measure mt-0">{k.lede}</p>}
@@ -76,8 +76,8 @@ export default function AngkaBatam() {
         </section>
       ))}
 
-      <section className="mt-7" aria-labelledby="judul-luas">
-        <h2 id="judul-luas" className="mb-2">
+      <section className="bch-seksi-rapat" aria-labelledby="judul-luas">
+        <h2 id="judul-luas" className="bch-judul-seksi">
           Luas dan Investasi
         </h2>
         <div className="bch-table-wrap">
@@ -108,8 +108,8 @@ export default function AngkaBatam() {
       </section>
 
       {ANGKA_RESMI.map((k) => (
-        <section key={k.judul} className="mt-7" aria-labelledby={`resmi-${k.judul}`}>
-          <h2 id={`resmi-${k.judul}`} className="mb-2">
+        <section key={k.judul} className="bch-seksi-rapat" aria-labelledby={`resmi-${k.judul}`}>
+          <h2 id={`resmi-${k.judul}`} className="bch-judul-seksi">
             {k.judul}
           </h2>
           {k.lede && <p className="bch-measure mt-0">{k.lede}</p>}
@@ -141,8 +141,8 @@ export default function AngkaBatam() {
         </section>
       ))}
 
-      <section className="mt-7" aria-labelledby="judul-linimasa">
-        <h2 id="judul-linimasa" className="mb-2">
+      <section className="bch-seksi-rapat" aria-labelledby="judul-linimasa">
+        <h2 id="judul-linimasa" className="bch-judul-seksi">
           Linimasa Singkat
         </h2>
         <p className="bch-measure mt-0">

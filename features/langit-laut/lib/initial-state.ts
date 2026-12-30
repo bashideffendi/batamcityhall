@@ -14,7 +14,6 @@ export type InitialState = {
   view: ViewKey;
   /** kamera dari link ?cam= (dibuka dengan tombol putar dulu, tidak auto-narik) */
   cam: Cam | null;
-  collapsed: boolean;
   recentCams: Cam[];
   /** petunjuk "Ketuk Pin atau Angka…" masih perlu ditampilkan */
   camHint: boolean;
@@ -54,8 +53,6 @@ export function readInitialState(mode: Mode): InitialState {
   return {
     view,
     cam,
-    // Di ponsel lembar bawah mulai tertutup: peta penuh, judul, ringkasan, dan tab (PEDOMAN 4.6).
-    collapsed: readPref(PREF.collapsed) !== "0",
     recentCams,
     // pernah memilih kamera = sudah paham, petunjuk tak perlu
     camHint: readPref(PREF.camHint) !== "1" && recentCams.length === 0,

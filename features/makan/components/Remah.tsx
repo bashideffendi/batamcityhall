@@ -6,11 +6,14 @@ import { grafLd, remahLd } from "@/lib/data-terstruktur";
 import { useI18n } from "../lib/i18n";
 
 /** Remah roti halaman Makanan. */
-export default function Remah({ isi }: { isi: { teks: string; href?: string }[] }) {
+export default function Remah({ isi, diMenu = false }: { isi: { teks: string; href?: string }[]; diMenu?: boolean }) {
   const { t } = useI18n();
+  const data = <JsonLd data={grafLd(remahLd(isi.map((x) => ({ nama: x.teks, href: x.href }))))} />;
+  // Halaman yang sudah menyala di submenu tidak menulis jejaknya lagi.
+  if (diMenu) return data;
   return (
     <nav className="bch-remah" aria-label={t("breadcrumb")}>
-      <JsonLd data={grafLd(remahLd(isi.map((x) => ({ nama: x.teks, href: x.href }))))} />
+      {data}
       {isi.map((x, i) => (
         <span key={x.teks}>
           {i > 0 && " / "}

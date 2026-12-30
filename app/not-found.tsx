@@ -20,7 +20,7 @@ export default function NotFound() {
           Nomor Darurat
         </Link>
         <Link href="/makan" className="bch-btn" data-variant="ghost">
-          Makanan
+          Tempat Makan
         </Link>
         <Link href="/info/direktori" className="bch-btn" data-variant="ghost">
           Direktori

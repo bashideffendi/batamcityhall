@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DaftarGempa from "@/features/langit-laut/components/DaftarGempa";
-import "@/features/langit-laut/cuaca.css";
+import "@/features/langit-laut/papan.css";
 
 export const metadata: Metadata = {
   title: "Gempa Terkini",
@@ -9,11 +9,8 @@ export const metadata: Metadata = {
 
 export default function GempaHalaman() {
   return (
-    <div className="bch-page cu-halaman-teks">
-      <h1 className="m-0">Gempa Terkini</h1>
-      <p className="bch-lede">
-        Daftar mencakup seluruh Indonesia.
-      </p>
+    <div className="bch-page">
+      <h1 className="sr-only">Gempa Terkini</h1>
       <DaftarGempa />
     </div>
   );

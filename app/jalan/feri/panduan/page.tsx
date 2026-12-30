@@ -19,8 +19,8 @@ export default function Panduan() {
           organisasi(),
         )}
       />
-      <Remah jejak={[{ nama: "Feri", href: "/jalan/feri" }]} kini="Panduan Menyeberang" tampil="Panduan" />
-      <h1 className="mt-2">Panduan Menyeberang</h1>
+      <Remah jejak={[{ nama: "Feri", href: "/jalan/feri" }]} kini="Panduan Menyeberang" diMenu />
+      <h1 className="sr-only">Panduan Menyeberang</h1>
       <p className="bch-lede">{LEDE}</p>
 
       <div className="bch-prose mt-5">

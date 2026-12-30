@@ -12,7 +12,8 @@ export const maxDuration = 10;
 
 const FETCH_TIMEOUT_MS = 8000;
 const LAST_GOOD_MAX_MS = 6 * 3600 * 1000;
-const SLOTS = 4;
+// Sehari penuh: 8 slot 3-jaman di papan Cuaca, ditambah satu yang baru lewat untuk keadaan sekarang.
+const SLOTS = 9;
 // Slot = prakiraan sesaat tiap 3 jam. Yang sudah lewat > 90 menit tidak lagi mewakili "kini".
 const PAST_TOLERANCE_MS = 90 * 60 * 1000;
 const OK_HEADERS = { "Cache-Control": "public, s-maxage=900, stale-while-revalidate=1800" };

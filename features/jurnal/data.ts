@@ -32,6 +32,8 @@ export type Tulisan = {
   rujukan?: string[];
   /** Halaman lain di situs ini yang dipilih redaksi untuk Baca Juga. */
   terkait?: BacaJuga[];
+  /** Tulisan karangan dari ./contoh, hanya di laptop. */
+  contoh?: true;
 };
 
 export type BacaJuga = { judul: string; href: string; jenis: string };
@@ -41,7 +43,7 @@ export const TULISAN: Tulisan[] = [...(tulisanRaw as Tulisan[])].sort((a, b) => 
 
 export const cariTulisan = (slug: string) => TULISAN.find((t) => t.slug === slug);
 
-export const KET_ILUSTRASI = "Ilustrasi cat air, dibuat dengan AI.";
+export const KET_ILUSTRASI = "Ilustrasi dibuat dengan AI.";
 
 /** Sampai tiga bacaan lain: pilihan redaksi dulu, lalu tulisan serubrik, tulisan lain, dan infografik. */
 export function bacaJuga(
@@ -64,6 +66,12 @@ export function bacaJuga(
   const pilihan = (t.terkait ?? []).flatMap((b) => (/^\/(jurnal|infografik)\//.test(b.href) ? (tayang.get(b.href) ?? []) : b));
   return [...new Map([...pilihan, ...otomatis].map((b) => [b.href, b])).values()].slice(0, jumlah);
 }
+
+/** Tanggal pendek untuk kartu: 29 Des 2026. */
+export const tanggalKartu = (iso: string) =>
+  new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
 
 export const tanggalTulisan = (iso: string) =>
   new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(

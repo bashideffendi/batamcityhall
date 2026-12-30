@@ -5,7 +5,7 @@ import { TOKOH } from "@/features/nama-jalan/data";
 import { ESAI } from "@/features/sejarah/esai";
 import type { KelompokBacaan } from "./admin/EditorJurnal";
 import type { PilihanInfografik } from "./admin/SimpulInfografik";
-import { semuaInfografik, semuaTulisan } from "./baca";
+import { semuaInfografik, tulisanTerbit } from "./baca";
 
 const urutJudul = (a: { judul: string }, b: { judul: string }) => a.judul.localeCompare(b.judul, "id");
 
@@ -13,9 +13,9 @@ const urutJudul = (a: { judul: string }, b: { judul: string }) => a.judul.locale
 export async function pilihanBacaan(
   kecuali: string | undefined,
 ): Promise<{ bacaan: KelompokBacaan[]; infografik: PilihanInfografik[]; slugRepo: string[] }> {
-  const [tulisan, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
+  const [tulisan, infografik] = await Promise.all([tulisanTerbit(), semuaInfografik()]);
   const bacaan: KelompokBacaan[] = [
-    { nama: "Jurnal", isi: tulisan.filter((t) => t.slug !== kecuali).map((t) => ({ judul: t.judul, href: `/jurnal/${t.slug}`, jenis: t.rubrik })) },
+    { nama: "Tulisan", isi: tulisan.filter((t) => t.slug !== kecuali).map((t) => ({ judul: t.judul, href: `/jurnal/${t.slug}`, jenis: t.rubrik })) },
     { nama: "Infografik", isi: infografik.map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })) },
     { nama: "Seri Sejarah", isi: ESAI.map((e) => ({ judul: e.judul, href: `/cerita/sejarah#${e.id}`, jenis: "Seri Sejarah" })) },
     { nama: "Kampung Tua", isi: KAMPUNG.map((k) => ({ judul: k.nama, href: `/cerita/kampung-tua/${k.id}`, jenis: "Kampung Tua" })).sort(urutJudul) },

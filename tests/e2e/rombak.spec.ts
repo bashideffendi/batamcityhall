@@ -23,91 +23,141 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const KELOMPOK = ["Hari Ini", "Makan", "Jelajah", "Layanan", "Baca", "Data"];
+const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Asal-Usul"];
+const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik"];
+const teksBersih = (d: string[]) => d.map((t) => t.trim());
 
 test.describe("menu", () => {
-  test("Beranda, enam kelompok, dan Cari dalam satu baris, tanpa burger dan tanpa Lainnya", async ({ page }) => {
-    await page.goto("/");
-    const nav = page.locator('nav[aria-label="Bagian situs"]');
-    const tautan = nav.locator(".bch-menu-gulir > a, .bch-menu-butir > a");
-    expect((await tautan.allTextContents()).map((t) => t.trim())).toEqual(["Beranda", ...KELOMPOK, "Cari"]);
-    await expect(page.getByRole("button", { name: /Buka menu|Lainnya/ })).toHaveCount(0);
-    const tengah = await tautan.evaluateAll((el) => el.map((e) => { const k = e.getBoundingClientRect(); return k.top + k.height / 2; }));
-    expect(Math.max(...tengah) - Math.min(...tengah)).toBeLessThanOrEqual(2);
-    // Sasaran sentuh minimal 44 px, dan halaman tidak ikut bergeser ke samping.
-    const tinggi = await tautan.evaluateAll((el) => el.map((e) => e.getBoundingClientRect().height));
-    expect(Math.min(...tinggi)).toBeGreaterThanOrEqual(44);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-  });
-
-  test("Beranda aktif hanya di beranda, kelompok aktif di halamannya", async ({ page }) => {
-    const beranda = () => page.locator('nav[aria-label="Bagian situs"] a.bch-menu-beranda');
-    await page.goto("/");
-    await expect(beranda()).toHaveAttribute("aria-current", "page");
-    await page.goto("/cerita/angka");
-    await expect(beranda()).toHaveAttribute("href", "/");
-    await expect(beranda()).not.toHaveAttribute("aria-current", "page");
-    const aktif = page.locator('.bch-menu-butir > a[aria-current="page"]');
-    await expect(aktif).toHaveText("Data");
-    // Di ponsel kelompok yang sedang dibuka digeser ke dalam layar.
-    const kotak = await aktif.boundingBox();
-    expect(kotak?.x ?? -1).toBeGreaterThanOrEqual(0);
-    expect((kotak?.x ?? 0) + (kotak?.width ?? 0)).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
-  });
-
-  test("menu tetap di atas layar saat halaman digulir", async ({ page }) => {
-    for (const h of ["/", "/jurnal/nongsa-dan-mandat-1829"]) {
+  test("info kota di baris paling atas, rubrik di bawahnya, tanpa burger dan tanpa Lainnya", async ({ page }) => {
+    for (const h of ["/", "/tentang"]) {
       await page.goto(h);
-      await page.evaluate(() => window.scrollTo(0, 900));
-      await expect.poll(() => page.locator(".bch-pita-menu").evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(0);
+      const info = page.locator('nav[aria-label="Info Kota"]');
+      expect((await info.boundingBox())?.y, h).toBe(0);
+      expect(teksBersih(await info.locator(".bch-info-gulir a").allTextContents()), h).toEqual(INFO);
+      const rubrik = page.locator('nav[aria-label="Rubrik"] .bch-menu-butir > a');
+      expect(teksBersih(await rubrik.allTextContents()), h).toEqual(RUBRIK);
+      // Keempat rubrik terlihat sekaligus, juga di ponsel, dan satu baris.
+      for (const a of await rubrik.all()) await expect(a).toBeInViewport({ ratio: 1 });
+      const kotak = await page.locator(".bch-info a, .bch-menu-butir > a").evaluateAll((el) => el.map((e) => e.getBoundingClientRect().height));
+      expect(Math.min(...kotak), h).toBeGreaterThanOrEqual(44);
+      await expect(page.getByRole("button", { name: /Buka menu|Lainnya/ })).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), h).toBeLessThanOrEqual(0);
     }
   });
 
-  test("layar lebar: tombol panah membuka isi kelompok, Esc menutup dan fokus kembali", async ({ page }, info) => {
-    test.skip(info.project.name === "hp", "di ponsel isi kelompok tampil sebagai submenu halaman");
-    await page.goto("/");
-    const nav = page.locator('nav[aria-label="Bagian situs"]');
-    const tombol = nav.getByRole("button", { name: "Isi Baca" });
-    await expect(tombol).toHaveAttribute("aria-expanded", "false");
-    await tombol.press("Enter");
-    await expect(tombol).toHaveAttribute("aria-expanded", "true");
-    await expect(nav.getByRole("link", { name: "Dari Media Lain" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(nav.getByRole("link", { name: "Dari Media Lain" })).toBeHidden();
-    await expect(tombol).toBeFocused();
-    // Hanya satu panel terbuka, dan memilih isinya menutup panel.
-    await tombol.click();
-    await nav.getByRole("button", { name: "Isi Layanan" }).click();
-    await expect(tombol).toHaveAttribute("aria-expanded", "false");
-    await nav.getByRole("link", { name: "Bantuan Hukum" }).click();
-    await expect(page).toHaveURL(/\/info\/bantuan-hukum$/);
-    await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
-  });
-
-  test("submenu berisi semua halaman kelompoknya dan menandai yang dibuka", async ({ page }) => {
-    await page.goto("/cerita/kamus");
-    const sub = page.locator('nav.bch-submenu[aria-label="Baca"]');
-    await expect(sub.locator("a").first()).toHaveText("Jurnal");
-    await expect(sub.locator('[aria-current="page"]')).toHaveText("Kamus");
-    await expect(sub.locator('[aria-current="page"]')).toBeInViewport();
-  });
-
-  test("submenu hanya memuat isi bagian yang dibuka, dan di layar lebar muat satu baris", async ({ page }, info) => {
-    for (const [h, tidakAda] of [["/cuaca/hujan", "Pompong"], ["/jalan/feri", "Radar Hujan"], ["/jurnal", "Kamus"], ["/info", "Kirim Rekomendasi"]]) {
+  test("Darurat 112 selalu terlihat di baris paling atas, nomor lain di kaki situs", async ({ page }) => {
+    for (const h of ["/", "/jalan/peta"]) {
       await page.goto(h);
-      const sub = page.locator(".bch-submenu-dalam");
-      await expect(sub.getByRole("link", { name: tidakAda, exact: true }), h).toHaveCount(0);
-      if (info.project.name === "desktop") expect(await sub.evaluate((e) => e.scrollWidth - e.clientWidth), h).toBeLessThanOrEqual(0);
+      const darurat = page.locator(".bch-info").getByRole("link", { name: "Darurat 112", exact: true });
+      await expect(darurat, h).toBeInViewport({ ratio: 1 });
+      await expect(darurat, h).toHaveAttribute("href", "/info/darurat");
+    }
+    const kaki = page.getByRole("navigation", { name: "Nomor Darurat" }).getByRole("link");
+    expect(await kaki.evaluateAll((a) => a.map((x) => x.getAttribute("href")))).toEqual(["tel:112", "tel:110", "tel:113", "tel:115", "tel:119"]);
+  });
+
+  test("menu yang sedang dibuka ditandai, dan di ponsel digeser ke dalam layar", async ({ page }) => {
+    for (const [h, sel, nama] of [
+      ["/cerita/angka", ".bch-menu-butir", "Infografik"],
+      ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
+      ["/cerita/sejarah", ".bch-info-gulir", "Asal-Usul"],
+    ]) {
+      await page.goto(h);
+      const aktif = page.locator(`${sel} > a[aria-current="page"]`);
+      await expect(aktif, h).toHaveText(nama);
+      await expect(aktif, h).toBeInViewport({ ratio: 0.9 });
+    }
+  });
+
+  test("menu rubrik tetap di atas layar saat halaman digulir", async ({ page }, info) => {
+    for (const h of ["/", "/jurnal/nongsa-dan-mandat-1829"]) {
+      await page.goto(h);
+      await page.evaluate(() => window.scrollTo(0, 900));
+      const puncak = page.locator(info.project.name === "hp" ? ".bch-pita-menu" : ".bch-kepala");
+      await expect.poll(() => puncak.evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(0);
+    }
+  });
+
+  test("layar lebar: dropdown Liputan berisi delapan rubrik dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "di ponsel Liputan membuka halamannya");
+    const kartu = { href: "/jurnal/tulisan-uji", judul: "Judul Uji Kuliner", gambar: "/grafis/kecil/cerita-nongsa.webp" };
+    await page.route("**/api/menu", (r) => r.fulfill({ json: { kuliner: [kartu] } }));
+    await page.goto("/");
+    const tombol = page.getByRole("button", { name: "Isi Liputan" });
+    await expect(tombol).toHaveAttribute("aria-expanded", "false");
+    await tombol.click();
+    const panel = page.locator(".bch-menu-panel");
+    await expect(panel).toBeVisible();
+    expect(teksBersih(await panel.locator(".rubrik a").allTextContents())).toEqual([
+      "Batam Arus Bawah",
+      "Ekonomi & Bisnis",
+      "Teknologi",
+      "Otomotif",
+      "Olahraga",
+      "Kuliner",
+      "Seni & Budaya",
+      "Musik & Film",
+    ]);
+    await expect(panel).toContainText("Belum ada tulisan.");
+    await panel.getByRole("link", { name: "Kuliner" }).hover();
+    await expect(panel.getByRole("link", { name: "Judul Uji Kuliner" })).toHaveAttribute("href", "/jurnal/tulisan-uji");
+    // Esc menutup dan mengembalikan fokus; klik di luar juga menutup.
+    await tombol.focus();
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(tombol).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(panel).toBeVisible();
+    await page.mouse.click(20, 700);
+    await expect(panel).toBeHidden();
+    await tombol.click();
+    await panel.getByRole("link", { name: "Otomotif" }).click();
+    await expect(page).toHaveURL(/\/liputan\/otomotif$/);
+    await expect(panel).toBeHidden();
+  });
+
+  test("ponsel: Liputan membuka halamannya, rubriknya jadi submenu", async ({ page }, info) => {
+    test.skip(info.project.name !== "hp", "hanya layar sempit");
+    await page.goto("/");
+    await expect(page.getByRole("button", { name: "Isi Liputan" })).toBeHidden();
+    await page.locator(".bch-menu").getByRole("link", { name: "Liputan", exact: true }).click();
+    await expect(page).toHaveURL(/\/liputan$/);
+    await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
+    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(9);
+  });
+
+  test("rubrik yang belum punya tulisan tetap terbuka, dengan keterangan dan tanpa indeks", async ({ page }) => {
+    for (const h of ["/liputan/otomotif", "/opini"]) {
+      await page.goto(h);
+      await expect(page.locator(".jd-kosong"), h).toContainText("Belum ada tulisan di");
+      await expect(page.locator('meta[name="robots"]'), h).toHaveAttribute("content", /noindex/);
+    }
+    expect((await page.request.get("/liputan/bukan-rubrik")).status()).toBe(404);
+  });
+
+  test("submenu berisi halaman di dalam menunya dan menandai yang dibuka", async ({ page }) => {
+    await page.goto("/cerita/nama-jalan");
+    const sub = page.locator('nav.bch-submenu[aria-label="Asal-Usul"]');
+    expect(teksBersih(await sub.locator("a").allTextContents())).toEqual(["Semua Cerita", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"]);
+    await expect(sub.locator('[aria-current="page"]')).toHaveText("Nama Jalan");
+    await expect(sub.locator('[aria-current="page"]')).toBeInViewport();
+    // Kamus tidak masuk menu, tetapi pintunya ada di halaman Asal-Usul.
+    await page.goto("/cerita");
+    await expect(page.locator('main a[href="/cerita/kamus"]')).toHaveCount(1);
+  });
+
+  test("di layar lebar submenu muat satu baris", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "di ponsel submenu digeser");
+    for (const h of ["/cuaca/hujan", "/jalan/feri", "/info", "/liputan", "/makan"]) {
+      await page.goto(h);
+      expect(await page.locator(".bch-submenu-dalam").evaluate((e) => e.scrollWidth - e.clientWidth), h).toBeLessThanOrEqual(0);
     }
   });
 
   test("peta transportasi di ujung submenu, bukan di antara Trans Batam dan Feri", async ({ page }) => {
     await page.goto("/jalan/trans-batam");
-    const sub = page.locator('nav.bch-submenu[aria-label="Hari Ini"] a');
-    const label = (await sub.allTextContents()).map((t) => t.trim());
-    expect(label.slice(-6)).toEqual(["Transportasi", "Trans Batam", "Feri", "Pompong", "Panduan Menyeberang", "Peta Transportasi"]);
-    expect(label.at(-1)).toBe("Peta Transportasi");
-    expect(label.indexOf("Peta Transportasi")).not.toBe(label.indexOf("Trans Batam") + 1);
+    const sub = page.locator('nav.bch-submenu[aria-label="Transportasi"] a');
+    expect(teksBersih(await sub.allTextContents())).toEqual(["Hari Ini", "Trans Batam", "Feri", "Pompong", "Panduan Menyeberang", "Peta Transportasi"]);
     await expect(sub.last()).toHaveAttribute("href", "/jalan/peta");
   });
 
@@ -120,78 +170,44 @@ test.describe("menu", () => {
     }
   });
 
-  test("baris darurat 112 110 113 115 119 ada di puncak halaman, di beranda menjadi tombol Darurat", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator(".bch-darurat")).toHaveCount(0);
-    await expect(page.locator(".bch-sampul").getByRole("link", { name: "Darurat", exact: true })).toHaveAttribute("href", "/info/darurat");
-    for (const h of ["/tentang", "/jalan/peta"]) {
-      await page.goto(h);
-      const baris = page.locator(".bch-darurat");
-      await expect(baris).toBeVisible();
-      const nomor = (await baris.locator("li b").allTextContents()).map((t) => t.trim());
-      expect(nomor).toEqual(["112", "110", "113", "115", "119"]);
-    }
-  });
-
   test("layar lebar: nama situs, menu, satu ikon cari, dan tema dalam satu baris", async ({ page }, info) => {
     test.skip(info.project.name === "hp", "di ponsel nama situs satu baris di atas menu");
-    // Tablet: nama situs di atas menu, tetapi ikon carinya tetap satu.
-    for (const w of [720, 820]) {
-      await page.setViewportSize({ width: w, height: 1000 });
-      await page.goto("/tentang");
-      await expect(page.locator("header.bch-kepala").getByRole("link", { name: "Cari", exact: true })).toHaveCount(1);
-    }
     for (const [w, h] of [
       [1024, 768],
       [1366, 850],
     ]) {
       await page.setViewportSize({ width: w, height: h });
-      await page.goto("/tentang");
+      await page.goto("/jurnal");
       const kepala = page.locator("header.bch-kepala");
       await expect(kepala.getByRole("link", { name: "Cari", exact: true })).toHaveCount(1);
-      const tengah = await kepala
-        .locator(".bch-wordmark, .bch-menu-butir > a, .bch-menu-cari, .bch-nav-tools button")
-        .evaluateAll((el) =>
-          el.map((e) => {
-            const k = e.getBoundingClientRect();
-            return k.top + k.height / 2;
-          }),
-        );
+      const kotak = await kepala.locator(".bch-wordmark, .bch-menu-butir, .bch-nav-tools > *").evaluateAll((el) =>
+        el.map((e) => {
+          const k = e.getBoundingClientRect();
+          return { tengah: k.top + k.height / 2, kiri: k.left, kanan: k.right };
+        }),
+      );
+      const tengah = kotak.map((k) => k.tengah);
       expect(Math.max(...tengah) - Math.min(...tengah), `${w}`).toBeLessThanOrEqual(2);
-      // Tidak ada bagian yang bertumpuk: menu muat di antara nama situs dan tombol tema.
-      const tepi = await kepala
-        .locator(".bch-wordmark, .bch-menu-beranda, .bch-menu-cari, .bch-nav-tools button")
-        .evaluateAll((el) =>
-          el.map((e) => {
-            const k = e.getBoundingClientRect();
-            return [k.left, k.right];
-          }),
-        );
-      for (let i = 1; i < tepi.length; i++) expect(tepi[i][0], `${w}`).toBeGreaterThanOrEqual(tepi[i - 1][1] - 1);
-      // Darurat, kepala, submenu: judul halaman mulai jauh lebih atas daripada 250 px sebelumnya.
-      await page.goto("/jurnal");
+      // Tidak ada bagian yang bertumpuk, dan semua info kota muat tanpa digeser.
+      for (let i = 1; i < kotak.length; i++) expect(kotak[i].kiri, `${w}`).toBeGreaterThanOrEqual(kotak[i - 1].kanan - 1);
+      expect(await page.locator(".bch-info-gulir").evaluate((e) => e.scrollWidth - e.clientWidth), `${w}`).toBeLessThanOrEqual(0);
       expect((await page.getByRole("heading", { level: 1 }).boundingBox())?.y ?? 999, `${w}`).toBeLessThanOrEqual(190);
     }
   });
 
-  test("ikon cari di kepala menuju /cari", async ({ page }, info) => {
-    await page.goto("/tentang");
-    const wadah = page.locator(info.project.name === "hp" ? ".bch-nav-tools" : "header.bch-kepala");
-    await wadah.getByRole("link", { name: "Cari", exact: true }).click();
+  test("ikon cari di kepala menuju /cari", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("header.bch-kepala").getByRole("link", { name: "Cari", exact: true }).click();
     await expect(page).toHaveURL(/\/cari$/);
     await expect(page.getByRole("searchbox", { name: "Cari di Barelang.co" })).toBeFocused();
   });
 });
 
 test.describe("kotak cari di beranda", () => {
-  test("satu-satunya kotak cari ada di antara menu dan Hari Ini, dan membuka hasilnya", async ({ page }) => {
+  test("kotak cari ada di Jelajahi Batam dan membuka hasilnya", async ({ page }) => {
     await page.goto("/");
-    const kotak = page.getByRole("searchbox", { name: "Cari tempat, makanan, atau layanan" });
-    await expect(kotak).toBeInViewport({ ratio: 1 });
-    await expect(page.locator(".bch-sampul").getByRole("link", { name: "Cari", exact: true })).toHaveCount(0);
-    const y = async (sel: string) => (await page.locator(sel).boundingBox())?.y ?? 0;
-    expect(await y(".mx-cari")).toBeGreaterThan(await y(".bch-pita-menu"));
-    expect(await y(".mx-cari")).toBeLessThan(await y(".br-ringkas"));
+    const kotak = page.locator('section[aria-labelledby="mx-jelajahi"]').getByRole("searchbox", { name: "Cari tempat, makanan, atau layanan" });
+    await expect(kotak).toBeVisible();
     await kotak.fill("masjid agung");
     await kotak.press("Enter");
     await expect(page).toHaveURL(/\/cari\?q=masjid(\+|%20)agung$/);
@@ -576,7 +592,7 @@ test.describe("dashboard Infografik dan Newsletter", () => {
     await form.getByLabel("Topik", { exact: true }).selectOption("Kota");
     await form.getByLabel("Asal Data", { exact: true }).fill("Dokumen Uji, 2026");
     await form.getByLabel("Ringkasan", { exact: true }).fill("Ringkasan uji otomatis.");
-    await form.locator(".bch-adm-unggah input[type=file]").setInputFiles("public/grafis/bagian/infografik.webp");
+    await form.locator(".bch-adm-unggah input[type=file]").setInputFiles("public/grafis/sampul-komik/malam.webp");
     await expect(form.locator(".bch-adm-pratinjau")).toBeVisible({ timeout: 20_000 });
     await form.getByLabel("Isi dalam Teks", { exact: true }).fill("Teks alternatif uji: tiga batang dan satu lingkaran.");
     await form.getByLabel("Terbitkan").check();

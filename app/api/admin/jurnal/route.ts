@@ -41,8 +41,8 @@ const HILANG = "Tulisan ini sudah dihapus.";
 /** Semua tempat tulisan tampil, termasuk Baca Juga di tulisan lain, halaman Infografik, dan halaman kecamatan. */
 function segarkanHalaman(slug: (string | undefined)[]) {
   const segarkan = () => {
-    for (const p of ["/", "/jurnal", "/infografik", "/rss.xml", "/sitemap.xml"]) revalidatePath(p);
-    for (const p of ["/jurnal/[slug]", "/jurnal/rubrik/[rubrik]", "/infografik/[slug]", "/info/kecamatan/[slug]"]) revalidatePath(p, "page");
+    for (const p of ["/", "/jurnal", "/berita", "/liputan", "/opini", "/cerita", "/infografik", "/api/menu", "/rss.xml", "/sitemap.xml"]) revalidatePath(p);
+    for (const p of ["/jurnal/[slug]", "/liputan/[rubrik]", "/infografik/[slug]", "/info/kecamatan/[slug]"]) revalidatePath(p, "page");
     for (const s of new Set(slug)) if (s) revalidatePath(`/jurnal/${s}/opengraph-image`);
   };
   segarkan();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import IkonKomik from "@/components/site/IkonKomik";
 import { useNow } from "@/features/langit-laut/hooks/useBrowser";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import type { Gempa, GempaResponse } from "@/features/langit-laut/lib/api-types";
@@ -17,45 +18,47 @@ const waktuBmkg = (g: Gempa) => [g.tanggal, g.jam].filter(Boolean).join(", ");
 function Terbaru({ g, now }: { g: Gempa; now: number }) {
   const tsunami = sebutTsunami(g.potensi);
   return (
-    <section aria-labelledby="gempa-terbaru" className="bch-card mt-5" data-gempa-terbaru>
-      <h2 id="gempa-terbaru" className="bch-kicker m-0">
-        Gempa terbaru
-      </h2>
-      <p className="bch-gempa-angka mt-2 mb-0">{teksMagnitudo(g.magnitudo)}</p>
-      <p className="mt-1 mb-0">{g.wilayah}</p>
-      <p className="bch-card-meta mt-2 mb-0">
-        {waktuBmkg(g)} · {teksLalu(g.waktu, now)}
-      </p>
-      <hr className="bch-card-rule" />
-      <dl className="bch-daftar m-0">
-        <dt>Kedalaman</dt>
-        <dd>{kedalaman(g)}</dd>
-        {g.jarakKm !== null && (
-          <>
-            <dt>Dari Batam</dt>
-            <dd>{teksLetak(g)}</dd>
-          </>
+    <section aria-labelledby="gempa-terbaru" className="pc-utama pc-utama-lebar" data-latar={tsunami ? "bahaya" : "kabur"} data-gempa-terbaru>
+      <IkonKomik nama="gempa" ukuran={200} className="pc-utama-ikon" />
+      <div className="pc-utama-isi">
+        <h2 id="gempa-terbaru" className="pc-utama-waktu">
+          Gempa terbaru, {teksLalu(g.waktu, now)}
+        </h2>
+        <p className="pc-utama-suhu">{teksMagnitudo(g.magnitudo)}</p>
+        <p className="pc-utama-label">{g.jarakKm !== null ? teksLetak(g) : g.wilayah}</p>
+        {g.jarakKm !== null && <p className="pc-utama-kalimat">{g.wilayah}</p>}
+        <dl className="pc-rinci">
+          <div>
+            <dt>Waktu</dt>
+            <dd>{waktuBmkg(g)}</dd>
+          </div>
+          <div>
+            <dt>Kedalaman</dt>
+            <dd>{kedalaman(g)}</dd>
+          </div>
+          {g.dirasakan && (
+            <div>
+              <dt>Dirasakan</dt>
+              <dd>{g.dirasakan}</dd>
+            </div>
+          )}
+          {g.potensi && (
+            <div>
+              <dt>Keterangan</dt>
+              <dd>{g.potensi}</dd>
+            </div>
+          )}
+        </dl>
+        {tsunami && (
+          <p className="pc-pita m-0" data-tsunami>
+            <IconWarn className="bch-ikon-status" />
+            <span>
+              BMKG menyatakan gempa ini berpotensi tsunami. Ikuti arahan petugas setempat. Situs ini tidak menilai apakah
+              Batam terdampak.
+            </span>
+          </p>
         )}
-        {g.dirasakan && (
-          <>
-            <dt>Dirasakan</dt>
-            <dd>{g.dirasakan}</dd>
-          </>
-        )}
-        {g.potensi && (
-          <>
-            <dt>Keterangan</dt>
-            <dd>{g.potensi}</dd>
-          </>
-        )}
-      </dl>
-      {tsunami && (
-        <p className="bch-note mt-4 mb-0" data-tone="danger" data-tsunami>
-          <IconWarn className="bch-ikon-status" />
-          BMKG menyatakan gempa ini berpotensi tsunami. Ikuti arahan petugas setempat. Situs ini tidak menilai apakah
-          Batam terdampak.
-        </p>
-      )}
+      </div>
     </section>
   );
 }
@@ -116,10 +119,10 @@ export default function DaftarGempa() {
   const [semua, setSemua] = useState(false);
 
   return (
-    <div data-daftar-gempa>
-      {!data && !error && <p className="mt-5">Memuat data</p>}
+    <div className="pc-halaman" data-daftar-gempa>
+      {!data && !error && <p className="m-0">Memuat data</p>}
       {!data && error && (
-        <p className="mt-5" data-status="gagal">
+        <p className="m-0" data-status="gagal">
           Data gempa belum dapat dimuat.{" "}
           <button type="button" className="bch-tautan-tombol" onClick={() => void load()}>
             Muat Ulang
@@ -127,13 +130,13 @@ export default function DaftarGempa() {
         </p>
       )}
       {lamaAda && (
-        <p className="mt-5" data-status="basi">
+        <p className="m-0" data-status="basi">
           Data terbaru belum dapat dimuat, jadi gempa
           {data?.diambil ? ` sesudah pukul ${waktuWib(data.diambil, now)}` : " yang lebih baru"} belum masuk.
         </p>
       )}
       {data?.status === "sebagian" && !error && (
-        <p className="mt-5" data-status="sebagian">
+        <p className="m-0" data-status="sebagian">
           Sebagian data belum dapat dimuat, jadi daftar mungkin belum lengkap.
         </p>
       )}
@@ -141,7 +144,7 @@ export default function DaftarGempa() {
       {daftar[0] && <Terbaru g={daftar[0]} now={now} />}
       {daftar.length > 1 && (
         <section aria-labelledby="gempa-daftar">
-          <h2 id="gempa-daftar" className="mt-7 mb-3">
+          <h2 id="gempa-daftar" className="bch-judul-seksi">
             Gempa Sebelumnya
           </h2>
           <Tabel daftar={semua ? daftar.slice(1) : daftar.slice(1, 11)} now={now} />
@@ -155,11 +158,11 @@ export default function DaftarGempa() {
         </section>
       )}
       {data && !daftar.length && !error && data.status !== "gagal" && (
-        <p className="mt-5">Belum ada data gempa.</p>
+        <p className="m-0">Belum ada data gempa.</p>
       )}
 
       <section aria-labelledby="gempa-cara-baca">
-        <h2 id="gempa-cara-baca" className="mt-7 mb-3">
+        <h2 id="gempa-cara-baca" className="bch-judul-seksi">
           Cara Membaca
         </h2>
         <ul className="bch-prose">

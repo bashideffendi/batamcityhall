@@ -33,7 +33,7 @@ export default function StandarRedaksi() {
         <h2>Cara Data Dihimpun</h2>
         <ul>
           <li>
-            Layanan Warga, Makanan, dan Transportasi disusun dari data terbuka, riset pustaka, dan pengamatan warga.
+            Layanan Warga, Tempat Makan, dan Transportasi disusun dari data terbuka, riset pustaka, dan pengamatan warga.
             Nama penyedia datanya ditulis di <Link href="/kolofon">Kolofon</Link>.
           </li>
           <li>
@@ -55,7 +55,10 @@ export default function StandarRedaksi() {
         <h2>Jenis Isi</h2>
         <ul>
           <li>
-            <strong>Jurnal</strong> berisi tulisan redaksi, bertanggal dan bernama penulis.
+            <strong>Berita dan Liputan</strong> ditulis redaksi dan penulis Barelang.co, bertanggal dan bernama penulis.
+          </li>
+          <li>
+            <strong>Opini</strong> adalah pendapat atau esai atas nama penulisnya, bukan sikap redaksi.
           </li>
           <li>
             <strong>Infografik</strong> menyajikan angka dari data yang sudah diperiksa. Isinya juga tersedia sebagai
@@ -66,7 +69,7 @@ export default function StandarRedaksi() {
             tanggung jawab media tersebut.
           </li>
           <li>
-            <strong>Daftar dan panduan</strong> di Makanan, Transportasi, dan Layanan Warga disusun redaksi. Urutannya
+            <strong>Daftar dan panduan</strong> di Tempat Makan, Transportasi, dan Layanan Warga disusun redaksi. Urutannya
             tidak bisa dibeli.
           </li>
         </ul>

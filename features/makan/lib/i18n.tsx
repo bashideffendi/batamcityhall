@@ -10,7 +10,7 @@ type Tri = { id: string; en: string; zh: string };
 // `*kata*` berarti miring (lihat miring() di bawah). Bahasa Inggris mengikuti pedoman 2.10.
 const DICT = {
   nav_label: { id: "Halaman Makan", en: "Food pages", zh: "美食页面" },
-  nav_home: { id: "Makanan", en: "Eat", zh: "美食" },
+  nav_home: { id: "Tempat Makan", en: "Eat", zh: "美食" },
   nav_dish: { id: "Hidangan", en: "Dishes", zh: "菜品" },
   nav_area: { id: "Kawasan", en: "Areas", zh: "区域" },
   nav_guides: { id: "Panduan", en: "Guides", zh: "指南" },
@@ -21,7 +21,7 @@ const DICT = {
   currency: { id: "Perkiraan harga", en: "Price estimate", zh: "价格换算" },
   rupiah_only: { id: "Rp Saja", en: "Rp only", zh: "仅 Rp" },
 
-  home_title: { id: "Makanan", en: "Eat", zh: "美食" },
+  home_title: { id: "Tempat Makan", en: "Eat", zh: "美食" },
   home_data: {
     id: "{n} tempat · {h} hidangan · {k} kawasan",
     en: "{n} places · {h} dishes · {k} areas",

@@ -1,0 +1,326 @@
+/* Diagram jadwal feri: satu baris per rute, satu batang per keberangkatan. */
+.gf {
+  display: grid;
+  gap: var(--sp-5);
+}
+.gf ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gf-arah {
+  display: inline-flex;
+  justify-self: start;
+  padding: 4px;
+  border-radius: var(--bch-radius-pill);
+  background: var(--bch-paper-2);
+}
+.gf-arah button {
+  min-height: var(--tap-min);
+  padding: 0 var(--sp-5);
+  border: 0;
+  border-radius: var(--bch-radius-pill);
+  background: none;
+  color: var(--bch-ink);
+  font: 700 var(--fs-ui) / 1 var(--bch-font-sans);
+  cursor: pointer;
+}
+.gf-arah button[aria-pressed="true"] {
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+}
+
+.gf-panel {
+  --kolom: 200px minmax(0, 1fr) 168px 20px;
+  padding: var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--bch-paper-2);
+}
+.gf-kepala {
+  display: grid;
+  grid-template-columns: var(--kolom);
+  gap: var(--sp-4);
+  align-items: end;
+  padding-bottom: var(--sp-2);
+  border-bottom: 2px solid var(--bch-ink);
+}
+.gf .gf-kepala h3 {
+  margin: 0;
+  font: 800 var(--fs-h3) / 1.2 var(--bch-font-display);
+}
+.gf-kepala small {
+  display: block;
+  margin-top: 2px;
+  color: var(--bch-ink-muted);
+  font: 500 var(--fs-caption) / 1.4 var(--bch-font-sans);
+}
+.gf-sumbu {
+  position: relative;
+  height: 72px;
+  color: var(--bch-ink-muted);
+  font: 500 var(--fs-caption) / 1 var(--bch-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.gf-sumbu > span {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.gf-sumbu .gf-sekarang {
+  bottom: 18px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--bch-ink);
+}
+.gf-sekarang b {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+  font-weight: 700;
+}
+
+.gf-panel li + li {
+  border-top: 1px solid var(--bch-rule);
+}
+.gf-panel li:last-child summary {
+  padding-bottom: var(--sp-1);
+}
+.gf-panel summary {
+  display: grid;
+  grid-template-columns: var(--kolom);
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 72px;
+  padding-block: var(--sp-2);
+  list-style: none;
+  cursor: pointer;
+}
+.gf-panel summary::-webkit-details-marker {
+  display: none;
+}
+.gf-panel summary:hover .gf-rute b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gf-rute,
+.gf-jawab {
+  display: grid;
+  gap: 2px;
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+}
+.gf-rute b {
+  color: var(--bch-ink);
+  font: 700 var(--fs-ui) / 1.3 var(--bch-font-sans);
+}
+.gf-jawab b {
+  color: var(--bch-ink);
+  font: 800 1.5rem / 1.1 var(--bch-font-display);
+  font-variant-numeric: tabular-nums;
+}
+.gf-jawab b[data-teks] {
+  font-size: var(--fs-ui);
+  line-height: 1.3;
+}
+.gf-lagi {
+  color: var(--bch-ink);
+  font-weight: 600;
+}
+.gf-panah {
+  transition: transform var(--bch-dur-fast) var(--bch-ease);
+}
+details[open] > summary .gf-panah {
+  transform: rotate(180deg);
+}
+
+.gf-garis {
+  position: relative;
+  display: block;
+  height: 44px;
+}
+.gf-garis > i {
+  position: absolute;
+}
+.gf-kisi {
+  inset-block: 0;
+  width: 1px;
+  background: var(--bch-rule);
+}
+.gf-kini {
+  inset-block: -14px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--bch-ink);
+}
+.gf-pita {
+  top: 14px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--gf-kapal);
+  opacity: 0.55;
+}
+.gf {
+  --gf-kapal: #2f6f8f;
+  --gf-lewat: #c3c7ca;
+}
+:root[data-theme="dark"] .gf {
+  --gf-kapal: #6fb2d2;
+  --gf-lewat: #565c61;
+}
+.gf-kapal {
+  display: block;
+  width: 5px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--gf-kapal);
+  box-sizing: border-box;
+}
+.gf-garis .gf-kapal {
+  top: 10px;
+  margin-left: -2.5px;
+  box-shadow: 0 0 0 1px var(--bch-paper-2);
+}
+.gf-kapal[data-lewat] {
+  background: var(--gf-lewat);
+}
+.gf-kapal[data-ragu] {
+  border: 1.5px solid var(--gf-kapal);
+  background: var(--bch-paper-2);
+}
+.gf-kapal[data-ragu][data-lewat] {
+  border-color: var(--gf-lewat);
+}
+.gf-kapal[data-berikut] {
+  width: 11px;
+  height: 36px;
+  border: 2px solid var(--bch-ink);
+  border-radius: 4px;
+  background: var(--aksen);
+}
+.gf-garis .gf-kapal[data-berikut] {
+  z-index: 1;
+  top: 4px;
+  margin-left: -5.5px;
+}
+.gf-keterangan {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 2px);
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+  font: 500 var(--fs-caption) / 1.3 var(--bch-font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gf-rincian {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-5);
+}
+.gf-rincian > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+.gf-rincian dt {
+  font: 700 var(--fs-small) / 1.4 var(--bch-font-sans);
+}
+.gf-rincian dt small {
+  display: block;
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+}
+.gf-rincian dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.gf-rincian dd span {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bch-paper);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.gf-rincian dd span[data-lewat] {
+  background: none;
+  color: var(--bch-ink-muted);
+  font-weight: 400;
+}
+.gf-rincian em {
+  font-style: normal;
+}
+
+.gf .gf-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+}
+.gf-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.gf-legenda .gf-kapal {
+  height: 18px;
+}
+.gf-legenda .gf-kapal[data-berikut] {
+  height: 20px;
+}
+
+@media (max-width: 900px) {
+  .gf-panel {
+    --kolom: minmax(0, 1fr);
+    padding: var(--sp-4);
+  }
+  .gf-kepala {
+    gap: 0;
+  }
+  .gf-panel summary {
+    grid-template: "rute jawab panah" auto "garis garis garis" auto / minmax(0, 1fr) auto 20px;
+    gap: var(--sp-1) var(--sp-3);
+    padding-block: var(--sp-3);
+  }
+  .gf-rute {
+    grid-area: rute;
+    align-self: start;
+  }
+  .gf-jawab {
+    grid-area: jawab;
+    justify-items: end;
+    text-align: end;
+  }
+  .gf-panah {
+    grid-area: panah;
+    align-self: start;
+  }
+  .gf-garis {
+    grid-area: garis;
+  }
+  .gf-kini {
+    inset-block: 0;
+  }
+  .gf-rincian > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-panah {
+    transition: none;
+  }
+}

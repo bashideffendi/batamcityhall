@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Isi beranda di bawah peta sampul: Hari Ini, Pilihan Redaksi, Jelajahi Batam, Makan Sekarang, Dari Media Lain, Infografik,
-// Seri Sejarah, Kata Hari Ini, dan Cari Tempat. Semua /api/* ditiru supaya tidak memanggil MSS,
+// Isi beranda: peta Batam, tulisan utama, Hari Ini dengan peta radar, Terbaru, satu bagian per rubrik, Infografik,
+// Jelajahi Batam, Makan Sekarang, Kata Hari Ini, Agenda Mendatang, Cari Tempat, dan Seri Sejarah. Semua /api/* ditiru supaya tidak memanggil MSS,
 // BMKG, atau feed berita. Jadwal feri diambil dari /jalan/feri/terakhir.json milik situs sendiri.
 
 test.beforeEach(async ({ page }) => {
@@ -43,29 +43,47 @@ test.describe("beranda bergaya media", () => {
 
   test("urutan bagian sesuai rancangan, dan judul tulisan utama hanya sekali", async ({ page }) => {
     await page.goto("/");
-    const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua).*$/, "").trim());
-    expect(judul).toEqual([
+    const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2, .bch-sampul-judul").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua|Selengkapnya).*$/, "").trim());
+    // Terbaru, bagian per rubrik, dan Agenda Mendatang hanya ada bila isinya ada.
+    const bersyarat = ["Terbaru", "Berita", "Liputan", "Opini", "Agenda Mendatang"];
+    expect(judul.filter((j) => !bersyarat.includes(j))).toEqual([
+      "Peta Batam",
       "Hari Ini di Batam",
-      "Pilihan Redaksi",
+      "Infografik",
       "Jelajahi Batam",
       "Makan Sekarang",
-      "Dari Media Lain",
-      "Infografik",
-      "Seri Sejarah Batam",
       "Kata Hari Ini",
       "Cari Tempat di Batam",
+      "Seri Sejarah Batam",
     ]);
+    // Kerangka Hari Ini diganti isinya begitu datanya datang, jadi ukurannya dibaca ulang bila tepat di saat itu.
+    await expect(async () => {
+      const y = async (sel: string) => (await page.locator(sel).boundingBox({ timeout: 1000 }))?.y ?? -1;
+      expect(await y(".mx-utama")).toBeLessThanOrEqual(await y(".br-ringkas"));
+    }).toPass({ timeout: 5000 });
     const utama = (await page.getByRole("heading", { level: 1 }).textContent()) ?? "-";
     await expect(page.locator("main").getByText(utama, { exact: true })).toHaveCount(1);
   });
 
-  test("dua cuplikan infografik, judulnya teks biasa, tanpa tulisan kecil di gambar", async ({ page }) => {
+  test("tulisan utama dan peta radar Hari Ini berdampingan", async ({ page }, info) => {
+    test.skip(info.project.name === "hp", "di ponsel satu kolom, petanya ada di Radar Hujan");
+    await page.goto("/");
+    const radar = page.locator(".br-ringkas [data-peta-hari-ini]");
+    await expect(radar).toBeVisible();
+    // Radar masih setinggi tulisan utama dan infografik di sebelahnya, tidak turun ke bawah halaman.
+    expect((await radar.boundingBox())?.y ?? 9999).toBeLessThan(900);
+    const [utama, hari] = [await page.locator(".mx-utama").boundingBox(), await page.locator(".br-ringkas").boundingBox()];
+    expect(Math.abs((utama?.y ?? 0) - (hari?.y ?? 99))).toBeLessThanOrEqual(2);
+    expect(hari?.x ?? 0).toBeGreaterThanOrEqual((utama?.x ?? 0) + (utama?.width ?? 9999));
+  });
+
+  test("empat cuplikan infografik, judulnya teks biasa, tanpa tulisan kecil di gambar", async ({ page }) => {
     await page.goto("/");
     const kartu = modul(page, "mx-infografik").locator("a.mx-ig");
-    await expect(kartu).toHaveCount(2);
+    await expect(kartu).toHaveCount(4);
     await expect(kartu.first()).toHaveAttribute("href", /^\/infografik\/[a-z0-9-]+$/);
     await expect(kartu.first().locator(".judul")).toBeVisible();
-    await expect(modul(page, "mx-infografik").getByRole("link", { name: "Semua →" })).toHaveAttribute("href", "/infografik");
+    await expect(modul(page, "mx-infografik").getByRole("link", { name: "Selengkapnya tentang Infografik" })).toHaveAttribute("href", "/infografik");
   });
 
   test("tidak ada teks di bawah 12 px, dan paling banyak sembilan ukuran huruf", async ({ page }) => {
@@ -172,7 +190,7 @@ test.describe("tautan Selengkapnya", () => {
   test("tampil Selengkapnya, pembaca layar mendengar tujuannya", async ({ page }) => {
     await page.goto("/");
     const tujuan = [
-      ["Dari Media Lain", "/berita"],
+      ["Infografik", "/infografik"],
       ["Cuaca dan Laut", "/cuaca"],
     ];
     for (const [nama, href] of tujuan) {
@@ -194,7 +212,7 @@ test.describe("aksesibilitas", () => {
       await expect(page.locator('.br-ringkas [data-baris="feri"]')).toBeVisible();
       await expect(modul(page, "br-kata").locator("[data-kata]")).toBeVisible();
       // Cuplikan poster di kartu Infografik hanya gambar kecil (aria-hidden); judulnya ditulis lagi di bawahnya.
-      const { violations } = await new AxeBuilder({ page }).include(".mx").exclude(".ig-cuplikan").analyze();
+      const { violations } = await new AxeBuilder({ page }).include("main").exclude(".ig-cuplikan").analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }

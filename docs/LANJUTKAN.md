@@ -33,7 +33,8 @@ Folder `C:\proyek\batamcityhall` (salinan lama `Desktop\batam-city-hall` terting
 | Sesi cloud | Node di cloud butuh `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` untuk menjangkau sumber data. Browser Playwright versi proyek tidak ada di cloud: pakai `executablePath: "/opt/pw-browsers/chromium"` lewat config lokal yang tidak di-commit |
 | Tes | `npm test`; `npm run build` lalu `npx playwright test --workers=3 --timeout=90000`. Matikan dulu `next start` lama di port 3100. Di Windows, menghentikan tugas latar tidak ikut mematikan proses `node` anaknya: cek port dan matikan prosesnya sebelum build, karena server lama yang masih hidup saat build bisa menyajikan halaman versi lama |
 | Gempa dan peringatan dini CAP | Jalan dengan data BMKG asli. `/api/gempa`, `/api/peringatan-cuaca`, `/cuaca/gempa`, `/cuaca/peringatan`, baris di kotak Hari Ini, poligon di radar |
-| Beranda | Sejak 9 Des 2026: sampul peta isometrik, lalu susunan bergaya media (`app/page.tsx`, `features/hari-ini/media.css`), lalu Cari Tempat. Rincian di PEDOMAN keputusan 6 dan 3.2 |
+| Tampilan | Sejak 30 Des 2026 di komputer pengembang, belum tayang: model Mojok, hitam putih dengan aksen kuning, ilustrasi komik buatan Codex. Aturannya di PEDOMAN blok "Tampilan media dan rubrik". Untuk melihat susunan yang penuh, build dengan `TULISAN_CONTOH=1`; e2e dijalankan tanpa itu |
+| Beranda | Peta isometrik di atas, tulisan utama dan Hari Ini dengan radar, lalu tulisan per rubrik (`app/page.tsx`, `features/hari-ini/media.css`). Tulisan aslinya baru satu (Nongsa 1829), jadi perlu diisi sebelum ditayangkan |
 | Menulis Jurnal | Pakai skill pengguna `produksi-berita` (`~/.claude/skills/produksi-berita/`, sengaja di luar repo situs). Draf ke `konten/draf/` (tidak ikut git), diperiksa `node ~/.claude/skills/produksi-berita/scripts/periksa-naskah.mjs <draf>` dari akar repo. Terbit hanya setelah pemilik setuju |
 | `docs/COVERAGE.md` | Tanpa `[ ]`. Butir `[-] ditunda` menyimpan syaratnya |
 | `scripts/dev/build-coverage.mjs` | Jangan dijalankan lagi: akan menimpa centang |
@@ -55,8 +56,7 @@ Yang tersisa:
 
    Teks Privasi dan persetujuan formulir disetujui pemilik 30 Des 2026. Formulir warga terbuka begitu `DATABASE_URL` terisi. Bila kalimatnya diubah, minta persetujuan pemilik lagi dan ganti `VERSI_PERSETUJUAN` di `features/tukang/aturan.ts`.
    Susunan Jurnal (rubrik, topik, wilayah, infografik di dalam tulisan) selesai 30 Des 2026 di komputer pengembang; aturannya di PEDOMAN, blok Susunan Jurnal. Yang menunggu isinya:
-   - rubrik yang sudah berisi delapan tulisan ditambahkan ke menu Baca di `lib/site.ts`;
-   - menu bergambar seperti Mojok (nama rubrik di kiri, tulisannya di kanan begitu ditunjuk), disukai pemilik 30 Des 2026. Dikerjakan setelah beberapa rubrik terisi, dan gambarnya baru dimuat saat menunya dibuka;
+   - tulisan pertama dari pemilik, sedang disiapkan sesi Kliping. Sesudah datang: pasang tulisannya dan buat infografik dari isinya bergaya Tirto, menggantikan yang contoh;
    - skill `produksi-berita` masih memakai rubrik lama.
 3. **Kategori Makanan kosong:** Makanan Sulawesi, Pempek, Makanan Jepang, Makanan Korea, Western dan Steak, Ice Cream, Vegetarian. Tempat ditambah lewat `/admin/makanan`, jangan dikarang.
 4. **Data ganda:** `rs-bpbatam` dan `kes-rs-bp-batam` tampaknya rumah sakit yang sama. Belum digabung, menunggu pemilik.

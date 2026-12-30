@@ -72,7 +72,7 @@ test.describe("kerangka situs", () => {
 
   test("menu Makan menandai halaman yang dibuka", async ({ page }) => {
     await page.goto("/makan/hidangan/sup-ikan");
-    const menu = page.locator('nav.bch-submenu[aria-label="Makan"]');
+    const menu = page.locator('nav.bch-submenu[aria-label="Tempat Makan"]');
     await expect(menu.getByRole("link", { name: "Hidangan" })).toHaveAttribute("aria-current", "page");
     for (const nama of ["Kawasan", "Food Court", "Panduan", "Dekat Feri", "Peta", "Simpanan"]) {
       await expect(menu.getByRole("link", { name: nama })).toBeVisible();
@@ -256,7 +256,7 @@ test.describe("hidangan, kawasan, dekat feri", () => {
     await terminal.getByRole("button", { name: "Sekupang" }).click();
     await expect(page).toHaveURL(/terminal=sekupang/);
     await expect(page.locator(".mk-baris-data").first()).toContainText("ke Sekupang");
-    await expect(page.getByRole("heading", { name: /Feri Terakhir/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Feri Hari Ini dari Sekupang" })).toBeVisible();
   });
 });
 
@@ -389,7 +389,7 @@ test.describe("peta", () => {
     const galat: string[] = [];
     page.on("pageerror", (e) => galat.push(e.message));
     await page.goto("/makan/peta");
-    await page.locator('nav.bch-submenu[aria-label="Makan"]').getByRole("link", { name: "Panduan" }).click();
+    await page.locator('nav.bch-submenu[aria-label="Tempat Makan"]').getByRole("link", { name: "Panduan" }).click();
     await page.waitForURL("**/makan/panduan");
     expect(galat).toEqual([]);
   });

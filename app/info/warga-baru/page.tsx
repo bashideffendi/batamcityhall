@@ -45,7 +45,7 @@ export default function WargaBaru() {
         <h2>Keliling Kota</h2>
         <p>
           Hujan dan gelombang ada di <Link href="/cuaca">Cuaca</Link>, tempat makan ada di{" "}
-          <Link href="/makan">Makanan</Link>, serta Trans Batam dan feri ada di <Link href="/jalan">Transportasi</Link>.
+          <Link href="/makan">Tempat Makan</Link>, serta Trans Batam dan feri ada di <Link href="/jalan">Transportasi</Link>.
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import { useNow } from "@/features/langit-laut/hooks/useBrowser";
 import {
   catatanJadwalLama,
@@ -17,9 +18,12 @@ import {
   type HasilFeri,
   type KelompokRute,
 } from "./feri-terakhir";
+import GarisFeri from "./GarisFeri";
 import { useEntriFeri } from "./useFeri";
 
 const TICK_MS = 30 * 1000;
+const CATATAN =
+  "Jadwal dapat berubah. Tanyakan kepada operator sebelum berangkat. Jam memakai waktu setempat pelabuhan asal. Garis dihitung dari jadwal, bukan posisi kapal.";
 const TANPA_JAM = new Set(["belum_tersedia"]);
 
 /** "23:30 kemarin" menjadi "23.30 WIB kemarin". */
@@ -112,7 +116,7 @@ function BelumTersedia({ baris }: { baris: HasilFeri[] }) {
   if (!baris.length) return null;
   return (
     <details className="jl-feri-kosong">
-      <summary>Rute tanpa jadwal ({baris.length})</summary>
+      <summary>Rute Tanpa Jadwal ({baris.length})</summary>
       <ul>
         {baris.map((h) => (
           <li key={`${h.ruteId}-${h.asal}`} data-rute={h.ruteId}>
@@ -137,13 +141,13 @@ export default function FeriTerakhir({ varian = "penuh", terminal, namaTerminal 
   const { data, gagal } = useEntriFeri();
   const hasil = useMemo(() => (data ? hitungFeri(data, new Date(nowMs)) : null), [data, nowMs]);
   const judul = terminal
-    ? `Feri Terakhir dari ${namaTerminal ?? "Terminal Terdekat"} Hari Ini`
-    : "Feri Terakhir Hari Ini";
+    ? `Feri Hari Ini dari ${namaTerminal ?? "Terminal Terdekat"}`
+    : "Feri Hari Ini";
 
   if (gagal) {
     return (
       <section className="jl-feri" aria-label={judul}>
-        <h2>{judul}</h2>
+        <h2 className="bch-judul-seksi">{judul}</h2>
         <p className="bch-note">Jadwal feri tidak dapat dimuat. Tanyakan kepada operator sebelum berangkat.</p>
       </section>
     );
@@ -151,51 +155,50 @@ export default function FeriTerakhir({ varian = "penuh", terminal, namaTerminal 
   if (!hasil) {
     return (
       <section className="jl-feri" aria-label={judul}>
-        <h2>{judul}</h2>
+        <h2 className="bch-judul-seksi">{judul}</h2>
         <p>Memuat data</p>
       </section>
     );
   }
 
-  const pilih = terminal
-    ? dariTerminal(hasil, terminal)
-    : varian === "ringkas"
-      ? hasil.filter((h) => keSingapura(h) || (h.arah === "dari_batam" && h.asal === "Telaga Punggur"))
-      : hasil;
-  const adaJadwal = pilih.filter((h) => h.status !== "belum_tersedia");
-  const kosong = pilih.filter((h) => h.status === "belum_tersedia");
+  if (terminal || varian === "ringkas") {
+    const kunci = new Set(
+      (terminal
+        ? dariTerminal(hasil, terminal)
+        : hasil.filter((h) => keSingapura(h) || (h.arah === "dari_batam" && h.asal === "Telaga Punggur"))
+      ).map((h) => `${h.ruteId}|${h.asal}|${h.tujuan}`),
+    );
+    const milik = (data ?? []).filter((e) => kunci.has(`${e.ruteId}|${e.asal}|${e.tujuan}`));
+    return (
+      <section className="jl-feri" aria-label={judul} data-varian={terminal ? "terminal" : varian}>
+        <div className="bch-judul-baris">
+          <h2 className="bch-judul-seksi">{judul}</h2>
+          <TautanSelengkapnya href="/jalan/feri" tentang="Jadwal Feri" />
+        </div>
+        <GarisFeri entri={milik} now={new Date(nowMs)} arah="dari_batam" />
+        <p className="bch-catatan-halaman">{CATATAN}</p>
+      </section>
+    );
+  }
+
+  const adaJadwal = hasil.filter((h) => h.status !== "belum_tersedia");
+  const kosong = hasil.filter((h) => h.status === "belum_tersedia");
   const dariBatam = kelompokRute(adaJadwal.filter((h) => h.arah === "dari_batam"));
   const keBatam = kelompokRute(adaJadwal.filter((h) => h.arah === "ke_batam"));
 
   return (
-    <section className="jl-feri" aria-label={judul} data-varian={terminal ? "terminal" : varian}>
-      <h2>{judul}</h2>
-      {dariBatam.length > 0 && (
-        <>
-          {keBatam.length > 0 && <h3>Dari Batam</h3>}
-          <TabelFeri kelompok={dariBatam} />
-        </>
-      )}
-      {keBatam.length > 0 && (
-        <>
-          <h3>Ke Batam</h3>
-          <TabelFeri kelompok={keBatam} />
-        </>
-      )}
-      <p className="bch-catatan-halaman">
-        Jadwal dapat berubah. Tanyakan kepada operator sebelum berangkat. Jam memakai waktu setempat pelabuhan asal.
-        Status dihitung dari jadwal, bukan posisi kapal.
-      </p>
-      {!terminal && varian === "penuh" ? (
-        <BelumTersedia baris={kosong} />
-      ) : null}
-      {(terminal || varian === "ringkas") && (
-        <p className="m-0 mt-3">
-          <Link href="/jalan/feri" prefetch={false} className="jl-tautan-resmi">
-            Semua rute dan jadwal feri
-          </Link>
-        </p>
-      )}
+    <section className="jl-feri" aria-label={judul} data-varian={varian}>
+      <h2 className="bch-judul-seksi">{judul}</h2>
+      <GarisFeri entri={data ?? []} now={new Date(nowMs)} />
+      <p className="bch-catatan-halaman">{CATATAN}</p>
+      <details className="jl-feri-kosong" data-tabel-feri>
+        <summary>Lihat sebagai Tabel</summary>
+        <h3>Dari Batam</h3>
+        <TabelFeri kelompok={dariBatam} />
+        <h3>Ke Batam</h3>
+        <TabelFeri kelompok={keBatam} />
+      </details>
+      <BelumTersedia baris={kosong} />
     </section>
   );
 }

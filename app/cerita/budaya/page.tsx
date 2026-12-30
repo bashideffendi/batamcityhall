@@ -31,7 +31,7 @@ function BarisTradisi({ t }: { t: TradisiPublik }) {
         </span>
         {t.kalender && (
           <Link href={`/things-to-do#${t.kalender}`} prefetch={false}>
-            Lihat di Tempat dan Kegiatan
+            Lihat di Things to Do
           </Link>
         )}
       </div>
@@ -43,7 +43,7 @@ export default function HalamanBudaya() {
   const semua = daftarTradisi();
   return (
     <div className="bch-page">
-      <PembukaHalaman judul="Budaya Melayu" gambar="budaya">
+      <PembukaHalaman judul="Budaya Melayu">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>
       <div className="bch-prose">

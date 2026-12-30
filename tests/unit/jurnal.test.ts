@@ -34,7 +34,7 @@ const LENGKAP: IsiJurnal = SkemaIsiJurnal.parse({
   ...isiKosong("Redaksi Barelang.co"),
   judul: "Tulisan Uji",
   slug: "tulisan-uji",
-  rubrik: "Sejarah",
+  rubrik: "Asal-Usul",
   topik: "Kota",
   ringkasan: "Ringkasan uji.",
   gambar: GAMBAR,

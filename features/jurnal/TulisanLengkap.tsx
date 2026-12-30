@@ -8,13 +8,15 @@ import { versiIlustrasi } from "@/lib/ilustrasi";
 import { tanggalTulisan, type BacaJuga, type Tulisan } from "./data";
 import IsiDok from "./IsiDok";
 import KakiTulisan from "./KakiTulisan";
-import { atasNamaRedaksi, labelTulisan, OPINI } from "./rubrik";
+import { cariRubrik } from "@/lib/rubrik";
+import { atasNamaRedaksi, labelTulisan } from "./rubrik";
 import "./tulisan.css";
 
 /** Satu tulisan lengkap. Dipakai /jurnal/[slug] dan pratinjau di dashboard, supaya yang dilihat redaksi sama dengan yang terbit. */
 export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; bacaan: BacaJuga[]; infografik: Infografik[] }) {
   const redaksi = atasNamaRedaksi(t.penulis);
-  const opini = t.rubrik === OPINI;
+  const rubrik = cariRubrik(t.rubrik);
+  const opini = rubrik?.kelompok === "opini";
   return (
     <article className="bch-page bch-tulisan">
       <JsonLd
@@ -33,7 +35,14 @@ export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; 
         )}
       />
       <header>
-        <Remah jejak={[{ nama: "Jurnal", href: "/jurnal" }]} kini={t.judul} tampil={labelTulisan(t)} />
+        <Remah
+          jejak={[
+            ...(rubrik?.kelompok === "liputan" ? [{ nama: "Liputan", href: "/liputan" }] : []),
+            { nama: rubrik?.nama ?? "Tulisan Terbaru", href: rubrik?.href ?? "/jurnal" },
+          ]}
+          kini={t.judul}
+          tampil={labelTulisan(t) === t.rubrik ? null : (t.topik ?? null)}
+        />
         <h1>{t.judul}</h1>
         <p className="bch-tulisan-dek">{t.ringkasan}</p>
         <p className="bch-tulisan-byline">
@@ -57,6 +66,7 @@ export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; 
             )}
           </span>
         </p>
+        {t.contoh && <p className="bch-tulisan-opini">Tulisan contoh. Isinya karangan untuk melihat tampilan dan tidak ikut tayang.</p>}
         {opini && <p className="bch-tulisan-opini">Opini adalah pendapat penulisnya, bukan sikap redaksi Barelang.co.</p>}
       </header>
       <figure className="bch-tulisan-gambar">

@@ -130,7 +130,7 @@
   padding: 0 44px 0 44px;
   background: transparent;
   border: 1.5px solid var(--bch-ink);
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
   color: var(--bch-ink);
   font: 400 1rem/1 var(--bch-font-sans);
   box-sizing: border-box;
@@ -189,7 +189,7 @@
   padding: 0 14px;
   background: transparent;
   border: 1.5px solid var(--bch-garis-isian);
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
   color: var(--bch-ink);
   font: 600 0.84375rem/1 var(--bch-font-sans);
   text-decoration: none;
@@ -345,7 +345,7 @@
 }
 .mk-baris-no {
   grid-row: 1;
-  font: 400 1.75rem/1.1 var(--bch-font-display);
+  font: 700 1.5rem/1.2 var(--bch-font-display);
   font-variant-numeric: tabular-nums;
   color: var(--bch-link);
   min-width: 2.25rem;
@@ -371,7 +371,7 @@
 }
 .mk-baris-nama {
   margin: 0;
-  font: 500 1.4375rem/1.2 var(--bch-font-display);
+  font: 700 1.4375rem/1.2 var(--bch-font-display);
 }
 .mk-baris-nama a {
   color: var(--bch-ink);
@@ -384,7 +384,8 @@
   inset: 0;
 }
 .mk-baris:hover .mk-baris-nama a {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mk-baris-meta {
   margin: 3px 0 0;
@@ -499,14 +500,8 @@
   gap: 40px;
   align-items: start;
 }
-.mk-sampul h1 {
-  margin: var(--bch-space-1) 0 0;
-}
 .mk-sampul .bch-lede {
   margin-top: var(--bch-space-3);
-}
-.mk-sampul .mk-cari {
-  margin-top: var(--bch-space-5);
 }
 @media (max-width: 900px) {
   .mk-sampul {
@@ -526,31 +521,28 @@
 .mk-entri-gambar {
   display: block;
   aspect-ratio: 3 / 2;
+  padding: var(--sp-4);
   overflow: hidden;
-  background: var(--bch-paper);
+  border-radius: var(--radius-md);
+  background: var(--bch-paper-2);
+  box-sizing: border-box;
 }
 .mk-entri-gambar img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-.mk-entri-gambar[data-persegi] img {
   object-fit: contain;
-}
-:root[data-theme="dark"] .mk-entri-gambar {
-  background: var(--bch-paper-2);
-  border-radius: 4px;
 }
 .mk-entri-teks {
   display: grid;
   gap: 5px;
 }
 .mk-entri-judul {
-  font: 500 1.625rem/1.15 var(--bch-font-display);
+  font: 700 1.625rem/1.15 var(--bch-font-display);
 }
 .mk-entri:hover .mk-entri-judul {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mk-entri-dek {
   font-size: 0.9375rem;
@@ -637,11 +629,12 @@
   margin-bottom: var(--bch-space-2);
 }
 .mk-ubin-nama {
-  font: 500 1.1875rem/1.15 var(--bch-font-display);
+  font: 700 1.1875rem/1.15 var(--bch-font-display);
 }
 .mk-ubin:hover .mk-ubin-nama,
 .mk-ubin-semua:hover .mk-ubin-nama {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mk-ubin-n {
   font: 400 0.75rem/1.4 var(--bch-font-mono);
@@ -740,7 +733,7 @@
   border: 0;
   border-bottom: 1px solid var(--bch-rule);
   color: var(--bch-ink-muted);
-  font: 500 1.1875rem/1.2 var(--bch-font-display);
+  font: 700 1.1875rem/1.2 var(--bch-font-display);
   text-align: left;
   cursor: pointer;
 }
@@ -816,12 +809,13 @@
   gap: var(--bch-space-3);
   min-height: 46px;
   border-bottom: 1px solid var(--bch-rule);
-  font: 500 1.25rem/1.2 var(--bch-font-display);
+  font: 700 1.25rem/1.2 var(--bch-font-display);
   color: var(--bch-ink);
   text-decoration: none;
 }
 .mk-tautan-daftar a:hover {
-  color: var(--bch-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mk-tautan-n {
   font: 400 0.8125rem/1 var(--bch-font-mono);
@@ -868,12 +862,9 @@
 /* ---------- Kepala dengan ilustrasi ---------- */
 .mk-kepala-gambar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(120px, 16vw, 200px);
+  grid-template-columns: minmax(0, 1fr) clamp(120px, 14vw, 176px);
   gap: var(--bch-space-5);
-  align-items: end;
-}
-.mk-kepala-gambar[data-lebar] {
-  grid-template-columns: minmax(0, 1fr) clamp(200px, 26vw, 360px);
+  align-items: center;
 }
 .mk-kepala-gambar .bch-lede {
   margin-top: var(--bch-space-2);
@@ -882,18 +873,10 @@
   margin-top: var(--bch-space-2);
 }
 @media (max-width: 600px) {
-  .mk-kepala-gambar,
-  .mk-kepala-gambar[data-lebar] {
+  .mk-kepala-gambar {
     grid-template-columns: minmax(0, 1fr) 96px;
     gap: var(--bch-space-3);
     align-items: start;
-  }
-  .mk-kepala-gambar[data-lebar] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .mk-kepala-gambar[data-lebar] .bch-grafis {
-    order: -1;
-    width: 100%;
   }
 }
 
@@ -1027,7 +1010,7 @@
     transform: translateX(-50%);
     display: flex;
     background: var(--bch-ink);
-    border-radius: 999px;
+    border-radius: var(--bch-radius-pill);
   }
   .mk-bilah button,
   .mk-bilah a {
@@ -1038,7 +1021,7 @@
     padding: 0 18px;
     background: none;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--bch-radius-pill);
     color: var(--bch-paper);
     font: 600 0.875rem/1 var(--bch-font-sans);
     text-decoration: none;
@@ -1173,7 +1156,7 @@
 }
 .mk-detail-dek {
   margin: 0;
-  font: 400 clamp(1.25rem, 1.05rem + 0.6vw, 1.5625rem)/1.4 var(--bch-font-display);
+  font: 400 clamp(1.25rem, 1.05rem + 0.6vw, 1.5625rem)/1.4 var(--bch-font-baca);
 }
 .mk-aksi {
   display: flex;
@@ -1198,7 +1181,7 @@
 .mk-menu li {
   padding-block: 12px;
   border-bottom: 1px solid var(--bch-rule);
-  font: 500 1.3125rem/1.25 var(--bch-font-display);
+  font: 700 1.3125rem/1.25 var(--bch-font-display);
 }
 .mk-detail-feri,
 .mk-detail-cuaca {
@@ -1396,7 +1379,7 @@
   padding: 6px 10px;
   background: var(--bch-paper);
   border: 1.5px solid var(--bch-ink);
-  border-radius: 999px;
+  border-radius: var(--bch-radius-pill);
   color: var(--bch-ink);
   font: 600 0.8125rem/1 var(--bch-font-sans);
 }
@@ -1595,12 +1578,6 @@
 }
 
 /* ---------- Food Court ---------- */
-.mk-fc-kepala {
-  display: flex;
-  align-items: center;
-  gap: var(--bch-space-3);
-  margin-top: var(--bch-space-2);
-}
 .mk-fc-peta {
   margin-top: var(--bch-space-4);
 }
@@ -1619,7 +1596,7 @@
 }
 .mk-fc-baris h3 {
   margin: 0;
-  font: 500 1.25rem/1.25 var(--bch-font-display);
+  font: 700 1.25rem/1.25 var(--bch-font-display);
 }
 .mk-fc-alamat {
   margin: 2px 0 0;
@@ -1700,7 +1677,7 @@
 
 .mk-ekspor > summary {
   min-height: 44px;
-  font: 500 1.25rem/1.25 var(--bch-font-display);
+  font: 700 1.25rem/1.25 var(--bch-font-display);
   cursor: pointer;
 }
 
