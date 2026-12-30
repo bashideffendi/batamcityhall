@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import ALIHAN_DATASET from "./data/dataset/alihan.json";
 import { alamatBasisData } from "./lib/basisdata-alamat";
 
 // Header keamanan dibawa dari hujandibatam (next.config.ts). Beda satu hal:
@@ -87,6 +88,12 @@ const nextConfig: NextConfig = {
       { source: "/main/kartu-pos", destination: "/kartu-pos", permanent: true },
       { source: "/main/singapura-atau-nagoya", destination: "/jalan/feri", permanent: true },
       { source: "/main/vibe", destination: "/cctv", permanent: true },
+      // Dataset yang judul dan isinya sama persis ditampilkan sekali (31 Des 2026). Daftarnya disusun scripts/dataset/terbitkan.mjs.
+      ...Object.entries(ALIHAN_DATASET).map(([lama, baru]) => ({
+        source: `/dataset/${lama}`,
+        destination: `/dataset/${baru}`,
+        permanent: true,
+      })),
     ];
   },
   async headers() {

@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-31 · Halaman Dataset disusun ulang
+
+Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32.
+
+- Halaman depan Dataset: kotak cari paling atas, asal data, dua belas tema bergambar, dan tiga diagram Data Pilihan. Hasil pencarian muncul di halaman yang sama dan tersimpan di alamatnya.
+- Halaman tema: daftar tema di samping, kotak cari, saringan penyedia dan tahun, 25 judul sekali tampil, yang terbaru di atas.
+- Halaman satu dataset: ringkasan, diagram untuk 107 tabel yang angkanya bersih, tabel, rincian, dan dataset serupa. Kolom yang kosong di penyedia tidak ditulis di tabel, tetapi namanya disebut.
+- 147 dataset kembar dilepas, jadi 938 menjadi 791. Alamat lamanya dialihkan. Sebanyak 77 dataset pindah ke tema yang lebih tepat, misalnya produksi padi dari Kesehatan ke Ekonomi.
+- Tanggal rilis dari penyedia ditulis lengkap: "05 Aug 2024" menjadi "5 Agustus 2024".
+- Tes di `tests/unit/dataset.test.ts` dan `tests/e2e/dataset.spec.ts` ditambah.
+
 ## 2026-12-30 · Dataset kembali terlihat di menu
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5 dan 9.

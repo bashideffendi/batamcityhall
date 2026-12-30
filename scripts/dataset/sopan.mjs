@@ -5,7 +5,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
-export const ARSIP = join(ROOT, "dataset-arsip");
+// DATASET_ARSIP dipakai bila skrip dijalankan dari salinan repo yang tidak memuat arsipnya (git worktree).
+export const ARSIP = process.env.DATASET_ARSIP ?? join(ROOT, "dataset-arsip");
 // Nama klien umum tanpa identitas pribadi.
 const UA = "Mozilla/5.0 (compatible; BatamCityHall-arsip/1.0)";
 

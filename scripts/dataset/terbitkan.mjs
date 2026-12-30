@@ -1,7 +1,8 @@
 // Terbitkan bagian arsip yang layak tampil ke repo, untuk menu Dataset (keputusan pemilik 9 Nov 2026:
 // penyedia disebut sebagai teks biasa, tanpa tautan; berkas mentah tidak ditawarkan untuk diunduh).
 //   node scripts/dataset/terbitkan.mjs
-// Masukan: dataset-arsip/ (tidak ikut repo). Keluaran: data/dataset/katalog.json dan data/dataset/pratinjau/<slug>.json.
+// Masukan: dataset-arsip/ (tidak ikut repo; atau folder di DATASET_ARSIP). Keluaran: data/dataset/katalog.json,
+// data/dataset/pratinjau/<slug>.json, dan data/dataset/alihan.json (alamat dataset kembar ke yang dipakai).
 // Yang tidak diterbitkan: tabel Kepri tanpa baris Batam, tabel kosong, kolom pajak atau data pribadi, dan dataset yang
 // sensitif secara sosial (penemuan pekerja liar, penertiban, pengamanan unjuk rasa).
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -258,15 +259,52 @@ const TEMA = [
 ];
 const cocokTema = (teks) => TEMA.find(([, , re]) => re.test(teks)) ?? TEMA.at(-1);
 /** Judul lebih dulu. Nama produsen hanya dipakai bila judul tidak cocok dengan tema mana pun. */
-// Data internal kepegawaian dan kelembagaan, bukan data penduduk atau sekolah.
-const INTERNAL = kata("pegawai", "personil", "legislatif", "asn", "pppk", "asrama haji");
-// Pokok bahasan yang menang atas kata pembagi seperti "jenis kelamin" atau "rumah tangga".
+// Pokok bahasan yang menang atas kata pembagi seperti "jenis kelamin", "tingkat pendidikan", atau "kecamatan", dan atas
+// nama produsen (dinas pertanian di Kepri bernama "Pertanian dan Kesehatan Hewan"). Aturan pertama yang cocok menang.
 const PRIORITAS = [
-  ["ekonomi", kata("koperasi", "umkm", "wirausaha")],
-  ["sosial", kata("kdrt", "kekerasan", "anak jalanan", "terlantar", "disabilitas")],
+  [
+    "sosial",
+    kata(
+      "kdrt",
+      "ktp/a",
+      "kekerasan",
+      "anak jalanan",
+      "terlantar",
+      "disabilitas",
+      "tuna susila",
+      "penduduk miskin",
+      "bantuan hukum",
+      "unit pelayanan terpadu",
+    ),
+  ],
+  ["tenaga-kerja", kata("pencari kerja", "angkatan kerja", "partisipasi perempuan", "pekerja upahan")],
+  // Data internal kepegawaian dan kelembagaan, bukan data penduduk atau sekolah.
+  [
+    "pemerintahan",
+    kata("pegawai", "personil", "legislatif", "dewan perwakilan rakyat", "dprd", "asn", "pppk", "asrama haji", "kear\\w*ipan"),
+  ],
+  ["kesehatan", kata("ibu hamil", "kunjungan anak", "kefarmasian")],
+  ["lingkungan", kata("terlayani air bersih", "olah air minum", "konservasi", "b3", "data lingkungan")],
+  ["perumahan", kata("terlayani sanitasi", "jalan lingkungan")],
+  ["kependudukan", kata("kia", "mikro keluarga", "keluarga sejahtera", "menurut pekerjaan", "pembangunan gender")],
+  [
+    "ekonomi",
+    kata(
+      "koperasi",
+      "umkm",
+      "wirausaha",
+      "ekspor",
+      "agribisnis",
+      "tempat makan",
+      "nilai bahan baku",
+      "nilai produksi",
+      "produksi (komoditas|tanaman|padi|kegiatan)",
+    ),
+  ],
+  ["pariwisata", kata("taman rusa", "tempat hiburan")],
+  ["transportasi", kata("perlintas", "parkir", "trayek", "prasarana transportasi")],
 ];
 const temaDari = (judul, produsen) => {
-  if (INTERNAL.test(judul)) return TEMA.at(-1);
   const utama = PRIORITAS.find(([, re]) => re.test(judul));
   if (utama) return TEMA.find(([id]) => id === utama[0]);
   const t = cocokTema(judul);
@@ -483,11 +521,21 @@ rmSync(PRATINJAU, { recursive: true, force: true });
 mkdirSync(PRATINJAU, { recursive: true });
 const dipakai = new Set();
 const katalog = [];
-const dibuang = { pajak: 0, sensitif: 0, kosong: 0 };
-/** Judul dari penyedia dirapikan sedikit: label teknis berkurung di depan dibuang, spasi ganda disatukan, huruf
+const dibuang = { pajak: 0, sensitif: 0, kosong: 0, kembar: 0 };
+// Penyedia mengunggah tabel yang sama lebih dari sekali. Yang judul dan isinya sama persis tampil sekali; alamat yang
+// lain dialihkan ke sana, jadi tautan lama tetap berlaku.
+const terbit = new Map();
+const alihan = {};
+/** Judul dari penyedia dirapikan sedikit: label teknis berkurung di depan dibuang, spasi dan koma dibetulkan, huruf
  *  pertama kapital. Isi judul lainnya tidak diubah. */
 const rapikanJudul = (s) => {
-  const t = s.replace(/^\s*\[[^\]]*\]\s*/, "").replace(/\s+/g, " ").trim();
+  const t = s
+    .replace(/^\s*\[[^\]]*\]\s*/, "")
+    .replace(/\s+/g, " ")
+    .replace(/(\s*,)+/g, ",")
+    .replace(/,(?=[a-z]|\d{4}(?!\d))/gi, ", ")
+    .replace(/[\s,]+$/, "")
+    .trim();
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 for (const c of calon) {
@@ -511,6 +559,13 @@ for (const c of calon) {
   let slug = buatSlug(c.judul) || "dataset";
   for (let n = 2; dipakai.has(slug); n++) slug = `${buatSlug(c.judul).slice(0, 68)}-${n}`;
   dipakai.add(slug);
+  const sidik = JSON.stringify([c.sumber, c.judul.toLowerCase(), kolom, baris]);
+  if (terbit.has(sidik)) {
+    alihan[slug] = terbit.get(sidik);
+    dibuang.kembar++;
+    continue;
+  }
+  terbit.set(sidik, slug);
   const [tema] = temaDari(c.judul, c.produsen);
   const entri = {
     slug,
@@ -532,7 +587,7 @@ for (const c of calon) {
   writeFileSync(join(PRATINJAU, `${slug}.json`), JSON.stringify({ kolom, baris: baris.slice(0, MAKS_BARIS) }));
 }
 katalog.sort((a, b) => a.tema.localeCompare(b.tema) || a.judul.localeCompare(b.judul, "id"));
-// Judul kembar (dua tabel dalam satu dataset) diberi pembeda.
+// Judul sama tetapi isinya berbeda (dua tabel dalam satu dataset) diberi pembeda.
 const hitungJudul = new Map();
 for (const e of katalog) hitungJudul.set(e.judul, (hitungJudul.get(e.judul) ?? 0) + 1);
 const keJudul = new Map();
@@ -546,6 +601,7 @@ writeFileSync(
   join(KELUAR, "katalog.json"),
   JSON.stringify({ tema: TEMA.map(([id, nama]) => ({ id, nama })), dataset: katalog }, null, 1) + "\n",
 );
+writeFileSync(join(KELUAR, "alihan.json"), JSON.stringify(alihan, null, 1) + "\n");
 const perTema = katalog.reduce((a, e) => ((a[e.tema] = (a[e.tema] ?? 0) + 1), a), {});
 const ukuran = readdirSync(PRATINJAU).reduce((a, f) => a + readFileSync(join(PRATINJAU, f)).length, 0);
 console.log(
