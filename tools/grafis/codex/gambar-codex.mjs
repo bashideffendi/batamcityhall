@@ -1,7 +1,7 @@
 // Buat gambar lewat Codex CLI (permintaan pemilik 16 Nov 2026: gambar kartu dan ikon dirancang dengan Codex).
 //   GAYA_FILE=tools/grafis/codex/gaya-sketsa.txt node tools/grafis/codex/gambar-codex.mjs <manifes.json> <folder-keluar> [jumlah-bersamaan]
 // Berhenti dengan pesan "usage limit" di berkas .log berarti kuota Codex habis: ulangi setelah kuota pulih.
-// Manifest: [{ nama, rasio: "1:1" | "3:2" | "16:10", isi }]. Hasil: <folder-keluar>/<nama>.png. Yang sudah ada dilewati.
+// Manifest: [{ nama, rasio: "1:1" | "3:2" | "16:10" | "2:3", isi }]. Hasil: <folder-keluar>/<nama>.png. Yang sudah ada dilewati.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -10,7 +10,7 @@ const [manifes, keluar, bersamaan = "3"] = process.argv.slice(2);
 const daftar = JSON.parse(readFileSync(manifes, "utf8"));
 mkdirSync(keluar, { recursive: true });
 
-const UKURAN = { "1:1": "square 1:1, about 1024x1024", "3:2": "landscape 3:2, about 1536x1024", "16:10": "landscape 3:2, about 1536x1024" };
+const UKURAN = { "1:1": "square 1:1, about 1024x1024", "3:2": "landscape 3:2, about 1536x1024", "16:10": "landscape 3:2, about 1536x1024", "2:3": "portrait 2:3, about 1024x1536" };
 
 // Gaya mengikuti contoh pemilik (16 Nov 2026): ilustrasi lukis tangan yang detail, objek berdiri sendiri di latar polos.
 const GAYA_BAWAAN = [
