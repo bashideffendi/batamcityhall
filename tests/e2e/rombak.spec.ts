@@ -23,9 +23,26 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Asal-Usul"];
-const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik"];
+const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Sejarah"];
+const RUBRIK = ["Berita", "Liputan", "Asal-Usul", "Opini", "Infografik"];
 const teksBersih = (d: string[]) => d.map((t) => t.trim());
+
+/** Poster di deretan infografik tampil utuh: bandingannya sama dengan berkasnya, dan yang sebaris sama tinggi. */
+async function posterUtuh(page: Page) {
+  const poster = page.locator(".ig-jajar img");
+  const n = await poster.count();
+  expect(n).toBeGreaterThan(3);
+  const kotak = await poster.evaluateAll((el) =>
+    (el as HTMLImageElement[]).map((e) => {
+      const { top, width, height } = e.getBoundingClientRect();
+      return { top: Math.round(top), height, beda: Math.abs(height / width / (Number(e.getAttribute("height")) / Number(e.getAttribute("width"))) - 1) };
+    }),
+  );
+  for (const k of kotak) {
+    expect(k.beda).toBeLessThan(0.01);
+    for (const x of kotak) if (x.top === k.top) expect(Math.abs(x.height - k.height)).toBeLessThan(4);
+  }
+}
 
 test.describe("menu", () => {
   test("info kota di baris paling atas, rubrik di bawahnya, tanpa burger dan tanpa Lainnya", async ({ page }) => {
@@ -36,7 +53,7 @@ test.describe("menu", () => {
       expect(teksBersih(await info.locator(".bch-info-gulir a").allTextContents()), h).toEqual(INFO);
       const rubrik = page.locator('nav[aria-label="Rubrik"] .bch-menu-butir > a');
       expect(teksBersih(await rubrik.allTextContents()), h).toEqual(RUBRIK);
-      // Keempat rubrik terlihat sekaligus, juga di ponsel, dan satu baris.
+      // Semua rubrik terlihat sekaligus, juga di ponsel, dan satu baris.
       for (const a of await rubrik.all()) await expect(a).toBeInViewport({ ratio: 1 });
       const kotak = await page.locator(".bch-info a, .bch-menu-butir > a").evaluateAll((el) => el.map((e) => e.getBoundingClientRect().height));
       expect(Math.min(...kotak), h).toBeGreaterThanOrEqual(44);
@@ -73,7 +90,8 @@ test.describe("menu", () => {
     for (const [h, sel, nama] of [
       ["/cerita/angka", ".bch-menu-butir", "Infografik"],
       ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
-      ["/cerita/sejarah", ".bch-info-gulir", "Asal-Usul"],
+      ["/cerita/sejarah", ".bch-info-gulir", "Sejarah"],
+      ["/asal-usul", ".bch-menu-butir", "Asal-Usul"],
     ]) {
       await page.goto(h);
       const aktif = page.locator(`${sel} > a[aria-current="page"]`);
@@ -159,11 +177,11 @@ test.describe("menu", () => {
 
   test("submenu berisi halaman di dalam menunya dan menandai yang dibuka", async ({ page }) => {
     await page.goto("/cerita/nama-jalan");
-    const sub = page.locator('nav.bch-submenu[aria-label="Asal-Usul"]');
-    expect(teksBersih(await sub.locator("a").allTextContents())).toEqual(["Semua Cerita", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"]);
+    const sub = page.locator('nav.bch-submenu[aria-label="Sejarah"]');
+    expect(teksBersih(await sub.locator("a").allTextContents())).toEqual(["Semua Topik", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"]);
     await expect(sub.locator('[aria-current="page"]')).toHaveText("Nama Jalan");
     await expect(sub.locator('[aria-current="page"]')).toBeInViewport();
-    // Kamus tidak masuk menu, tetapi pintunya ada di halaman Asal-Usul.
+    // Kamus tidak masuk menu, tetapi pintunya ada di halaman Sejarah.
     await page.goto("/cerita");
     await expect(page.locator('main a[href="/cerita/kamus"]')).toHaveCount(1);
   });
@@ -593,7 +611,7 @@ test.describe("masukan 7 November", () => {
   test("Infografik: kartu membuka tulisannya, posternya tampil utuh di tulisan dan di halamannya sendiri", async ({ page }) => {
     await page.goto("/infografik");
     await expect(page.getByRole("heading", { level: 1, name: "Infografik" })).toBeVisible();
-    await expect(page.locator(".ig-cuplikan img").first()).toHaveCSS("object-fit", "contain");
+    await posterUtuh(page);
     await page.getByRole("link", { name: /Dua Cerita di Balik Nama Teh Obeng/ }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dua Cerita di Balik Nama Teh Obeng di Batam");
     const utuh = async () => {

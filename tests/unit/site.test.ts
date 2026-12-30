@@ -25,9 +25,9 @@ describe("menu", () => {
       "Things to Do",
       "Komunitas",
       "Layanan Warga",
-      "Asal-Usul",
+      "Sejarah",
     ]);
-    expect(MENU_RUBRIK.map((m) => m.nama)).toEqual(["Berita", "Liputan", "Opini", "Infografik"]);
+    expect(MENU_RUBRIK.map((m) => m.nama)).toEqual(["Berita", "Liputan", "Asal-Usul", "Opini", "Infografik"]);
     expect(MENU_RUBRIK.find((m) => m.id === "liputan")?.isi.map((s) => s.label)).toEqual([
       "Semua Liputan",
       "Batam Arus Bawah",
@@ -66,7 +66,8 @@ describe("menu", () => {
     expect(di("/jalan/feri/panduan")).toEqual(["transportasi", "/jalan/feri/panduan"]);
     expect(di("/makan/tempat/golden-prawn")).toEqual(["makanan", "/makan"]);
     expect(di("/kartu-pos")).toEqual(["kegiatan", "/kartu-pos"]);
-    expect(di("/cerita/sejarah")).toEqual(["asal-usul", "/cerita/sejarah"]);
+    expect(di("/cerita/sejarah")).toEqual(["sejarah", "/cerita/sejarah"]);
+    expect(di("/asal-usul")).toEqual(["asal-usul", "/asal-usul"]);
     expect(di("/cerita/angka")).toEqual(["infografik", "/cerita/angka"]);
     expect(di("/dataset/tema/penduduk")).toEqual(["infografik", "/dataset"]);
     expect(di("/berita")).toEqual(["berita", "/berita"]);
@@ -77,7 +78,7 @@ describe("menu", () => {
   });
 
   it("submenu hanya di menu yang punya lebih dari satu halaman", () => {
-    for (const p of ["/berita", "/opini", "/cctv", "/komunitas", "/"]) expect(submenuDi(p), p).toBeUndefined();
+    for (const p of ["/berita", "/asal-usul", "/opini", "/cctv", "/komunitas", "/"]) expect(submenuDi(p), p).toBeUndefined();
     expect(submenuDi("/liputan/otomotif")?.isi.length).toBe(9);
     expect(submenuDi("/cerita")?.isi.map((s) => s.label)).not.toContain("Kamus");
   });
@@ -95,7 +96,7 @@ describe("menu", () => {
       "Tulisan Terbaru",
       "Infografik",
       "Dataset",
-      "Asal-Usul",
+      "Sejarah",
       "Komunitas",
       "Tukang Langganan",
       "Info Loker",

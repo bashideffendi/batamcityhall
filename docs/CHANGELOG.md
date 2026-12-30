@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 · Asal-Usul menjadi rubrik, dan infografik tampil utuh di deretannya (belum tayang)
+
+Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 6, 7, 9, dan 10, serta Editorial Clean butir 14.
+
+- **Asal-Usul pindah ke menu rubrik** di sebelah logo, di antara Liputan dan Opini, dengan halaman sendiri di `/asal-usul`, panel tulisan terbaru, dan bagian di beranda.
+- **Halaman info di baris paling atas berganti nama menjadi Sejarah.** Alamatnya tetap `/cerita`. Isinya hanya Sejarah Batam, Kampung Tua, Nama Jalan, Budaya Melayu, Kamus, dan Batam dalam Angka, tanpa daftar tulisan.
+- **Infografik tampil utuh** di beranda, halaman Infografik, Infografik Lain, dan panel menu. Lebar tiap poster mengikuti panjangnya, jadi yang sebaris sama tinggi. Sampul persegi hanya dipakai untuk pratinjau tautan. Salinan 540 px ada di `public/grafis/infografik/kecil/` (`tools/grafis/kecil.py`).
+- **Menu rubrik di ponsel** memuat lima nama sebaris sampai layar 320 px.
+
 ## 2026-12-30 · Menu kepala dan judul peta dirapikan
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 27, dan 28.

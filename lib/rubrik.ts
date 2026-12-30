@@ -1,5 +1,5 @@
-// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, delapan rubrik di dalam Liputan, dan Opini. Infografik punya
-// data sendiri. Asal-Usul bukan rubrik yang terus terbit: tulisannya ikut tampil di halaman Asal-Usul di baris info kota.
+// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, delapan rubrik di dalam Liputan, Asal-Usul, dan Opini.
+// Infografik punya data sendiri. Halaman Sejarah di baris info kota (/cerita) isinya tetap dan bukan rubrik.
 // Tanpa impor lain, supaya menu dan dashboard bisa memakainya.
 
 export type Kelompok = "berita" | "liputan" | "opini" | "asal-usul";
@@ -41,14 +41,14 @@ export const RUBRIK: Rubrik[] = [
     href: "/berita",
   },
   ...LIPUTAN,
-  { id: "opini", nama: "Opini", ket: "Pendapat dan esai, atas nama penulisnya", kelompok: "opini", href: "/opini" },
   {
     id: "asal-usul",
     nama: "Asal-Usul",
-    ket: "Peristiwa, tempat, dan arsip lama Batam",
+    ket: "Asal nama, tempat, dan kejadian lama di Batam",
     kelompok: "asal-usul",
-    href: "/cerita",
+    href: "/asal-usul",
   },
+  { id: "opini", nama: "Opini", ket: "Pendapat dan esai, atas nama penulisnya", kelompok: "opini", href: "/opini" },
 ];
 
 export const NAMA_RUBRIK = RUBRIK.map((r) => r.nama);

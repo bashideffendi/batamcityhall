@@ -188,13 +188,13 @@ export const BAGIAN: Bagian[] = [
     isi: [],
   },
   {
-    id: "asal-usul",
-    nama: "Asal-Usul",
+    id: "sejarah",
+    nama: "Sejarah",
     href: "/cerita",
     lede: "Sejarah, kampung tua, nama jalan, dan budaya Melayu",
     aktifDi: ["/cerita"],
     ikon: "sejarah",
-    depan: "Semua Cerita",
+    depan: "Semua Topik",
     isi: [
       { label: "Sejarah Batam", href: "/cerita/sejarah" },
       { label: "Kampung Tua", href: "/cerita/kampung-tua" },
@@ -248,7 +248,7 @@ const tautan = (id: string): ButirMenu => {
 };
 const isiBagian = (id: string): ButirMenu[] => bagianDari(id).isi.map(({ label, href }) => ({ label, href, induk: id }));
 const ALAMAT_ANGKA = "/cerita/angka";
-/** Kamus tidak masuk menu (pemilik, 30 Des 2026). Jalannya dari halaman Asal-Usul dan Kata Hari Ini di beranda. */
+/** Kamus tidak masuk menu (pemilik, 30 Des 2026). Jalannya dari halaman Sejarah dan Kata Hari Ini di beranda. */
 const ALAMAT_KAMUS = "/cerita/kamus";
 
 const menuBagian = (id: string, isi: ButirMenu[] = isiBagian(id)): Menu => {
@@ -256,7 +256,7 @@ const menuBagian = (id: string, isi: ButirMenu[] = isiBagian(id)): Menu => {
   return { id, nama: b.nama, href: b.href, isi: [{ label: b.depan ?? b.nama, href: b.href }, ...isi] };
 };
 
-/** Baris hitam di puncak halaman: info kota, tanpa dropdown (pemilik, 30 Des 2026). Darurat ada di ujung kanannya. */
+/** Baris hitam di puncak halaman: info kota, tanpa dropdown (pemilik, 30 Des 2026). */
 export const MENU_INFO: Menu[] = [
   menuBagian("cuaca"),
   menuBagian("cctv"),
@@ -271,8 +271,8 @@ export const MENU_INFO: Menu[] = [
     ...(KIRIMAN_AKTIF ? [tautan("loker")] : []),
   ]),
   menuBagian(
-    "asal-usul",
-    isiBagian("asal-usul").filter((s) => s.href !== ALAMAT_ANGKA && s.href !== ALAMAT_KAMUS),
+    "sejarah",
+    isiBagian("sejarah").filter((s) => s.href !== ALAMAT_ANGKA && s.href !== ALAMAT_KAMUS),
   ),
 ];
 
@@ -285,6 +285,7 @@ export const MENU_RUBRIK: Menu[] = [
     href: "/liputan",
     isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.map((r) => ({ label: r.nama, href: r.href }))],
   },
+  { id: "asal-usul", nama: "Asal-Usul", href: "/asal-usul", isi: [{ label: "Asal-Usul", href: "/asal-usul" }] },
   { id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] },
   menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }, tautan("dataset")]),
 ];

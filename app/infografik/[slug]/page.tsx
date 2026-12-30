@@ -6,8 +6,8 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import JsonLd from "@/components/site/JsonLd";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
-import Cuplikan from "@/features/infografik/Cuplikan";
 import IsiInfografik from "@/features/infografik/IsiInfografik";
+import JajarPoster from "@/features/infografik/JajarPoster";
 import "@/features/infografik/infografik.css";
 import KakiTulisan from "@/features/jurnal/KakiTulisan";
 import "@/features/jurnal/tulisan.css";
@@ -35,7 +35,7 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
   const i = semua.find((x) => x.slug === slug);
   if (!i) notFound();
   const pemuat = tulisanPemuat(slug, tulisan);
-  const lain = semua.filter((x) => x.slug !== slug).slice(0, 3);
+  const lain = semua.filter((x) => x.slug !== slug).slice(0, 4);
 
   return (
     <article className="bch-page ig-detail">
@@ -116,19 +116,7 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
           <h2 id="ig-lain" className="bch-judul-seksi">
             Infografik Lain
           </h2>
-          <ul className="ig-kisi">
-            {lain.map((x) => (
-              <li key={x.slug}>
-                <Link href={`/infografik/${x.slug}`} prefetch={false} className="ig-kartu">
-                  <Cuplikan i={x} />
-                  <span className="ig-kartu-teks">
-                    <span className="bch-kicker">{x.topik}</span>
-                    <span className="ig-kartu-judul">{x.judul}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <JajarPoster kartu={lain.map((x) => ({ i: x, href: `/infografik/${x.slug}`, judul: x.judul, label: x.topik }))} />
         </section>
       )}
     </article>

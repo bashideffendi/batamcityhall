@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PembukaBagian from "@/components/site/PembukaBagian";
-import KisiInfografik from "@/features/infografik/KisiInfografik";
+import JajarPoster from "@/features/infografik/JajarPoster";
+import { tanggalTulisan } from "@/features/jurnal/data";
 import { kartuInfografik } from "@/features/jurnal/susunan";
 import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 
@@ -16,7 +17,7 @@ export default async function DaftarInfografik() {
   return (
     <div className="bch-page">
       <PembukaBagian id="infografik" />
-      <KisiInfografik kartu={kartuInfografik(infografik, tulisan)} segera={3} />
+      <JajarPoster kartu={kartuInfografik(infografik, tulisan).map((k) => ({ ...k, tanggal: tanggalTulisan(k.tanggal) }))} segera={4} />
     </div>
   );
 }

@@ -18,7 +18,7 @@ export type Infografik = {
     w: number;
     h: number;
     deskripsi: string;
-    /** Gambar persegi yang mewakilinya di kartu dan menu. Tanpa ini posternya diperkecil utuh, tidak dipotong. */
+    /** Gambar persegi untuk pratinjau tautan saat dibagikan. Di situs posternya selalu tampil utuh. */
     sampul?: string;
   };
   /** Asal data. */
