@@ -60,7 +60,7 @@ Tayang di https://batam.masbash.id (Railway, cabang `fase-1-fondasi`). Selama `S
 Tanpa basis data, semua formulir (rekomendasi tukang, koreksi, foto lama) jujur menyatakan belum menerima kiriman.
 
 1. Siapkan VPS dengan PostgreSQL. Pemasangannya di `docs/BASISDATA.md`; tabelnya dibuat sendiri oleh situs.
-2. Tentukan email untuk akun admin. Kata sandinya diketik sendiri oleh pemilik akun.
+2. Buat akun admin dengan `npm run admin` sesudah basis datanya ada. Emailnya sudah ditentukan pemilik 30 Des 2026 dan sengaja tidak ditulis di repo. Kata sandinya diketik sendiri oleh pemilik akun.
 3. Isi tukang dari rekomendasi warga. Sengaja tidak ada data awal.
 
 Teks persetujuan di formulir dan halaman Privasi sudah disetujui 30 Des 2026.
