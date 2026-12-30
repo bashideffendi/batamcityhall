@@ -342,7 +342,7 @@ test.describe("Food Court", () => {
 });
 
 test.describe("Jurnal", () => {
-  test("tulisan punya judul, penulis, tanggal, dan paragraf rata kiri", async ({ page }) => {
+  test("tulisan punya judul, penulis, tanggal, dan paragraf rata kanan-kiri", async ({ page }) => {
     await page.goto("/jurnal/nongsa-dan-mandat-1829");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nongsa dan Mandat 18 Desember 1829");
     await expect(page.locator(".bch-tulisan-byline")).toContainText("Redaksi Barelang.co");
@@ -350,7 +350,7 @@ test.describe("Jurnal", () => {
     await expect(page.locator(".bch-tulisan-byline time")).toContainText("5 November 2026");
     const p = page.locator(".bch-tulisan-isi p");
     expect(await p.count()).toBeGreaterThan(1);
-    expect(await p.first().evaluate((el) => getComputedStyle(el).textAlign)).toBe("start");
+    expect(await p.evaluateAll((el) => [...new Set(el.map((e) => getComputedStyle(e).textAlign))])).toEqual(["justify"]);
     // Narasi, bukan poin-poin.
     await expect(page.locator(".bch-tulisan-isi li")).toHaveCount(0);
   });
@@ -440,10 +440,10 @@ test.describe("alamat lama dialihkan", () => {
 });
 
 test.describe("koreksi terakhir", () => {
-  test("tidak ada teks rata kanan-kiri, dan baris tulisan tidak lebih dari 66 karakter", async ({ page }) => {
+  test("teks rata kanan-kiri hanya di isi tulisan, dan baris tulisan tidak lebih dari 66 karakter", async ({ page }) => {
     for (const h of ["/jurnal/nongsa-dan-mandat-1829", "/cerita/sejarah", "/tentang", "/"]) {
       await page.goto(h);
-      const rata = await page.locator("body *").evaluateAll((el) => el.filter((e) => getComputedStyle(e).textAlign === "justify").length);
+      const rata = await page.locator("body *").evaluateAll((el) => el.filter((e) => getComputedStyle(e).textAlign === "justify" && !e.closest(".bch-tulisan-isi > p, .bch-tulisan-isi > blockquote p")).length);
       expect(rata, h).toBe(0);
     }
     await page.goto("/jurnal/nongsa-dan-mandat-1829");

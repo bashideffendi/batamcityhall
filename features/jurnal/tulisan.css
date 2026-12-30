@@ -66,6 +66,11 @@
   hyphens: manual;
   text-wrap: pretty;
 }
+/* Paragraf dan kutipan rata kanan-kiri (pemilik 30 Des 2026). Ringkasan, keterangan gambar, dan poster infografik tetap rata kiri. */
+.bch-tulisan-isi > p,
+.bch-tulisan-isi > blockquote p {
+  text-align: justify;
+}
 /* Tanpa menambah bobot selektor, supaya aturan poster infografik di tengah tulisan tetap menang. */
 .bch-tulisan-isi :where(p) {
   margin: 0 0 1.1em;

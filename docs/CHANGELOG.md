@@ -18,6 +18,13 @@ Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5
 - **Infografik tampil utuh** di beranda, halaman Infografik, Infografik Lain, dan panel menu. Lebar tiap poster mengikuti panjangnya, jadi yang sebaris sama tinggi. Sampul persegi hanya dipakai untuk pratinjau tautan. Salinan 540 px ada di `public/grafis/infografik/kecil/` (`tools/grafis/kecil.py`).
 - **Menu rubrik di ponsel** memuat lima nama sebaris sampai layar 320 px.
 
+## 2026-12-30 · Isi berita rata kanan-kiri
+
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 3.
+
+- Paragraf dan kutipan di isi tulisan Jurnal rata kanan-kiri di laptop dan ponsel, juga di editor dashboard. Judul, ringkasan, keterangan gambar, dan infografik di dalam tulisan tetap rata kiri.
+- Tes di `tests/e2e/rombak.spec.ts` dan `tulisan.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Kartu tulisan utama tidak terpotong
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026.
