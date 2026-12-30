@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { bacaJuga, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import { artikel, kumpulanData, remahLd } from "@/lib/data-terstruktur";
+import { lebarSebaris } from "@/features/infografik/jajar";
+import { salinanKecil } from "@/lib/gambar-kecil";
 
 const T: Tulisan = {
   slug: "satu",
@@ -72,10 +74,24 @@ describe("Baca Juga", () => {
   });
 });
 
+describe("deretan infografik", () => {
+  it("poster sebaris sama tinggi dan muat sebaris, baris terakhir tidak melebar sendiri", () => {
+    const rasio = [0.341, 0.245, 0.283, 0.302, 0.206, 0.176];
+    const lebar = lebarSebaris(rasio, 4);
+    const tinggi = lebar.map((l, n) => l / rasio[n]);
+    expect(lebar.slice(0, 4).reduce((a, l) => a + l, 0)).toBeLessThanOrEqual(1);
+    expect(Math.max(...tinggi) / Math.min(...tinggi)).toBeLessThan(1.01);
+    // Satu poster sendirian memakai seperempat baris.
+    expect(lebarSebaris([0.3], 4)[0]).toBeCloseTo(0.25, 2);
+  });
+});
+
 describe("infografik di repo", () => {
-  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, sampulnya persegi, isinya ada dalam teks", async (_, i) => {
+  it.each(INFOGRAFIK_REPO.map((i) => [i.slug, i] as const))("%s: berkasnya ada, ukurannya benar, salinan kecilnya utuh, sampulnya persegi, isinya ada dalam teks", async (_, i) => {
     const { w, h, src, sampul, deskripsi } = i.gambar;
     expect(await sharp(`public${src}`).metadata()).toMatchObject({ width: w, height: h });
+    const kecil = await sharp(`public${salinanKecil(src)}`).metadata();
+    expect(kecil.width / kecil.height).toBeCloseTo(w / h, 2);
     const s = await sharp(`public${sampul}`).metadata();
     expect(s.width).toBe(s.height);
     expect(deskripsi.length).toBeGreaterThan(80);

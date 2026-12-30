@@ -18,19 +18,22 @@ const tanpaGeserSamping = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
 test.describe("landing", () => {
-  test("menaut ke enam sub-halaman dan tulisan Asal-Usul, Batam Dulu disembunyikan", async ({ page }) => {
+  test("menaut ke enam sub-halaman, tulisannya ada di rubrik Asal-Usul, Batam Dulu disembunyikan", async ({ page }) => {
     await page.goto("/cerita");
     await expect(page.locator("main")).not.toContainText(/LOKET/i);
-    await expect(page.getByRole("heading", { level: 1, name: "Asal-Usul" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Tentang Batam" })).toBeVisible();
     for (const h of ["sejarah", "kampung-tua", "nama-jalan", "budaya", "kamus", "angka"]) {
       await expect(page.locator(`main a[href="/cerita/${h}"]`)).toHaveCount(1);
     }
-    await expect(page.locator('main a[href="/jurnal/nongsa-dan-mandat-1829"]')).toHaveCount(1);
+    await expect(page.locator('main a[href^="/jurnal/"]')).toHaveCount(0);
     // Kalender dan Komunitas pindah ke bagian sendiri.
     for (const h of ["/cerita/kalender", "/cerita/komunitas"]) {
       await expect(page.locator(`main a[href="${h}"]`)).toHaveCount(0);
     }
     await expect(page.locator('main a[href="/cerita/dulu"]')).toHaveCount(0);
+    await page.goto("/asal-usul");
+    await expect(page.getByRole("heading", { level: 1, name: "Asal-Usul" })).toBeVisible();
+    await expect(page.locator('main a[href="/jurnal/nongsa-dan-mandat-1829"]')).toHaveCount(1);
   });
 });
 

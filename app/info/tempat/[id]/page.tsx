@@ -175,9 +175,9 @@ export default async function Tempat({ params }: Props) {
           <p>
             Kartu ini hanya memuat nama dan letak umum, tanpa batas, luas, dan status lahan.{" "}
             {idKartuKampung(p) ? (
-              <Link href={`/cerita/kampung-tua/${idKartuKampung(p)}`}>Baca ceritanya di Asal-Usul</Link>
+              <Link href={`/cerita/kampung-tua/${idKartuKampung(p)}`}>Baca ceritanya di Kampung Tua</Link>
             ) : (
-              "Ceritanya ada di Asal-Usul."
+              "Ceritanya ada di Tentang Batam."
             )}
           </p>
         ) : (

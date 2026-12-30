@@ -15,7 +15,7 @@ import HariIniMuat from "@/features/hari-ini/HariIniMuat";
 import { ringkasKata } from "@/features/hari-ini/kata-hari-ini";
 import ModulKata from "@/features/hari-ini/ModulKata";
 import { BATAS_SATU_KOLOM, GAMBAR_DESKTOP } from "@/features/hari-ini/peta-dasar";
-import Cuplikan from "@/features/infografik/Cuplikan";
+import JajarPoster from "@/features/infografik/JajarPoster";
 import { BarisTulisan, KartuTulisan } from "@/features/jurnal/DaftarTulisan";
 import { tanggalKartu, tanggalTulisan, type Tulisan } from "@/features/jurnal/data";
 import { agendaMendatang, semuaInfografik, semuaTulisan } from "@/features/konten/baca";
@@ -162,6 +162,7 @@ export default async function Beranda() {
       <div className="br-halaman mx">
         <SeksiTulisan id="mx-berita" nama="Berita" href="/berita" tulisan={barisPenuh(sisa, "berita", 1)} />
         <SeksiTulisan id="mx-liputan" nama="Liputan" href="/liputan" tulisan={barisPenuh(sisa, "liputan", 2)} />
+        <SeksiTulisan id="mx-asal-usul" nama="Asal-Usul" href="/asal-usul" tulisan={barisPenuh(sisa, "asal-usul", 1)} />
 
         {infografik.length >= JUMLAH_INFOGRAFIK && (
           <section className="mx-seksi mx-infografik" aria-labelledby="mx-infografik">
@@ -169,16 +170,9 @@ export default async function Beranda() {
               <span>Infografik</span>
               <TautanSelengkapnya href="/infografik" tentang="Infografik" />
             </h2>
-            <ul className="mx-igs">
-              {infografik.slice(0, JUMLAH_INFOGRAFIK).map((i) => (
-                <li key={i.slug}>
-                  <Link className="mx-ig" href={`/infografik/${i.slug}`} prefetch={false}>
-                    <Cuplikan i={i} />
-                    <span className="judul">{i.judul}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <JajarPoster
+              kartu={infografik.slice(0, JUMLAH_INFOGRAFIK).map((i) => ({ i, href: `/infografik/${i.slug}`, judul: i.judul }))}
+            />
           </section>
         )}
         <SeksiTulisan id="mx-opini" nama="Opini" href="/opini" tulisan={barisPenuh(sisa, "opini", 1)} />

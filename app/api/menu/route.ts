@@ -8,7 +8,7 @@ import { diKelompok, LIPUTAN } from "@/lib/rubrik";
 export const revalidate = 300;
 
 const JUMLAH = 4;
-/** `utuh`: gambarnya poster panjang, jadi diperkecil dan tidak dipotong. */
+/** `utuh`: infografik. Posternya panjang, jadi diperkecil dan tidak dipotong. */
 export type KartuMenu = { href: string; judul: string; gambar: string; contoh?: true; utuh?: true };
 
 const kartu = (t: Tulisan): KartuMenu => ({
@@ -22,12 +22,13 @@ export async function GET() {
   const [semua, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
   const isi: Record<string, KartuMenu[]> = {
     berita: semua.filter((t) => diKelompok(t.rubrik, "berita")).slice(0, JUMLAH).map(kartu),
+    "asal-usul": semua.filter((t) => diKelompok(t.rubrik, "asal-usul")).slice(0, JUMLAH).map(kartu),
     opini: semua.filter((t) => diKelompok(t.rubrik, "opini")).slice(0, JUMLAH).map(kartu),
     infografik: infografik.slice(0, JUMLAH).map((i) => ({
       href: `/infografik/${i.slug}`,
       judul: i.judul,
-      gambar: i.gambar.sampul ?? i.gambar.src,
-      ...(i.gambar.sampul ? {} : { utuh: true as const }),
+      gambar: salinanKecil(i.gambar.src) ?? i.gambar.src,
+      utuh: true as const,
     })),
     ...Object.fromEntries(LIPUTAN.map((r) => [r.id, semua.filter((t) => t.rubrik === r.nama).slice(0, JUMLAH).map(kartu)])),
   };

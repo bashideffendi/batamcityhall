@@ -1,75 +1,56 @@
-/* ---------- Infografik: kisi ala majalah, poster tegak 4:5 ---------- */
-
-.ig-kisi {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--bch-space-6) var(--bch-space-5);
-  margin: var(--bch-space-5) 0 0;
+/* ---------- Deretan infografik utuh ----------
+   Lebar tiap poster dihitung dari ukurannya (jajar.ts), jadi yang sebaris sama tinggi dan tidak ada yang dipotong. Empat
+   sebaris di layar lebar, dua di ponsel. */
+.ig-jajar {
+  --jarak: var(--sp-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6) var(--jarak);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (max-width: 900px) {
-  .ig-kisi {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.ig-jajar > li {
+  width: calc((100% - 3 * var(--jarak)) * var(--empat));
 }
-@media (max-width: 520px) {
-  .ig-kisi {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-5);
+@media (max-width: 700px) {
+  .ig-jajar {
+    --jarak: var(--sp-4);
+    row-gap: var(--sp-5);
+  }
+  .ig-jajar > li {
+    width: calc((100% - var(--jarak)) * var(--dua));
   }
 }
 .ig-kartu {
   display: grid;
-  gap: var(--sp-2);
+  gap: var(--sp-1);
   align-content: start;
   color: var(--bch-ink);
   text-decoration: none;
 }
-.ig-kartu-teks {
-  display: grid;
-  gap: var(--sp-1);
-  align-content: start;
-}
-/* Di ponsel cuplikannya di samping teks, supaya beberapa infografik terlihat sekaligus. */
-@media (max-width: 520px) {
-  .ig-kartu {
-    grid-template-columns: 36% minmax(0, 1fr);
-    gap: var(--sp-4);
-  }
+.ig-kartu > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--sp-2);
+  border-radius: var(--radius-md);
+  background: var(--c-paper-2);
 }
 .ig-kartu .bch-kicker {
   color: var(--bch-link);
 }
 .ig-kartu-judul {
-  font: 700 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+  font: 700 var(--fs-ui) / 1.35 var(--bch-font-sans);
+  overflow-wrap: break-word;
 }
 .ig-kartu:hover .ig-kartu-judul {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.ig-kartu-ringkas {
-  font-size: var(--fs-ui);
-  line-height: 1.5;
-}
 .ig-kartu .bch-data {
   color: var(--bch-ink-muted);
   font-size: var(--fs-caption);
-}
-
-/* Cuplikan persegi. Gambarnya tidak pernah dipotong. */
-.ig-cuplikan {
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--c-paper-2);
-}
-.ig-cuplikan > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 /* ---------- Halaman infografik ---------- */
 .ig-detail h1 {
@@ -155,7 +136,7 @@
   margin: 0 0 var(--sp-4);
   white-space: pre-line;
 }
-/* Kisi di bawah judul seksi (Infografik Lain): sampul tidak menempel di garis. */
-.bch-judul-seksi + .ig-kisi {
+/* Deretan di bawah judul seksi (Infografik Lain): posternya tidak menempel di garis. */
+.bch-judul-seksi + .ig-jajar {
   padding-top: var(--bch-space-4);
 }

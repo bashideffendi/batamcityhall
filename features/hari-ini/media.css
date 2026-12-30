@@ -363,28 +363,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Infografik: cuplikannya di features/infografik/infografik.css, judul di bawah sebagai teks. */
-.mx-igs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-5) var(--sp-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.mx-ig {
-  display: grid;
-  gap: var(--sp-3);
-  align-content: start;
-}
-.mx-ig .judul {
-  font: 700 var(--fs-ui) / 1.35 var(--bch-font-sans);
-}
-.mx-ig:hover .judul {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* Seri Sejarah: kartu bab, digeser ke samping di ponsel. */
 .mx-seri {
   display: flex;
@@ -490,10 +468,6 @@
   }
   .mx-terbaru ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mx-igs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--sp-5);
   }
   .mx-makan-daftar {
     grid-template-columns: repeat(3, minmax(0, 1fr));

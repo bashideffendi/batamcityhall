@@ -19,7 +19,7 @@ export const ambilMenu = () =>
 
 type Props = { id: string; path: string; tutup: () => void };
 
-/** Isi panel satu rubrik: tulisan terbaru dengan gambar kecil. Liputan juga memuat delapan rubriknya di kiri. */
+/** Isi panel satu rubrik: tulisan terbaru dengan gambar kecil. Liputan juga memuat sembilan rubriknya di kiri. */
 export default function PanelMenu({ id, path, tutup }: Props) {
   const liputan = id === "liputan";
   const [pilih, setPilih] = useState(() => LIPUTAN.find((r) => path.startsWith(r.href)) ?? LIPUTAN[0]);

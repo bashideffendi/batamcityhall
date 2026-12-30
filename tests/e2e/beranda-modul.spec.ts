@@ -64,7 +64,7 @@ test.describe("beranda bergaya media", () => {
     await page.goto("/");
     const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua|Selengkapnya).*$/, "").trim());
     // Terbaru, bagian per rubrik, Infografik, dan Agenda Mendatang hanya ada bila isinya cukup.
-    const bersyarat = ["Terbaru", "Berita", "Liputan", "Infografik", "Opini", "Agenda Mendatang"];
+    const bersyarat = ["Terbaru", "Berita", "Liputan", "Asal-Usul", "Infografik", "Opini", "Agenda Mendatang"];
     expect(judul.filter((j) => !bersyarat.includes(j))).toEqual([
       "Hari Ini di Batam",
       "Jelajahi Batam",
@@ -98,11 +98,18 @@ test.describe("beranda bergaya media", () => {
     await page.goto("/");
     const bagian = modul(page, "mx-infografik");
     if (!(await bagian.count())) return;
-    const kartu = bagian.locator("a.mx-ig");
+    const kartu = bagian.locator("a.ig-kartu");
     await expect(kartu).toHaveCount(4);
     await expect(kartu.first()).toHaveAttribute("href", /^\/infografik\/[a-z0-9-]+$/);
-    await expect(kartu.first().locator(".judul")).toBeVisible();
-    await expect(kartu.first().locator("img")).toHaveCSS("object-fit", "contain");
+    await expect(kartu.first().locator(".ig-kartu-judul")).toBeVisible();
+    // Posternya utuh: bandingan tampilannya sama dengan ukuran berkasnya.
+    for (const g of await kartu.locator("img").all()) {
+      const beda = await g.evaluate((e: HTMLImageElement) => {
+        const { width, height } = e.getBoundingClientRect();
+        return Math.abs(height / width / (Number(e.getAttribute("height")) / Number(e.getAttribute("width"))) - 1);
+      });
+      expect(beda).toBeLessThan(0.01);
+    }
     await expect(bagian.getByRole("link", { name: "Selengkapnya tentang Infografik" })).toHaveAttribute("href", "/infografik");
   });
 

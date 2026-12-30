@@ -5,13 +5,13 @@ import { ROBOTS_KOSONG } from "@/lib/site";
 
 export const revalidate = 300;
 
-const KET = "Cerita Batam dari delapan rubrik";
+const KET = "Cerita Batam dari sembilan rubrik";
 
 export async function generateMetadata(): Promise<Metadata> {
   const ada = (await tulisanKelompok("liputan")).length > 0;
   return {
     title: "Liputan",
-    description: "Liputan Barelang.co: Batam Arus Bawah, ekonomi, teknologi, otomotif, olahraga, kuliner, seni, musik, dan film.",
+    description: "Liputan Barelang.co: Batam Arus Bawah, sejarah, ekonomi, teknologi, otomotif, olahraga, kuliner, seni, musik, dan film.",
     ...(ada ? {} : { robots: ROBOTS_KOSONG }),
   };
 }

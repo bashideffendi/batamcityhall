@@ -2,10 +2,29 @@
 
 ## 2026-12-30 · Kalimat keterangan di kaki situs dihapus
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 29.
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 29.
 
 - "Proyek independen warga Batam. Tanpa iklan." di bawah logo kaki situs dihapus dari semua halaman. Halaman Tentang dan Syarat Penggunaan tidak berubah.
 - Tes di `tests/unit/site.test.ts`, `tests/e2e/situs.spec.ts`, `langit-laut.spec.ts`, dan `makan.spec.ts` disesuaikan.
+
+## 2026-12-30 · Sepuluh cerita baru dan rubrik Sejarah
+
+Pilihan pemilik: sembilan cerita dari sumber luar negeri dan satu cerita gonggong. Ditayangkan 30 Desember 2026. Aturan rubriknya di PEDOMAN, blok Tampilan media dan rubrik butir 7 dan 9.
+
+- **Rubrik baru Sejarah** di dalam Liputan. Halaman info di baris paling atas berganti nama lagi menjadi Tentang Batam, supaya tidak ada dua Sejarah. Alamatnya tetap `/cerita`.
+- **Sejarah:** larangan memetik mangga di Rempang, tiga kano ke Pelabuhan Singapura, kakak sulung di Galang, Pelabuhan Harta, insinyur Pulau Sambu, dan kartu pos bulan Maret.
+- **Kuliner:** kecap kamp tahanan Rempang dan uji gen gonggong. **Seni & Budaya:** klub haiku Rempang. **Asal-Usul:** tikus Senimba.
+- Tiap tulisan memuat ilustrasi, daftar rujukan, dan satu infografik.
+- **Rubrik Asal-Usul** hanya untuk tulisan yang menjawab dari mana sebuah nama, makanan, atau benda berasal. Kisah orang dan kejadian masa lalu masuk Sejarah, dan Batam Arus Bawah untuk cerita Batam sekarang.
+
+## 2026-12-30 · Asal-Usul menjadi rubrik, dan infografik tampil utuh di deretannya
+
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 6, 7, 9, dan 10, serta Editorial Clean butir 14.
+
+- **Asal-Usul pindah ke menu rubrik** di sebelah logo, di antara Liputan dan Opini, dengan halaman sendiri di `/asal-usul`, panel tulisan terbaru, dan bagian di beranda.
+- **Halaman info di baris paling atas berganti nama menjadi Sejarah.** Alamatnya tetap `/cerita`. Isinya hanya Sejarah Batam, Kampung Tua, Nama Jalan, Budaya Melayu, Kamus, dan Batam dalam Angka, tanpa daftar tulisan.
+- **Infografik tampil utuh** di beranda, halaman Infografik, Infografik Lain, dan panel menu. Lebar tiap poster mengikuti panjangnya, jadi yang sebaris sama tinggi. Sampul persegi hanya dipakai untuk pratinjau tautan. Salinan 540 px ada di `public/grafis/infografik/kecil/` (`tools/grafis/kecil.py`).
+- **Menu rubrik di ponsel** memuat lima nama sebaris sampai layar 320 px.
 
 ## 2026-12-30 · Isi berita rata kanan-kiri
 

@@ -10,8 +10,8 @@ import { cariDi, HASIL_MAKS, halamanSitus, menuCocok } from "./cocok";
 // Rubrik Liputan dan Opini bukan bagian situs, tetapi halamannya juga dicari orang.
 const HALAMAN = [
   ...halamanSitus(BAGIAN),
-  { nama: "Liputan", href: "/liputan", bagian: "Cerita Batam dari delapan rubrik" },
-  ...RUBRIK.filter((r) => r.kelompok === "liputan" || r.kelompok === "opini").map((r) => ({ nama: r.nama, href: r.href, bagian: r.ket })),
+  { nama: "Liputan", href: "/liputan", bagian: "Cerita Batam dari sembilan rubrik" },
+  ...RUBRIK.filter((r) => r.kelompok !== "berita").map((r) => ({ nama: r.nama, href: r.href, bagian: r.ket })),
 ];
 
 // Pencarian di peramban: halaman situs dan seluruh direktori. Indeksnya berkas statis, jadi tidak ada yang dikirim ke server.
