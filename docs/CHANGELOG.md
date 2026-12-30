@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Kartu tulisan utama tidak terpotong
 
-Permintaan pemilik. Belum ditayangkan.
+Permintaan pemilik. Ditayangkan 30 Desember 2026.
 
 - Di ponsel, baris nama dan tanggal di kartu tulisan utama beranda terpotong bila judulnya panjang. Kotaknya sekarang ikut meninggi mengikuti teksnya, di semua ukuran layar.
 - Tes baru di `tests/e2e/beranda-modul.spec.ts` dengan judul dan ringkasan yang panjang di delapan ukuran layar.
