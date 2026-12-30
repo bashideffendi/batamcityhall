@@ -11,6 +11,16 @@ Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tam
 - Pemutar CCTV menutupi seluruh layar termasuk kepala situs, dan tombol tutupnya selalu terlihat di layar pendek.
 - Tes di `tests/e2e/rombak.spec.ts`, `sampul.spec.ts`, `beranda-modul.spec.ts`, dan `langit-laut.spec.ts` disesuaikan. Tes hapus tulisan di `jurnal-admin.spec.ts` menunggu penyegaran beranda, karena sesekali gagal.
 
+## 2026-12-30 · Sebelas cerita dan sebelas infografik
+
+Permintaan pemilik: dua belas cerita paling menarik terbit lebih dulu, termasuk teh obeng. Sebelas berikutnya tayang 30 Desember 2026 atas izin pemilik.
+
+- **Asal-Usul:** asal nama Jodoh, asal nama Nagoya, Zoo FM, siaran televisi tiga negara, asal nama Bimbar, beda Jembatan Barelang dan Golden Gate, luas Batam dan Singapura, selisih jam, dan landasan Hang Nadim.
+- **Kuliner:** mi lendir dan luti gendang.
+- Tiap tulisan memuat ilustrasi, daftar rujukan, dan satu infografik di dalamnya. Teks infografiknya juga bisa dibaca lewat Isi Infografik dalam Teks.
+- **Bagian Infografik di beranda** tampil lagi karena infografiknya sudah lebih dari empat.
+- `tools/grafis/kecil.py` membuat salinan kecil semua `cerita-*.webp` tanpa daftar nama.
+
 ## 2026-12-30 · Tulisan teh obeng, infografik utuh, dan infografik lama dihapus
 
 Permintaan pemilik. Tayang 30 Desember 2026 atas izin pemilik. Aturannya di PEDOMAN, blok Editorial Clean butir 13 dan 14.

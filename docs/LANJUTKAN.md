@@ -56,7 +56,7 @@ Yang tersisa:
 
    Teks Privasi dan persetujuan formulir disetujui pemilik 30 Des 2026. Formulir warga terbuka begitu `DATABASE_URL` terisi. Bila kalimatnya diubah, minta persetujuan pemilik lagi dan ganti `VERSI_PERSETUJUAN` di `features/tukang/aturan.ts`.
    Susunan Jurnal (rubrik, topik, wilayah, infografik di dalam tulisan) selesai 30 Des 2026 di komputer pengembang; aturannya di PEDOMAN, blok Susunan Jurnal. Yang menunggu isinya:
-   - tulisan pertama, "Dua Cerita di Balik Nama Teh Obeng di Batam", terpasang bersama infografiknya di `data/jurnal/tulisan.json` dan `features/infografik/data.ts`. Cerita berikutnya memakai pola yang sama dan baru dipasang sesudah disetujui pemilik;
+   - dua belas cerita pertama terpasang bersama infografiknya di `data/jurnal/tulisan.json` dan `features/infografik/data.ts`. Semuanya sudah tayang (30 Des 2026). Cerita berikutnya memakai pola yang sama, dijadwalkan, dan tetap menunggu izin pemilik sebelum terbit;
    - skill `produksi-berita` masih memakai rubrik lama.
 3. **Kategori Makanan kosong:** Makanan Sulawesi, Pempek, Makanan Jepang, Makanan Korea, Western dan Steak, Ice Cream, Vegetarian. Tempat ditambah lewat `/admin/makanan`, jangan dikarang.
 4. **Data ganda:** `rs-bpbatam` dan `kes-rs-bp-batam` tampaknya rumah sakit yang sama. Belum digabung, menunggu pemilik.
