@@ -2,14 +2,14 @@
 
 ## 2026-12-30 · Dataset kembali terlihat di menu
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5 dan 9.
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5 dan 9.
 
 - Dataset pindah dari submenu Infografik ke baris hitam paling atas, sebelum Tentang Batam. Halaman dan alamatnya tidak berubah.
 - Tes di `tests/unit/site.test.ts` dan `tests/e2e/rombak.spec.ts` disesuaikan.
 
 ## 2026-12-30 · Kolom Hari Ini di Batam dirapikan
 
-Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 31.
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 31.
 
 - Di layar lebar, ruang kosong di bawah peta hilang: petanya mengisi sisa tinggi kolom (`features/hari-ini/PetaBeranda.tsx`), rata dengan Terbaru di sebelahnya.
 - Hujan ditulis sebagai kalimat di atas peta, dengan jam radarnya. Kalimat dan petanya menuju Radar Hujan. Kecamatan yang hujan merah muda tipis, dan nama kecamatan ditulis di peta.
@@ -19,7 +19,7 @@ Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya d
 
 ## 2026-12-30 · Feri dihapus dari peta hujan
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 30.
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 30.
 
 - Titik empat pelabuhan, garis rute ke Singapura, kotak jam feri, dan legendanya dihapus dari Peta Hari Ini di beranda dan halaman Cuaca. Gambar dasarnya dibuat ulang dengan `scripts/build-peta-hari-ini.mjs`. Jam feri terakhir tetap ada di baris angka beranda.
 - Peta tempat makan di halaman Makan tidak berubah. Gambar dasarnya sekarang berkas sendiri, `peta-cetak-dasar.webp`.
