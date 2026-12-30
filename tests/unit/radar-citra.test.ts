@@ -80,6 +80,33 @@ describe("proxy citra radar", () => {
     expect(jawaban.map((r) => r.status)).toEqual(Array(30).fill(200));
     expect(new Set(jawaban.map((r) => r.headers.get("Content-Type")))).toEqual(new Set(["image/webp"]));
   });
+  it("penghalusan menunggu unduhan yang masih berjalan, paling lama tiga detik", async () => {
+    // Penghalusan menahan server; unduhan yang belum selesai ikut tertahan lalu kehabisan waktu (502, 31 Des 2026).
+    const bytes = new Uint8Array(PNG.sync.write(new PNG({ width: 8, height: 8 })));
+    const [cepat, lambat] = [timestamp(0), timestamp(1)];
+    let selesai!: (r: Response) => void;
+    vi.stubGlobal("fetch", vi.fn((u: string) =>
+      u.includes(lambat) ? new Promise<Response>((r) => { selesai = r; }) : Promise.resolve(new Response(bytes))));
+    const { GET } = await import("@/app/api/radar-citra/[ts]/route");
+    const minta = (ts: string) => GET(req(ts), { params: Promise.resolve({ ts }) });
+    const napas = async () => { for (let i = 0; i < 40; i++) await new Promise<void>((r) => setImmediate(r)); };
+    let jadi = false;
+    const a = minta(cepat).then((r) => { jadi = true; return r; });
+    const b = minta(lambat);
+    await napas();
+    expect(jadi).toBe(false);
+    selesai(new Response(bytes));
+    expect([(await a).status, (await b).status]).toEqual([200, 200]);
+
+    // Unduhan yang macet tidak menahan citra lain selamanya.
+    vi.resetModules();
+    const { GET: GET2 } = await import("@/app/api/radar-citra/[ts]/route");
+    const c = GET2(req(cepat), { params: Promise.resolve({ ts: cepat }) });
+    void GET2(req(lambat), { params: Promise.resolve({ ts: lambat }) });
+    await napas();
+    vi.advanceTimersByTime(3001);
+    expect((await c).status).toBe(200);
+  });
   it("menggabungkan permintaan yang berjalan", async () => {
     let finish!: (r: Response) => void;
     const fetcher = vi.fn(() => new Promise<Response>((resolve) => { finish = resolve; }));

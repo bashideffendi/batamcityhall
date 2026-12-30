@@ -35,9 +35,25 @@ const TINGKAT_HALUS = 256;
 // meminta 30 citra sekaligus; bila semuanya dihaluskan berbarengan, unduhan citra lain dari MSS kehabisan waktu dan
 // dijawab 502 (terjadi di produksi 16 Nov 2026). Karena itu citra dihaluskan satu per satu, dan server diberi napas
 // di antaranya supaya permintaan lain tetap terlayani. Urutannya urutan permintaan: citra terbaru diminta lebih dulu.
+//
+// Napas saja tidak cukup: satu unduhan butuh beberapa kali bolak-balik ke MSS, dan tiap langkahnya tertahan satu
+// penghalusan (21 dari 31 citra dijawab 502 sesaat sesudah penayangan 31 Des 2026). Jadi penghalusan menunggu dulu
+// unduhan yang sedang berjalan, paling lama TUNGGU_UNDUHAN_MS supaya satu unduhan macet tidak menahan semuanya.
+const TUNGGU_UNDUHAN_MS = 3000;
+const mengunduh = new Set<Promise<unknown>>();
+async function tungguUnduhan() {
+  await new Promise<void>((lanjut) => setImmediate(lanjut));
+  if (!mengunduh.size) return;
+  let jam: ReturnType<typeof setTimeout> | undefined;
+  const batasTunggu = new Promise<void>((lanjut) => {
+    jam = setTimeout(lanjut, TUNGGU_UNDUHAN_MS);
+  });
+  await Promise.race([Promise.allSettled([...mengunduh]), batasTunggu]);
+  clearTimeout(jam);
+}
 let antre: Promise<unknown> = Promise.resolve();
 function bergiliran<T>(kerja: () => Promise<T>): Promise<T> {
-  const hasil = antre.then(() => new Promise<void>((lanjut) => setImmediate(lanjut))).then(kerja);
+  const hasil = antre.then(tungguUnduhan).then(kerja);
   antre = hasil.catch(() => undefined);
   return hasil;
 }
@@ -54,13 +70,20 @@ async function sandikan(asli: Buffer): Promise<Citra> {
 
 const tanpaSimpan = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
 
-async function muat(ts: string): Promise<Citra | null> {
+async function unduh(ts: string): Promise<Buffer | null> {
   const r = await fetch(radarUrl(ts), { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
   // Hanya 404 yang berarti citra belum terbit. Galat lain (5xx, 403) bersifat sementara: dijawab 502 tanpa
   // ditahan, supaya permintaan berikutnya langsung mencoba lagi.
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`MSS ${r.status}`);
-  const asli = Buffer.from(await r.arrayBuffer());
+  return Buffer.from(await r.arrayBuffer());
+}
+
+async function muat(ts: string): Promise<Citra | null> {
+  const unduhan = unduh(ts);
+  mengunduh.add(unduhan);
+  const asli = await unduhan.finally(() => mengunduh.delete(unduhan));
+  if (!asli) return null;
   try {
     return await bergiliran(() => sandikan(asli));
   } catch (e) {
