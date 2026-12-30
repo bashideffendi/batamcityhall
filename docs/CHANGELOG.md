@@ -9,6 +9,13 @@ Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5
 - **Infografik tampil utuh** di beranda, halaman Infografik, Infografik Lain, dan panel menu. Lebar tiap poster mengikuti panjangnya, jadi yang sebaris sama tinggi. Sampul persegi hanya dipakai untuk pratinjau tautan. Salinan 540 px ada di `public/grafis/infografik/kecil/` (`tools/grafis/kecil.py`).
 - **Menu rubrik di ponsel** memuat lima nama sebaris sampai layar 320 px.
 
+## 2026-12-30 · Kartu tulisan utama tidak terpotong
+
+Permintaan pemilik. Ditayangkan 30 Desember 2026.
+
+- Di ponsel, baris nama dan tanggal di kartu tulisan utama beranda terpotong bila judulnya panjang. Kotaknya sekarang ikut meninggi mengikuti teksnya, di semua ukuran layar.
+- Tes baru di `tests/e2e/beranda-modul.spec.ts` dengan judul dan ringkasan yang panjang di delapan ukuran layar.
+
 ## 2026-12-30 · Menu kepala dan judul peta dirapikan
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 27, dan 28.
