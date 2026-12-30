@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Sebelas cerita dan sebelas infografik
 
-Permintaan pemilik: dua belas cerita paling menarik terbit lebih dulu, termasuk teh obeng. Sebelas berikutnya terpasang di sini dan menunggu izin tayang.
+Permintaan pemilik: dua belas cerita paling menarik terbit lebih dulu, termasuk teh obeng. Sebelas berikutnya tayang 30 Desember 2026 atas izin pemilik.
 
 - **Asal-Usul:** asal nama Jodoh, asal nama Nagoya, Zoo FM, siaran televisi tiga negara, asal nama Bimbar, beda Jembatan Barelang dan Golden Gate, luas Batam dan Singapura, selisih jam, dan landasan Hang Nadim.
 - **Kuliner:** mi lendir dan luti gendang.
