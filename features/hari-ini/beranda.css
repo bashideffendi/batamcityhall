@@ -19,7 +19,9 @@
 .br-hari {
   grid-area: hari;
 }
-.br-peta-hari {
+/* Peta yang sama juga ada di halaman Cuaca. CSS beranda tetap terpasang saat pembaca pindah halaman lewat menu, jadi
+   letaknya hanya diatur di dalam .br-pertama. */
+:where(.br-pertama) .br-peta-hari {
   grid-area: peta;
 }
 .br-angka {
@@ -186,7 +188,7 @@
 .br-peta-muat {
   display: grid;
   place-items: center;
-  height: 824px;
+  height: 809px;
 }
 .app-root.br-peta {
   position: relative;
@@ -383,18 +385,18 @@
       "angka";
     grid-template-rows: none;
   }
-  .br-peta-hari {
+  :where(.br-pertama) .br-peta-hari {
     margin-inline: calc(var(--bch-gutter) * -1);
   }
-  .br-peta-hari figcaption,
-  .br-kepala-peta {
+  :where(.br-pertama) .br-peta-hari figcaption,
+  :where(.br-pertama) .br-kepala-peta {
     padding-inline: var(--bch-gutter);
   }
   .app-root.br-peta {
     height: 480px;
   }
   .br-peta-muat {
-    height: 711px;
+    height: 697px;
   }
   .br-panel {
     top: auto;
@@ -562,7 +564,7 @@
   .br-angka {
     order: 2;
   }
-  .br-peta-hari {
+  :where(.br-pertama) .br-peta-hari {
     order: 3;
   }
 }

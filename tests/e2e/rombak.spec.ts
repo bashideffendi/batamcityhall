@@ -337,7 +337,7 @@ test.describe("Kartu Pos", () => {
 test.describe("beranda dan peta", () => {
   test("tidak ada klaster berangka, panel Tempat tertutup saat awal", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
+    await page.locator(".mx-tempat").scrollIntoViewIfNeeded();
     await expect(page.locator(".peta, .maplibregl-map").first()).toBeAttached({ timeout: 45_000 });
     await expect(page.locator('[class*="cluster"], [class*="klaster"]')).toHaveCount(0);
     await expect(page.locator("[data-panel-tempat]")).toHaveCount(0);

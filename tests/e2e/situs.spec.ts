@@ -9,8 +9,8 @@ const KAKI = "Proyek independen warga Batam. Tanpa iklan.";
 const ADA_TILE = existsSync(join(process.cwd(), "public", "tiles", "batam.pmtiles"));
 
 const ASAL_PETA = new URL(PETA_SAMPUL.dzi).origin;
-// Peta Cari Tempat baru dimuat setelah tombolnya ditekan (rancang ulang 28 Des 2026).
-const keCariTempat = (page: Page) => page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
+// Peta Cari Tempat terbuka sendiri saat bagiannya mendekati layar (pemilik, 30 Des 2026).
+const keCariTempat = (page: Page) => page.locator(".mx-tempat").scrollIntoViewIfNeeded();
 const petaSiap = async (page: Page) => {
   await keCariTempat(page);
   await expect(page.locator(".ll-peta .maplibregl-canvas")).toBeVisible({ timeout: 45_000 });

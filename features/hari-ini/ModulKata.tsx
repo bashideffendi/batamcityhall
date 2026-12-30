@@ -22,7 +22,10 @@ export default function ModulKata({ daftar }: { daftar: KataRingkas[] }) {
 
   return (
     <section className="br-modul" aria-labelledby="br-kata">
-      <h2 id="br-kata">Kata Hari Ini</h2>
+      <h2 id="br-kata" className="mx-label">
+        <span>Kata Hari Ini</span>
+        <TautanSelengkapnya href={k ? `/cerita/kamus#${k.id}` : "/cerita/kamus"} tentang={k ? `${k.kata} di Kamus` : "Kamus"} />
+      </h2>
       {k ? (
         <div className="br-kata" data-kata={k.id}>
           <p className="kata">{k.kata}</p>
@@ -37,11 +40,6 @@ export default function ModulKata({ daftar }: { daftar: KataRingkas[] }) {
           <p className="br-memuat">Memuat kata</p>
         </div>
       )}
-      <TautanSelengkapnya
-        href={k ? `/cerita/kamus#${k.id}` : "/cerita/kamus"}
-        tentang={k ? `${k.kata} di Kamus` : "Kamus"}
-        className="bch-aksi br-selengkapnya"
-      />
     </section>
   );
 }

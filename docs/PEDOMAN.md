@@ -102,7 +102,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 7. **Nomor darurat:** di beranda satu tombol merah Darurat di atas peta; baris 112, 110, 113, 115, 119 tetap di puncak semua halaman lain.
 > 8. **Urutan beranda:** Hari Ini di Batam, Pilihan Redaksi, Jelajahi Batam, Makan Sekarang, Dari Media Lain (lima judul), Infografik (dua cuplikan), Seri Sejarah Batam, Kata Hari Ini, Cari Tempat di Batam. Di layar lebar Pilihan Redaksi di kiri dan Hari Ini di kanan. Ini menggantikan susunan 3.2.
 > 9. **Makan Sekarang** hanya memuat tempat yang sedang buka menurut jam WIB, berganti tiap hari. Tempat tanpa jam buka tidak ikut.
-> 10. **Peta Cari Tempat baru diunduh setelah tombolnya ditekan**, kecuali alamatnya menyebut satu tempat (`?tempat=`). Peta Hari Ini tidak dimuat di ponsel.
+> 10. **Peta Cari Tempat terbuka sendiri** (pemilik, 30 Des 2026), selebar halaman. Unduhannya (lebih dari 1 MB) baru dimulai saat pembaca menggulir mendekatinya, dan peramban yang meminta hemat data mendapat tombol. Alamat yang menyebut satu tempat (`?tempat=`) langsung membukanya. Peta Hari Ini tidak dimuat di ponsel.
 > 11. **Data yang gagal ditulis "Belum ada"** dengan keterangan "Data belum dapat dimuat", bukan "Memuat" terus.
 >
 > F6 sampai F10 (29 Des 2026; keputusan rincinya diserahkan pemilik ke Claude: "ambil keputusan sendiri"):

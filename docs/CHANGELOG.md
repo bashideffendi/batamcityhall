@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 · Halaman Cuaca dan peta Cari Tempat (belum ditayangkan)
+
+- **Halaman Cuaca berantakan bila dibuka lewat menu dari beranda.** Aturan letak peta di beranda ikut terpasang di Cuaca. Aturannya kini hanya berlaku di beranda. Tes baru `tests/e2e/pindah-halaman.spec.ts` membandingkan susunan sepuluh halaman saat dibuka langsung dan lewat menu.
+- **Peta Cari Tempat terbuka sendiri**, selebar halaman, tanpa tombol. Unduhannya baru dimulai saat pembaca menggulir mendekatinya; peramban yang meminta hemat data tetap mendapat tombol.
+- **Kata Hari Ini** menjadi satu baris selebar halaman, jadi tidak ada lagi ruang kosong di atas peta.
+
 ## 2026-12-30 · Tampilan media: hitam putih, menu rubrik, dan peta tetap di atas
 
 Permintaan pemilik: rubrik ditonjolkan, model seperti Mojok, warna hitam putih seperti Museum MACAN dengan aksen. Aturannya di `docs/PEDOMAN.md`, blok Tampilan media dan rubrik.

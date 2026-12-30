@@ -354,21 +354,38 @@ test.describe("panduan", () => {
 
 test.describe("pin di peta beranda", () => {
   const pinTampil = async (page: Page) => Number(await page.locator(".br-tempat").getAttribute("data-pin-tampil"));
-  // Peta beranda baru dimuat setelah tombolnya ditekan, kecuali alamatnya menyebut satu tempat (?tempat=).
+  // Peta beranda terbuka sendiri saat pembaca mendekatinya (pemilik, 30 Des 2026). ?tempat= langsung membukanya.
   const tungguPin = async (page: Page) => {
-    if (!page.url().includes("tempat=")) await page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
+    if (!page.url().includes("tempat=")) await page.locator(".mx-tempat").scrollIntoViewIfNeeded();
     await expect(page.locator(".br-tempat")).toHaveAttribute("data-pin-tampil", /^\d+$/, { timeout: 30_000 });
   };
 
-  test("peta dan pin tidak diunduh sebelum tombolnya ditekan, walau halaman digulir sampai bawah", async ({ page }) => {
+  const catatUnduhanPeta = (page: Page) => {
     const berat: string[] = [];
     page.on("request", (r) => {
       if (/\/info\/direktori\/pin\.json|\/tiles\/|\/glyphs\//.test(r.url())) berat.push(r.url());
     });
+    return berat;
+  };
+
+  test("peta dan pin tidak diunduh di puncak beranda, lalu terbuka sendiri saat digulir mendekat", async ({ page }) => {
+    const berat = catatUnduhanPeta(page);
+    await page.goto("/");
+    await page.waitForTimeout(1500);
+    expect(berat).toEqual([]);
+    await expect(page.getByRole("button", { name: "Tampilkan Peta Tempat" })).toHaveCount(0);
+    await tungguPin(page);
+    expect(berat.some((u) => u.includes("pin.json"))).toBe(true);
+  });
+
+  test("peramban hemat data: peta menunggu tombol, walau halaman digulir sampai bawah", async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true }, configurable: true }));
+    const berat = catatUnduhanPeta(page);
     await page.goto("/");
     await page.locator("footer").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
     expect(berat).toEqual([]);
+    await page.getByRole("button", { name: "Tampilkan Peta Tempat" }).click();
     await tungguPin(page);
     expect(berat.some((u) => u.includes("pin.json"))).toBe(true);
   });

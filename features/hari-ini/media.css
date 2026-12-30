@@ -460,7 +460,7 @@
   font-size: var(--fs-ui);
 }
 
-/* Cari Tempat: peta baru dimuat setelah tombolnya ditekan. */
+/* Cari Tempat: tombol ini hanya untuk peramban yang meminta hemat data. */
 .br-peta-tutup {
   display: grid;
   justify-items: start;
@@ -541,15 +541,34 @@
     grid-row: 1 / span 2;
     margin-bottom: 0;
   }
-  /* Cari Tempat di kiri, Kata Hari Ini dan Agenda Mendatang di kanannya. */
-  .mx > :is(.mx-agenda, .br-modul) {
-    grid-column: 8 / span 5;
-  }
-  .mx > .mx-tempat:not(:has(.app-root)) {
+  /* Kata Hari Ini satu baris selebar halaman: kata, arti, lalu keterangannya. Bila ada Agenda Mendatang, keduanya berdampingan. */
+  .mx:has(> .mx-agenda) > .br-modul {
     grid-column: 1 / span 7;
   }
-  .mx:has(> .mx-agenda) > .mx-tempat:not(:has(.app-root)) {
-    grid-row: span 2;
+  .mx > .mx-agenda {
+    grid-column: 8 / span 5;
+  }
+  .mx:not(:has(> .mx-agenda)) .br-kata {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--sp-5);
+    align-items: baseline;
+  }
+  .mx:not(:has(> .mx-agenda)) .br-kata :is(.arti, .contoh) {
+    grid-column: 2;
+    margin-top: 0;
+  }
+  .mx:not(:has(> .mx-agenda)) .br-kata .arti {
+    grid-row: 1;
+  }
+  .mx:not(:has(> .mx-agenda)) .br-kata .contoh {
+    grid-row: 2;
+    margin-top: var(--sp-1);
+  }
+  .mx:not(:has(> .mx-agenda)) .br-kata .rinci {
+    grid-column: 3;
+    margin-top: 0;
   }
   /* Label kiri, angka kanan. */
   .br-ringkas .br-angka dl {
