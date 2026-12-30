@@ -29,13 +29,16 @@ export function buatBatasLaju(maks: number, jendelaMs: number): BatasLaju {
   };
 }
 
+/** Tanpa kurung siku dan zona. */
+const polos = (ip: string) => ip.replace(/^\[|\]$/g, "").split("%")[0];
+
 /** Satu pelanggan IPv6 biasanya memegang satu blok /64, jadi alamat di blok yang sama dihitung satu. */
 export function kunciIp(ip: string): string {
-  const polos = ip.replace(/^\[|\]$/g, "").split("%")[0];
-  if (!polos.includes(":")) return polos;
-  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(polos);
+  const alamat = polos(ip);
+  if (!alamat.includes(":")) return alamat;
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(alamat);
   if (v4) return v4[1];
-  const [kiri, kanan] = polos.toLowerCase().split("::");
+  const [kiri, kanan] = alamat.toLowerCase().split("::");
   const depan = kiri ? kiri.split(":") : [];
   const belakang = kanan ? kanan.split(":") : [];
   const lengkap = kanan === undefined ? depan : [...depan, ...Array(Math.max(0, 8 - depan.length - belakang.length)).fill("0"), ...belakang];
@@ -56,8 +59,14 @@ const SATU_ALAMAT = /^(\d{1,3}(\.\d{1,3}){3}|\[?[0-9a-fA-F:.]*:[0-9a-fA-F:.]*\]?
  * bisa dipalsukan pengirim). Yang belum bisa dipastikan dari dokumentasi: apakah edge menimpa X-Real-IP kiriman
  * klien. Batas laju ini memang hanya rem kasar (lihat kepala berkas).
  */
-export function ipDari(req: Request): string {
+export function alamatDari(req: Request): string | null {
   const calon = [req.headers.get("x-real-ip"), req.headers.get("x-forwarded-for")?.split(",").pop()];
   const ip = calon.map((v) => v?.trim()).find((v) => v && SATU_ALAMAT.test(v));
+  return ip ? polos(ip) : null;
+}
+
+/** Kunci hitungan untuk alamat pengirim. Semua yang alamatnya tidak terbaca berbagi satu kunci. */
+export function ipDari(req: Request): string {
+  const ip = alamatDari(req);
   return ip ? kunciIp(ip) : "tanpa-ip";
 }

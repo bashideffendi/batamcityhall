@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-31 · Aturan robot dan batas kecepatan direktori
+
+Permintaan pemilik lewat sesi Kliping. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 34.
+
+- **`robots.txt`** mengizinkan mesin pencari dan menolak tujuh robot yang mengumpulkan bahan latih AI, ditambah baris `Content-Signal: search=yes, ai-train=no`. Selama `SITE_PRATINJAU=1`, seluruh situs tetap tertutup.
+- **Halaman direktori dibatasi** 300 halaman per 5 menit per alamat (`proxy.ts`). Yang lewat batas dijawab 429 dengan `Retry-After`. Robot Google yang asli dikenali lewat DNS dua arah dan tidak ikut dibatasi.
+
 ## 2026-12-31 · Komunitas dan menu Infografik
 
 Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32 dan 33.
