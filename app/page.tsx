@@ -140,7 +140,7 @@ export default async function Beranda() {
           </article>
         )}
 
-        <HariIniMuat ringkas />
+        <HariIniMuat />
 
         {terbaru.length > 0 && (
           <section className="mx-seksi mx-terbaru" aria-labelledby="mx-terbaru">

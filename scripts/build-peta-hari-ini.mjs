@@ -1,6 +1,6 @@
 // Membuat bidang kecamatan dan peta dasar desktop serta ponsel dari geometri BIG.
 //   node scripts/build-peta-hari-ini.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -110,9 +110,17 @@ async function gambarDasar(b, kecamatan, namaFile, { rute = false, lapisan = ["d
 }
 
 const keluar = { desktop: bagi(BINGKAI.desktop), ponsel: bagi(BINGKAI.ponsel) };
-const p = join(ROOT, "features/hari-ini/kecamatan-peta.json");
-writeFileSync(p, `${JSON.stringify(keluar)}\n`);
-console.log("ditulis", p, JSON.stringify(keluar).length, "byte");
+// Bidang merah muda kecamatan yang hujan di peta beranda (features/hari-ini/PetaBeranda.tsx). Satu berkas per kecamatan,
+// supaya peramban hanya mengunduh yang sedang hujan. Warnanya sama dengan Radar Hujan tema terang (MERAH_HUJAN dan
+// PEKAT_HUJAN di features/langit-laut/lib/kecamatan.ts).
+const folder = join(ROOT, "public/grafis/kecamatan");
+mkdirSync(folder, { recursive: true });
+for (const [nama, { d }] of Object.entries(keluar.desktop)) {
+  const { w, h } = BINGKAI.desktop;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path fill="#E5202B" fill-opacity=".13" fill-rule="evenodd" d="${d}"/></svg>\n`;
+  writeFileSync(join(folder, `${nama.toLowerCase().replaceAll(" ", "-")}.svg`), svg);
+}
+console.log("ditulis", folder);
 await Promise.all([
   gambarDasar(BINGKAI.desktop, keluar.desktop, "peta-hari-ini"),
   gambarDasar(BINGKAI.ponsel, keluar.ponsel, "peta-hari-ini-ponsel"),

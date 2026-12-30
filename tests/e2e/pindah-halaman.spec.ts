@@ -31,6 +31,8 @@ test("susunan halaman sama, dibuka langsung atau lewat menu dari beranda", async
   const langsung = new Map<string, string[]>();
   for (const h of HALAMAN) {
     await page.goto(h);
+    // Diagram feri baru tersusun sesudah jadwalnya termuat; di komputer yang sibuk itu bisa lebih dari 400 ms.
+    if (h === "/jalan") await page.locator(".jl-feri .gf").waitFor();
     await page.waitForTimeout(400);
     langsung.set(h, await susunan(page));
   }

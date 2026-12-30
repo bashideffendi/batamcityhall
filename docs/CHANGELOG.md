@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-30 · Kolom Hari Ini di Batam dirapikan
+
+Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 31.
+
+- Di layar lebar, ruang kosong di bawah peta hilang: petanya mengisi sisa tinggi kolom (`features/hari-ini/PetaBeranda.tsx`), rata dengan Terbaru di sebelahnya.
+- Hujan ditulis sebagai kalimat di atas peta, dengan jam radarnya. Kalimat dan petanya menuju Radar Hujan. Kecamatan yang hujan merah muda tipis, dan nama kecamatan ditulis di peta.
+- Gelombang, Angin, Kualitas Udara, dan Feri Terakhir menjadi empat kotak bergambar. Ponsel tidak berubah.
+- Bidang kecamatan menjadi satu SVG kecil per kecamatan di `public/grafis/kecamatan/`, diunduh hanya saat hujan. `kecamatan-peta.json` yang tidak dipakai dihapus. Versi Hari Ini dengan judul besar, yang tidak dipakai lagi, juga dihapus dari kodenya.
+- Tes di `beranda-modul`, `langit-laut`, `jalan`, dan `udara` disesuaikan dan ditambah.
+
 ## 2026-12-30 · Feri dihapus dari peta hujan
 
 Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 30.

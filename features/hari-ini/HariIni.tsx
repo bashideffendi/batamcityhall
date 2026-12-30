@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import IkonKomik from "@/components/site/IkonKomik";
 import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import { useEffect, useMemo } from "react";
 import { barisFeriSingapura, hitungFeri, ringkasHariIni } from "@/features/jalan/feri-terakhir";
 import { useEntriFeri } from "@/features/jalan/useFeri";
 import { useMedia, useNow } from "@/features/langit-laut/hooks/useBrowser";
 import { BATAS_SATU_KOLOM } from "./peta-dasar";
-import PetaHariIni, { type Hujan } from "./PetaHariIni";
+import PetaBeranda from "./PetaBeranda";
 import { useRadarKini } from "./useRadarKini";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import { IconWarn } from "@/features/langit-laut/components/icons";
 import type {
   GempaResponse,
-  PerairanEntry,
   PerairanResponse,
   PeringatanResponse,
 } from "@/features/langit-laut/lib/api-types";
@@ -36,33 +36,41 @@ const jamWib = (iso: string) =>
     .format(Date.parse(iso))
     .replace(":", ".");
 
-/** Kalimat laut di judul utama (PEDOMAN 3.11). Data gelombang tidak ada: kalimatnya dihapus. */
-function kalimatLaut(e: PerairanEntry | null): string {
-  const k = e?.waveCat?.trim().toLowerCase();
-  if (!k) return "";
-  return k === "tenang" ? "Laut tenang." : `Gelombang ${k}.`;
+type Radar = ReturnType<typeof useRadarKini>;
+
+/** Jawaban di atas peta beranda: hujan di mana, dengan keterangan bila radarnya belum ada atau sudah lama. */
+function jawabanHujan({ jam, terputus, hujan, echo, peta }: Radar): { ikon: string; kalimat: string; ket: string } {
+  const ket = jam ? `Radar pukul ${jam} WIB` : "";
+  if (terputus || peta.radar === "gagal")
+    return { ikon: "radar", kalimat: jam ? "Data radar belum diperbarui" : "Data radar belum tersedia", ket: jam ? `Radar terakhir pukul ${jam} WIB` : "" };
+  if (peta.radar === "memuat") return { ikon: "radar", kalimat: "Memuat radar", ket };
+  if (!echo || !peta.adaRingkasan) return { ikon: "radar", kalimat: "Ringkasan hujan belum tersedia", ket };
+  if (!hujan) return { ikon: "radar", kalimat: "Belum ada hujan di Batam", ket };
+  const kalimat =
+    hujan.jumlah <= 3
+      ? `Hujan ${hujan.level} di ${joinNames(hujan.nama)}`
+      : `Hujan di ${hujan.jumlah} kecamatan, paling deras di ${hujan.deras}`;
+  return { ikon: `hujan-${hujan.level}`, kalimat, ket };
 }
 
-function judulUtama(a: { peringatan: string | null; terputus: boolean; hujan: Hujan | null; adaEcho: boolean; laut: string }): string {
-  if (a.peringatan) return `Peringatan gelombang ${a.peringatan} di perairan Batam.`;
-  if (a.terputus) return ["Data radar belum diperbarui.", a.laut].filter(Boolean).join(" ");
-  if (!a.adaEcho) return a.laut || "Memuat data";
-  if (!a.hujan) return ["Belum ada hujan di Batam.", a.laut].filter(Boolean).join(" ");
-  const depan =
-    a.hujan.jumlah <= 3
-      ? `Hujan ${a.hujan.level} di ${joinNames(a.hujan.nama)}.`
-      : `Hujan di ${a.hujan.jumlah} kecamatan, paling deras di ${a.hujan.deras}.`;
-  return [depan, a.laut].filter(Boolean).join(" ");
-}
+type Angka = {
+  baris: string;
+  ikon: string;
+  nama: string;
+  href: string;
+  nilai: string;
+  ket: string;
+  keadaan?: "basi" | "gagal" | "memuat";
+};
 
 const kapital = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 
 /**
- * Hari Ini di Batam: Peta Hari Ini dan baris angka. Versi lengkap memuat judul utama dan paragraf pembuka;
- * versi ringkas tampil tepat di bawah menu beranda (kolom kanan di layar lebar), tanpa H1 karena H1 beranda
- * adalah judul tulisan Jurnal utama.
+ * Hari Ini di Batam, tepat di bawah menu beranda dan tanpa H1, karena H1 beranda adalah judul tulisan Jurnal utama.
+ * Layar lebar (kolom kanan): kalimat hujan, peta radar yang mengisi sisa tinggi kolom, lalu empat kotak bergambar.
+ * Satu kolom: empat angka saja, tanpa peta.
  */
-export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
+export default function HariIni() {
   const satuKolom = useMedia(BATAS_SATU_KOLOM);
   const now = useNow(TICK_MS);
   const perairan = useResource<PerairanResponse>("/api/perairan", OMBAK_MS, true, false);
@@ -83,13 +91,11 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
     return () => clearInterval(t);
   }, [ombakGagal, ombak, muatOmbak]);
 
-  const { jam, terputus, echo, hujan, gagal: radarGagal, peta } = useRadarKini(now);
+  const radar = useRadarKini(now);
+  const { jam, terputus, echo, hujan, peta } = radar;
   useEffect(() => setDiperbarui(jam), [jam]);
   const slot = currentSlot(perairan.data, now).entry;
   const { current } = warnAt(perairan.data?.warns, now);
-  const tingkatPeringatan = current.status === "ok" && current.text ? current.text.replace(/^Peringatan gelombang /, "") : null;
-
-  const judul = judulUtama({ peringatan: tingkatPeringatan, terputus, hujan, adaEcho: !!echo, laut: kalimatLaut(slot) });
   const tinggi = slot?.waveM != null ? fmtM(slot.waveM) : null;
   const kecAngin = slot?.windKt != null ? ktToKmh(slot.windKt) : null;
   const arahAngin = slot?.windFrom ? arahLengkap(slot.windFrom) : "";
@@ -107,36 +113,100 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
   const relevan = gempaRelevan(gempa.data?.gempa, now);
   const rGempa = relevan ? ringkasGempa(relevan, now) : null;
 
-  const barisPeringatan =
-    !perairan.data && !perairan.error
-      ? null
-      : current.status !== "ok"
-        ? "Peringatan gelombang: status belum dapat dimuat."
-        : current.text
-          ? `${current.text} untuk perairan Batam${current.until ? ` sampai pukul ${jamWib(current.until)} WIB` : ""}.`
-          : "Peringatan gelombang: tidak ada untuk perairan Batam.";
+  // Hanya disebut bila ada; kotak Gelombang sudah menyebut data yang gagal.
+  const peringatanGelombang = current.text
+    ? `${current.text} untuk perairan Batam${current.until ? ` sampai pukul ${jamWib(current.until)} WIB` : ""}.`
+    : null;
 
   // Keadaan tiap angka: gagal (belum pernah termuat) dan basi (yang tampil adalah data terakhir) ditandai warna dan kata.
   const keadaan = (gagal: boolean, ada: boolean, basi = false) => (basi ? "basi" : ada ? undefined : gagal ? "gagal" : "memuat");
+  // Kotak di layar lebar cukup satu kata; di ponsel, dan saat datanya lama, jamnya ikut ditulis.
+  const pendek = (basi: boolean) => !satuKolom && !basi;
+  const belum = (gagal: boolean) => (gagal ? "Belum ada" : "Memuat");
+  const belumKet = (gagal: boolean) => (gagal ? "Data belum dapat dimuat" : "Memuat data");
+  const jawaban = jawabanHujan(radar);
+  const ombakBasi = perairan.error && !!slot;
+  const udaraBasi = udara.error && !!udaraKini;
+  const kelasOmbak = kapital((slot?.waveCat || "").trim());
+  const kelasUdara = udaraKini ? kategoriUdara(udaraKini.aqi).label : "";
+  const keadaanHujan = keadaan(radar.gagal, !!echo, terputus && !!jam);
+
+  const angkaHujan: Angka = {
+    baris: "hujan",
+    ikon: jawaban.ikon,
+    nama: "Hujan",
+    href: "/cuaca/hujan",
+    nilai: terputus ? "Belum ada" : hujan ? kapital(hujan.level) : echo ? "Tidak ada" : "Memuat",
+    ket:
+      terputus && jam
+        ? `Radar terakhir pukul ${jam} WIB`
+        : hujan
+          ? hujan.jumlah <= 3
+            ? joinNames(hujan.nama)
+            : `${hujan.jumlah} dari 12 kecamatan`
+          : jam
+            ? `Radar pukul ${jam} WIB`
+            : belumKet(radar.gagal),
+    keadaan: keadaanHujan,
+  };
+  const angkaAngin: Angka = {
+    baris: "angin",
+    ikon: "angin",
+    nama: "Angin",
+    href: "/cuaca/gelombang",
+    nilai: kecAngin !== null ? `${kecAngin} km/jam` : belum(perairan.error),
+    ket: kecAngin === null ? belumKet(perairan.error) : arahAngin ? `Dari ${arahAngin}` : "Perairan Batam",
+    keadaan: keadaan(perairan.error, kecAngin !== null, perairan.error && kecAngin !== null),
+  };
+  const angkaLain: Angka[] = [
+    {
+      baris: "gelombang",
+      ikon: "gelombang",
+      nama: "Gelombang",
+      href: "/cuaca/gelombang",
+      nilai: tinggi ? `${tinggi} m` : belum(perairan.error),
+      ket: !slot ? belumKet(perairan.error) : pendek(ombakBasi) ? kelasOmbak : `${kelasOmbak}, sampai pukul ${jamWib(slot.validTo)} WIB`,
+      keadaan: keadaan(perairan.error, !!slot, ombakBasi),
+    },
+    {
+      baris: "udara",
+      ikon: "udara",
+      nama: "Kualitas Udara",
+      href: "/cuaca/udara",
+      nilai: udaraKini ? `AQI ${udaraKini.aqi}` : belum(udara.error),
+      ket: !udaraKini ? belumKet(udara.error) : pendek(udaraBasi) ? kelasUdara : `${kelasUdara}, pukul ${jamDari(udaraKini.waktu)} WIB`,
+      keadaan: keadaan(udara.error, !!udaraKini, udaraBasi),
+    },
+    {
+      baris: "feri",
+      ikon: "feri",
+      nama: "Feri Terakhir",
+      href: "/jalan/feri#terakhir",
+      nilai: feri.gagal ? "Belum ada" : !hasilFeri ? "Memuat" : !baris ? "Belum ada" : (baris.jam ?? "Habis"),
+      ket: feri.gagal
+        ? "Jadwal belum dapat dimuat"
+        : baris?.jam
+          ? satuKolom
+            ? `Ke Singapura, ${baris.terminal}`
+            : "Ke Singapura"
+          : baris?.besok
+            ? satuKolom ? `Besok pukul ${baris.besok} WIB` : `Besok ${baris.besok}`
+            : (ringkasFeri?.rincian ?? "Memuat data"),
+      keadaan: keadaan(!!feri.gagal, !!hasilFeri),
+    },
+  ];
+  const [gelombang, ...sisanya] = angkaLain;
+  const angka = satuKolom ? [angkaHujan, gelombang, ...sisanya] : [gelombang, angkaAngin, ...sisanya];
 
   return (
-    <section className={ringkas ? "br-pertama br-ringkas" : "br-pertama"} aria-labelledby="br-judul">
+    <section className="br-pertama br-ringkas" aria-labelledby="br-judul">
       <div className="br-hari">
-        {ringkas ? (
-          <h2 id="br-judul" className="mx-label">
-            <span>Hari Ini di Batam</span>
-            {jam && <span className="bch-data">Pukul {jam} WIB</span>}
-          </h2>
-        ) : (
-          <>
-            <p className="bch-kicker bch-penanda-biru m-0">Hari ini di Batam{jam && ` · Pukul ${jam} WIB`}</p>
-            <h1 id="br-judul" className="br-judul">
-              {judul}
-            </h1>
-          </>
-        )}
+        <h2 id="br-judul" className="mx-label">
+          <span>Hari Ini di Batam</span>
+          {!satuKolom ? <TautanSelengkapnya href="/cuaca" tentang="Cuaca dan Laut" /> : jam && <span className="bch-data">Pukul {jam} WIB</span>}
+        </h2>
         {(paragrafLaut || paragrafFeri) && (
-          <p className={ringkas ? "br-pembuka sr-only" : "br-pembuka"}>{[paragrafLaut, paragrafFeri].filter(Boolean).join(" ")}</p>
+          <p className="br-pembuka sr-only">{[paragrafLaut, paragrafFeri].filter(Boolean).join(" ")}</p>
         )}
         {sCuaca.jenis === "aktif" && (
           <p className="bch-note br-peringatan" data-tone="danger" data-baris="cuaca">
@@ -153,96 +223,39 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
       </div>
 
       {/* Di beranda ponsel cukup empat angka: petanya ada di Radar Hujan (brief rancang ulang 28 Des 2026). */}
-      {!(ringkas && satuKolom) && (
-        <PetaHariIni {...peta} />
+      {!satuKolom && (
+        <div className="br-langit">
+          <div className="br-jawab" data-baris="hujan" data-keadaan={keadaanHujan}>
+            <IkonKomik nama={jawaban.ikon} ukuran={60} />
+            <p>
+              <Link href="/cuaca/hujan" prefetch={false}>
+                {jawaban.kalimat}
+              </Link>
+              {jawaban.ket && <span>{jawaban.ket}</span>}
+            </p>
+          </div>
+          <PetaBeranda hujan={peta.hujan} radar={peta.radar} citra={peta.citra} />
+        </div>
       )}
 
       <div className="br-angka">
         <dl>
-          <div data-baris="hujan" data-keadaan={keadaan(radarGagal, !!echo, terputus && !!jam)}>
-            <dt>
-              <Link href="/cuaca/hujan" prefetch={false}>
-                Hujan
-              </Link>
-            </dt>
-            <dd className="nilai">{terputus ? "Belum ada" : hujan ? kapital(hujan.level) : echo ? "Tidak ada" : "Memuat"}</dd>
-            <dd className="ket">
-              {terputus && jam
-                ? `Radar terakhir pukul ${jam} WIB`
-                : hujan
-                  ? hujan.jumlah <= 3
-                    ? joinNames(hujan.nama)
-                    : `${hujan.jumlah} dari 12 kecamatan`
-                  : jam
-                    ? `Radar pukul ${jam} WIB`
-                    : "Memuat data"}
-            </dd>
-          </div>
-          <div data-baris="gelombang" data-keadaan={keadaan(perairan.error, !!slot, perairan.error && !!slot)}>
-            <dt>
-              <Link href="/cuaca/gelombang" prefetch={false}>
-                Gelombang
-              </Link>
-            </dt>
-            <dd className="nilai">{tinggi ? `${tinggi} m` : perairan.error ? "Belum ada" : "Memuat"}</dd>
-            <dd className="ket">
-              {slot
-                ? `${kapital((slot.waveCat || "").trim())}, sampai pukul ${jamWib(slot.validTo)} WIB`
-                : perairan.error
-                  ? "Data belum dapat dimuat"
-                  : "Memuat data"}
-            </dd>
-          </div>
-          <div data-baris="angin" hidden={ringkas}>
-            <dt>
-              <Link href="/cuaca/gelombang" prefetch={false}>
-                Angin
-              </Link>
-            </dt>
-            <dd className="nilai">{kecAngin !== null ? `${kecAngin} km/jam` : perairan.error ? "Belum ada" : "Memuat"}</dd>
-            <dd className="ket">{arahAngin ? `Dari ${arahAngin}` : "Perairan Batam"}</dd>
-          </div>
-          <div data-baris="udara" data-keadaan={keadaan(udara.error, !!udaraKini, udara.error && !!udaraKini)}>
-            <dt>
-              <Link href="/cuaca/udara" prefetch={false}>
-                Kualitas Udara
-              </Link>
-            </dt>
-            <dd className="nilai">{udaraKini ? `AQI ${udaraKini.aqi}` : udara.error ? "Belum ada" : "Memuat"}</dd>
-            <dd className="ket">
-              {udaraKini
-                ? `${kategoriUdara(udaraKini.aqi).label}, pukul ${jamDari(udaraKini.waktu)} WIB`
-                : udara.error
-                  ? "Data belum dapat dimuat"
-                  : "Memuat data"}
-            </dd>
-          </div>
-          <div data-baris="feri" data-keadaan={keadaan(!!feri.gagal, !!hasilFeri)}>
-            <dt>
-              <Link href="/jalan/feri#terakhir" prefetch={false}>
-                {ringkas ? "Feri Terakhir" : "Feri Terakhir ke Singapura"}
-              </Link>
-            </dt>
-            <dd className="nilai">
-              {feri.gagal ? "Belum ada" : !hasilFeri ? "Memuat" : !baris ? "Belum ada" : baris.jam ? baris.jam : "Habis"}
-            </dd>
-            <dd className="ket">
-              {feri.gagal
-                ? "Jadwal belum dapat dimuat"
-                : baris?.jam
-                  ? ringkas
-                    ? `Ke Singapura, ${baris.terminal}`
-                    : baris.terminal
-                  : baris?.besok
-                    ? `Besok ${ringkas ? "" : "mulai "}pukul ${baris.besok} WIB`
-                    : ringkasFeri
-                      ? ringkasFeri.rincian
-                      : "Memuat data"}
-            </dd>
-          </div>
+          {angka.map((a) => (
+            <div key={a.baris} data-baris={a.baris} data-keadaan={a.keadaan}>
+              <dt>
+                {!satuKolom && <IkonKomik nama={a.ikon} ukuran={48} />}
+                <Link href={a.href} prefetch={false}>
+                  {a.nama}
+                </Link>
+              </dt>
+              <dd className="nilai">{a.nilai}</dd>
+              <dd className="ket">{a.ket}</dd>
+            </div>
+          ))}
           {relevan && rGempa && (
             <div data-baris="gempa">
               <dt>
+                {!satuKolom && <IkonKomik nama="gempa" ukuran={48} />}
                 <Link href="/cuaca/gempa" prefetch={false}>
                   {sebutTsunami(relevan.potensi) && <IconWarn className="bch-ikon-status" />}
                   Gempa
@@ -254,11 +267,12 @@ export default function HariIni({ ringkas = false }: { ringkas?: boolean }) {
             </div>
           )}
         </dl>
-        {/* Versi ringkas hanya menyebut peringatan gelombang bila ada; baris Gelombang sudah menyebut data yang gagal. */}
-        {barisPeringatan && !(ringkas && !current.text) && <p className="br-catatan">{barisPeringatan}</p>}
-        <p className="m-0">
-          <TautanSelengkapnya href="/cuaca" tentang="Cuaca dan Laut" />
-        </p>
+        {peringatanGelombang && <p className="br-catatan">{peringatanGelombang}</p>}
+        {satuKolom && (
+          <p className="m-0">
+            <TautanSelengkapnya href="/cuaca" tentang="Cuaca dan Laut" />
+          </p>
+        )}
       </div>
     </section>
   );

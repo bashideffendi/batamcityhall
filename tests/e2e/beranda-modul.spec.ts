@@ -95,6 +95,17 @@ test.describe("beranda bergaya media", () => {
     const [utama, hari] = [await page.locator(".mx-utama").boundingBox(), await page.locator(".br-ringkas").boundingBox()];
     expect(Math.abs((utama?.y ?? 0) - (hari?.y ?? 99))).toBeLessThanOrEqual(2);
     expect(hari?.x ?? 0).toBeGreaterThanOrEqual((utama?.x ?? 0) + (utama?.width ?? 9999));
+    // Petanya mengisi sisa tinggi kolom, jadi tidak ada ruang kosong di bawahnya (pemilik, 30 Des 2026).
+    for (const w of [1024, 1280, 1920]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await expect(async () => {
+        const bawah = async (sel: string) => {
+          const k = await page.locator(sel).boundingBox({ timeout: 1000 });
+          return (k?.y ?? 0) + (k?.height ?? 0);
+        };
+        expect(Math.abs((await bawah(".mx-terbaru")) - (await bawah(".br-ringkas .br-angka"))), `lebar ${w}`).toBeLessThanOrEqual(2);
+      }).toPass({ timeout: 5000 });
+    }
   });
 
   test("Infografik tampil empat sebaris atau tidak sama sekali, dan gambarnya tidak dipotong", async ({ page }) => {
@@ -182,7 +193,10 @@ test.describe("beranda bergaya media", () => {
     await expect(kini.locator("[data-peta-hari-ini]")).toHaveCount(info.project.name === "hp" ? 0 : 1);
     await expect(kini.locator("dl > div:visible")).toHaveCount(4);
     await expect(kini.locator('[data-baris="feri"]')).toBeVisible();
-    await expect(kini.locator('[data-baris="angin"]')).toBeHidden();
+    // Layar lebar: hujan menjadi kalimat di atas peta, dan tempatnya di kotak angka diisi angin.
+    await expect(kini.locator('[data-baris="hujan"]')).toHaveCount(1);
+    await expect(kini.locator('dl [data-baris="hujan"]')).toHaveCount(info.project.name === "hp" ? 1 : 0);
+    await expect(kini.locator('dl [data-baris="angin"]')).toHaveCount(info.project.name === "hp" ? 0 : 1);
   });
 
   test("data yang gagal disebut belum ada, bukan memuat terus", async ({ page }) => {

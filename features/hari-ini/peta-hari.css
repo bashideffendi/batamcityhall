@@ -76,6 +76,65 @@
   font-weight: 600;
   flex-basis: 100%;
 }
+/* Peta di beranda: petanya selebar potongan pulau, dipusatkan di Pulau Batam, dan kotaknya mengisi sisa tinggi kolom. */
+.br-peta-beranda {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 300px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #e5ecec;
+  container-type: size;
+}
+.br-isi-peta {
+  --tengah: 48.5%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(142cqw, calc(100cqh * 760 / 780));
+  transform: translateX(calc(-1 * var(--tengah)));
+}
+.br-isi-peta > .bch-grafis {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+/* Nama di dekat tepi digeser ke dalam, supaya tidak terpotong di kolom yang sempit. */
+.br-kecamatan {
+  position: absolute;
+  left: clamp(var(--tengah) - 50cqw + 4rem, var(--x), var(--tengah) + 50cqw - 4rem);
+  transform: translate(-50%, -50%);
+  color: #4d4a44;
+  font: 600 var(--fs-caption) / 1.1 var(--bch-font-sans);
+  white-space: nowrap;
+  text-shadow: 0 0 3px #f5ede0, 0 0 3px #f5ede0, 0 0 4px #f5ede0;
+}
+.br-kecamatan[data-hujan] {
+  color: #161616;
+  font-weight: 800;
+  text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff, 0 0 5px #ffffff;
+}
+.br-peta-beranda figcaption {
+  position: absolute;
+  bottom: var(--sp-3);
+  left: var(--sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: #161616;
+  font: 600 var(--fs-caption) / 1.2 var(--bch-font-sans);
+}
+.br-peta-beranda .br-batang-radar {
+  width: 112px;
+  border-radius: 4px;
+  outline: 0;
+}
 .br-skala-radar {
   flex: 0 1 189px;
   min-width: 189px;
