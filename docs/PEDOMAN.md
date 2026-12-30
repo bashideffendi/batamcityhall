@@ -1373,6 +1373,7 @@ Rumah sakit tipe C · Belian, Batam Kota
 | `loket-main.webp` | Indeks loket dan pembuka Loket 07 |
 | `sub-radar.webp`, `sub-gelombang.webp`, `sub-cctv.webp` | Entri ISI LOKET INI di pembuka Loket 01 |
 | `cerita-nongsa.webp` | Cerita pilihan di beranda dan halaman Kampung Tua Nongsa |
+| `cerita-*.webp` lain | Gambar utama satu tulisan, 1200 x 800. Salinan kecilnya dibuat `tools/grafis/kecil.py` |
 | `ilustrasi-kepiting.webp` | Detail tempat kategori makanan laut dan gonggong |
 
 **Kategori Makan lain** belum punya ilustrasi. Halaman detailnya memakai `loket-makan.webp` sampai ilustrasinya dibuat.

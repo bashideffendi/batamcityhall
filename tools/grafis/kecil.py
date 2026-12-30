@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 GRAFIS = Path(__file__).resolve().parents[2] / "public" / "grafis"
-SAMPUL = ["cerita-nongsa", "cerita-teh-obeng"]
+SAMPUL = [f.stem for f in sorted(GRAFIS.glob("cerita-*.webp"))]
 PETA = ["peta-hari-ini-dasar", "peta-hari-ini-garis"]
 
 for nama, lebar, mutu in [(n, 768, 76) for n in SAMPUL] + [(n, 768, 80) for n in PETA]:

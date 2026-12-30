@@ -226,8 +226,10 @@ describe("infografik", () => {
     const db = infografikDariBaris({ ...SkemaInfografik.parse({ ...isian, slug: INFOGRAFIK_REPO[0].slug, tanggal: "2026-12-01" }), id: "x" });
     const gabung = gabungInfografik(INFOGRAFIK_REPO, [db]);
     expect(gabung).toHaveLength(INFOGRAFIK_REPO.length);
-    expect(gabung[0]).toMatchObject({ slug: INFOGRAFIK_REPO[0].slug, gambar: { deskripsi: "Isi dalam teks." } });
-    expect(gabung[0].gambar.sampul).toBeUndefined();
+    const ganti = gabung.find((i) => i.slug === INFOGRAFIK_REPO[0].slug)!;
+    expect(ganti.gambar.deskripsi).toBe("Isi dalam teks.");
+    expect(ganti.gambar.sampul).toBeUndefined();
+    expect(gabung.map((i) => i.tanggal)).toEqual(gabung.map((i) => i.tanggal).sort().reverse());
   });
 
   it("alamat infografik bawaan unik", () => {
