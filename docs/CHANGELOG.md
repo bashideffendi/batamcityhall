@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Tombol Animasi dihapus
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 26.
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 26.
 
 - Tombol "Animasi: Aktif" hilang dari kaki semua halaman dan dari panel keadaan di `/mural`. Pilihan lama yang tersimpan di perangkat pembaca tidak dibaca lagi.
 - Pengaturan pengurangan gerak di perangkat tetap dihormati, dan halaman Aksesibilitas menjelaskannya.
