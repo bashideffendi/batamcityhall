@@ -64,7 +64,7 @@ export function KunciWilayah() {
       <i aria-hidden />
       <span>
         <span className="cu-kunci-terang">Wilayah merah muda</span>
-        <span className="cu-kunci-gelap">Wilayah merah tua</span>: kecamatan yang sedang hujan
+        <span className="cu-kunci-gelap">Wilayah merah tua</span>: hujan di setengah kecamatan atau lebih
       </span>
     </p>
   );

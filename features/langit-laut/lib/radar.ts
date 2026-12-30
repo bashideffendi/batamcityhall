@@ -112,7 +112,7 @@ export const LEGEND_LABELS = ["Ringan", "Sedang", "Lebat"] as const;
 /** URL asli citra MSS. Browser memakainya lewat app/api/radar-citra (lihat komentar di sana). */
 export const radarUrl = (ts: string) => `${MSS_FILE_BASE}/dpsri_240km_${ts}0000dBR.dpsri.png`;
 // Versi URL memisahkan cache peramban dari citra berwarna lama; kebijakan cache proxy tetap sama.
-export const radarCitra = (ts: string) => `/api/radar-citra/${ts}?v=serasi`;
+export const radarCitra = (ts: string) => `/api/radar-citra/${ts}?v=gumpalan`;
 
 // "YYYYMMDDHHMM" (SGT) → instant UTC (ms). SGT = UTC+8.
 export function tsToInstant(ts: string): number | null {

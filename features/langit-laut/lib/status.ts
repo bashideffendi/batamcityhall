@@ -17,7 +17,9 @@ import {
   inScope,
   kabRank,
   kecLevel,
+  kecSebagian,
   rainyKec,
+  type HujanKec,
   type KecEcho,
   type RainLevel,
   type RainScope,
@@ -198,6 +200,30 @@ export function joinNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")}, dan ${names[names.length - 1]}`;
 }
 
+/** "hujan ringan" · "hujan ringan di sebagian", untuk label satu kecamatan. */
+export const labelHujan = (k: HujanKec) => `hujan ${LEVEL_KATA[k.level]}${k.sebagian ? " di sebagian" : ""}`;
+
+type TempatHujan = { name: string; sebagian: boolean };
+
+/** Sebutan tempat hujan: yang kena menyeluruh dulu, lalu "sebagian ...". `sebutan` ditulis di depan nama. */
+export function tempatHujan(kec: TempatHujan[], sebutan = ""): string {
+  const utuh = kec.filter((k) => !k.sebagian).map((k) => k.name);
+  const sebagian = kec.filter((k) => k.sebagian).map((k) => k.name);
+  return [utuh.length ? sebutan + joinNames(utuh) : "", sebagian.length ? `sebagian ${sebutan}${joinNames(sebagian)}` : ""]
+    .filter(Boolean)
+    .join(kec.length > 2 ? " serta " : " dan ");
+}
+
+/** Jumlah kecamatan hujan: "4 dari 12 kecamatan" · "3 kecamatan dan sebagian 4 kecamatan lain". Yang hanya satu disebut namanya. */
+export function jumlahHujan(kec: TempatHujan[], dari?: number): string {
+  const sebagian = kec.filter((k) => k.sebagian);
+  const utuh = kec.filter((k) => !k.sebagian);
+  if (!sebagian.length) return `${utuh.length}${dari ? ` dari ${dari}` : ""} kecamatan`;
+  if (!utuh.length) return `sebagian wilayah ${sebagian.length} kecamatan`;
+  const a = utuh.length === 1 ? utuh[0].name : `${utuh.length} kecamatan`;
+  return `${a} dan sebagian ${sebagian.length === 1 ? sebagian[0].name : `${sebagian.length} kecamatan lain`}`;
+}
+
 /** Kalimat hujan PEDOMAN 3.11. null kalau gema belum diketahui. */
 export function kalimatHujan(echo: EchoSummary | null, scope: RainScope = "batam"): string | null {
   if (!echo) return null;
@@ -214,9 +240,9 @@ export function kalimatHujan(echo: EchoSummary | null, scope: RainScope = "batam
   }
   const level = rainy[0].level;
   if (rainy.length <= 3) {
-    return `Hujan ${LEVEL_KATA[level]} di Kecamatan ${joinNames(rainy.map((k) => k.name))}.`;
+    return `Hujan ${LEVEL_KATA[level]} di ${tempatHujan(rainy, "Kecamatan ")}.`;
   }
-  const jumlah = scope === "batam" ? `${rainy.length} dari ${sc.kec.length} kecamatan` : `${rainy.length} kecamatan Kepulauan Riau`;
+  const jumlah = scope === "batam" ? jumlahHujan(rainy, sc.kec.length) : `${jumlahHujan(rainy)} di Kepulauan Riau`;
   return `Hujan di ${jumlah}, paling deras di ${rainy[0].name} (${LEVEL_KATA[level]}).`;
 }
 
@@ -311,7 +337,7 @@ export function rainCaption(rv: RadarView, now: number): Caption {
   };
 }
 
-export type KecRow = { code: string; name: string; level: EchoLevel | null; text: string };
+export type KecRow = { code: string; name: string; level: EchoLevel | null; sebagian: boolean; text: string };
 export type KecGroup = { kab: string; rows: KecRow[]; rainy: number };
 
 /**
@@ -326,12 +352,15 @@ export function kecTable(e: EchoSummary | null, scope: RainScope = "batam"): Kec
   for (const k of list) {
     if (!inScope(k, scope)) continue;
     const level = kecLevel(k);
+    const sebagian = level !== null && kecSebagian(k);
     const row = {
       code: k.code,
       name: k.name,
       level,
+      sebagian,
       rain: k.rain,
-      text: level ? LEVEL_TEXT[level] : "Tidak hujan",
+      // Kotaknya sempit: "Ringan di sebagian" cukup, karena judul daftarnya sudah menyebut hujan.
+      text: !level ? "Tidak hujan" : sebagian ? `${LEVEL_TEXT[level].replace("Hujan ", "").replace(/^./, (c) => c.toUpperCase())} di sebagian` : LEVEL_TEXT[level],
     };
     const g = groups.get(k.kab);
     if (g) g.push(row);
@@ -349,13 +378,13 @@ export function kecTable(e: EchoSummary | null, scope: RainScope = "batam"): Kec
               ? 1
               : a.name.localeCompare(b.name, "id"),
       );
-      return { kab, rows: rows.map(({ code, name, level, text }) => ({ code, name, level, text })), rainy: rows.filter((r) => r.level).length };
+      return { kab, rows: rows.map(({ code, name, level, sebagian, text }) => ({ code, name, level, sebagian, text })), rainy: rows.filter((r) => r.level).length };
     });
 }
 
-/** Kode kecamatan yang sedang hujan (semua Kepri) beserta kelasnya — untuk arsiran & label peta. */
-export function rainyMap(e: EchoSummary | null): Map<string, EchoLevel> {
-  return new Map(rainyKec(kecList(e, "kepri")).map((k) => [k.code, k.level]));
+/** Kode kecamatan yang sedang hujan (semua Kepri), kelasnya, dan apakah hanya sebagian — untuk arsiran & label peta. */
+export function rainyMap(e: EchoSummary | null): Map<string, HujanKec> {
+  return new Map(rainyKec(kecList(e, "kepri")).map((k) => [k.code, { level: k.level, sebagian: k.sebagian }]));
 }
 
 /** Kab/kota dalam jangkauan (untuk teks penjelasan). */

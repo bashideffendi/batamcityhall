@@ -21,7 +21,7 @@ import { gempaRelevan, ringkasGempa, sebutTsunami } from "@/features/langit-laut
 import { currentSlot, warnAt } from "@/features/langit-laut/lib/perairan";
 import { statusUntukBatam } from "@/features/langit-laut/lib/peringatan-cuaca";
 import { jamDari, kategoriUdara, type UdaraResponse } from "@/features/langit-laut/lib/udara";
-import { arahLengkap, fmtM, joinNames, ktToKmh } from "@/features/langit-laut/lib/status";
+import { arahLengkap, fmtM, jumlahHujan, ktToKmh, tempatHujan } from "@/features/langit-laut/lib/status";
 import { setDiperbarui } from "@/lib/diperbarui";
 
 const OMBAK_MS = 10 * 60 * 1000;
@@ -48,8 +48,8 @@ function jawabanHujan({ jam, terputus, hujan, echo, peta }: Radar): { ikon: stri
   if (!hujan) return { ikon: "radar", kalimat: "Belum ada hujan di Batam", ket };
   const kalimat =
     hujan.jumlah <= 3
-      ? `Hujan ${hujan.level} di ${joinNames(hujan.nama)}`
-      : `Hujan di ${hujan.jumlah} kecamatan, paling deras di ${hujan.deras}`;
+      ? `Hujan ${hujan.level} di ${tempatHujan(hujan.kec)}`
+      : `Hujan di ${jumlahHujan(hujan.kec)}, paling deras di ${hujan.deras}`;
   return { ikon: `hujan-${hujan.level}`, kalimat, ket };
 }
 
@@ -142,8 +142,8 @@ export default function HariIni() {
         ? `Radar terakhir pukul ${jam} WIB`
         : hujan
           ? hujan.jumlah <= 3
-            ? joinNames(hujan.nama)
-            : `${hujan.jumlah} dari 12 kecamatan`
+            ? kapital(tempatHujan(hujan.kec))
+            : kapital(jumlahHujan(hujan.kec, 12))
           : jam
             ? `Radar pukul ${jam} WIB`
             : belumKet(radar.gagal),

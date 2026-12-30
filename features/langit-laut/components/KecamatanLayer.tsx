@@ -2,17 +2,17 @@
 
 import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useMemo, useState } from "react";
-import { arsiranHujan, KOTA_UTAMA, levelRank, MERAH_HUJAN } from "@/features/langit-laut/lib/kecamatan";
+import { arsiranHujan, KOTA_UTAMA, levelRank, MERAH_HUJAN, type HujanKec } from "@/features/langit-laut/lib/kecamatan";
 import { muatKecamatan, type KecFeature, type KecGeo } from "@/features/langit-laut/lib/muat-kecamatan";
 import { pikselDunia } from "@/features/peta/urutan-lapisan";
 import { PLACES, type ThemeMode } from "@/features/langit-laut/lib/radar";
-import type { EchoLevel } from "@/features/langit-laut/lib/status";
+import { labelHujan, type EchoLevel } from "@/features/langit-laut/lib/status";
 import { tambahLayer, usePeta } from "@/features/peta/PetaKerja";
 import PetaMarker from "@/features/peta/PetaMarker";
 
-// Batas 52 kecamatan (PEDOMAN 5.2): garis putus-putus tipis, nama kapital. Kecamatan yang hujan ditandai dengan
-// wilayah yang menjadi merah dan label bertulisan kelasnya, supaya makna tidak hanya lewat warna. Geometri (±390 KB)
-// dimuat terpisah.
+// Batas 52 kecamatan (PEDOMAN 5.2): garis putus-putus tipis, nama kapital. Kecamatan yang hujan ditandai dengan label
+// bertulisan kelasnya, supaya makna tidak hanya lewat warna; wilayahnya menjadi merah bila setengahnya atau lebih kena.
+// Geometri (±390 KB) dimuat terpisah.
 
 // Angka zoom MapLibre (tile 512 px) = zoom Leaflet (tile 256 px) dikurangi 1.
 /** arsiran & label kecamatan hujan: view "Kepri" di HP kecil jatuh ke zoom 6, jadi tetap tampil */
@@ -25,7 +25,6 @@ const LABELS_ALL_ZOOM = 9;
 const FULL_PILL_ZOOM = 10;
 
 const LINE: Record<ThemeMode, string> = { light: "#626C75", dark: "#A6AFB7" };
-const LEVEL_WORD: Record<EchoLevel, string> = { ringan: "hujan ringan", sedang: "hujan sedang", lebat: "hujan lebat" };
 
 // Ukuran label di layar untuk cek tabrakan (padanan CSS .kec-pill / .kec-label).
 let measureCtx: CanvasRenderingContext2D | null | undefined;
@@ -35,10 +34,10 @@ function textWidth(s: string, font: string): number {
   measureCtx.font = font;
   return measureCtx.measureText(s).width;
 }
-function labelSize(name: string, level: EchoLevel | undefined, full: boolean, family: string): [number, number] {
-  const width = textWidth(name.toUpperCase(), (level ? "800" : "700") + " 12px " + family) + name.length * 1.68;
-  const detail = level && full ? textWidth(LEVEL_WORD[level], "600 12px " + family) : 0;
-  return [Math.max(width, detail) + 4, level && full ? 33 : 18];
+function labelSize(name: string, hujan: HujanKec | undefined, full: boolean, family: string): [number, number] {
+  const width = textWidth(name.toUpperCase(), (hujan ? "800" : "700") + " 12px " + family) + name.length * 1.68;
+  const detail = hujan && full ? textWidth(labelHujan(hujan), "600 12px " + family) : 0;
+  return [Math.max(width, detail) + 4, hujan && full ? 33 : 18];
 }
 const LABEL_GAP = 4;
 
@@ -47,8 +46,8 @@ const LINE_ID = "ll-kec-line";
 const SOROT_ID = "ll-kec-sorot";
 
 type Props = {
-  /** kode kecamatan yang sedang hujan → kelasnya */
-  rainy: ReadonlyMap<string, EchoLevel>;
+  /** kode kecamatan yang sedang hujan → kelasnya, dan apakah hanya sebagian */
+  rainy: ReadonlyMap<string, HujanKec>;
   /** tandai kecamatan hujan (hanya saat peta menampilkan citra terbaru) */
   showRain: boolean;
   theme: ThemeMode;
@@ -81,9 +80,17 @@ export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }:
 
   // kunci stabil: Map baru tiap render induk tak boleh menyentuh layer
   // (urutan dari rainyMap = terderas & terluas dulu → dipakai sebagai prioritas label)
-  const rainKey = showRain ? [...rainy.entries()].map(([k, v]) => `${k}:${v}`).join("|") : "";
-  const rainLevels = useMemo(
-    () => new Map(rainKey ? rainKey.split("|").map((e) => e.split(":") as [string, EchoLevel]) : []),
+  const rainKey = showRain ? [...rainy.entries()].map(([k, v]) => `${k}:${v.level}:${v.sebagian ? 1 : 0}`).join("|") : "";
+  const hujanKec = useMemo(
+    () =>
+      new Map<string, HujanKec>(
+        rainKey
+          ? rainKey.split("|").map((e) => {
+              const [kode, level, sebagian] = e.split(":");
+              return [kode, { level: level as EchoLevel, sebagian: sebagian === "1" }];
+            })
+          : [],
+      ),
     [rainKey],
   );
 
@@ -144,30 +151,30 @@ export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }:
 
   useEffect(() => {
     if (!map.getLayer(FILL_ID)) return;
-    const a = arsiranHujan(rainLevels, theme);
+    const a = arsiranHujan(hujanKec, theme);
     map.setFilter(FILL_ID, a.saring as never);
     map.setPaintProperty(FILL_ID, "fill-color", a.warna);
     map.setPaintProperty(FILL_ID, "fill-opacity", a.kepekatan as never);
-  }, [map, rainLevels, theme, geo]);
+  }, [map, hujanKec, theme, geo]);
 
   const full = zoom >= FULL_PILL_ZOOM;
   // Tata letak label: yang terderas (lalu Kota Batam, lalu yang terluas hujannya) dapat tempat
   // lebih dulu; label yang menabrak label terpasang tidak digambar. Kecamatan hujan yang
-  // labelnya tersisih tetap ditandai titik kelas + arsiran, dan namanya ada di panel. Posisi
+  // labelnya tersisih tetap ditandai titik kelas, dan namanya ada di panel. Posisi
   // relatif di layar hanya bergantung zoom, jadi cukup dihitung ulang saat zoom berubah.
   const layout = useMemo(() => {
     const pills: KecFeature[] = [];
     const dots: KecFeature[] = [];
     if (!geo || zoom < RAIN_MIN_ZOOM) return { pills, dots };
-    const order = [...rainLevels.keys()];
+    const order = [...hujanKec.keys()];
     const cands = geo.features
-      .filter((f) => f.properties.label && (zoom >= LABELS_ALL_ZOOM || rainLevels.has(f.properties.code)))
-      .map((f) => ({ f, level: rainLevels.get(f.properties.code) }))
+      .filter((f) => f.properties.label && (zoom >= LABELS_ALL_ZOOM || hujanKec.has(f.properties.code)))
+      .map((f) => ({ f, hujan: hujanKec.get(f.properties.code) }))
       .sort(
         (a, b) =>
-          levelRank(b.level ?? null) - levelRank(a.level ?? null) ||
+          levelRank(b.hujan?.level ?? null) - levelRank(a.hujan?.level ?? null) ||
           Number(b.f.properties.kab === KOTA_UTAMA) - Number(a.f.properties.kab === KOTA_UTAMA) ||
-          (a.level ? order.indexOf(a.f.properties.code) - order.indexOf(b.f.properties.code) : 0) ||
+          (a.hujan ? order.indexOf(a.f.properties.code) - order.indexOf(b.f.properties.code) : 0) ||
           b.f.properties.areaKm2 - a.f.properties.areaKm2,
       );
     const family = getComputedStyle(map.getContainer()).fontFamily;
@@ -179,10 +186,10 @@ export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }:
       const w = textWidth(pl.name, `700 12.5px ${family}`);
       return [p.x - 4, p.y - 9, p.x + 14 + w, p.y + 9];
     });
-    for (const { f, level } of cands) {
+    for (const { f, hujan } of cands) {
       const [lat, lng] = f.properties.label as [number, number];
       const p = pikselDunia(lat, lng, zoom);
-      const [w, h] = labelSize(f.properties.name, level, full, family);
+      const [w, h] = labelSize(f.properties.name, hujan, full, family);
       const box: [number, number, number, number] = [
         p.x - w / 2 - LABEL_GAP,
         p.y - h / 2 - LABEL_GAP,
@@ -193,9 +200,8 @@ export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }:
       if (!hits(box)) {
         boxes.push(box);
         pills.push(f);
-      } else if (level) {
-        // titik kelas hanya kalau tak jatuh di atas label terpasang (kalau jatuh, arsirannya
-        // tetap menandai); ruangnya dipesan supaya label berikutnya tak menutupinya
+      } else if (hujan) {
+        // titik kelas hanya kalau tak jatuh di atas label terpasang; ruangnya dipesan supaya label berikutnya tak menutupinya
         const dot: [number, number, number, number] = [p.x - 7, p.y - 7, p.x + 7, p.y + 7];
         if (!hits(dot)) {
           boxes.push(dot);
@@ -204,14 +210,14 @@ export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }:
       }
     }
     return { pills, dots };
-  }, [geo, zoom, rainLevels, full, map]);
+  }, [geo, zoom, hujanKec, full, map]);
 
   if (!geo || zoom < RAIN_MIN_ZOOM) return null;
 
   return (
     <>
       {layout.dots.map((f) => {
-        const level = rainLevels.get(f.properties.code) as EchoLevel;
+        const level = hujanKec.get(f.properties.code)?.level;
         return (
           <PetaMarker
             key={`dot-${f.properties.code}`}
@@ -223,18 +229,18 @@ export default function KecamatanLayer({ rainy, showRain, theme, sorot = null }:
         );
       })}
       {layout.pills.map((f) => {
-        const level = rainLevels.get(f.properties.code);
+        const hujan = hujanKec.get(f.properties.code);
         return (
           <PetaMarker
             key={f.properties.code}
             posisi={f.properties.label as [number, number]}
             className="kec-label-icon"
           >
-            {level ? (
-              <span className="kec-pill" data-level={level}>
-                <i className="kec-dot" data-level={level} />
+            {hujan ? (
+              <span className="kec-pill" data-level={hujan.level}>
+                <i className="kec-dot" data-level={hujan.level} />
                 <b>{f.properties.name}</b>
-                {full && <span>{LEVEL_WORD[level]}</span>}
+                {full && <span>{labelHujan(hujan)}</span>}
               </span>
             ) : (
               <span className="kec-label">{f.properties.name}</span>

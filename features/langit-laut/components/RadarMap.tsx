@@ -26,6 +26,7 @@ import {
   cctvAnswer,
   forecastStrip,
   kecTable,
+  labelHujan,
   ofsAnswer,
   ofsCaption,
   ofsView,
@@ -425,7 +426,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
       >
         {barisKec && (
           <button type="button" className="pc-kartu-kec" onClick={() => pilihKec(barisKec.code)}>
-            {barisKec.name}: <b>{barisKec.text.toLowerCase()}</b>
+            {barisKec.name}: <b>{barisKec.level ? labelHujan({ level: barisKec.level, sebagian: barisKec.sebagian }) : "tidak hujan"}</b>
           </button>
         )}
       </KartuJawaban>
@@ -568,7 +569,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
           {mode === "hujan" && <Berteduh echo={radar.echo} segar={rv.fresh} />}
           {mode === "hujan" && (
             <p className="cu-catatan">
-              Radarnya di Singapura, jadi pulau di selatan Batam terpantau kurang akurat. Bercak yang diam kadang bukan hujan.
+              Radarnya di Singapura, jadi pulau di selatan Batam terpantau kurang akurat. Pantulan yang lebih kecil dari 10 km² tidak ditampilkan karena hampir selalu bukan hujan.
             </p>
           )}
           <p className="cu-aksi">

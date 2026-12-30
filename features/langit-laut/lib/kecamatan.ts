@@ -4,8 +4,8 @@
 // pernah beda.
 //
 // Dasar hitungan: piksel radar MSS (1 px ≈ 1 km²) yang jatuh di DARATAN tiap kecamatan
-// (batas Badan Informasi Geospasial edisi Juni 2026, lib/kecamatan-mask.ts). Hujan di laut
-// tidak dihitung. Hanya kecamatan yang ≥90% daratannya terjangkau radar yang ikut (Natuna,
+// (batas Badan Informasi Geospasial edisi Juni 2026, lib/kecamatan-mask.ts), sesudah gumpalan di
+// bawah 10 km² dibuang (lib/gumpalan.ts). Hujan di laut tidak dihitung. Hanya kecamatan yang ≥90% daratannya terjangkau radar yang ikut (Natuna,
 // Anambas, Tambelan di luar jangkauan).
 // ---------------------------------------------------------------------------
 
@@ -24,17 +24,25 @@ export type KecEcho = {
   kab: string;
   /** luas daratan kecamatan yang terpetakan ke piksel radar */
   land: number;
-  /** luas daratan yang terkena pantulan hujan (semua kelas) */
+  /** luas daratan yang terkena hujan (semua kelas), tanpa gumpalan kecil */
   rain: number;
   ringan: number;
   sedang: number;
   lebat: number;
 };
 
-/** Kecamatan disebut hujan kalau luasnya ≥ ini. Bintik 1 piksel = noise radar. */
+/** Kecamatan disebut hujan kalau daratannya yang kena ≥ ini. Bintik lepas sudah dibuang di lib/gumpalan.ts. */
 export const KEC_RAIN_MIN_KM2 = 2;
 
 export const kecRainy = (k: KecEcho) => k.rain >= KEC_RAIN_MIN_KM2;
+
+/**
+ * Bagian daratan yang harus kena supaya hujannya disebut di seluruh kecamatan dan bidangnya diwarnai (pemilik 31 Des
+ * 2026). Di bawah ini ditulis "di sebagian": di petak uji Singapura yang kena 10 sampai 25%, hanya 16% penakarnya basah;
+ * yang kena 75% ke atas, 80%.
+ */
+export const KEC_MENYELURUH = 0.5;
+export const kecSebagian = (k: KecEcho) => k.rain < KEC_MENYELURUH * k.land;
 
 /**
  * Kelas hujan kecamatan: kelas tertinggi yang luasnya (dijumlah dari kelas itu ke atas)
@@ -52,11 +60,14 @@ export function kecLevel(k: KecEcho): RainLevel | null {
 const RANK: Record<RainLevel, number> = { ringan: 1, sedang: 2, lebat: 3 };
 export const levelRank = (l: RainLevel | null) => (l ? RANK[l] : 0);
 
+/** Hujan di satu kecamatan: kelasnya, dan apakah hanya mengenai sebagian daratannya. */
+export type HujanKec = { level: RainLevel; sebagian: boolean };
+
 /** Kecamatan yang sedang hujan, terderas & terluas dulu. */
-export function rainyKec(list: KecEcho[] | undefined): (KecEcho & { level: RainLevel })[] {
+export function rainyKec(list: KecEcho[] | undefined): (KecEcho & HujanKec)[] {
   return (list ?? [])
-    .map((k) => ({ ...k, level: kecLevel(k) }))
-    .filter((k): k is KecEcho & { level: RainLevel } => k.level !== null)
+    .map((k) => ({ ...k, level: kecLevel(k), sebagian: kecSebagian(k) }))
+    .filter((k): k is KecEcho & HujanKec => k.level !== null)
     .sort((a, b) => levelRank(b.level) - levelRank(a.level) || b.rain - a.rain);
 }
 
@@ -77,6 +88,7 @@ export const kabRank = (kab: string) => {
 // hujandibatam 0,2 dan 0,26), pemilik 17 Nov 2026: "pinknya lebih soft lagi", jadi sekarang lebih tipis daripada
 // kode lama. Jangan dinaikkan lagi.
 // Satu warna untuk semua kelas hujan; kelasnya ada di label kecamatan dan di panel.
+// Sejak 31 Des 2026 hanya kecamatan yang setengah daratannya atau lebih kena hujan yang diwarnai (KEC_MENYELURUH).
 //
 // Tema gelap memakai merah tua, bukan merah muda (pemilik 17 Nov 2026, sesudah melihat potret tema gelap: "kalau di
 // mode gelap masa pakai pink"). Merah yang sama dengan kepekatan tipis di atas darat gelap menjadi ungu kusam, jadi
@@ -85,9 +97,9 @@ export const MERAH_HUJAN = "#E5202B";
 export const WARNA_HUJAN: Record<"light" | "dark", string> = { light: MERAH_HUJAN, dark: "#A81C26" };
 export const PEKAT_HUJAN: Record<"light" | "dark", number> = { light: 0.13, dark: 0.5 };
 
-/** Saringan dan kepekatan bidang merah muda untuk kecamatan yang hujan. Fungsi murni supaya bisa dites tanpa peta. */
-export function arsiranHujan(tingkat: ReadonlyMap<string, RainLevel>, tema: "light" | "dark") {
-  const kode = [...tingkat.keys()];
+/** Saringan dan kepekatan bidang merah muda untuk kecamatan yang hujannya menyeluruh. Fungsi murni supaya bisa dites tanpa peta. */
+export function arsiranHujan(hujan: ReadonlyMap<string, HujanKec>, tema: "light" | "dark") {
+  const kode = [...hujan].filter(([, k]) => !k.sebagian).map(([code]) => code);
   return {
     saring: ["in", ["get", "code"], ["literal", kode]],
     warna: WARNA_HUJAN[tema === "dark" ? "dark" : "light"],

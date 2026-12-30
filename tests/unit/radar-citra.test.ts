@@ -161,9 +161,13 @@ describe("penghalusan citra radar", () => {
     for (let i = 3; i < h.data.length; i += 4) expect(h.data[i]).toBe(0);
   });
 
-  it("satu piksel pantulan yang berdiri sendiri tetap terlihat", async () => {
-    const { alfa, S } = await baca(buat((x, y) => (x === 12 && y === 12 ? LEGEND[0] : null)));
-    expect(alfa(12 * S + Math.floor(S / 2), 12 * S + Math.floor(S / 2))).toBeGreaterThan(127);
+  it("gumpalan di bawah 10 km² tidak digambar, garis tipis yang menyatu 10 km² tetap terlihat", async () => {
+    // Pemilik 31 Des 2026: "kenapa cuma noda dikit gini dianggap hujan". Titik lepas dan blok 3x3 hilang seluruhnya.
+    const { h } = await baca(buat((x, y) => ((x === 3 && y === 3) || (x >= 12 && x < 15 && y >= 12 && y < 15) ? LEGEND[6] : null)));
+    for (let i = 3; i < h.data.length; i += 4) expect(h.data[i]).toBe(0);
+    const garis = await baca(buat((x, y) => (y === 12 && x >= 6 && x < 16 ? LEGEND[0] : null)));
+    const tengah = (v: number) => v * garis.S + Math.floor(garis.S / 2);
+    for (let x = 6; x < 16; x++) expect(garis.alfa(tengah(x), tengah(12))).toBeGreaterThan(127);
   });
 
   it("tidak menambah hujan: lebih dari satu piksel asli dari pantulan tetap kosong", async () => {
