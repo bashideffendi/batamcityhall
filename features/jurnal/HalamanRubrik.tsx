@@ -6,7 +6,7 @@ import DaftarTulisan from "./DaftarTulisan";
 import type { Tulisan } from "./data";
 import { berinfografik } from "./susunan";
 
-/** Namanya sudah menyala di menu, jadi judulnya hanya untuk pembaca layar. Halaman satu rubrik, dan halaman Liputan yang mengumpulkan sembilan rubriknya. */
+/** Namanya sudah menyala di menu, jadi judulnya hanya untuk pembaca layar. Halaman satu rubrik, dan halaman Liputan yang mengumpulkan sepuluh rubriknya. */
 export default function HalamanRubrik({
   nama,
   ket,

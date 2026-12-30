@@ -5,7 +5,7 @@ import { ROBOTS_KOSONG } from "@/lib/site";
 
 export const revalidate = 300;
 
-const KET = "Cerita Batam dari sembilan rubrik";
+const KET = "Cerita Batam dari sepuluh rubrik";
 
 export async function generateMetadata(): Promise<Metadata> {
   const ada = (await tulisanKelompok("liputan")).length > 0;

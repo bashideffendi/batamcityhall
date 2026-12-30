@@ -282,7 +282,6 @@ export const MENU_RUBRIK: Menu[] = [
     href: "/liputan",
     isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.map((r) => ({ label: r.nama, href: r.href }))],
   },
-  { id: "asal-usul", nama: "Asal-Usul", href: "/asal-usul", isi: [{ label: "Asal-Usul", href: "/asal-usul" }] },
   { id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] },
   menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }, tautan("dataset")]),
 ];

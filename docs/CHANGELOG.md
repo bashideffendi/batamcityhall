@@ -1,15 +1,22 @@
 # CHANGELOG
 
+## 2026-12-31 · Asal-Usul masuk Liputan
+
+Disetujui pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 6, 7, dan 10.
+
+- **Asal-Usul menjadi rubrik kesepuluh di dalam Liputan**, di sebelah Sejarah. Alamatnya `/liputan/asal-usul`, dan `/asal-usul` dialihkan ke sana. Menu rubrik tinggal Berita, Liputan, Opini, dan Infografik.
+- **Lima tulisan berganti rubrik** karena isinya bukan asal nama, makanan, atau benda: Zoo FM, tiga negara dalam satu antena, dan selisih jam ke Sejarah; landasan Hang Nadim ke Ekonomi & Bisnis; beda jembatan Barelang dan Golden Gate ke Teknologi. Label di infografiknya ikut diganti.
+
 ## 2026-12-30 · Resep roti kirai
 
-Permintaan pemilik. Belum ditayangkan, menunggu izin pemilik.
+Permintaan pemilik. Ditayangkan 31 Desember 2026.
 
 - **Tulisan resep pertama** di rubrik Kuliner: `/jurnal/resep-roti-kirai`, dengan ilustrasi dan infografik langkahnya. Takarannya dari RRI Tanjungpinang dan belum dicoba di dapur; keduanya disebut di tulisan.
 - **Tulisan di repo bisa memuat subjudul dan daftar.** Bahan tampil sebagai daftar, langkah sebagai daftar bernomor (`features/jurnal/data.ts`, blok `daftar` di `dok.ts`). Editor dashboard belum bisa membuat daftar.
 
 ## 2026-12-30 · Infografik seukuran 9:16
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 14.
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Rancang ulang butir 14.
 
 - **22 infografik digambar ulang** dalam satu ukuran, 1080 × 1920. Sebelumnya tingginya berbeda-beda, sampai enam kali lebarnya. Kata-katanya diringkas supaya hurufnya terbaca di ponsel; rincian yang dilepas tetap ada di tulisannya.
 - Judul infografik di situs mengikuti judul di posternya. Alamatnya tidak berubah.

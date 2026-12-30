@@ -10,7 +10,7 @@ import { cariDi, HASIL_MAKS, halamanSitus, menuCocok } from "./cocok";
 // Rubrik Liputan dan Opini bukan bagian situs, tetapi halamannya juga dicari orang.
 const HALAMAN = [
   ...halamanSitus(BAGIAN),
-  { nama: "Liputan", href: "/liputan", bagian: "Cerita Batam dari sembilan rubrik" },
+  { nama: "Liputan", href: "/liputan", bagian: "Cerita Batam dari sepuluh rubrik" },
   ...RUBRIK.filter((r) => r.kelompok !== "berita").map((r) => ({ nama: r.nama, href: r.href, bagian: r.ket })),
 ];
 

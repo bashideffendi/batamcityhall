@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
       { source: "/makan/jalur/:slug", destination: "/makan/panduan/:slug", permanent: true },
       { source: "/makan/tersimpan", destination: "/makan/simpanan", permanent: true },
       { source: "/makan/tentang", destination: "/makan/cara-memilih", permanent: true },
+      // Asal-Usul menjadi rubrik di dalam Liputan (pemilik, 31 Des 2026).
+      { source: "/asal-usul", destination: "/liputan/asal-usul", permanent: true },
       { source: "/admin/foto", destination: "/admin/makanan", permanent: false },
       // Kategori Makanan diganti pemilik.
       ...[

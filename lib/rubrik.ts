@@ -1,8 +1,8 @@
-// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sembilan rubrik di dalam Liputan, Asal-Usul, dan Opini.
+// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sepuluh rubrik di dalam Liputan, dan Opini.
 // Infografik punya data sendiri. Halaman Tentang Batam di baris info kota (/cerita) isinya tetap dan bukan rubrik.
 // Tanpa impor lain, supaya menu dan dashboard bisa memakainya.
 
-export type Kelompok = "berita" | "liputan" | "opini" | "asal-usul";
+export type Kelompok = "berita" | "liputan" | "opini";
 export type Rubrik = {
   id: string;
   nama: string;
@@ -24,6 +24,7 @@ const liputan = (id: string, nama: string, ket: string): Rubrik => ({
 export const LIPUTAN: Rubrik[] = [
   liputan("batam-arus-bawah", "Batam Arus Bawah", "Orang, tempat, dan kebiasaan yang jarang diberitakan"),
   liputan("sejarah", "Sejarah", "Orang dan kejadian masa lalu di Batam"),
+  liputan("asal-usul", "Asal-Usul", "Asal nama tempat, makanan, dan benda di Batam"),
   liputan("ekonomi-bisnis", "Ekonomi & Bisnis", "Industri, dagang, investasi, dan harga di Batam"),
   liputan("teknologi", "Teknologi", "Perangkat, layanan digital, dan orang yang membuatnya"),
   liputan("otomotif", "Otomotif", "Mobil, motor, bengkel, dan jalanan Batam"),
@@ -42,13 +43,6 @@ export const RUBRIK: Rubrik[] = [
     href: "/berita",
   },
   ...LIPUTAN,
-  {
-    id: "asal-usul",
-    nama: "Asal-Usul",
-    ket: "Asal nama tempat, makanan, dan benda di Batam",
-    kelompok: "asal-usul",
-    href: "/asal-usul",
-  },
   { id: "opini", nama: "Opini", ket: "Pendapat dan esai, atas nama penulisnya", kelompok: "opini", href: "/opini" },
 ];
 

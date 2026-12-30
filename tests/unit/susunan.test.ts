@@ -40,14 +40,14 @@ describe("daftar tetap", () => {
     for (const i of INFOGRAFIK_REPO) expect(TOPIK, i.slug).toContain(i.topik);
   });
 
-  it("rubrik: Berita, sembilan rubrik Liputan, Asal-Usul, dan Opini; alamatnya unik", () => {
-    expect(LIPUTAN).toHaveLength(9);
+  it("rubrik: Berita, sepuluh rubrik Liputan, dan Opini; alamatnya unik", () => {
+    expect(LIPUTAN).toHaveLength(10);
     expect(RUBRIK).toHaveLength(12);
     expect(new Set(RUBRIK.map((r) => r.id)).size).toBe(RUBRIK.length);
     expect(new Set(RUBRIK.map((r) => r.href)).size).toBe(RUBRIK.length);
     expect(cariRubrik("Kuliner")?.href).toBe("/liputan/kuliner");
     expect(cariRubrik("Sejarah")?.href).toBe("/liputan/sejarah");
-    expect(cariRubrik("Asal-Usul")?.href).toBe("/asal-usul");
+    expect(cariRubrik("Asal-Usul")?.href).toBe("/liputan/asal-usul");
     expect(cariRubrik("Telaah")).toBeUndefined();
     expect(diKelompok("Musik & Film", "liputan")).toBe(true);
     expect(diKelompok("Opini", "liputan")).toBe(false);
