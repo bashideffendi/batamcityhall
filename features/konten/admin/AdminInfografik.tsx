@@ -1,23 +1,30 @@
 "use client";
 
 import { useState } from "react";
+import { TOPIK, type Topik } from "@/features/jurnal/rubrik";
 import { buatSlug } from "../skema";
 import type { BarisInfografik } from "../store";
-import { KolomArea, KolomTeks, Pesan, TombolUnggah, useKirim } from "./Bersama";
+import { KolomArea, KolomPilih, KolomTeks, Pesan, TombolUnggah, useKirim } from "./Bersama";
 
-type Isian = Omit<BarisInfografik, "id" | "lebar" | "tinggi"> & { id: string | null; lebar: number | null; tinggi: number | null };
+type Isian = Omit<BarisInfografik, "id" | "topik" | "lebar" | "tinggi"> & {
+  id: string | null;
+  topik: Topik | "";
+  lebar: number | null;
+  tinggi: number | null;
+};
 
 const kosong = (tanggal: string): Isian => ({
   id: null,
   slug: "",
   judul: "",
   ringkasan: "",
-  rubrik: "",
+  topik: "",
   tanggal,
   gambar: "",
   lebar: null,
   tinggi: null,
   deskripsi: "",
+  sumber: "",
   terbit: false,
 });
 
@@ -53,7 +60,16 @@ export default function AdminInfografik({ baris, tanggal }: { baris: BarisInfogr
           ubah={(v) => atur(slugManual || f.id ? { judul: v } : { judul: v, slug: buatSlug(v) })}
         />
         <div className="bch-adm-dua">
-          <KolomTeks nama="rubrik" label="Rubrik" nilai={f.rubrik} wajib petunjuk="Misalnya Penduduk atau Transportasi" galat={galat.rubrik} ubah={(v) => atur({ rubrik: v })} />
+          <KolomPilih
+            nama="topik"
+            label="Topik"
+            nilai={f.topik}
+            wajib
+            kosong="Pilih Topik"
+            pilihan={TOPIK.map((t) => ({ nilai: t, nama: t }))}
+            galat={galat.topik}
+            ubah={(v) => atur({ topik: v })}
+          />
           <KolomTeks nama="tanggal" label="Tanggal" tipe="date" nilai={f.tanggal} wajib galat={galat.tanggal} ubah={(v) => atur({ tanggal: v })} />
           <KolomTeks
             nama="slug"
@@ -91,6 +107,16 @@ export default function AdminInfografik({ baris, tanggal }: { baris: BarisInfogr
           galat={galat.deskripsi}
           ubah={(v) => atur({ deskripsi: v })}
         />
+        <KolomTeks
+          nama="sumber"
+          label="Asal Data"
+          nilai={f.sumber}
+          maks={200}
+          wajib
+          petunjuk="Lembaga atau dokumennya, misalnya BPS Kota Batam, 2025"
+          galat={galat.sumber}
+          ubah={(v) => atur({ sumber: v })}
+        />
         <label className="bch-adm-cek">
           <input type="checkbox" checked={f.terbit} onChange={(e) => atur({ terbit: e.target.checked })} />
           Terbitkan
@@ -127,7 +153,7 @@ export default function AdminInfografik({ baris, tanggal }: { baris: BarisInfogr
               <div>
                 <strong>{b.judul}</strong>
                 <span className="bch-data">
-                  {b.rubrik} · {b.tanggal} · {b.terbit ? "Terbit" : "Draf"}
+                  {b.topik} · {b.tanggal} · {b.terbit ? "Terbit" : "Draf"}
                 </span>
               </div>
               <div className="bch-adm-aksi">

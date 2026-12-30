@@ -1,0 +1,89 @@
+/* Halaman Jurnal: baris per rubrik, nama dan keterangannya di kiri, tiga tulisan di kanan. Daftar besarnya memakai
+   .bch-jurnal-daftar di app/globals.css. */
+
+/* Gambar unggahan boleh berbentuk apa saja. Di daftar semuanya 3:2, supaya judulnya sejajar. */
+:is(.jd-kartu, .bch-jurnal-daftar) .bch-grafis {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.jd-baris {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-4);
+  border-top: 2px solid var(--bch-rule-strong);
+}
+.jd-kepala {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+}
+.jd-kepala h2 {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+}
+.jd-kepala p {
+  margin: 0;
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+.jd-kartu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jd-kartu a {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  color: var(--bch-ink);
+  text-decoration: none;
+}
+.jd-kartu .teks {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+}
+.jd-kartu .bch-kicker {
+  color: var(--bch-link);
+}
+.jd-kartu .judul {
+  font: 500 var(--fs-lead) / var(--lh-heading) var(--bch-font-display);
+}
+.jd-kartu a:hover .judul {
+  color: var(--bch-link);
+}
+.jd-kartu .bch-data {
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-caption);
+}
+.jd-baris > .ig-kisi {
+  gap: var(--sp-5);
+  margin: 0;
+}
+.jd-lain {
+  margin-top: var(--sp-7);
+}
+@media (max-width: 900px) {
+  .jd-baris {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}
+/* Di ponsel gambarnya di samping teks, sama dengan daftar infografik. */
+@media (max-width: 700px) {
+  .jd-kartu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jd-kartu a {
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}

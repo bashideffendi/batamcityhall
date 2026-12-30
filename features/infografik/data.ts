@@ -1,13 +1,16 @@
 // Infografik bawaan: poster yang digambar dari data situs, jadi angkanya selalu sama dengan halaman sumbernya.
 // Infografik unggahan dashboard digabung lewat features/konten/baca.ts.
 
+import type { Topik } from "@/features/jurnal/rubrik";
+
 export type IdPoster = "penduduk" | "laut" | "wisman" | "darurat" | "makan";
 
 export type Infografik = {
   slug: string;
   judul: string;
   ringkasan: string;
-  rubrik: string;
+  /** Salah satu TOPIK di features/jurnal/rubrik.ts. */
+  topik: Topik;
   /** YYYY-MM-DD */
   tanggal: string;
   penulis: string;
@@ -15,6 +18,8 @@ export type Infografik = {
   poster?: IdPoster;
   /** Gambar unggahan dashboard. `deskripsi` adalah isi infografik dalam teks, untuk pembaca layar. */
   gambar?: { src: string; w: number; h: number; deskripsi: string };
+  /** Asal data infografik unggahan. Poster bawaan menulisnya di kaki poster. */
+  sumber?: string;
   /** Halaman tempat datanya lengkap. */
   terkait?: { href: string; teks: string };
 };
@@ -26,7 +31,7 @@ export const INFOGRAFIK_REPO: Infografik[] = [
     slug: "penduduk-batam-dari-1965",
     judul: "Dari Sekitar 6.000 Jiwa pada 1965",
     ringkasan: "Penduduk Batam dari 1965 sampai 2025, dan mengapa angka 2025 punya tiga versi.",
-    rubrik: "Penduduk",
+    topik: "Kota",
     tanggal: "2026-11-07",
     penulis: REDAKSI,
     poster: "penduduk",
@@ -36,7 +41,7 @@ export const INFOGRAFIK_REPO: Infografik[] = [
     slug: "batam-sebagian-besar-laut",
     judul: "Hampir 3 dari 4 Bagian Batam Adalah Laut",
     ringkasan: "Luas perairan dan daratan Kota Batam dalam seratus kotak.",
-    rubrik: "Geografi",
+    topik: "Kota",
     tanggal: "2026-11-07",
     penulis: REDAKSI,
     poster: "laut",
@@ -46,7 +51,7 @@ export const INFOGRAFIK_REPO: Infografik[] = [
     slug: "wisman-batam-2025",
     judul: "Hampir 1 dari 2 Kunjungan Wisman 2025 dari Singapura",
     ringkasan: "Kunjungan wisatawan mancanegara ke Batam pada 2025 menurut negara asal.",
-    rubrik: "Wisata",
+    topik: "Wisata",
     tanggal: "2026-11-07",
     penulis: REDAKSI,
     poster: "wisman",
@@ -56,7 +61,7 @@ export const INFOGRAFIK_REPO: Infografik[] = [
     slug: "lima-nomor-darurat",
     judul: "Lima Nomor Darurat",
     ringkasan: "Nomor yang perlu disimpan setiap warga dan pendatang di Batam.",
-    rubrik: "Layanan Warga",
+    topik: "Layanan Warga",
     tanggal: "2026-11-07",
     penulis: REDAKSI,
     poster: "darurat",
@@ -66,7 +71,7 @@ export const INFOGRAFIK_REPO: Infografik[] = [
     slug: "peta-rasa-batam",
     judul: "Peta Rasa Batam",
     ringkasan: "Tempat makan di Barelang.co menurut kategori, dari data Makanan.",
-    rubrik: "Makanan",
+    topik: "Makanan",
     tanggal: "2026-11-07",
     penulis: REDAKSI,
     poster: "makan",

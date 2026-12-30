@@ -7,7 +7,12 @@ export type Tulisan = {
   penulis: string;
   /** YYYY-MM-DD */
   tanggal: string;
+  /** Jenis tulisan, salah satu RUBRIK di ./rubrik. */
   rubrik: string;
+  /** Salah satu TOPIK di ./rubrik. */
+  topik?: string;
+  /** Kecamatan yang dibahas. Kosong bila tulisannya tentang seluruh Batam. */
+  wilayah?: string;
   ringkasan: string;
   gambar: string;
   /** Keterangan di bawah gambar: kredit, dan disebut terang bila dibuat dengan AI. */

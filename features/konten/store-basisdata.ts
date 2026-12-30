@@ -44,7 +44,7 @@ const KOLOM = {
     "batas",
     "terbit",
   ],
-  infografik: ["slug", "judul", "ringkasan", "rubrik", "tanggal", "gambar", "lebar", "tinggi", "deskripsi", "terbit"],
+  infografik: ["slug", "judul", "ringkasan", "topik", "tanggal", "gambar", "lebar", "tinggi", "deskripsi", "sumber", "terbit"],
 } as const;
 type Tabel = keyof typeof KOLOM;
 

@@ -4,6 +4,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { jumlahKata } from "@/features/jurnal/dok";
 import { GalatAlur, keadaan, simpanIsi, terbitkan, ubahStatus, versiBerikut } from "@/features/konten/alur-jurnal";
+import { semuaInfografik } from "@/features/konten/baca";
 import { gabungWib, kapanWib, SkemaIsiJurnal, tanggalWib, type BarisJurnal, type JenisVersi, type RingkasVersi } from "@/features/konten/jurnal";
 import { ambilKonten, GalatRevisi, GalatSlugGanda } from "@/features/konten/store";
 import { aksesAdmin, asalSama } from "@/features/tukang/admin-auth";
@@ -37,11 +38,11 @@ const SkemaAksi = z.discriminatedUnion("aksi", [
 const TOLAK_MASUK = "Sesi habis. Masuk lagi di tab lain, lalu simpan ulang.";
 const HILANG = "Tulisan ini sudah dihapus.";
 
-/** Semua tempat tulisan tampil, termasuk Baca Juga di tulisan lain. */
+/** Semua tempat tulisan tampil, termasuk Baca Juga di tulisan lain, halaman Infografik, dan halaman kecamatan. */
 function segarkanHalaman(slug: (string | undefined)[]) {
   const segarkan = () => {
-    for (const p of ["/", "/jurnal", "/rss.xml", "/sitemap.xml"]) revalidatePath(p);
-    revalidatePath("/jurnal/[slug]", "page");
+    for (const p of ["/", "/jurnal", "/infografik", "/rss.xml", "/sitemap.xml"]) revalidatePath(p);
+    for (const p of ["/jurnal/[slug]", "/jurnal/rubrik/[rubrik]", "/infografik/[slug]", "/info/kecamatan/[slug]"]) revalidatePath(p, "page");
     for (const s of new Set(slug)) if (s) revalidatePath(`/jurnal/${s}/opengraph-image`);
   };
   segarkan();
@@ -106,7 +107,9 @@ export async function POST(req: Request) {
     }
 
     if (a.aksi === "terbitkan") {
-      const b = terbitkan(lama, { waktu: a.waktu && gabungWib(a.waktu.tanggal, a.waktu.jam), tandaiDiperbarui: a.tandai_diperbarui }, kini);
+      const infografikTerbit = (await semuaInfografik()).map((i) => i.slug);
+      const waktuTerbit = a.waktu && gabungWib(a.waktu.tanggal, a.waktu.jam);
+      const b = terbitkan(lama, { waktu: waktuTerbit, tandaiDiperbarui: a.tandai_diperbarui, infografikTerbit }, kini);
       await simpan(b, b.status === "terjadwal" ? "jadwal" : "terbit");
       segarkanHalaman([lama.tayang?.slug, b.tayang?.slug]);
       return jawab(200, { ok: true, keadaan: keadaan(b, kini) });

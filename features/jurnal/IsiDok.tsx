@@ -1,5 +1,7 @@
 // Menampilkan isi tulisan dari dashboard. Komponen server biasa tanpa Tiptap, jadi halaman publik tidak memuat kode editor.
 import Link from "next/link";
+import type { Infografik } from "@/features/infografik/data";
+import Sisipan from "@/features/infografik/Sisipan";
 import { srcSetUnggahan } from "@/lib/gambar-unggahan";
 import { ketDanKredit, type Dok, type Sebaris } from "./dok";
 
@@ -22,7 +24,8 @@ function Teks({ s }: { s: Sebaris }) {
 
 const Baris = ({ isi }: { isi: Sebaris[] }) => isi.map((s, i) => <Teks key={i} s={s} />);
 
-export default function IsiDok({ dok }: { dok: Dok }) {
+/** `infografik` adalah yang sudah terbit. Sisipan yang infografiknya tidak ada di sana dilewati. */
+export default function IsiDok({ dok, infografik }: { dok: Dok; infografik: Infografik[] }) {
   return dok.content.map((b, i) => {
     switch (b.type) {
       case "paragraph":
@@ -47,6 +50,10 @@ export default function IsiDok({ dok }: { dok: Dok }) {
             ))}
           </blockquote>
         );
+      case "infografik": {
+        const g = infografik.find((x) => x.slug === b.attrs.slug);
+        return g && <Sisipan key={i} i={g} />;
+      }
       case "gambar": {
         const g = b.attrs;
         const ket = ketDanKredit(g);

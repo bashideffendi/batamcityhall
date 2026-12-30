@@ -1,7 +1,9 @@
 // Bentuk tulisan Jurnal di dashboard: isi, status, jadwal, dan pemeriksaan sebelum terbit. Dipakai server dan peramban.
 import { z } from "zod";
-import { DOK_KOSONG, gambarDok, SkemaDok, SkemaGambar, tautanDok, teksBersih, teksDok } from "@/features/jurnal/dok";
+import { DOK_KOSONG, gambarDok, infografikDok, SkemaDok, SkemaGambar, tautanDok, teksBersih, teksDok } from "@/features/jurnal/dok";
 import { tanggalTulisan } from "@/features/jurnal/data";
+import { atasNamaRedaksi, NAMA_RUBRIK, OPINI, TOPIK } from "@/features/jurnal/rubrik";
+import { KECAMATAN } from "@/lib/data/konstanta";
 import { POLA_SLUG } from "./skema";
 
 export const STATUS_JURNAL = ["draf", "tinjau", "terjadwal", "terbit", "ditarik"] as const;
@@ -42,7 +44,10 @@ export const SkemaIsiJurnal = z.object({
     .max(80, { error: "Alamat paling banyak 80 karakter." })
     .refine((s) => !s || POLA_SLUG.test(s), { error: "Hanya huruf kecil, angka, dan tanda hubung." }),
   penulis: teks("Penulis", 80),
-  rubrik: teks("Rubrik", 40),
+  // Kosong berarti belum dipilih.
+  rubrik: z.enum(["", ...NAMA_RUBRIK], { error: "Pilih rubrik dari daftar." }),
+  topik: z.enum(["", ...TOPIK], { error: "Pilih topik dari daftar." }),
+  wilayah: z.enum(["", ...KECAMATAN], { error: "Pilih kecamatan dari daftar." }),
   ringkasan: teks("Ringkasan", 300),
   gambar: SkemaGambar.nullable(),
   dok: SkemaDok,
@@ -116,8 +121,11 @@ export const segarkan = (b: BarisJurnal, kini: Date): BarisJurnal =>
 
 export type HasilPeriksa = { id: string; nama: string; lolos: boolean; pesan: string };
 
-/** Yang wajib lengkap sebelum tulisan terbit. Dipakai daftar periksa di layar dan ditegakkan lagi di server. */
-export function periksaTerbit(isi: IsiJurnal): HasilPeriksa[] {
+/**
+ * Yang wajib lengkap sebelum tulisan terbit. Dipakai daftar periksa di layar dan ditegakkan lagi di server.
+ * `infografikTerbit` berisi alamat infografik yang sudah terbit.
+ */
+export function periksaTerbit(isi: IsiJurnal, infografikTerbit: readonly string[]): HasilPeriksa[] {
   const di = gambarDok(isi.dok);
   const kurang = (kunci: "alt" | "kredit") => {
     const bagian = [
@@ -129,13 +137,20 @@ export function periksaTerbit(isi: IsiJurnal): HasilPeriksa[] {
   const alamatDiRujukan = isi.rujukan.findIndex((r) => /https?:|www\./i.test(r));
   const butir = (id: string, nama: string, pesan: string): HasilPeriksa => ({ id, nama, lolos: !pesan, pesan });
   const wajib = (ada: unknown, pesan: string) => (ada ? "" : pesan);
+  const opini = isi.rubrik === OPINI;
+  const belumTerbit = infografikDok(isi.dok).filter((s) => !infografikTerbit.includes(s));
 
   return [
     butir("judul", "Judul", wajib(isi.judul, "Tulis judulnya.")),
     butir("slug", "Alamat", wajib(isi.slug, "Isi alamat tulisannya.")),
     butir("ringkasan", "Ringkasan", wajib(isi.ringkasan, "Tulis satu atau dua kalimat di bawah judul.")),
-    butir("penulis", "Penulis", wajib(isi.penulis, "Isi nama penulisnya.")),
-    butir("rubrik", "Rubrik", wajib(isi.rubrik, "Isi rubriknya, misalnya Sejarah.")),
+    butir(
+      "penulis",
+      "Penulis",
+      wajib(isi.penulis, "Isi nama penulisnya.") || (opini && atasNamaRedaksi(isi.penulis) ? "Opini ditulis atas nama orang, bukan Redaksi." : ""),
+    ),
+    butir("rubrik", "Rubrik", wajib(isi.rubrik, "Pilih rubriknya.")),
+    butir("topik", "Topik", wajib(isi.topik, "Pilih topiknya.")),
     butir("isi", "Isi", wajib(teksDok(isi.dok).length, "Isinya masih kosong.")),
     butir("gambar", "Gambar Utama", wajib(isi.gambar, "Unggah satu gambar.")),
     butir("alt", "Teks Alternatif", wajib(isi.gambar || di.length, "Menunggu gambar utama.") || kurang("alt")),
@@ -143,9 +158,13 @@ export function periksaTerbit(isi: IsiJurnal): HasilPeriksa[] {
     butir(
       "rujukan",
       "Rujukan",
-      wajib(isi.rujukan.length, "Tulis paling sedikit satu dokumen atau narasumber.") ||
+      // Opini boleh tanpa rujukan, karena isinya pendapat penulisnya.
+      wajib(opini || isi.rujukan.length, "Tulis paling sedikit satu dokumen atau narasumber.") ||
         (alamatDiRujukan >= 0 ? `Rujukan ke-${alamatDiRujukan + 1} memuat alamat situs. Tulis nama dokumennya saja.` : ""),
     ),
+    ...(belumTerbit.length
+      ? [butir("infografik", "Infografik", `Belum terbit atau sudah dihapus: ${belumTerbit.join(", ")}. Terbitkan infografiknya, atau hapus dari isi.`)]
+      : []),
     // PEDOMAN 2.9: tulisan tidak menaut ke situs pemerintah. Butir ini hanya muncul bila ada yang perlu dibetulkan.
     ...(tautanDok(isi.dok).some((h) => /^https:\/\/([^/]+\.)?go\.id(?=[/:?#]|$)/i.test(h))
       ? [butir("tautan", "Tautan", "Ada tautan ke situs pemerintah. Pindahkan nama dokumennya ke Rujukan.")]
@@ -158,6 +177,8 @@ export const isiKosong = (penulis: string): IsiJurnal => ({
   slug: "",
   penulis,
   rubrik: "",
+  topik: "",
+  wilayah: "",
   ringkasan: "",
   gambar: null,
   dok: DOK_KOSONG,

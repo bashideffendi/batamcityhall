@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-30 · Rubrik Jurnal dan infografik di dalam tulisan (belum ditayangkan)
+
+Permintaan pemilik sesudah melihat Tirto dan Katadata: rubrik berita, opini, dan kuliner, serta infografik di dalam tulisan yang juga terkumpul di bagiannya sendiri. Yang dicontoh susunannya, bukan isinya. Aturannya di `docs/PEDOMAN.md`, blok Susunan Jurnal.
+
+- **Enam rubrik** dari daftar tetap: Berita, Telaah, Sejarah, Cerita Kota, Kuliner, Opini. Topik dan wilayah menjadi kolom sendiri. Sebelumnya rubrik diketik bebas.
+- **Halaman Jurnal** memuat tulisan terbaru, satu baris per rubrik yang sudah berisi tiga tulisan, baris Infografik, lalu tulisan dari rubrik yang belum punya baris. Rubrik yang terbuka punya halaman `/jurnal/rubrik/<nama>` dan masuk sitemap.
+- **Tombol Infografik di editor** menyisipkan infografik yang sudah terbit. Yang disimpan hanya alamatnya, jadi infografik yang dibetulkan ikut berubah di tulisannya.
+- **Halaman Infografik** mengumpulkan tulisan yang memuat infografik. Halaman infografiknya menyebut tulisan yang membahasnya.
+- **Asal data** menjadi isian wajib di dashboard Infografik.
+- **Opini** memakai nama orang, boleh tanpa rujukan, dan diberi keterangan bahwa isinya bukan sikap redaksi.
+- **Halaman kecamatan** memuat tulisan tentang kecamatan itu.
+- Tabel `infografik` di `basisdata/001_awal.sql` berubah: `rubrik` menjadi `topik`, tambah `sumber`. Berkasnya diubah langsung karena belum pernah dipasang di server mana pun.
+
 ## 2026-12-30 · Persetujuan dan penghapusan data warga (belum ditayangkan)
 
 Teks persetujuan dicocokkan dengan kerja situsnya atas permintaan pemilik. Teksnya disetujui pemilik 30 Des 2026, versi `2026-12-30`.

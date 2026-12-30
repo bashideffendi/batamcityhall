@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import tempatMakan from "@/data/makan/places.json";
+import { pemakaiInfografik } from "@/features/konten/alur-jurnal";
 import { KUNCI_CACHE_FOTO } from "@/features/konten/baca";
 import { ID_FOOD_COURT, SkemaAksiKonten, type AksiKonten } from "@/features/konten/skema";
 import { ambilKonten, GalatSlugGanda, type KontenStore } from "@/features/konten/store";
@@ -11,6 +12,18 @@ import { lupakanCacheRespons } from "@/lib/cache-respons";
 const ID_TEMPAT_MAKAN = new Set((tempatMakan as { id: string }[]).map((t) => t.id));
 
 const MAKS_BYTE = 2_000_000;
+
+/**
+ * Infografik yang dipakai tulisan tayang tidak boleh dihapus, dijadikan draf, atau berganti alamat, karena akan hilang
+ * dari tulisan itu. Hasilnya judul tulisan pemakainya, atau null bila boleh.
+ */
+async function infografikTerpakai(store: KontenStore, a: AksiKonten): Promise<string | null> {
+  if (a.aksi !== "hapus_infografik" && a.aksi !== "simpan_infografik") return null;
+  const id = a.aksi === "hapus_infografik" ? a.id : a.data.id;
+  const lama = id && (await store.infografik(true)).find((i) => i.id === id);
+  if (!lama || !lama.terbit || (a.aksi === "simpan_infografik" && a.data.terbit && a.data.slug === lama.slug)) return null;
+  return pemakaiInfografik(await store.jurnal(), lama.slug)[0]?.judul ?? null;
+}
 
 async function jalankan(store: KontenStore, a: AksiKonten) {
   switch (a.aksi) {
@@ -48,6 +61,8 @@ async function jalankan(store: KontenStore, a: AksiKonten) {
       return [];
     case "simpan_infografik":
       await store.simpanInfografik(a.data);
+      // Tulisan yang memuatnya ikut berubah.
+      revalidatePath("/jurnal/[slug]", "page");
       return ["/infografik", `/infografik/${a.data.slug}`];
     case "hapus_infografik":
       await store.hapusInfografik(a.id);
@@ -93,6 +108,8 @@ export async function POST(req: Request) {
   }
 
   try {
+    const pemakai = await infografikTerpakai(store, hasil.data);
+    if (pemakai) return tolak(409, `Infografik ini dipakai di tulisan “${pemakai}”. Hapus dulu dari tulisan itu, lalu terbitkan ulang tulisannya.`);
     const jalur = await jalankan(store, hasil.data);
     for (const p of jalur) revalidatePath(p);
   } catch (e) {

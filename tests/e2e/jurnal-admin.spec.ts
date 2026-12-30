@@ -43,7 +43,9 @@ function redaksi(req: APIRequestContext, baseURL?: string) {
     judul,
     slug,
     penulis: "Redaksi Barelang.co",
-    rubrik: "Uji",
+    rubrik: "Sejarah",
+    topik: "Kota",
+    wilayah: "",
     ringkasan: "Ringkasan uji otomatis.",
     gambar: { ...(await unggah()), alt: "Bidang hijau polos", ket: "", kredit: "Ilustrasi: Redaksi" },
     dok: { type: "doc", content: [paragraf(`Paragraf uji ${slug}.`)] },
@@ -87,12 +89,13 @@ test("menulis dari kosong sampai terbit, lalu mengubah dan menarik", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tulisan Baru");
   const terbitkan = panel(page).getByRole("button", { name: "Terbitkan", exact: true });
   await expect(terbitkan).toBeDisabled();
-  for (const id of ["ringkasan", "rubrik", "gambar", "alt", "kredit", "rujukan"]) await expect(page.locator(`[data-periksa="${id}"]`)).toHaveAttribute("data-lolos", "false");
+  for (const id of ["ringkasan", "rubrik", "topik", "gambar", "alt", "kredit", "rujukan"]) await expect(page.locator(`[data-periksa="${id}"]`)).toHaveAttribute("data-lolos", "false");
 
   await page.getByLabel("Judul", { exact: true }).fill(judul);
   await expect(page.getByLabel("Alamat", { exact: true })).toHaveValue(slug);
   await page.getByLabel("Ringkasan", { exact: true }).fill("Ringkasan dermaga uji.");
-  await page.getByLabel("Rubrik", { exact: true }).fill("Uji");
+  await page.getByLabel("Rubrik", { exact: true }).selectOption("Sejarah");
+  await page.getByLabel("Topik", { exact: true }).selectOption("Kota");
 
   const utama = page.getByRole("region", { name: "Gambar Utama" });
   await utama.locator('input[type="file"]').setInputFiles({ name: "utama.jpg", mimeType: "image/jpeg", buffer: await foto() });
@@ -209,6 +212,111 @@ test("tulisan terjadwal tidak terbaca di mana pun sebelum waktunya", async ({ pa
   await page.goto(`/jurnal/${slug}`);
   await expect(page.locator(".bch-tulisan-byline")).toContainText("Terbit 20 November 2026");
   expect(await (await page.request.get("/rss.xml")).text()).toContain("Fri, 20 Nov 2026 01:30:00 GMT");
+});
+
+test("infografik disisipkan di tulisan, dan tulisannya terkumpul di halaman Infografik", async ({ page, baseURL }) => {
+  const r = redaksi(page.request, baseURL);
+  const konten = async (data: Record<string, unknown>) => page.request.post("/api/admin/konten", { headers: kepala(baseURL), data });
+  const kode = acak();
+  const slug = `berinfografik-${kode}`;
+  const grafik = {
+    slug: `grafik-${kode}`,
+    judul: `Grafik ${kode}`,
+    ringkasan: "Ringkasan grafik uji.",
+    topik: "Ekonomi",
+    tanggal: "2026-12-30",
+    gambar: (await r.unggah()).src,
+    lebar: 2000,
+    tinggi: 1250,
+    deskripsi: "Tiga batang uji.",
+    sumber: "Dokumen Uji, 2026",
+    terbit: true,
+  };
+  expect((await konten({ aksi: "simpan_infografik", data: grafik })).ok()).toBe(true);
+
+  const { keadaan } = await r.simpan(await r.isi(`Berinfografik ${kode}`, slug, { rubrik: "Berita", topik: "Ekonomi", wilayah: "Bengkong" }));
+  await page.goto(`/admin/jurnal/${keadaan.id}`);
+  await editor(page).click();
+  await page.getByRole("toolbar", { name: "Alat Tulis" }).getByRole("button", { name: "Infografik" }).click();
+  await page.getByLabel("Pilih Infografik").selectOption({ label: grafik.judul });
+  await page.getByRole("button", { name: "Sisipkan" }).click();
+  await expect(editor(page).locator("figure")).toContainText(grafik.judul);
+  await expect(page.locator('[data-periksa="infografik"]')).toHaveCount(0);
+  await tersimpan(page);
+  await panel(page).getByRole("button", { name: "Terbitkan", exact: true }).click();
+  await expect(panel(page).locator(".jr-status")).toContainText("Terbit");
+
+  await page.goto(`/jurnal/${slug}`);
+  const sisipan = page.locator(".bch-tulisan-isi figure");
+  await expect(sisipan.getByRole("img", { name: `Infografik: ${grafik.judul}` })).toBeVisible();
+  await expect(sisipan).toContainText("Data dari Dokumen Uji, 2026");
+  await sisipan.getByText("Isi Infografik dalam Teks").click();
+  await expect(sisipan.getByText("Tiga batang uji.")).toBeVisible();
+  await expect(page.locator(".bch-remah")).toContainText("Berita · Ekonomi");
+
+  // Halaman yang sedang dirender saat tulisan terbit disegarkan ulang beberapa detik kemudian.
+  await expect(async () => {
+    await page.goto("/infografik");
+    const kartu = page.locator(".ig-kartu", { hasText: kode });
+    await expect(kartu).toHaveCount(1);
+    await expect(kartu).toHaveAttribute("href", `/jurnal/${slug}`);
+    await page.goto("/info/kecamatan/bengkong");
+    await expect(page.getByRole("link", { name: `Berinfografik ${kode}` })).toHaveAttribute("href", `/jurnal/${slug}`);
+    await page.goto("/jurnal/rubrik/berita");
+    await expect(page.locator(".bch-jurnal-daftar li", { hasText: kode })).toContainText("Dengan Infografik");
+    await page.goto(`/infografik/${grafik.slug}`);
+    await expect(page.getByText("Dibahas di tulisan")).toContainText(`Berinfografik ${kode}`);
+  }).toPass({ timeout: 20_000 });
+
+  // Infografik yang dipakai tulisan tayang tidak bisa dihapus, dijadikan draf, atau diganti alamatnya.
+  await page.goto("/admin/infografik");
+  const baris = page.locator(".bch-adm-baris li", { hasText: grafik.judul });
+  page.once("dialog", (d) => void d.accept());
+  await baris.getByRole("button", { name: "Hapus" }).click();
+  await expect(page.getByText(`Infografik ini dipakai di tulisan “Berinfografik ${kode}”`)).toBeVisible();
+  await expect(baris).toHaveCount(1);
+  await page.goto(`/infografik/${grafik.slug}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(grafik.judul);
+});
+
+test("Opini: penulis atas nama orang, tanpa rujukan, dengan keterangan untuk pembaca", async ({ page, baseURL }) => {
+  const r = redaksi(page.request, baseURL);
+  const slug = `opini-${acak()}`;
+  const isi = await r.isi(`Opini ${slug}`, slug, { rubrik: "Opini", rujukan: [] });
+  const { keadaan } = await r.simpan(isi);
+  expect((await r.terbitkan(keadaan)).ok).toBe(false);
+  const lagi = await r.simpan({ ...isi, penulis: "Penulis Uji" }, keadaan);
+  expect((await r.terbitkan(lagi.keadaan)).ok).toBe(true);
+  await page.goto(`/jurnal/${slug}`);
+  await expect(page.locator(".bch-tulisan-byline")).toContainText("Oleh Penulis Uji");
+  await expect(page.locator("article > header")).toContainText("bukan sikap redaksi Barelang.co");
+  expect(await page.content()).toContain('"OpinionNewsArticle"');
+});
+
+test("rubrik mendapat barisnya sendiri setelah tiga tulisan", async ({ page, baseURL }) => {
+  const r = redaksi(page.request, baseURL);
+  for (let n = 0; n < 3; n++) {
+    const slug = `kuliner-${n}-${acak()}`;
+    await r.terbitkan((await r.simpan(await r.isi(`Kuliner ${slug}`, slug, { rubrik: "Kuliner", topik: "Makanan" }))).keadaan);
+  }
+  await expect(async () => {
+    await page.goto("/jurnal");
+    await expect(page.getByRole("region", { name: "Kuliner" }).locator(".jd-kartu li")).toHaveCount(3);
+  }).toPass({ timeout: 20_000 });
+  const nav = page.getByRole("navigation", { name: "Rubrik Jurnal" });
+  await expect(nav.getByRole("link", { name: "Terbaru" })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Kuliner" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kuliner");
+  expect(await page.locator(".bch-jurnal-daftar li").count()).toBeGreaterThanOrEqual(3);
+  await expect(nav.getByRole("link", { name: "Kuliner" })).toHaveAttribute("aria-current", "page");
+  for (const h of ["/jurnal", "/jurnal/rubrik/kuliner", "/infografik"]) {
+    await page.goto(h);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => `${h} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), h).toBeLessThanOrEqual(0);
+  }
+  // Rubrik yang masih kosong belum punya halaman.
+  expect((await page.request.get("/jurnal/rubrik/bukan-rubrik")).status()).toBe(404);
 });
 
 test("riwayat versi bisa dilihat dan dikembalikan", async ({ page, baseURL }) => {

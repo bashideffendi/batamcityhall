@@ -52,7 +52,6 @@ export function KolomTeks({
   wajib,
   mati,
   maks,
-  saran,
 }: {
   nama: string;
   label: string;
@@ -64,33 +63,21 @@ export function KolomTeks({
   wajib?: boolean;
   mati?: boolean;
   maks?: number;
-  /** Isian yang pernah dipakai, ditawarkan saat mengetik. */
-  saran?: string[];
 }) {
   return (
     <Kolom nama={nama} label={label} galat={galat} petunjuk={petunjuk}>
       {(a11y) => (
-        <>
-          <input
-            {...a11y}
-            className="bch-input"
-            type={tipe}
-            step={tipe === "number" ? "any" : undefined}
-            value={nilai}
-            required={wajib}
-            disabled={mati}
-            maxLength={maks}
-            list={saran && `${a11y.id}-saran`}
-            onChange={(e) => ubah(e.target.value)}
-          />
-          {saran && (
-            <datalist id={`${a11y.id}-saran`}>
-              {saran.map((s) => (
-                <option key={s} value={s} />
-              ))}
-            </datalist>
-          )}
-        </>
+        <input
+          {...a11y}
+          className="bch-input"
+          type={tipe}
+          step={tipe === "number" ? "any" : undefined}
+          value={nilai}
+          required={wajib}
+          disabled={mati}
+          maxLength={maks}
+          onChange={(e) => ubah(e.target.value)}
+        />
       )}
     </Kolom>
   );
@@ -124,27 +111,31 @@ export function KolomArea({
   );
 }
 
-export function KolomPilih({
+export function KolomPilih<T extends string>({
   nama,
   label,
   nilai,
   ubah,
   galat,
+  petunjuk,
   pilihan,
   kosong,
+  wajib,
 }: {
   nama: string;
   label: string;
-  nilai: string;
-  ubah: (v: string) => void;
+  nilai: T;
+  ubah: (v: T) => void;
   galat?: string;
-  pilihan: { nilai: string; nama: string }[];
+  petunjuk?: string;
+  pilihan: { nilai: T; nama: string }[];
   kosong?: string;
+  wajib?: boolean;
 }) {
   return (
-    <Kolom nama={nama} label={label} galat={galat}>
+    <Kolom nama={nama} label={label} galat={galat} petunjuk={petunjuk}>
       {(a11y) => (
-        <select {...a11y} className="bch-select" value={nilai} onChange={(e) => ubah(e.target.value)}>
+        <select {...a11y} className="bch-select" value={nilai} required={wajib} onChange={(e) => ubah(e.target.value as T)}>
           {kosong !== undefined && <option value="">{kosong}</option>}
           {pilihan.map((p) => (
             <option key={p.nilai} value={p.nilai}>

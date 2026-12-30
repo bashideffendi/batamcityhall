@@ -1,23 +1,26 @@
 import Link from "next/link";
 import JsonLd from "@/components/site/JsonLd";
 import Remah from "@/components/site/Remah";
+import type { Infografik } from "@/features/infografik/data";
 import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
 import { srcSetTulisan } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import { tanggalTulisan, type BacaJuga, type Tulisan } from "./data";
 import IsiDok from "./IsiDok";
 import KakiTulisan from "./KakiTulisan";
+import { atasNamaRedaksi, labelTulisan, OPINI } from "./rubrik";
 import "./tulisan.css";
 
 /** Satu tulisan lengkap. Dipakai /jurnal/[slug] dan pratinjau di dashboard, supaya yang dilihat redaksi sama dengan yang terbit. */
-export default function TulisanLengkap({ t, bacaan }: { t: Tulisan; bacaan: BacaJuga[] }) {
-  const redaksi = /^redaksi\b/i.test(t.penulis);
+export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; bacaan: BacaJuga[]; infografik: Infografik[] }) {
+  const redaksi = atasNamaRedaksi(t.penulis);
+  const opini = t.rubrik === OPINI;
   return (
     <article className="bch-page bch-tulisan">
       <JsonLd
         data={grafLd(
           artikel({
-            jenis: "NewsArticle",
+            jenis: opini ? "OpinionNewsArticle" : "NewsArticle",
             judul: t.judul,
             ringkasan: t.ringkasan,
             tanggal: t.tanggal,
@@ -30,7 +33,7 @@ export default function TulisanLengkap({ t, bacaan }: { t: Tulisan; bacaan: Baca
         )}
       />
       <header>
-        <Remah jejak={[{ nama: "Jurnal", href: "/jurnal" }]} kini={t.judul} tampil={t.rubrik} />
+        <Remah jejak={[{ nama: "Jurnal", href: "/jurnal" }]} kini={t.judul} tampil={labelTulisan(t)} />
         <h1>{t.judul}</h1>
         <p className="bch-tulisan-dek">{t.ringkasan}</p>
         <p className="bch-tulisan-byline">
@@ -54,6 +57,7 @@ export default function TulisanLengkap({ t, bacaan }: { t: Tulisan; bacaan: Baca
             )}
           </span>
         </p>
+        {opini && <p className="bch-tulisan-opini">Opini adalah pendapat penulisnya, bukan sikap redaksi Barelang.co.</p>}
       </header>
       <figure className="bch-tulisan-gambar">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,7 +73,7 @@ export default function TulisanLengkap({ t, bacaan }: { t: Tulisan; bacaan: Baca
         />
         {t.ketGambar && <figcaption>{t.ketGambar}</figcaption>}
       </figure>
-      <div className="bch-tulisan-isi">{t.dok ? <IsiDok dok={t.dok} /> : t.isi.map((p) => <p key={p}>{p}</p>)}</div>
+      <div className="bch-tulisan-isi">{t.dok ? <IsiDok dok={t.dok} infografik={infografik} /> : t.isi.map((p) => <p key={p}>{p}</p>)}</div>
       <KakiTulisan rujukan={t.rujukan} bacaan={bacaan} />
     </article>
   );

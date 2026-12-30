@@ -31,7 +31,7 @@ export default async function PratinjauTulisan({
   return (
     <>
       <TahanTautan />
-      <TulisanLengkap t={t} bacaan={bacaJuga(t, semua, infografik)} />
+      <TulisanLengkap t={t} bacaan={bacaJuga(t, semua, infografik)} infografik={infografik} />
     </>
   );
 }

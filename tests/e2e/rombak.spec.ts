@@ -485,7 +485,8 @@ test.describe("dashboard Infografik dan Newsletter", () => {
     await masukLewatForm(page);
     const form = page.getByRole("form", { name: "Infografik Baru" });
     await form.getByLabel("Judul", { exact: true }).fill(judul);
-    await form.getByLabel("Rubrik", { exact: true }).fill("Uji");
+    await form.getByLabel("Topik", { exact: true }).selectOption("Kota");
+    await form.getByLabel("Asal Data", { exact: true }).fill("Dokumen Uji, 2026");
     await form.getByLabel("Ringkasan", { exact: true }).fill("Ringkasan uji otomatis.");
     await form.locator(".bch-adm-unggah input[type=file]").setInputFiles("public/grafis/bagian/infografik.webp");
     await expect(form.locator(".bch-adm-pratinjau")).toBeVisible({ timeout: 20_000 });

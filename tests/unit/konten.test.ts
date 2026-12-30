@@ -200,12 +200,13 @@ describe("infografik", () => {
     slug: "uji",
     judul: "Uji",
     ringkasan: "Ringkas.",
-    rubrik: "Uji",
+    topik: "Kota",
     tanggal: "2026-11-07",
     gambar: "https://example.com/uji.webp",
     lebar: 1080,
     tinggi: 1350,
     deskripsi: "Isi dalam teks.",
+    sumber: "Dokumen Uji, 2026",
     terbit: true,
   };
 
@@ -214,6 +215,12 @@ describe("infografik", () => {
     expect(SkemaInfografik.safeParse({ ...isian, gambar: "" }).success).toBe(false);
     expect(SkemaInfografik.safeParse({ ...isian, deskripsi: " " }).success).toBe(false);
     expect(SkemaInfografik.safeParse({ ...isian, gambar: "http://example.com/a.webp" }).success).toBe(false);
+  });
+
+  it("butuh topik dari daftar dan asal data tanpa alamat situs", () => {
+    expect(SkemaInfografik.safeParse({ ...isian, topik: "Uji" }).success).toBe(false);
+    expect(SkemaInfografik.safeParse({ ...isian, sumber: " " }).success).toBe(false);
+    expect(SkemaInfografik.safeParse({ ...isian, sumber: "Lihat https://contoh.test" }).success).toBe(false);
   });
 
   it("unggahan menang atas bawaan beralamat sama, terbaru lebih dulu", () => {

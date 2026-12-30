@@ -60,7 +60,7 @@ const penulisLd = (nama: string): Simpul =>
 
 export function artikel(a: {
   /** Tulisan Jurnal adalah NewsArticle; infografik dan esai adalah Article. */
-  jenis?: "NewsArticle" | "Article";
+  jenis?: "NewsArticle" | "OpinionNewsArticle" | "Article";
   judul: string;
   ringkasan: string;
   /** Hanya tanggal: jam terbit tidak dicatat, jadi tidak dikarang. Kosong untuk panduan dan esai tanpa tanggal terbit. */

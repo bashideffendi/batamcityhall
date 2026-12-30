@@ -2,7 +2,7 @@
 // tidak tahu cara penyimpanannya, jadi basis data apa pun di balik KontenStore memakai aturan yang sama.
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { teksDok } from "@/features/jurnal/dok";
+import { infografikDok, teksDok } from "@/features/jurnal/dok";
 import {
   kapanWib,
   NAMA_STATUS,
@@ -61,11 +61,11 @@ export function simpanIsi(lama: BarisJurnal | null, isi: IsiJurnal, kini: Date):
  */
 export function terbitkan(
   lama: BarisJurnal,
-  o: { waktu: string | null; tandaiDiperbarui: boolean },
+  o: { waktu: string | null; tandaiDiperbarui: boolean; infografikTerbit: readonly string[] },
   kini: Date,
 ): BarisJurnal {
   const b = segarkan(lama, kini);
-  const kurang = periksaTerbit(b.kerja).filter((p) => !p.lolos);
+  const kurang = periksaTerbit(b.kerja, o.infografikTerbit).filter((p) => !p.lolos);
   if (kurang.length) {
     throw new GalatAlur("Belum bisa terbit. Lengkapi dulu daftar periksanya.", Object.fromEntries(kurang.map((p) => [p.id, p.pesan])));
   }
@@ -113,6 +113,10 @@ export function versiBerikut(terakhir: VersiJurnal | undefined, b: BarisJurnal, 
   }
   return { id: randomUUID(), jurnal_id: b.id, jenis, mulai: pada, pada, isi: b.kerja };
 }
+
+/** Tulisan yang tayang atau terjadwal dan memuat infografik ini. */
+export const pemakaiInfografik = (daftar: BarisJurnal[], slug: string): IsiJurnal[] =>
+  daftar.flatMap((b) => ((b.status === "terbit" || b.status === "terjadwal") && b.tayang && infografikDok(b.tayang.dok).includes(slug) ? [b.tayang] : []));
 
 export function keadaan(mentah: BarisJurnal, kini: Date): KeadaanJurnal {
   const b = segarkan(mentah, kini);

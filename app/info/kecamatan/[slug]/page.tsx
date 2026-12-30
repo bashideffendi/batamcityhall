@@ -6,7 +6,13 @@ import kelurahanData from "@/data/wilayah/kelurahan.json";
 import CatatanData from "@/features/direktori/CatatanData";
 import { kecamatanDariSlug, punyaHalaman, slugKecamatan, TEMPAT } from "@/features/direktori/data";
 import KartuTempat from "@/features/direktori/KartuTempat";
+import { tanggalTulisan } from "@/features/jurnal/data";
+import { labelTulisan } from "@/features/jurnal/rubrik";
+import { semuaTulisan } from "@/features/konten/baca";
 import { KECAMATAN } from "@/lib/data/schema";
+
+// Tulisan Jurnal tentang kecamatan ini ikut tampil.
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return KECAMATAN.map((k) => ({ slug: slugKecamatan(k) }));
@@ -35,6 +41,7 @@ export default async function Kecamatan({ params }: Props) {
   if (!nama) notFound();
   const tempat = TEMPAT.filter((p) => p.kecamatan === nama);
   const kantorKelurahan = tempat.filter((p) => p.subkategori === "kantor_kelurahan");
+  const tulisan = (await semuaTulisan()).filter((t) => t.wilayah === nama).slice(0, 6);
   const kelurahan = kelurahanData.find((k) => k.kecamatan === nama)?.kelurahan ?? [];
 
   return (
@@ -89,6 +96,28 @@ export default async function Kecamatan({ params }: Props) {
           })}
         </ul>
       </div>
+
+      {tulisan.length > 0 && (
+        <section aria-labelledby="tulisan-kecamatan">
+          <h2 id="tulisan-kecamatan" className="mt-7 mb-4">
+            Tulisan tentang {nama}
+          </h2>
+          <ul className="bch-daftar-baris">
+            {tulisan.map((t) => (
+              <li key={t.slug} className="bch-baris">
+                <h3 className="nama">
+                  <Link href={`/jurnal/${t.slug}`} prefetch={false}>
+                    {t.judul}
+                  </Link>
+                </h3>
+                <p className="meta">
+                  {labelTulisan(t)} · {tanggalTulisan(t.tanggal)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <CatatanData />
     </div>

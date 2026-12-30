@@ -7,6 +7,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { hrefAman, type Dok } from "@/features/jurnal/dok";
 import { TombolUnggah, unggahBerkas, type HasilUnggah } from "./Bersama";
 import { SimpulGambar } from "./SimpulGambar";
+import { DaftarInfografik, SimpulInfografik, type PilihanInfografik } from "./SimpulInfografik";
 import "@/features/jurnal/tulisan.css";
 
 const EKSTENSI = [
@@ -30,6 +31,7 @@ const EKSTENSI = [
     },
   }),
   SimpulGambar,
+  SimpulInfografik,
 ];
 
 const atributGambar = (h: HasilUnggah) => ({ ...h, alt: "", ket: "", kredit: "" });
@@ -59,8 +61,42 @@ function Tombol({ label, aktif, mati, klik }: { label: string; aktif?: boolean; 
   );
 }
 
-function BilahAlat({ editor, gagal, unggah }: { editor: Editor; gagal: (pesan: string) => void; unggah: ReactNode }) {
+/** Pilih satu infografik yang sudah terbit untuk disisipkan. */
+function PilihInfografik({ daftar, sisipkan, tutup }: { daftar: PilihanInfografik[]; sisipkan: (slug: string) => void; tutup: () => void }) {
+  const [slug, setSlug] = useState("");
+  return (
+    <div className="jr-alat-tautan">
+      <select className="bch-select" aria-label="Pilih Infografik" autoFocus value={slug} onChange={(e) => setSlug(e.target.value)}>
+        <option value="">Pilih Infografik</option>
+        {daftar.map((i) => (
+          <option key={i.slug} value={i.slug}>
+            {i.judul}
+          </option>
+        ))}
+      </select>
+      <button type="button" className="bch-tk-tautan" disabled={!slug} onClick={() => sisipkan(slug)}>
+        Sisipkan
+      </button>
+      <button type="button" className="bch-tk-tautan" onClick={tutup}>
+        Batal
+      </button>
+    </div>
+  );
+}
+
+function BilahAlat({
+  editor,
+  gagal,
+  unggah,
+  infografik,
+}: {
+  editor: Editor;
+  gagal: (pesan: string) => void;
+  unggah: ReactNode;
+  infografik: PilihanInfografik[];
+}) {
   const [alamat, setAlamat] = useState<string | null>(null);
+  const [memilih, setMemilih] = useState(false);
   const kotak = useRef<HTMLInputElement>(null);
   const s = useEditorState({
     editor,
@@ -104,14 +140,32 @@ function BilahAlat({ editor, gagal, unggah }: { editor: Editor; gagal: (pesan: s
           aktif={s.tautan}
           mati={!s.terpilih && !s.tautan}
           klik={() => {
+            setMemilih(false);
             setAlamat(s.href);
             requestAnimationFrame(() => kotak.current?.focus());
           }}
         />
         {unggah}
+        <Tombol
+          label="Infografik"
+          klik={() => {
+            setAlamat(null);
+            setMemilih((m) => !m);
+          }}
+        />
         <Tombol label="Urungkan" mati={!s.urung} klik={() => editor.chain().focus().undo().run()} />
         <Tombol label="Ulangi" mati={!s.ulang} klik={() => editor.chain().focus().redo().run()} />
       </div>
+      {memilih && (
+        <PilihInfografik
+          daftar={infografik}
+          tutup={() => setMemilih(false)}
+          sisipkan={(slug) => {
+            editor.chain().insertContentAt(sesudahBlok(editor.state), { type: "infografik", attrs: { slug } }).run();
+            setMemilih(false);
+          }}
+        />
+      )}
       {alamat !== null && (
         <div className="jr-alat-tautan">
           <input
@@ -155,7 +209,7 @@ function BilahAlat({ editor, gagal, unggah }: { editor: Editor; gagal: (pesan: s
 }
 
 /** Editor isi tulisan. Hurufnya memakai gaya halaman tulisan, jadi yang terlihat mendekati hasilnya. */
-export default function IsiEditor({ awal, ubah }: { awal: Dok; ubah: (dok: unknown) => void }) {
+export default function IsiEditor({ awal, infografik, ubah }: { awal: Dok; infografik: PilihanInfografik[]; ubah: (dok: unknown) => void }) {
   const [galat, setGalat] = useState("");
 
   const tempelBerkas = (view: Editor["view"], daftar: FileList | undefined, pos?: number): boolean => {
@@ -202,6 +256,7 @@ export default function IsiEditor({ awal, ubah }: { awal: Dok; ubah: (dok: unkno
       <BilahAlat
         editor={editor}
         gagal={setGalat}
+        infografik={infografik}
         unggah={
           <TombolUnggah
             folder="jurnal"
@@ -215,7 +270,9 @@ export default function IsiEditor({ awal, ubah }: { awal: Dok; ubah: (dok: unkno
           {galat}
         </p>
       )}
-      <EditorContent editor={editor} />
+      <DaftarInfografik value={infografik}>
+        <EditorContent editor={editor} />
+      </DaftarInfografik>
     </div>
   );
 }

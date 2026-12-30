@@ -3,16 +3,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import JsonLd from "@/components/site/JsonLd";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import Cuplikan from "@/features/infografik/Cuplikan";
+import IsiInfografik from "@/features/infografik/IsiInfografik";
 import Poster from "@/features/infografik/Poster";
-import { tabelPoster } from "@/features/infografik/sorotan";
 import "@/features/infografik/infografik.css";
 import KakiTulisan from "@/features/jurnal/KakiTulisan";
 import "@/features/jurnal/tulisan.css";
 import { tanggalTulisan } from "@/features/jurnal/data";
-import { semuaInfografik } from "@/features/konten/baca";
+import { tulisanPemuat } from "@/features/jurnal/susunan";
+import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
 
 export const revalidate = 300;
@@ -30,10 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function HalamanInfografik({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const semua = await semuaInfografik();
+  const [semua, tulisan] = await Promise.all([semuaInfografik(), semuaTulisan()]);
   const i = semua.find((x) => x.slug === slug);
   if (!i) notFound();
-  const tabel = i.poster && tabelPoster(i.poster);
+  const pemuat = tulisanPemuat(slug, tulisan);
   const lain = semua.filter((x) => x.slug !== slug).slice(0, 3);
 
   return (
@@ -51,7 +53,7 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
           organisasi(),
         )}
       />
-      <Remah jejak={[{ nama: "Infografik", href: "/infografik" }]} kini={i.judul} tampil={i.rubrik} />
+      <Remah jejak={[{ nama: "Infografik", href: "/infografik" }]} kini={i.judul} tampil={i.topik} />
       <h1>{i.judul}</h1>
       <p className="bch-tulisan-dek">{i.ringkasan}</p>
       <p className="bch-tulisan-byline">
@@ -90,40 +92,24 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
         )}
       </figure>
       <section className="ig-isi" aria-labelledby="ig-isi">
-        <h2 id="ig-isi">{tabel ? "Angkanya dalam Tabel" : "Isi Infografik dalam Teks"}</h2>
-        {tabel ? (
-          <div className="bch-table-wrap">
-            <table className="bch-table">
-              <thead>
-                <tr>
-                  {tabel.kepala.map((k) => (
-                    <th key={k} scope="col">
-                      {k}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {tabel.baris.map((b) => (
-                  <tr key={b.join()}>
-                    {b.map((v, n) =>
-                      n === 0 ? (
-                        <th key={n} scope="row">
-                          {v}
-                        </th>
-                      ) : (
-                        <td key={n}>{v}</td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p id="ig-isi-teks">{i.gambar?.deskripsi}</p>
-        )}
+        <h2 id="ig-isi">{i.poster ? "Angkanya dalam Tabel" : "Isi Infografik dalam Teks"}</h2>
+        <IsiInfografik i={i} id="ig-isi-teks" />
+        {i.sumber && <p className="ig-sumber">Data dari {i.sumber}</p>}
       </section>
+      {pemuat.length > 0 && (
+        <p>
+          Dibahas di tulisan{" "}
+          {pemuat.map((x, n) => (
+            <Fragment key={x.slug}>
+              {n > 0 && ", "}
+              <Link href={`/jurnal/${x.slug}`} prefetch={false}>
+                {x.judul}
+              </Link>
+            </Fragment>
+          ))}
+          .
+        </p>
+      )}
       {i.terkait && (
         <p>
           <Link href={i.terkait.href} className="bch-aksi" prefetch={false}>
@@ -145,7 +131,7 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
                 <Link href={`/infografik/${x.slug}`} prefetch={false} className="ig-kartu">
                   <Cuplikan i={x} />
                   <span className="ig-kartu-teks">
-                    <span className="bch-kicker">{x.rubrik}</span>
+                    <span className="bch-kicker">{x.topik}</span>
                     <span className="ig-kartu-judul">{x.judul}</span>
                   </span>
                 </Link>

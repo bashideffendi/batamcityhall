@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
+import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { TULISAN } from "@/features/jurnal/data";
-import { bersihkanDok, gambarDok, hrefAman, jumlahKata, ketDanKredit, MAKS_KARAKTER, SkemaDok, teksDok, type Dok, type GambarTulisan } from "@/features/jurnal/dok";
+import { bersihkanDok, gambarDok, hrefAman, infografikDok, jumlahKata, ketDanKredit, MAKS_KARAKTER, SkemaDok, teksDok, type Dok, type GambarTulisan } from "@/features/jurnal/dok";
 import IsiDok from "@/features/jurnal/IsiDok";
-import { GalatAlur, keadaan, simpanIsi, terbitkan, ubahStatus, versiBerikut } from "@/features/konten/alur-jurnal";
+import { GalatAlur, keadaan, pemakaiInfografik, simpanIsi, terbitkan, ubahStatus, versiBerikut } from "@/features/konten/alur-jurnal";
 import { gabungTulisan, tulisanDariIsi, tulisanTayang } from "@/features/konten/baca";
 import {
   gabungWib,
@@ -33,7 +34,8 @@ const LENGKAP: IsiJurnal = SkemaIsiJurnal.parse({
   ...isiKosong("Redaksi Barelang.co"),
   judul: "Tulisan Uji",
   slug: "tulisan-uji",
-  rubrik: "Uji",
+  rubrik: "Sejarah",
+  topik: "Kota",
   ringkasan: "Ringkasan uji.",
   gambar: GAMBAR,
   dok: dok(p("Paragraf pertama.")),
@@ -42,7 +44,7 @@ const LENGKAP: IsiJurnal = SkemaIsiJurnal.parse({
 const KINI = new Date("2026-12-29T03:00:00Z"); // 10.00 WIB
 const geser = (menit: number) => new Date(KINI.getTime() + menit * 60_000);
 const draf = (isi: Partial<IsiJurnal> = {}) => simpanIsi(null, { ...LENGKAP, ...isi }, KINI);
-const terbitSekarang = (b: BarisJurnal, kini = KINI) => terbitkan(b, { waktu: null, tandaiDiperbarui: false }, kini);
+const terbitSekarang = (b: BarisJurnal, kini = KINI) => terbitkan(b, { waktu: null, tandaiDiperbarui: false, infografikTerbit: [] }, kini);
 
 describe("isi tulisan dibersihkan di server", () => {
   it("hanya simpul, tanda, dan atribut yang dikenal yang tersisa", () => {
@@ -144,7 +146,7 @@ describe("gambar unggahan", () => {
 });
 
 describe("tampilan isi di halaman publik", () => {
-  const html = (d: Dok) => renderToStaticMarkup(createElement(IsiDok, { dok: d }));
+  const html = (d: Dok) => renderToStaticMarkup(createElement(IsiDok, { dok: d, infografik: INFOGRAFIK_REPO }));
 
   it("subjudul, kutipan, tautan, gambar, keterangan, kredit, dan teks alternatif", () => {
     const h = html(
@@ -164,6 +166,14 @@ describe("tampilan isi di halaman publik", () => {
     expect(h).toContain("<figcaption>Dermaga uji. Foto: Redaksi</figcaption>");
   });
 
+  it("infografik tampil dengan judul dan isinya sebagai teks, yang tidak dikenal dilewati", () => {
+    const h = html(bersihkanDok(dok({ type: "infografik", attrs: { slug: "penduduk-batam-dari-1965" } }, { type: "infografik", attrs: { slug: "sudah-dihapus" } })));
+    expect(h.match(/<figure/g)).toHaveLength(1);
+    expect(h).toContain('href="/infografik/penduduk-batam-dari-1965"');
+    expect(h).toContain("<summary>Isi Infografik dalam Teks</summary>");
+    expect(h).toContain("<table");
+  });
+
   it("teks berisi tanda HTML tidak menjadi HTML", () => {
     expect(html(bersihkanDok(dok(p("<img src=x onerror=alert(1)>"))))).toBe("<p>&lt;img src=x onerror=alert(1)&gt;</p>");
   });
@@ -174,7 +184,39 @@ describe("tampilan isi di halaman publik", () => {
   });
 });
 
+describe("infografik di dalam isi", () => {
+  const sisip = (slug: unknown) => ({ type: "infografik", attrs: { slug, onclick: "x" } });
+
+  it("hanya alamat yang sah yang tersisa, tanpa atribut lain", () => {
+    const d = bersihkanDok(dok(sisip("grafik-satu"), sisip("../admin"), sisip(null), p("A"), sisip("grafik-satu")));
+    expect(d.content[0]).toEqual({ type: "infografik", attrs: { slug: "grafik-satu" } });
+    expect(d.content).toHaveLength(3);
+    expect(infografikDok(d)).toEqual(["grafik-satu"]);
+    expect(jumlahKata(d)).toBe(1);
+  });
+
+  it("di dalam kutipan dipindah ke bawahnya", () => {
+    const d = bersihkanDok(dok({ type: "blockquote", content: [p("Kutip"), sisip("grafik-satu")] }));
+    expect(d.content.map((b) => b.type)).toEqual(["blockquote", "infografik"]);
+  });
+
+  it("pemakainya hanya tulisan yang tayang atau terjadwal", () => {
+    const b = draf({ dok: bersihkanDok(dok(p("A"), sisip("grafik-satu"))) });
+    const terbit = terbitkan(b, { waktu: null, tandaiDiperbarui: false, infografikTerbit: ["grafik-satu"] }, KINI);
+    const judul = (x: BarisJurnal, slug = "grafik-satu") => pemakaiInfografik([x], slug).map((i) => i.judul);
+    expect(judul(b)).toEqual([]);
+    expect(judul(terbit)).toEqual(["Tulisan Uji"]);
+    expect(judul(terbit, "grafik-dua")).toEqual([]);
+    expect(judul(ubahStatus(terbit, "ditarik", KINI))).toEqual([]);
+  });
+});
+
 describe("isian Jurnal", () => {
+  it("rubrik, topik, dan kecamatan hanya dari daftarnya", () => {
+    for (const isi of [{ rubrik: "Uji" }, { topik: "Uji" }, { wilayah: "Uji" }]) expect(SkemaIsiJurnal.safeParse({ ...LENGKAP, ...isi }).success).toBe(false);
+    expect(SkemaIsiJurnal.safeParse({ ...LENGKAP, rubrik: "Kuliner", topik: "Makanan", wilayah: "Bengkong" }).success).toBe(true);
+  });
+
   it("draf kosong boleh disimpan, isian yang salah bentuk tidak", () => {
     expect(SkemaIsiJurnal.safeParse(isiKosong("")).success).toBe(true);
     expect(SkemaIsiJurnal.safeParse({ ...LENGKAP, slug: "Bukan Alamat" }).success).toBe(false);
@@ -197,7 +239,7 @@ describe("isian Jurnal", () => {
 });
 
 describe("pemeriksaan sebelum terbit", () => {
-  const kurang = (isi: Partial<IsiJurnal>) => periksaTerbit({ ...LENGKAP, ...isi }).flatMap((x) => (x.lolos ? [] : x.id));
+  const kurang = (isi: Partial<IsiJurnal>) => periksaTerbit({ ...LENGKAP, ...isi }, ["ada"]).flatMap((x) => (x.lolos ? [] : x.id));
 
   it("tulisan lengkap lolos", () => expect(kurang({})).toEqual([]));
 
@@ -205,6 +247,7 @@ describe("pemeriksaan sebelum terbit", () => {
     ["ringkasan", { ringkasan: "" }],
     ["penulis", { penulis: "" }],
     ["rubrik", { rubrik: "" }],
+    ["topik", { topik: "" }],
     ["isi", { dok: { type: "doc" as const, content: [] } }],
     ["alt", { gambar: { ...GAMBAR, alt: " " } }],
     ["kredit", { gambar: { ...GAMBAR, kredit: "" } }],
@@ -215,7 +258,7 @@ describe("pemeriksaan sebelum terbit", () => {
 
   it("gambar di dalam isi ikut diperiksa", () => {
     const d = bersihkanDok(dok(p("A"), { type: "gambar", attrs: { ...GAMBAR, alt: "" } }));
-    expect(periksaTerbit({ ...LENGKAP, dok: d }).find((x) => x.id === "alt")?.pesan).toContain("gambar ke-1 di isi");
+    expect(periksaTerbit({ ...LENGKAP, dok: d }, []).find((x) => x.id === "alt")?.pesan).toContain("gambar ke-1 di isi");
   });
 
   it("tautan ke situs pemerintah dan alamat situs di Rujukan menahan terbit", () => {
@@ -223,6 +266,19 @@ describe("pemeriksaan sebelum terbit", () => {
     expect(kurang({ dok: ke("https://jdih.batam.go.id/x") })).toEqual(["tautan"]);
     expect(kurang({ dok: ke("https://contoh.test/go.id") })).toEqual([]);
     expect(kurang({ rujukan: ["Lihat www.contoh.test"] })).toEqual(["rujukan"]);
+  });
+
+  it("Opini ditulis atas nama orang, dan boleh tanpa rujukan", () => {
+    expect(kurang({ rubrik: "Opini" })).toEqual(["penulis"]);
+    expect(kurang({ rubrik: "Opini", penulis: "Penulis Uji", rujukan: [] })).toEqual([]);
+    expect(kurang({ rubrik: "Opini", penulis: "Penulis Uji", rujukan: ["Lihat www.contoh.test"] })).toEqual(["rujukan"]);
+  });
+
+  it("infografik yang belum terbit menahan terbit", () => {
+    const isi = (slug: string) => bersihkanDok(dok(p("A"), { type: "infografik", attrs: { slug } }));
+    expect(kurang({ dok: isi("ada") })).toEqual([]);
+    expect(kurang({ dok: isi("tidak-ada") })).toEqual(["infografik"]);
+    expect(() => terbitSekarang(draf({ dok: isi("tidak-ada") }))).toThrow(GalatAlur);
   });
 
   it("ditegakkan juga di server, bukan hanya di layar", () => {
@@ -244,7 +300,7 @@ describe("status dan jadwal", () => {
   });
 
   it("terjadwal baru terbaca pada jamnya, tanpa tindakan apa pun", () => {
-    const b = terbitkan(draf(), { waktu: gabungWib("2026-12-29", "11:30"), tandaiDiperbarui: false }, KINI);
+    const b = terbitkan(draf(), { waktu: gabungWib("2026-12-29", "11:30"), tandaiDiperbarui: false, infografikTerbit: [] }, KINI);
     expect(b.status).toBe("terjadwal");
     expect(publik(b, geser(89))).toEqual([]);
     expect(publik(b, geser(90))).toMatchObject([{ slug: "tulisan-uji", tanggal: "2026-12-29", waktu: "2026-12-29T11:30:00+07:00" }]);
@@ -253,7 +309,7 @@ describe("status dan jadwal", () => {
   });
 
   it("jadwal yang dibatalkan tidak jadi tampil", () => {
-    const b = terbitkan(draf(), { waktu: gabungWib("2026-12-30", "08:00"), tandaiDiperbarui: false }, KINI);
+    const b = terbitkan(draf(), { waktu: gabungWib("2026-12-30", "08:00"), tandaiDiperbarui: false, infografikTerbit: [] }, KINI);
     expect(publik(ubahStatus(b, "tinjau", KINI), geser(99999))).toEqual([]);
   });
 
@@ -269,7 +325,7 @@ describe("status dan jadwal", () => {
     const ubah = simpanIsi(terbit, { ...LENGKAP, judul: "Judul Baru" }, geser(60));
     expect(keadaan(ubah, geser(60)).ada_perubahan).toBe(true);
     expect(publik(ubah, geser(60))[0].judul).toBe("Tulisan Uji");
-    const lagi = terbitkan(ubah, { waktu: null, tandaiDiperbarui: true }, geser(60 * 24));
+    const lagi = terbitkan(ubah, { waktu: null, tandaiDiperbarui: true, infografikTerbit: [] }, geser(60 * 24));
     expect(publik(lagi, geser(60 * 24))[0]).toMatchObject({ judul: "Judul Baru", tanggal: "2026-12-29", diperbarui: "2026-12-30" });
     expect(keadaan(lagi, geser(60 * 24)).ada_perubahan).toBe(false);
   });
@@ -285,7 +341,7 @@ describe("status dan jadwal", () => {
   it("perpindahan status yang tidak dikenal ditolak", () => {
     expect(() => ubahStatus(draf(), "terbit", KINI)).toThrow(GalatAlur);
     expect(() => ubahStatus(terbitSekarang(draf()), "draf", KINI)).toThrow(GalatAlur);
-    expect(() => terbitkan(terbitSekarang(draf()), { waktu: gabungWib("2027-01-01", "08:00"), tandaiDiperbarui: false }, KINI)).toThrow(GalatAlur);
+    expect(() => terbitkan(terbitSekarang(draf()), { waktu: gabungWib("2027-01-01", "08:00"), tandaiDiperbarui: false, infografikTerbit: [] }, KINI)).toThrow(GalatAlur);
   });
 
   it("tulisan tanpa salinan tayang tidak pernah terbaca, apa pun statusnya", () => {

@@ -40,6 +40,8 @@ export const tulisanDariIsi = (isi: IsiJurnal, waktu: string, diperbarui: string
   tanggal: tanggalWib(waktu),
   waktu,
   rubrik: isi.rubrik,
+  ...(isi.topik ? { topik: isi.topik } : {}),
+  ...(isi.wilayah ? { wilayah: isi.wilayah } : {}),
   ringkasan: isi.ringkasan,
   // Draf di pratinjau boleh belum punya gambar. Tulisan yang terbit selalu punya.
   ...(isi.gambar
@@ -124,7 +126,8 @@ export const infografikDariBaris = (b: BarisInfografik): Infografik => ({
   slug: b.slug,
   judul: b.judul,
   ringkasan: b.ringkasan,
-  rubrik: b.rubrik,
+  topik: b.topik,
+  sumber: b.sumber,
   tanggal: b.tanggal,
   penulis: "Redaksi Barelang.co",
   gambar: { src: b.gambar, w: b.lebar, h: b.tinggi, deskripsi: b.deskripsi },

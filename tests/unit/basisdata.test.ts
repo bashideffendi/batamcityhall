@@ -89,7 +89,9 @@ const isi = (slug: string, teks = "Isi uji."): IsiJurnal => ({
   ...isiKosong("Redaksi Uji"),
   judul: `Judul "uji" ${slug}`,
   slug,
-  rubrik: "Uji",
+  rubrik: "Kuliner",
+  topik: "Makanan",
+  wilayah: "Bengkong",
   ringkasan: "Ringkasan uji.",
   gambar: {
     src: `${AWALAN_BERKAS}jurnal/uji-besar.webp`,
@@ -134,9 +136,9 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
     const { b } = await baru("satu");
     expect(await s.satuJurnal(b.id)).toEqual(b);
     expect(JSON.stringify((await s.satuJurnal(b.id))?.kerja)).toBe(JSON.stringify(b.kerja));
-    const t = terbitkan(b, { waktu: null, tandaiDiperbarui: false }, nanti(1));
+    const t = terbitkan(b, { waktu: null, tandaiDiperbarui: false, infografikTerbit: [] }, nanti(1));
     await s.simpanJurnal(t, b.revisi, versiBerikut(undefined, t, "terbit", nanti(1)));
-    const d = terbitkan(t, { waktu: null, tandaiDiperbarui: true }, nanti(2));
+    const d = terbitkan(t, { waktu: null, tandaiDiperbarui: true, infografikTerbit: [] }, nanti(2));
     await s.simpanJurnal(d, t.revisi, null);
     expect(d.diperbarui).toBe("2026-12-29");
     expect(await s.jurnal()).toEqual([d]);
@@ -149,7 +151,7 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
 
   it("jam terbit WIB tidak bergeser", async () => {
     const { b } = await baru("jadwal");
-    const j = terbitkan(b, { waktu: "2026-12-30T00:15:00+07:00", tandaiDiperbarui: false }, KINI);
+    const j = terbitkan(b, { waktu: "2026-12-30T00:15:00+07:00", tandaiDiperbarui: false, infografikTerbit: [] }, KINI);
     await s.simpanJurnal(j, b.revisi, null);
     const dibaca = (await s.satuJurnal(b.id)) as BarisJurnal;
     expect(dibaca.status).toBe("terjadwal");
@@ -182,7 +184,7 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
   it("alamat harus unik di antara tulisan yang diterbitkan, bukan di antara draf", async () => {
     const { b: a } = await baru("kembar");
     const { b, v } = await baru("kembar");
-    const o = { waktu: null, tandaiDiperbarui: false };
+    const o = { waktu: null, tandaiDiperbarui: false, infografikTerbit: [] };
     const terbitA = terbitkan(a, o, KINI);
     await s.simpanJurnal(terbitA, a.revisi, null);
     const terbitB = terbitkan(b, o, KINI);
@@ -258,12 +260,13 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
       slug: "grafik-uji",
       judul: "Grafik Uji",
       ringkasan: "Ringkasan.",
-      rubrik: "Uji",
+      topik: "Kota",
       tanggal: "2026-12-29",
       gambar: `${AWALAN_BERKAS}infografik/uji.webp`,
       lebar: 1200,
       tinggi: 1800,
       deskripsi: "Tiga batang.",
+      sumber: "Dokumen Uji, 2026",
       terbit: true,
     });
     await s.simpanInfografik(data);

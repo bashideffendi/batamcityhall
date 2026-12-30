@@ -93,6 +93,24 @@
 .jr-gambar[data-terpilih] {
   border-color: var(--c-accent);
 }
+.jr-infografik {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+}
+.jr-infografik > img {
+  height: 7rem;
+  object-fit: cover;
+  object-position: top;
+}
+.jr-infografik > p {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+}
+.jr-infografik > p:first-child,
+.jr-infografik > .jr-gambar-aksi {
+  grid-column: 1 / -1;
+}
 .jr-gambar-aksi {
   display: flex;
   flex-wrap: wrap;

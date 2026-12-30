@@ -23,5 +23,5 @@ export default async function HalamanTulisan({ params }: { params: Promise<{ slu
   const [semua, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
   const t = semua.find((x) => x.slug === slug);
   if (!t) notFound();
-  return <TulisanLengkap t={t} bacaan={bacaJuga(t, semua, infografik)} />;
+  return <TulisanLengkap t={t} bacaan={bacaJuga(t, semua, infografik)} infografik={infografik} />;
 }

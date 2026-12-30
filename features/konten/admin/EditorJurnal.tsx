@@ -5,15 +5,18 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { BacaJuga } from "@/features/jurnal/data";
 import { bersihkanDok, jumlahKata } from "@/features/jurnal/dok";
+import { RUBRIK, TOPIK } from "@/features/jurnal/rubrik";
+import { KECAMATAN } from "@/lib/data/konstanta";
 import { versiUkuran } from "@/lib/gambar-unggahan";
 import { pecahRujukan, periksaTerbit, type IsiJurnal, type KeadaanJurnal } from "../jurnal";
 import { buatSlug } from "../skema";
-import { KolomArea, KolomTeks, TombolUnggah } from "./Bersama";
+import { KolomArea, KolomPilih, KolomTeks, TombolUnggah } from "./Bersama";
 import IsiEditor from "./IsiEditor";
 import KolomGambar from "./KolomGambar";
 import PanelTerbit, { StatusSimpan } from "./PanelTerbit";
 import Pratinjau from "./Pratinjau";
 import Riwayat from "./Riwayat";
+import type { PilihanInfografik } from "./SimpulInfografik";
 import { useTulisan } from "./useTulisan";
 import "./jurnal.css";
 
@@ -69,7 +72,7 @@ function PilihBacaan({ isi, ubah, galat, bacaan }: Bagian & { bacaan: KelompokBa
 }
 
 /** Kolom yang tampil di halaman tulisan, urutannya sama dengan halaman itu. */
-function LembarTulisan({ isi, ubah, galat, bacaan }: Bagian & { bacaan: KelompokBacaan[] }) {
+function LembarTulisan({ isi, ubah, galat, bacaan, infografik }: Bagian & { bacaan: KelompokBacaan[]; infografik: PilihanInfografik[] }) {
   const [rujukan, setRujukan] = useState(() => isi.rujukan.join("\n"));
   const kata = jumlahKata(isi.dok);
   return (
@@ -111,7 +114,7 @@ function LembarTulisan({ isi, ubah, galat, bacaan }: Bagian & { bacaan: Kelompok
           <h2 id="jr-isi">Isi</h2>
           <span>{kata.toLocaleString("id-ID")} kata</span>
         </div>
-        <IsiEditor awal={isi.dok} ubah={(d) => ubah({ dok: bersihkanDok(d) })} />
+        <IsiEditor awal={isi.dok} infografik={infografik} ubah={(d) => ubah({ dok: bersihkanDok(d) })} />
         {(galat.isi ?? galat.dok) && <p className="bch-tk-galat">{galat.isi ?? galat.dok}</p>}
       </section>
       <KolomArea
@@ -131,7 +134,9 @@ function LembarTulisan({ isi, ubah, galat, bacaan }: Bagian & { bacaan: Kelompok
   );
 }
 
-function KeteranganTulisan({ isi, ubah, galat, rubrik, slugRepo, terkunci }: Bagian & { rubrik: string[]; slugRepo: string[]; terkunci: boolean }) {
+const pilihan = <T extends string>(daftar: readonly T[]) => daftar.map((n) => ({ nilai: n, nama: n }));
+
+function KeteranganTulisan({ isi, ubah, galat, slugRepo, terkunci }: Bagian & { slugRepo: string[]; terkunci: boolean }) {
   // Yang diketik ditampung apa adanya. Yang tersimpan selalu bentuk alamat yang sah.
   const [alamat, setAlamat] = useState(isi.slug);
   const petunjuk = terkunci
@@ -143,7 +148,27 @@ function KeteranganTulisan({ isi, ubah, galat, rubrik, slugRepo, terkunci }: Bag
     <section className="jr-panel" aria-labelledby="jr-keterangan">
       <h2 id="jr-keterangan">Keterangan</h2>
       <KolomTeks nama="penulis" label="Penulis" nilai={isi.penulis} maks={80} galat={galat.penulis} ubah={(v) => ubah({ penulis: v })} />
-      <KolomTeks nama="rubrik" label="Rubrik" nilai={isi.rubrik} maks={40} saran={rubrik} petunjuk="Misalnya Sejarah atau Kuliner" galat={galat.rubrik} ubah={(v) => ubah({ rubrik: v })} />
+      <KolomPilih
+        nama="rubrik"
+        label="Rubrik"
+        nilai={isi.rubrik}
+        petunjuk={RUBRIK.find((r) => r.nama === isi.rubrik)?.ket ?? "Jenis tulisannya"}
+        kosong="Pilih Rubrik"
+        pilihan={pilihan(RUBRIK.map((r) => r.nama))}
+        galat={galat.rubrik}
+        ubah={(v) => ubah({ rubrik: v })}
+      />
+      <KolomPilih nama="topik" label="Topik" nilai={isi.topik} kosong="Pilih Topik" pilihan={pilihan(TOPIK)} galat={galat.topik} ubah={(v) => ubah({ topik: v })} />
+      <KolomPilih
+        nama="wilayah"
+        label="Wilayah"
+        nilai={isi.wilayah}
+        petunjuk="Tulisannya ikut tampil di halaman kecamatan ini"
+        kosong="Seluruh Batam"
+        pilihan={pilihan(KECAMATAN)}
+        galat={galat.wilayah}
+        ubah={(v) => ubah({ wilayah: v })}
+      />
       <KolomTeks
         nama="slug"
         label="Alamat"
@@ -165,7 +190,7 @@ export default function EditorJurnal({
   isiAwal,
   keadaanAwal,
   waktuAwal,
-  rubrik,
+  infografik,
   bacaan,
   slugRepo,
 }: {
@@ -173,7 +198,8 @@ export default function EditorJurnal({
   keadaanAwal: KeadaanJurnal | null;
   /** Waktu WIB server saat halaman dibuka. */
   waktuAwal: string;
-  rubrik: string[];
+  /** Infografik yang sudah terbit. */
+  infografik: PilihanInfografik[];
   bacaan: KelompokBacaan[];
   /** Alamat tulisan yang tersimpan di berkas repo. */
   slugRepo: string[];
@@ -224,12 +250,15 @@ export default function EditorJurnal({
       </div>
       <h1 className="jr-judul-halaman">{keadaanAwal ? "Ubah Tulisan" : "Tulisan Baru"}</h1>
       <div className="jr-kisi" key={pasangan}>
-        <LembarTulisan isi={isi} ubah={ubah} galat={galat} bacaan={bacaan} />
+        <LembarTulisan isi={isi} ubah={ubah} galat={galat} bacaan={bacaan} infografik={infografik} />
         <div className="jr-samping">
           <PanelTerbit
             keadaan={keadaan}
             simpan={simpan}
-            periksa={periksaTerbit(isi)}
+            periksa={periksaTerbit(
+              isi,
+              infografik.map((i) => i.slug),
+            )}
             galat={galat}
             pesan={t.pesan}
             sibuk={sibuk}
@@ -237,7 +266,7 @@ export default function EditorJurnal({
             lakukan={t.lakukan}
             pakaiYangIni={t.pakaiYangIni}
           />
-          <KeteranganTulisan isi={isi} ubah={ubah} galat={galat} rubrik={rubrik} slugRepo={slugRepo} terkunci={terkunci} />
+          <KeteranganTulisan isi={isi} ubah={ubah} galat={galat} slugRepo={slugRepo} terkunci={terkunci} />
           <Riwayat
             id={keadaan?.id}
             sibuk={sibuk}

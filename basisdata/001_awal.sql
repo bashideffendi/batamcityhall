@@ -113,13 +113,15 @@ create table infografik (
   slug text not null unique,
   judul text not null,
   ringkasan text not null,
-  rubrik text not null,
+  topik text not null,
   tanggal date not null,
   gambar text not null,
   lebar integer not null check (lebar > 0),
   tinggi integer not null check (tinggi > 0),
   -- Isi infografik dalam teks, untuk pembaca layar.
   deskripsi text not null,
+  -- Nama lembaga atau dokumen asal datanya.
+  sumber text not null,
   terbit boolean not null,
   diubah timestamptz not null default now()
 );

@@ -3,6 +3,7 @@ import { z } from "zod";
 import kawasanMakan from "@/data/makan/areas.json";
 import kategoriMakan from "@/data/makan/categories.json";
 import foodCourtMakan from "@/data/makan/foodcourt.json";
+import { TOPIK } from "@/features/jurnal/rubrik";
 import { KECAMATAN } from "@/lib/data/schema";
 
 const TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
@@ -211,12 +212,14 @@ export const SkemaInfografik = z.object({
   slug: z.string({ error: "Alamat wajib diisi." }).regex(POLA_SLUG, { error: "Hanya huruf kecil, angka, dan tanda hubung." }).max(80),
   judul: wajib(160, "Judul wajib diisi."),
   ringkasan: wajib(300, "Ringkasan wajib diisi."),
-  rubrik: wajib(40, "Rubrik wajib diisi."),
+  topik: z.enum(TOPIK, { error: "Pilih topiknya." }),
   tanggal: tanggal("Tanggal wajib diisi."),
   gambar: gambar.refine((v) => !!v, { error: "Unggah gambar infografiknya." }).transform((v) => v as string),
   lebar: z.number({ error: "Unggah gambar infografiknya." }).int().positive(),
   tinggi: z.number({ error: "Unggah gambar infografiknya." }).int().positive(),
   deskripsi: wajib(6000, "Tulis isi infografik dalam teks, untuk pembaca layar."),
+  /** Nama lembaga atau dokumen asal datanya, tanpa alamat situs (PEDOMAN 2.9). */
+  sumber: wajib(200, "Tulis asal datanya.").refine((s) => !/https?:|www\./i.test(s), { error: "Tulis nama lembaga atau dokumennya saja, tanpa alamat situs." }),
   terbit: z.boolean(),
 });
 export type InputInfografik = z.output<typeof SkemaInfografik>;

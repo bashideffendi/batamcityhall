@@ -138,7 +138,7 @@
   border-top: 2px solid var(--bch-rule-strong);
   font-size: var(--fs-h3);
 }
-.ig-isi + p {
+.ig-isi ~ p {
   margin: var(--sp-4) 0 0;
 }
 .ig-isi p {
@@ -150,6 +150,50 @@
   font-variant-numeric: tabular-nums;
 }
 .ig-isi tbody th {
+  color: var(--bch-ink);
+  font-size: inherit;
+  border-bottom-color: var(--bch-rule);
+}
+
+.ig-isi .ig-sumber {
+  margin-top: var(--sp-4);
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-small);
+}
+
+/* Infografik di tengah tulisan Jurnal. Hurufnya kembali ke huruf antarmuka, bukan huruf isi tulisan. */
+.ig-sisipan {
+  margin-block: 1.8em;
+  font: 400 var(--fs-ui) / 1.5 var(--bch-font-sans);
+}
+.ig-sisipan figcaption {
+  display: grid;
+  gap: 2px;
+  color: var(--bch-ink-muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+}
+.ig-sisipan figcaption a {
+  font-weight: 600;
+}
+.ig-sisipan details {
+  margin-top: var(--sp-2);
+  border-block: var(--hairline);
+  font-size: var(--fs-small);
+}
+.ig-sisipan summary {
+  padding-block: var(--sp-3);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ig-sisipan details p {
+  margin: 0 0 var(--sp-4);
+  white-space: pre-line;
+}
+.ig-sisipan .bch-table {
+  font-variant-numeric: tabular-nums;
+}
+.ig-sisipan tbody th {
   color: var(--bch-ink);
   font-size: inherit;
   border-bottom-color: var(--bch-rule);

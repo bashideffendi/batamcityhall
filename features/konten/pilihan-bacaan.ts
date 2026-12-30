@@ -1,15 +1,18 @@
-// Halaman yang bisa dipilih redaksi untuk Baca Juga, per kelompok. Hanya di server.
+// Yang bisa dipilih redaksi saat menulis: halaman untuk Baca Juga dan infografik untuk disisipkan. Hanya di server.
 import { TULISAN } from "@/features/jurnal/data";
 import { KAMPUNG } from "@/features/kampung-tua/data";
 import { TOKOH } from "@/features/nama-jalan/data";
 import { ESAI } from "@/features/sejarah/esai";
 import type { KelompokBacaan } from "./admin/EditorJurnal";
+import type { PilihanInfografik } from "./admin/SimpulInfografik";
 import { semuaInfografik, semuaTulisan } from "./baca";
 
 const urutJudul = (a: { judul: string }, b: { judul: string }) => a.judul.localeCompare(b.judul, "id");
 
 /** Hanya tulisan yang sudah terbit. `kecuali` adalah alamat tulisan yang sedang disunting. */
-export async function pilihanBacaan(kecuali: string | undefined): Promise<{ bacaan: KelompokBacaan[]; rubrik: string[]; slugRepo: string[] }> {
+export async function pilihanBacaan(
+  kecuali: string | undefined,
+): Promise<{ bacaan: KelompokBacaan[]; infografik: PilihanInfografik[]; slugRepo: string[] }> {
   const [tulisan, infografik] = await Promise.all([semuaTulisan(), semuaInfografik()]);
   const bacaan: KelompokBacaan[] = [
     { nama: "Jurnal", isi: tulisan.filter((t) => t.slug !== kecuali).map((t) => ({ judul: t.judul, href: `/jurnal/${t.slug}`, jenis: t.rubrik })) },
@@ -20,7 +23,7 @@ export async function pilihanBacaan(kecuali: string | undefined): Promise<{ baca
   ];
   return {
     bacaan: bacaan.filter((k) => k.isi.length),
-    rubrik: [...new Set(tulisan.map((t) => t.rubrik))].sort((a, b) => a.localeCompare(b, "id")),
+    infografik: infografik.map((i) => ({ slug: i.slug, judul: i.judul, gambar: i.gambar && { src: i.gambar.src, w: i.gambar.w, h: i.gambar.h } })),
     slugRepo: TULISAN.map((t) => t.slug),
   };
 }

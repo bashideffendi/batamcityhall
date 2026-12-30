@@ -15,7 +15,7 @@ export default async function Gambar({ params }: { params: Promise<{ slug: strin
   const i = (await semuaInfografik()).find((x) => x.slug === slug);
   if (!i) return new Response("Tidak ditemukan", { status: 404 });
   return kartuBagikan({
-    kicker: `Infografik · ${i.rubrik}`,
+    kicker: `Infografik · ${i.topik}`,
     judul: i.judul,
     gambar: i.gambar && (await sumberGambar(i.gambar.src)),
     // Judul dan angka infografik unggahan ada di bagian atasnya.

@@ -37,6 +37,9 @@ export const SkemaGambar = z.object({
 });
 export type GambarTulisan = z.output<typeof SkemaGambar>;
 
+/** Infografik disisipkan menurut alamatnya. Gambar, sumber, dan isi teksnya dibaca dari infografiknya, jadi perubahannya ikut tampil. */
+const SkemaSisipan = z.object({ slug: z.string().max(80).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: "Infografik tidak dikenal." }) });
+
 const SkemaTanda = z.discriminatedUnion("type", [
   z.object({ type: z.literal("bold") }),
   z.object({ type: z.literal("italic") }),
@@ -52,12 +55,16 @@ const SkemaBlok = z.discriminatedUnion("type", [
   z.object({ type: z.literal("heading"), attrs: z.object({ level: z.literal(2) }), content: SkemaSebaris.array().min(1) }),
   z.object({ type: z.literal("blockquote"), content: SkemaParagraf.array().min(1) }),
   z.object({ type: z.literal("gambar"), attrs: SkemaGambar }),
+  z.object({ type: z.literal("infografik"), attrs: SkemaSisipan }),
 ]);
 
 export type Tanda = z.output<typeof SkemaTanda>;
 export type Sebaris = z.output<typeof SkemaSebaris>;
 type Paragraf = z.output<typeof SkemaParagraf>;
 export type Blok = z.output<typeof SkemaBlok>;
+type Benda = Extract<Blok, { attrs: object; content?: undefined }>;
+/** Gambar dan infografik: blok tanpa teks yang bisa disunting. */
+const benda = (b: Blok): b is Benda => b.type === "gambar" || b.type === "infografik";
 export type Dok = { type: "doc"; content: Blok[] };
 
 export const DOK_KOSONG: Dok = { type: "doc", content: [] };
@@ -103,17 +110,21 @@ function blokBersih(n: Simpul, dalam: number): Blok[] {
     const g = SkemaGambar.safeParse({ ...a, alt: teks(a.alt), ket: teks(a.ket), kredit: teks(a.kredit) });
     return g.success ? [{ type: "gambar", attrs: g.data }] : [];
   }
+  if (n.type === "infografik") {
+    const s = SkemaSisipan.safeParse(n.attrs);
+    return s.success ? [{ type: "infografik", attrs: s.data }] : [];
+  }
   const isi = anak(n);
   if (n.type === "blockquote") {
-    // Kutipan hanya berisi paragraf. Subjudul di dalamnya menjadi paragraf, gambar dipindah ke bawahnya.
+    // Kutipan hanya berisi paragraf. Subjudul di dalamnya menjadi paragraf, gambar dan infografik dipindah ke bawahnya.
     const paragraf: Paragraf[] = [];
-    const gambar: Blok[] = [];
+    const bawah: Blok[] = [];
     for (const b of isi.flatMap((x) => blokBersih(x, dalam + 1))) {
-      if (b.type === "gambar") gambar.push(b);
+      if (benda(b)) bawah.push(b);
       else if (b.type === "blockquote") paragraf.push(...b.content);
       else paragraf.push({ type: "paragraph", content: b.content });
     }
-    return paragraf.length ? [{ type: "blockquote", content: paragraf }, ...gambar] : gambar;
+    return paragraf.length ? [{ type: "blockquote", content: paragraf }, ...bawah] : bawah;
   }
   // Susunan yang tidak dikenal (daftar, tabel) diurai menjadi paragraf, supaya teksnya tidak hilang.
   if (isi.some((x) => !SEBARIS.has(String(x.type)))) return isi.flatMap((x) => blokBersih(x, dalam + 1));
@@ -134,18 +145,21 @@ export const ketDanKredit = (g: Pick<GambarTulisan, "ket" | "kredit">) =>
 
 const teksSebaris = (s: Sebaris[]) => s.map((x) => (x.type === "text" ? x.text : " ")).join("");
 
-/** Teks tiap blok, tanpa keterangan gambar. */
+/** Teks tiap blok, tanpa keterangan gambar dan infografik. */
 export const teksDok = (d: Dok): string[] =>
   d.content.flatMap((b) => {
-    if (b.type === "gambar") return [];
+    if (benda(b)) return [];
     return b.type === "blockquote" ? b.content.map((p) => teksSebaris(p.content)) : [teksSebaris(b.content)];
   });
 
 export const gambarDok = (d: Dok): GambarTulisan[] => d.content.flatMap((b) => (b.type === "gambar" ? [b.attrs] : []));
 
+/** Alamat infografik yang disisipkan, menurut urutannya di tulisan. */
+export const infografikDok = (d: Dok): string[] => [...new Set(d.content.flatMap((b) => (b.type === "infografik" ? [b.attrs.slug] : [])))];
+
 export const tautanDok = (d: Dok): string[] =>
   d.content
-    .flatMap((b) => (b.type === "gambar" ? [] : b.type === "blockquote" ? b.content.flatMap((p) => p.content) : b.content))
+    .flatMap((b) => (benda(b) ? [] : b.type === "blockquote" ? b.content.flatMap((p) => p.content) : b.content))
     .flatMap((s) => (s.type === "text" ? (s.marks ?? []) : []))
     .flatMap((m) => (m.type === "link" ? [m.attrs.href] : []));
 
