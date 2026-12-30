@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Tulisan teh obeng, infografik utuh, dan infografik lama dihapus
 
-Permintaan pemilik. Belum tayang, menunggu izinnya. Aturannya di PEDOMAN, blok Editorial Clean butir 13 dan 14.
+Permintaan pemilik. Tayang 30 Desember 2026 atas izin pemilik. Aturannya di PEDOMAN, blok Editorial Clean butir 13 dan 14.
 
 - **Tulisan baru "Dua Cerita di Balik Nama Teh Obeng di Batam"** di rubrik Kuliner, dengan ilustrasi, empat rujukan, dan infografik di dalam tulisannya. Tulisan di repo kini bisa memuat infografik (`infografik` di `data/jurnal/tulisan.json`).
 - **Infografik tidak lagi dipotong.** Kartu, menu, dan gambar bagikan memakai sampul persegi yang utuh. Poster di dalam tulisan tampil selebar layar di ponsel supaya tulisannya lebih besar.
