@@ -317,6 +317,44 @@ test("tulisan Liputan tampil di rubriknya, di Liputan, di beranda, dan di dropdo
   }
 });
 
+test("komunitas ditambah, diubah, disembunyikan, dan dihapus dari dashboard", async ({ page }) => {
+  const nama = `Uji ${acak()}`;
+  await page.goto("/admin/komunitas");
+  await page.getByLabel("Nama").fill(nama);
+  await page.getByLabel("Kegiatan").fill("Lari");
+  await page.getByLabel("Instagram").fill("bukan akun");
+  await page.getByRole("button", { name: "Simpan" }).click();
+  await expect(page.getByText("Akun Instagram tidak dikenal.")).toBeVisible();
+  await page.getByLabel("Instagram").fill("https://www.instagram.com/Uji.Dashboard/?hl=en");
+  await page.getByRole("button", { name: "Simpan" }).click();
+  await expect(page.getByText("Tampil di halaman Komunitas.")).toBeVisible();
+
+  const kartu = page.locator(".kom-kartu", { hasText: nama });
+  await expect(async () => {
+    await page.goto("/komunitas");
+    await expect(kartu).toHaveAttribute("href", "https://www.instagram.com/uji.dashboard/", { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+  // Tanpa logo yang tampil huruf pertama namanya.
+  await expect(kartu.locator(".kom-logo")).toHaveText("U");
+
+  await page.goto("/admin/komunitas");
+  const baris = page.locator(".bch-adm-baris li", { hasText: nama });
+  await baris.getByRole("button", { name: "Ubah" }).click();
+  await expect(page.getByLabel("Instagram")).toHaveValue("uji.dashboard");
+  await page.getByLabel("Tampilkan di Situs").uncheck();
+  await page.getByRole("button", { name: "Simpan" }).click();
+  await expect(baris).toContainText("Draf");
+  await expect(async () => {
+    await page.goto("/komunitas");
+    await expect(kartu).toHaveCount(0, { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+
+  await page.goto("/admin/komunitas");
+  page.once("dialog", (d) => d.accept());
+  await baris.getByRole("button", { name: "Hapus" }).click();
+  await expect(baris).toHaveCount(0);
+});
+
 test("riwayat versi bisa dilihat dan dikembalikan", async ({ page, baseURL }) => {
   const r = redaksi(page.request, baseURL);
   const slug = `versi-${acak()}`;

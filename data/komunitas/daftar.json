@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bcc2525d-d598-4f52-be1c-fae2aaaada19",
+    "nama": "Batam Boardgame Community",
+    "kegiatan": "Permainan Papan",
+    "instagram": "batam.boardgame",
+    "logo": "/komunitas/batam.boardgame.webp",
+    "terbit": true
+  },
+  {
+    "id": "dd782fd2-c365-47c7-b957-547d9e842658",
+    "nama": "Batam Book Party",
+    "kegiatan": "Piknik Buku",
+    "instagram": "btmbookparty",
+    "logo": "/komunitas/btmbookparty.webp",
+    "terbit": true
+  },
+  {
+    "id": "94f99a69-e191-4b26-8033-2dd958dac8d7",
+    "nama": "Batam Jazz Society",
+    "kegiatan": "Jazz",
+    "instagram": "batamjazz",
+    "logo": "/komunitas/batamjazz.webp",
+    "terbit": true
+  },
+  {
+    "id": "a13942dc-8776-4ffb-abbd-97b7c4b31b02",
+    "nama": "Batam Skateboard Community",
+    "kegiatan": "Skateboard",
+    "instagram": "bascombtm",
+    "logo": "/komunitas/bascombtm.webp",
+    "terbit": true
+  },
+  {
+    "id": "79680f14-f51c-4f61-8799-7e69b5717c9e",
+    "nama": "Batam Walking Club",
+    "kegiatan": "Jalan Kaki",
+    "instagram": "batam.walkingclub",
+    "logo": "/komunitas/batam.walkingclub.webp",
+    "terbit": true
+  },
+  {
+    "id": "61c30b01-0f1d-4c59-b965-48adb16f0eab",
+    "nama": "Commuter Bike Batam",
+    "kegiatan": "Sepeda",
+    "instagram": "commuterbikebatam",
+    "logo": "/komunitas/commuterbikebatam.webp",
+    "terbit": true
+  },
+  {
+    "id": "f4fbb0e3-2fe7-4f0f-a6f0-445074eff12e",
+    "nama": "Cosplay Batam",
+    "kegiatan": "Cosplay",
+    "instagram": "cosplaybatam",
+    "logo": "/komunitas/cosplaybatam.webp",
+    "terbit": true
+  },
+  {
+    "id": "1c9e27c9-74fc-4418-8483-8711d98c5511",
+    "nama": "Game Developer Batam",
+    "kegiatan": "Pembuat Gim",
+    "instagram": "gdb.community",
+    "logo": "/komunitas/gdb.community.webp",
+    "terbit": true
+  },
+  {
+    "id": "4e349d8b-dd2b-4fa0-bba7-b2335bd1b9e4",
+    "nama": "Inline Batam",
+    "kegiatan": "Sepatu Roda",
+    "instagram": "inline.batam",
+    "logo": "/komunitas/inline.batam.webp",
+    "terbit": true
+  },
+  {
+    "id": "66c11b26-8061-4462-a402-1f365dfbea3e",
+    "nama": "Jelajah Jejak Sejarah Kepri",
+    "kegiatan": "Tur Sejarah",
+    "instagram": "jjs_kepri",
+    "logo": "/komunitas/jjs_kepri.webp",
+    "terbit": true
+  },
+  {
+    "id": "888ac0a2-9f41-43bc-b49c-d14809845594",
+    "nama": "Klub Memorabilia Batam",
+    "kegiatan": "Arsip Nostalgia",
+    "instagram": "batammemoir",
+    "logo": "/komunitas/batammemoir.webp",
+    "terbit": true
+  },
+  {
+    "id": "dc75e38a-89b5-4e41-a054-44380169f89e",
+    "nama": "Komunitas Bollywood Batam",
+    "kegiatan": "Film dan Tari India",
+    "instagram": "kbb_real",
+    "logo": "/komunitas/kbb_real.webp",
+    "terbit": true
+  },
+  {
+    "id": "9bd0d176-8554-4cc9-94d3-903bcb2394e3",
+    "nama": "Komunitas Film Batam",
+    "kegiatan": "Film",
+    "instagram": "komunitasfilmbatam",
+    "logo": "/komunitas/komunitasfilmbatam.webp",
+    "terbit": true
+  },
+  {
+    "id": "25d7e3a1-3160-4104-9dc3-4e3e53dd015d",
+    "nama": "Komunitas Seni Rupa Batam",
+    "kegiatan": "Seni Rupa",
+    "instagram": "komunitassenirupabatam",
+    "logo": "/komunitas/komunitassenirupabatam.webp",
+    "terbit": true
+  },
+  {
+    "id": "350239fd-9edd-4e22-9165-770cf6425692",
+    "nama": "Piknik Literasi Batam",
+    "kegiatan": "Baca Buku",
+    "instagram": "piknik.literasi.batam",
+    "logo": "/komunitas/piknik.literasi.batam.webp",
+    "terbit": true
+  },
+  {
+    "id": "c47873f3-9a59-431b-92d3-1071ccfa780d",
+    "nama": "Standupindo Batam",
+    "kegiatan": "Stand-up Comedy",
+    "instagram": "standupindo_btm",
+    "logo": "/komunitas/standupindo_btm.webp",
+    "terbit": true
+  },
+  {
+    "id": "fae8e724-5a97-4a52-8494-9b7beaaa4209",
+    "nama": "Sukalari Batam",
+    "kegiatan": "Lari",
+    "instagram": "sukalaribatam",
+    "logo": "/komunitas/sukalaribatam.webp",
+    "terbit": true
+  },
+  {
+    "id": "8882caa1-ddaf-45fc-84da-dfbbbd1d0702",
+    "nama": "Teater Pekik Nyaring",
+    "kegiatan": "Teater",
+    "instagram": "teaterpekiknyaring",
+    "logo": "/komunitas/teaterpekiknyaring.webp",
+    "terbit": true
+  },
+  {
+    "id": "e2e58f3a-b2ea-4458-8c19-6ce3f72c5a35",
+    "nama": "The Other Page",
+    "kegiatan": "Klub Buku",
+    "instagram": "theotherpage.club",
+    "logo": "/komunitas/theotherpage.club.webp",
+    "terbit": true
+  },
+  {
+    "id": "da9d6d32-e930-4051-844c-706ff2a2cc61",
+    "nama": "Wave of Wall",
+    "kegiatan": "Grafiti",
+    "instagram": "waveofwall",
+    "logo": "/komunitas/waveofwall.webp",
+    "terbit": true
+  }
+]

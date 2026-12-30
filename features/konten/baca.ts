@@ -1,4 +1,5 @@
 // Pembacaan konten untuk halaman publik. Hanya di server. Bila basis data bermasalah, situs tetap tampil: lihat aman().
+import { KOMUNITAS_REPO } from "@/features/komunitas/data";
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
 import { PAKAI_CONTOH, TULISAN_CONTOH } from "@/features/jurnal/contoh";
 import { KET_ILUSTRASI, TULISAN, type Tulisan } from "@/features/jurnal/data";
@@ -6,7 +7,16 @@ import type { Foto } from "@/features/makan/lib/foto";
 import { ketDanKredit, teksDok } from "@/features/jurnal/dok";
 import { diKelompok, type Kelompok } from "@/lib/rubrik";
 import { sudahTayang, tanggalWib, type BarisJurnal, type IsiJurnal } from "./jurnal";
-import { ambilKonten, AWALAN_BERKAS, type BarisAgenda, type BarisInfografik, type BarisLoker, type KontenStore } from "./store";
+import {
+  ambilKonten,
+  AWALAN_BERKAS,
+  urutNama,
+  type BarisAgenda,
+  type BarisInfografik,
+  type BarisKomunitas,
+  type BarisLoker,
+  type KontenStore,
+} from "./store";
 
 const GAMBAR_JURNAL = "/grafis/sampul-komik/tulisan.webp";
 
@@ -16,20 +26,21 @@ const bacaanTerakhir = () => ((globalThis as GlobalBacaan).__bchBacaan ??= new M
 /**
  * Basis data yang putus sebentar tidak boleh membuat tulisan hilang dari situs. Urutannya: bacaan terakhir yang
  * berhasil, lalu galat, supaya Next terus menyajikan halaman yang sudah jadi dan tidak menyimpan halaman kosong.
- * Saat build belum ada halaman yang jadi, jadi dianggap kosong dan situs dibangun dari berkas repo saja.
+ * Saat build belum ada halaman yang jadi, jadi situs dibangun dari berkas repo saja. `repo` adalah isi berkas itu, untuk
+ * data yang seluruhnya diatur dari dashboard begitu ada basis data.
  */
-export async function aman<T>(kunci: string, ambil: (s: KontenStore) => Promise<T[]>): Promise<T[]> {
+export async function aman<T>(kunci: string, ambil: (s: KontenStore) => Promise<T[]>, repo: T[] = []): Promise<T[]> {
   const simpanan = bacaanTerakhir();
   try {
     const store = await ambilKonten();
-    if (!store) return [];
+    if (!store) return repo;
     const hasil = await ambil(store);
     simpanan.set(kunci, hasil);
     return hasil;
   } catch (e) {
     console.error(`Konten tidak terbaca (${kunci}):`, e instanceof Error ? e.message : "galat tidak dikenal");
     if (simpanan.has(kunci)) return simpanan.get(kunci) as T[];
-    if (process.env.NEXT_PHASE === "phase-production-build") return [];
+    if (process.env.NEXT_PHASE === "phase-production-build") return repo;
     throw e;
   }
 }
@@ -106,6 +117,10 @@ export async function agendaMendatang(): Promise<BarisAgenda[]> {
   const semua = await aman("agenda", (s) => s.agenda(false));
   return agendaBelumLewat(semua, hariIniWib());
 }
+
+/** Urut nama. */
+export const daftarKomunitas = (): Promise<BarisKomunitas[]> =>
+  aman("komunitas", (s) => s.komunitas(false), urutNama(KOMUNITAS_REPO.filter((k) => k.terbit)));
 
 /** Lowongan yang batas lamarannya belum lewat. Terbaru lebih dulu. */
 export const lokerBelumLewat = (daftar: BarisLoker[], hariIni: string) =>

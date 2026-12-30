@@ -100,6 +100,27 @@ export const SkemaAgenda = z
   .refine((a) => !a.selesai || a.selesai >= a.mulai, { error: "Tanggal selesai sebelum tanggal mulai.", path: ["selesai"] });
 export type InputAgenda = z.output<typeof SkemaAgenda>;
 
+/** Akun dari yang ditempel pemilik: "@akun", "akun", atau tautan profilnya. */
+export const akunInstagram = (s: string) =>
+  s
+    .trim()
+    .replace(/^(https?:\/\/)?(www\.|m\.)?instagram\.com\//i, "")
+    .replace(/^@/, "")
+    .replace(/[/?#].*$/, "")
+    .toLowerCase();
+
+export const SkemaKomunitas = z.object({
+  id: z.uuid().nullish(),
+  nama: wajib(80, "Nama komunitas wajib diisi."),
+  kegiatan: wajib(40, "Kegiatan wajib diisi."),
+  instagram: wajib(200, "Instagram wajib diisi.")
+    .transform(akunInstagram)
+    .refine((a) => /^[a-z0-9._]{1,30}$/.test(a), { error: "Akun Instagram tidak dikenal." }),
+  logo: gambar,
+  terbit: z.boolean(),
+});
+export type InputKomunitas = z.output<typeof SkemaKomunitas>;
+
 const ID_KATEGORI = new Set((kategoriMakan as { id: string }[]).map((c) => c.id));
 const ID_KAWASAN = new Set((kawasanMakan as { id: string }[]).map((a) => a.id));
 /** Food court di berkas repo. Food court baru dari dashboard diperiksa di API, karena tersimpan di basis data. */
@@ -249,6 +270,8 @@ export const SkemaAksiKonten = z.discriminatedUnion("aksi", [
   z.object({ aksi: z.literal("hapus_foto"), id }),
   z.object({ aksi: z.literal("simpan_agenda"), data: SkemaAgenda }),
   z.object({ aksi: z.literal("hapus_agenda"), id }),
+  z.object({ aksi: z.literal("simpan_komunitas"), data: SkemaKomunitas }),
+  z.object({ aksi: z.literal("hapus_komunitas"), id }),
   z.object({ aksi: z.literal("simpan_loker"), data: SkemaLoker }),
   z.object({ aksi: z.literal("hapus_loker"), id }),
   z.object({ aksi: z.literal("simpan_makan"), data: SkemaUbahanMakan }),

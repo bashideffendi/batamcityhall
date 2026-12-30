@@ -8,8 +8,7 @@ import { diKelompok, LIPUTAN } from "@/lib/rubrik";
 export const revalidate = 300;
 
 const JUMLAH = 4;
-/** `utuh`: infografik. Posternya panjang, jadi diperkecil dan tidak dipotong. */
-export type KartuMenu = { href: string; judul: string; gambar: string; contoh?: true; utuh?: true };
+export type KartuMenu = { href: string; judul: string; gambar: string; contoh?: true };
 
 const kartu = (t: Tulisan): KartuMenu => ({
   href: `/jurnal/${t.slug}`,
@@ -27,7 +26,6 @@ export async function GET() {
       href: `/infografik/${i.slug}`,
       judul: i.judul,
       gambar: salinanKecil(i.gambar.src) ?? i.gambar.src,
-      utuh: true as const,
     })),
     ...Object.fromEntries(LIPUTAN.map((r) => [r.id, semua.filter((t) => t.rubrik === r.nama).slice(0, JUMLAH).map(kartu)])),
   };

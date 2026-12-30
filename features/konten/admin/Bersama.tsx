@@ -148,7 +148,7 @@ export function KolomPilih<T extends string>({
   );
 }
 
-type Folder = "jurnal" | "makan" | "infografik";
+type Folder = "jurnal" | "makan" | "infografik" | "komunitas";
 
 /** Mengunggah satu foto ke server. Server yang memperkecil dan mengubah ke WebP. */
 export async function unggahBerkas(berkas: File, folder: Folder): Promise<{ hasil?: HasilUnggah; pesan?: string }> {

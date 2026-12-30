@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Halaman Dataset disusun ulang
 
-Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32.
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 35.
 
 - Halaman depan Dataset: kotak cari paling atas, asal data, dua belas tema bergambar, dan tiga diagram Data Pilihan. Hasil pencarian muncul di halaman yang sama dan tersimpan di alamatnya.
 - Halaman tema: daftar tema di samping, kotak cari, saringan penyedia dan tahun, 25 judul sekali tampil, yang terbaru di atas.
@@ -10,6 +10,21 @@ Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. 
 - 147 dataset kembar dilepas, jadi 938 menjadi 791. Alamat lamanya dialihkan. Sebanyak 77 dataset pindah ke tema yang lebih tepat, misalnya produksi padi dari Kesehatan ke Ekonomi.
 - Tanggal rilis dari penyedia ditulis lengkap: "05 Aug 2024" menjadi "5 Agustus 2024".
 - Tes di `tests/unit/dataset.test.ts` dan `tests/e2e/dataset.spec.ts` ditambah.
+
+## 2026-12-31 · Aturan robot dan batas kecepatan direktori
+
+Permintaan pemilik lewat sesi Kliping. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 34.
+
+- **`robots.txt`** mengizinkan mesin pencari dan menolak tujuh robot yang mengumpulkan bahan latih AI, ditambah baris `Content-Signal: search=yes, ai-train=no`. Selama `SITE_PRATINJAU=1`, seluruh situs tetap tertutup.
+- **Halaman direktori dibatasi** 300 halaman per 5 menit per alamat (`proxy.ts`). Yang lewat batas dijawab 429 dengan `Retry-After`. Robot Google yang asli dikenali lewat DNS dua arah dan tidak ikut dibatasi.
+
+## 2026-12-31 · Komunitas dan menu Infografik
+
+Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 32 dan 33.
+
+- **Halaman Komunitas dibuat ulang.** Daftar lama dibuang. Yang tampil kartu berisi logo, nama, kegiatan, dan akun Instagram, dan seluruh kartunya membuka profil mereka. Isinya 20 komunitas: 12 kiriman pemilik dan 8 hasil pencarian 31 Desember 2026.
+- **Komunitas diatur dari dashboard** di `/admin/komunitas`: tambah, ubah, sembunyikan, hapus, dan unggah logo. Tabelnya `komunitas` (`basisdata/002_komunitas.sql`), diisi sekali dari `data/komunitas/daftar.json`. Sebelum basis data ada, halamannya memakai berkas itu.
+- **Panel menu Infografik** memuat empat poster utuh berjajar dengan judul di bawahnya.
 
 ## 2026-12-31 · Asal-Usul masuk Liputan
 
