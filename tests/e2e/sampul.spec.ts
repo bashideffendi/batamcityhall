@@ -5,7 +5,7 @@ import rute from "../../data/peta/trans-batam-rute.json" with { type: "json" };
 // Peta isometrik di puncak beranda, selebar layar, tepat di bawah menu (pemilik, 30 Des 2026: petanya tetap di atas).
 // Semua /api/* ditiru supaya tes tidak memanggil MSS, BMKG, atau feed berita.
 
-const SAMPUL = "Isometric Batam";
+const SAMPUL = "Peta Batam";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", (r) => r.fulfill({ status: 503, json: {} }));
@@ -24,12 +24,11 @@ test.describe("sampul beranda", () => {
     expect(utama?.y ?? 0).toBeGreaterThanOrEqual((kotak?.y ?? 0) + (kotak?.height ?? 0));
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
     await expect(sampul.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
-    // Judul peta dan tombolnya di kanan, tidak di bawah logo; judul di atas tombol (pemilik 30 Des 2026).
-    const judul = await sampul.getByRole("heading", { name: SAMPUL }).boundingBox();
+    // Petanya tanpa judul, dan tombolnya di kanan, tidak di bawah logo (pemilik 30 Des 2026).
+    await expect(sampul.getByRole("heading")).toHaveCount(0);
     const tombol = await sampul.getByRole("button", { name: "Jelajahi Peta" }).boundingBox();
-    expect((tombol?.y ?? 0) - ((judul?.y ?? 0) + (judul?.height ?? 0))).toBeGreaterThanOrEqual(-6);
     const logo = await page.locator("header.bch-kepala a").first().boundingBox();
-    for (const x of [judul?.x ?? 0, tombol?.x ?? 0]) expect(x).toBeGreaterThan((logo?.x ?? 9999) + (logo?.width ?? 0));
+    expect(tombol?.x ?? 0).toBeGreaterThan((logo?.x ?? 9999) + (logo?.width ?? 0));
   });
 
   test("Lewati peta memindahkan fokus ke isi beranda", async ({ page }, info) => {

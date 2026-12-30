@@ -2,7 +2,6 @@
 .bch-sampul {
   /* Sejajar dengan tepi isi halaman walau petanya selebar layar. */
   --pita-tepi: max(var(--bch-gutter), calc((100% - var(--bch-wrap)) / 2 + var(--bch-gutter)));
-  --judul-peta: clamp(1.2rem, 6.1vw, 3.5rem);
   position: relative;
   height: var(--hero-h);
   overflow: hidden;
@@ -220,38 +219,13 @@ main .bch-peta-gagal {
   color: var(--bch-ink);
   transform: translate(-50%, -50%);
 }
-/* Judul peta di kanan, jauh dari logo di kiri (pemilik 30 Des 2026). Hurufnya rebah di laut mengikuti sudut isometrik
-   petanya (sumbu 30 derajat), sejajar deretan pulau, dengan tepi tebal dan air dangkal seperti pulau. */
-main .bch-sampul-judul {
-  --tebal: rgb(9 84 126);
-  position: absolute;
-  /* Ujung kanan kotak yang direbahkan tetap di tepi isi; sisi kirinya naik setengah lebar kotak (5,5em). */
-  top: calc(var(--sp-4) + 2.75em);
-  right: var(--pita-tepi);
-  width: 5.5em;
-  margin: 0;
-  color: #fff;
-  font: 800 var(--judul-peta) / 0.92 var(--bch-font-display);
-  letter-spacing: -0.02em;
-  text-align: start;
-  text-transform: uppercase;
-  transform: matrix(0.866, 0.5, -0.866, 0.5, 0, 0);
-  transform-origin: 100% 0;
-  text-shadow:
-    0.02em 0.02em var(--tebal),
-    0.04em 0.04em var(--tebal),
-    0.06em 0.06em var(--tebal),
-    0.08em 0.08em var(--tebal),
-    0.1em 0.1em var(--tebal),
-    0.05em 0.05em 5px rgb(150 222 238 / 0.8);
-  pointer-events: none;
-}
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-jelajahi {
   padding-inline: 18px;
   font-size: var(--fs-ui);
   font-weight: 700;
 }
-/* Di sampul (bukan Jelajahi) Jelajahi Peta, −, dan + sebaris di kanan bawah. */
+/* Di sampul (bukan Jelajahi) Jelajahi Peta, −, dan + sebaris di kanan bawah, jauh dari logo di kiri. Petanya tanpa
+   judul (pemilik 30 Des 2026). */
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
   top: auto;
   right: var(--pita-tepi);
@@ -261,10 +235,10 @@ main .bch-sampul-judul {
   align-items: center;
   transform: none;
 }
-/* Di ponsel kanan bawah menutup Pulau Galang, jadi tombolnya naik ke bawah judul. */
+/* Di ponsel kanan bawah menutup Pulau Galang, jadi tombolnya di laut kosong kanan atas. */
 @media (max-width: 699px) {
   .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
-    top: calc(var(--sp-4) + var(--judul-peta) * 3.4 + 6px);
+    top: var(--sp-4);
     bottom: auto;
   }
 }
