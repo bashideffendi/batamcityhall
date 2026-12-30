@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-30 · Isi berita rata kanan-kiri
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Rancang ulang butir 3.
+
+- Paragraf dan kutipan di isi tulisan Jurnal rata kanan-kiri di laptop dan ponsel, juga di editor dashboard. Judul, ringkasan, keterangan gambar, dan infografik di dalam tulisan tetap rata kiri.
+- Tes di `tests/e2e/rombak.spec.ts` dan `tulisan.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Kartu tulisan utama tidak terpotong
 
 Permintaan pemilik. Ditayangkan 30 Desember 2026.

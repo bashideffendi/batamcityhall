@@ -2289,7 +2289,7 @@ main h1 + .bch-note {
   }
 }
 
-/* ---------- Paragraf rata kiri di seluruh situs (brief 28 Des 2026, menggantikan rata kanan-kiri) ---------- */
+/* ---------- Paragraf rata kiri di seluruh situs (brief 28 Des 2026), kecuali isi tulisan di features/jurnal/tulisan.css ---------- */
 main p {
   text-align: start;
   text-wrap: pretty;

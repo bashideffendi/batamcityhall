@@ -31,7 +31,7 @@ test("tulisan: penulis, keterangan gambar, Rujukan tanpa tautan, dan Baca Juga",
   expect(jenis).toEqual(expect.arrayContaining(["NewsArticle", "BreadcrumbList"]));
 });
 
-test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kiri", async ({ page }) => {
+test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kanan-kiri", async ({ page }) => {
   await page.goto(TULISAN);
   const p = page.locator("article p", { hasText: "Raja Isa dikenal" });
   // Karakter per baris dihitung dari letak hurufnya di layar.
@@ -49,7 +49,9 @@ test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kiri", async ({ p
   });
   expect(terpanjang).toBeGreaterThan(20);
   expect(terpanjang).toBeLessThanOrEqual(80);
-  expect(rata).toBe("start");
+  expect(rata).toBe("justify");
+  // Ringkasan di bawah judul tetap rata kiri: di ponsel jarak antarkatanya jadi terlalu renggang.
+  await expect(page.locator(".bch-tulisan-dek")).toHaveCSS("text-align", "start");
 });
 
 test("tulisan: ponsel mengambil gambar kecil", async ({ page }, info) => {
