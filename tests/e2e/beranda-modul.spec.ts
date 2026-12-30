@@ -41,6 +41,25 @@ test.describe("beranda bergaya media", () => {
     await expect(utama.locator(".bch-data").first()).toContainText("Redaksi Barelang.co");
   });
 
+  test("tulisan utama tidak terpotong walau judul dan ringkasannya panjang", async ({ page }, info) => {
+    await page.goto("/");
+    for (const [w, h] of info.project.name === "hp" ? [[320, 640], [360, 740], [390, 844], [600, 900]] : [[768, 1024], [1024, 768], [1366, 640], [1440, 900]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const panjang of [false, true]) {
+        const lebih = await page.evaluate((panjang) => {
+          const kotak = document.querySelector(".mx-utama > a")!;
+          if (panjang) {
+            kotak.querySelector("h1")!.textContent = "Luas Batam Dibandingkan Singapura, Tergantung Batam yang Mana yang Dimaksud Orang";
+            kotak.querySelector(".mx-ringkas")!.textContent = "Kalimat ringkasan yang panjang. ".repeat(7);
+          }
+          const [a, t] = [kotak, kotak.querySelector(".teks")!].map((e) => e.getBoundingClientRect());
+          return Math.max(a.top - t.top, t.bottom - a.bottom);
+        }, panjang);
+        expect(lebih, `${w}x${h} ${panjang ? "panjang" : "asli"}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
   test("urutan bagian sesuai rancangan, dan judul tulisan utama hanya sekali", async ({ page }) => {
     await page.goto("/");
     const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua|Selengkapnya).*$/, "").trim());
