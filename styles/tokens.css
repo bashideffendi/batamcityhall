@@ -35,6 +35,10 @@
   --hairline: 1px solid var(--c-line);
 
   --nav-h: 48px;
+  /* Tinggi kepala yang menempel saat halaman digulir: baris info kota, menu rubrik, dan garis bawahnya. Bagian lain yang
+     ikut menempel, dan jarak tautan ke tanda pagar, memakai angka ini. */
+  --info-h: 44px;
+  --kepala-h: calc(var(--info-h) + var(--nav-h) + 2px);
   --hero-h: min(34svh, 300px);
   --tap-min: 44px;
 
@@ -67,7 +71,7 @@
     --fs-h1: 2.5rem; /* 40 */
     --fs-display: 2.5rem; /* 40 */
     --section-gap: var(--sp-8);
-    --nav-h: 52px;
+    --nav-h: 72px;
     --hero-h: clamp(300px, 40vh, 440px);
   }
 }

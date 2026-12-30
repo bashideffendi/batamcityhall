@@ -455,7 +455,8 @@ test("daftar tulisan: saring status dan hapus", async ({ page, baseURL }) => {
   page.once("dialog", (d) => void d.accept());
   await baris.getByRole("button", { name: "Hapus" }).click();
   await expect(baris).toHaveCount(0);
-  expect(await tampakPublik(page.request, slug)).toEqual(TERSEMBUNYI);
+  // Beranda yang sedang dirender saat tulisan dihapus disegarkan ulang beberapa detik kemudian.
+  await expect.poll(() => tampakPublik(page.request, slug), { timeout: 10_000 }).toEqual(TERSEMBUNYI);
 });
 
 test("layar sunting: tanpa pelanggaran aksesibilitas dan tidak melebar", async ({ page, baseURL }) => {

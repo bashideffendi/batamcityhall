@@ -219,35 +219,35 @@ main .bch-peta-gagal {
   color: var(--bch-ink);
   transform: translate(-50%, -50%);
 }
-/* Judul pita peta: kotak putih seperti kendali peta lainnya. */
-main .bch-sampul-judul {
-  position: absolute;
-  top: var(--sp-4);
-  left: var(--pita-tepi);
-  margin: 0;
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--bch-paper);
-  color: var(--bch-ink);
-  font: 800 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
+.bch-peta-sampul:not([data-jelajah]) .bch-peta-jelajahi {
+  padding-inline: 18px;
+  font-size: var(--fs-ui);
+  font-weight: 700;
 }
-/* Di sampul (bukan Jelajahi) tombol + dan − di kanan bawah, Jelajahi Peta di kiri bawah. */
+/* Di sampul (bukan Jelajahi) Jelajahi Peta, −, dan + sebaris di kanan bawah, jauh dari logo di kiri. Petanya tanpa
+   judul (pemilik 30 Des 2026). */
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
   top: auto;
-  right: auto;
-  left: var(--pita-tepi);
+  right: var(--pita-tepi);
   bottom: var(--sp-4);
   display: flex;
   flex-direction: row-reverse;
   align-items: center;
   transform: none;
 }
-main .bch-sampul-atribusi,
+/* Di ponsel kanan bawah menutup Pulau Galang, jadi tombolnya di laut kosong kanan atas. */
+@media (max-width: 699px) {
+  .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {
+    top: var(--sp-4);
+    bottom: auto;
+  }
+}
 main .bch-peta-atribusi {
   text-align: end;
 }
 .bch-sampul-atribusi {
   position: absolute;
-  right: var(--pita-tepi);
+  left: var(--pita-tepi);
   bottom: var(--sp-2);
 }
 .bch-sampul-atribusi a {

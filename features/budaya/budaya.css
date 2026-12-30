@@ -417,7 +417,7 @@
 /* Lompat huruf menempel saat daftar digulir. */
 .bud-huruf {
   position: sticky;
-  top: calc(var(--nav-h) + 2px);
+  top: var(--kepala-h);
   z-index: 5;
   padding-block: var(--bch-space-2);
   background: var(--bch-paper);

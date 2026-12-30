@@ -610,10 +610,9 @@ html[data-theme="dark"] .app-root {
 /* ===== CCTV: pemutar (satu stream, on-demand) ===== */
 .cctv-backdrop {
   position: fixed;
-  inset: var(--bch-nav-h) 0 0 0;
+  inset: 0;
   z-index: 1200;
   display: grid;
-  place-items: center;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
   background: rgba(8, 10, 14, 0.72);
   overflow-y: auto;
@@ -621,7 +620,9 @@ html[data-theme="dark"] .app-root {
 /* Modal: warna solid (tanpa backdrop-filter — blur bersarang di sekitar <video> 25 fps
    bikin compositor HP low-end kerja keras tanpa manfaat visual). Muat di layar landscape. */
 .cctv-modal {
-  width: min(720px, 100%, calc((100dvh - 132px) * 16 / 9));
+  /* margin auto, bukan place-items: di layar pendek kotaknya mulai dari atas, sehingga tombol tutup selalu terlihat. */
+  margin: auto;
+  width: min(720px, 100%, calc((100dvh - 80px) * 16 / 9));
   max-height: calc(var(--ll-h) - 32px);
   display: flex;
   flex-direction: column;

@@ -910,12 +910,12 @@
 .mk-tata-peta {
   grid-area: peta;
   position: sticky;
-  top: calc(var(--nav-h) + var(--bch-space-3));
+  top: calc(var(--kepala-h) + var(--bch-space-3));
   min-width: 0;
 }
 .mk-tata-peta-dalam {
   position: relative;
-  height: calc(100dvh - var(--nav-h) - 2 * var(--bch-space-3));
+  height: calc(100dvh - var(--kepala-h) - 2 * var(--bch-space-3));
   max-height: 760px;
   min-height: 420px;
   border: 1.5px solid var(--bch-ink);

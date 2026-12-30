@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-30 · Menu kepala dan judul peta dirapikan
+
+Permintaan pemilik. Ditayangkan 30 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 27, dan 28.
+
+- Tombol merah Darurat 112 di pojok kanan atas dihapus. Lima nomor darurat tetap ada di kaki semua halaman dan di Layanan Warga.
+- Di ponsel jarak antarnama menu disamakan 20 px, dan menu rubrik mulai dari tepi kiri yang sama dengan logo, tidak lagi dibagi rata sampai tepi kanan. Submenu yang lebih panjang dari layar memudar di tepi kanan, seperti baris hitam.
+- Baris hitam info kota tetap menempel bersama menu rubrik saat halaman digulir, di laptop dan ponsel. Panel samping yang ikut menempel (peta Makan, Direktori, Kartu Pos, Sejarah, editor Jurnal) turun menyesuaikan, dan tidak lagi terpotong menu di laptop.
+- Judul Peta Batam di peta beranda dihapus. Tombol Jelajahi Peta, −, dan + pindah ke kanan supaya tidak beradu dengan logo, dan atribusi OpenStreetMap ke kiri bawah.
+- Pemutar CCTV menutupi seluruh layar termasuk kepala situs, dan tombol tutupnya selalu terlihat di layar pendek.
+- Tes di `tests/e2e/rombak.spec.ts`, `sampul.spec.ts`, `beranda-modul.spec.ts`, dan `langit-laut.spec.ts` disesuaikan. Tes hapus tulisan di `jurnal-admin.spec.ts` menunggu penyegaran beranda, karena sesekali gagal.
+
 ## 2026-12-30 · Sebelas cerita dan sebelas infografik
 
 Permintaan pemilik: dua belas cerita paling menarik terbit lebih dulu, termasuk teh obeng. Sebelas berikutnya tayang 30 Desember 2026 atas izin pemilik.
@@ -20,6 +31,7 @@ Permintaan pemilik. Tayang 30 Desember 2026 atas izin pemilik. Aturannya di PEDO
 - **Lima infografik lama dihapus** beserta kode penggambarnya. Alamat lamanya dialihkan: penduduk, laut, dan wisman ke Batam dalam Angka; nomor darurat ke Nomor Darurat; peta rasa ke Hidangan.
 - **Bagian Infografik di beranda** baru muncul bila ada empat infografik, seperti rubrik lain.
 - **Baca Juga** tidak menawarkan infografik yang sudah tampil di tulisan itu.
+
 
 ## 2026-12-30 · Tombol Animasi dihapus
 

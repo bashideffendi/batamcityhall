@@ -22,7 +22,7 @@ export default function SampulBeranda() {
       </a>
       <section
         className="bch-sampul"
-        aria-labelledby="sampul-judul"
+        aria-label="Peta Batam"
         style={{ "--bch-peta-laut": PETA_SAMPUL.latar } as CSSProperties}
       >
         <picture>
@@ -40,9 +40,6 @@ export default function SampulBeranda() {
         </picture>
         {/* Peta interaktif di atas gambar sampul; muncul setelah ubinnya selesai digambar. */}
         <PetaSampul />
-        <h2 id="sampul-judul" className="bch-sampul-judul">
-          Peta Batam
-        </h2>
         {/* Atribusi OpenStreetMap wajib (ODbL). Keterangan AI dan sumber lain di Kolofon (pemilik 11 Nov 2026). */}
         <p className="bch-sampul-atribusi">
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
