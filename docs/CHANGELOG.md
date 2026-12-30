@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-30 · Tombol Animasi dihapus
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 26.
+
+- Tombol "Animasi: Aktif" hilang dari kaki semua halaman dan dari panel keadaan di `/mural`. Pilihan lama yang tersimpan di perangkat pembaca tidak dibaca lagi.
+- Pengaturan pengurangan gerak di perangkat tetap dihormati, dan halaman Aksesibilitas menjelaskannya.
+- Tes di `tests/e2e/situs.spec.ts` dan `tests/e2e/mural.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Halaman Cuaca dan peta Cari Tempat (belum ditayangkan)
 
 - **Halaman Cuaca berantakan bila dibuka lewat menu dari beranda.** Aturan letak peta di beranda ikut terpasang di Cuaca. Aturannya kini hanya berlaku di beranda. Tes baru `tests/e2e/pindah-halaman.spec.ts` membandingkan susunan sepuluh halaman saat dibuka langsung dan lewat menu.

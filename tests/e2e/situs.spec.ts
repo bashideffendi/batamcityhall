@@ -48,6 +48,8 @@ test.describe("teks wajib", () => {
       await expect(footer.getByRole("link", { name: "Radar Hujan" })).toHaveCount(0);
       await expect(footer.getByText("Newsletter", { exact: true })).toBeVisible();
       await expect(footer.locator(".bch-footer-bawah")).toBeVisible();
+      // Tombol Animasi dihapus atas permintaan pemilik (30 Des 2026).
+      await expect(footer.getByRole("button", { name: /animasi/i })).toHaveCount(0);
       for (const t of ["Tentang", "Kolofon", "Kirim Koreksi", "Privasi", "Syarat Penggunaan"]) {
         await expect(footer.getByRole("link", { name: t })).toBeVisible();
       }

@@ -50,8 +50,7 @@ const ID_JENIS = JENIS_PETA.map((j) => j.id);
 
 type PinBerjenis = PinPeta & { jenis: string };
 
-const gerakTenang = () =>
-  document.documentElement.dataset.gerak === "tenang" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gerakTenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function keFitur(p: PinBerjenis): FiturPin {
   const j = JENIS.get(p.jenis);

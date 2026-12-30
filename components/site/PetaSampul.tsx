@@ -79,8 +79,7 @@ const aturZoomMin = (v: OpenSeadragon.Viewer, z: number) => {
   (v.viewport as unknown as { minZoomLevel: number }).minZoomLevel = z;
 };
 
-const tenang = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.gerak === "tenang";
+const tenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pakaiTetikus = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export default function PetaSampul() {

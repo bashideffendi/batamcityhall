@@ -1,6 +1,5 @@
 import Link from "next/link";
 import FormNewsletter from "@/components/site/FormNewsletter";
-import GerakToggle from "@/components/site/GerakToggle";
 import { KAKI_KETERANGAN, KIRIMAN_AKTIF, SITE_LOGO, SITE_NAME } from "@/lib/site";
 
 // Nomor nasional dari data/darurat. Ditulis di sini supaya tetap tampil walau data lain gagal dimuat.
@@ -80,9 +79,6 @@ export default function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE_NAME}
           </p>
-          <div className="bch-footer-animasi">
-            <GerakToggle />
-          </div>
         </div>
       </div>
     </footer>

@@ -151,6 +151,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 23. **Feri Hari Ini berupa diagram** (`features/jalan/GarisFeri.tsx`): satu garis waktu per rute, kapal berikutnya kuning, yang lewat abu, dengan jam terakhirnya. Tabel lengkap tetap ada di "Lihat sebagai Tabel". Harga dan lama perjalanan satu baris per rute yang bisa dibuka. Menggantikan tabel Feri Terakhir di 3.6.
 > 24. **Jarak seragam:** antarbagian `--section-gap`; judul ke isi dan antarkartu `--sp-5`. Judul bagian memakai kelas `bch-judul-seksi` (atau `bch-judul-baris` bila ada tautan Selengkapnya) dengan satu garis 2 px di bawahnya. Tabel atau daftar sesudahnya tidak memakai garis atas lagi, dan kisi kartu tidak menyisakan lubang. Halaman bacaan panjang (Privasi, Kolofon, Standar Redaksi) boleh memakai judul biasa.
 > 25. **Tulisan contoh** (`features/jurnal/contoh.ts`) ikut tayang sementara atas izin pemilik (30 Des 2026) sampai tulisan asli cukup. Di mana pun tampil ia bertanda Contoh, dan tidak masuk sitemap, RSS, data terstruktur, atau mesin pencari. Isinya tidak boleh terbaca sebagai pengumuman layanan kota. `TULISAN_CONTOH=0` mematikannya; e2e memakai build itu. Jangan membuat ilustrasi baru untuk tulisan contoh.
+> 26. **Tidak ada tombol Animasi** (pemilik 30 Des 2026: "ini hilangkan lah bikin kotor"). Baris terbawah kaki situs hanya memuat hak cipta. Gerak berhenti lewat pengaturan pengurangan gerak di perangkat; jangan menambah tombolnya lagi di kaki situs atau di halaman lain.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -456,7 +457,6 @@ Route boleh tetap. Ganti labelnya saja. Disetujui pemilik pada 5 November 2026.
 **Kaki halaman**
 - Baris 1: Batam City Hall · Proyek independen warga Batam · Tanpa iklan
 - Baris 2 (tautan): Tentang · Kolofon · Kirim koreksi · Privasi · Syarat penggunaan
-- Baris 3 (tombol): Animasi: aktif / Animasi: nonaktif
 - Di atasnya ada pita gelombang biru (4.5).
 - Tidak ada teks lain. Kredit data pindah ke Kolofon.
 
@@ -1391,7 +1391,7 @@ Rumah sakit tipe C · Belian, Batam Kota
 
 ### 4.8 Gerak, Tampilan Gelap, dan Ponsel
 
-- **Gerak:** pudar dan geser 8 px, 240 ms. Tanpa pantulan, tanpa paralaks, tanpa animasi saat menggulir. Bila animasi dinonaktifkan atau `prefers-reduced-motion` aktif, semua gerak berhenti.
+- **Gerak:** pudar dan geser 8 px, 240 ms. Tanpa pantulan, tanpa paralaks, tanpa animasi saat menggulir. Bila `prefers-reduced-motion` aktif di perangkat, semua gerak berhenti. Situs tidak punya tombol animasi sendiri.
 - **Tampilan gelap:** mengikuti token `[data-theme="dark"]` di `design_tokens.css`. Aturan warna sama.
 - **Ponsel:**
   - Target sentuh minimal 44 px.

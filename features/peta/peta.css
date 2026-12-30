@@ -100,9 +100,6 @@
     animation: none;
   }
 }
-html[data-gerak="tenang"] .peta-itik svg {
-  animation: none;
-}
 
 /* Kartu pin: panel samping di layar lebar, bottom sheet di HP */
 .peta-kartu {
