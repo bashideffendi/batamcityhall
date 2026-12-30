@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-30 · Dataset kembali terlihat di menu
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5 dan 9.
+
+- Dataset pindah dari submenu Infografik ke baris hitam paling atas, sebelum Tentang Batam. Halaman dan alamatnya tidak berubah.
+- Tes di `tests/unit/site.test.ts` dan `tests/e2e/rombak.spec.ts` disesuaikan.
+
 ## 2026-12-30 · Kolom Hari Ini di Batam dirapikan
 
 Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 31.

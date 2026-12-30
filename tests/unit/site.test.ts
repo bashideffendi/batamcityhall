@@ -19,6 +19,7 @@ describe("menu", () => {
       "Things to Do",
       "Komunitas",
       "Layanan Warga",
+      "Dataset",
       "Tentang Batam",
     ]);
     expect(MENU_RUBRIK.map((m) => m.nama)).toEqual(["Berita", "Liputan", "Asal-Usul", "Opini", "Infografik"]);
@@ -64,7 +65,7 @@ describe("menu", () => {
     expect(di("/cerita/sejarah")).toEqual(["sejarah", "/cerita/sejarah"]);
     expect(di("/asal-usul")).toEqual(["asal-usul", "/asal-usul"]);
     expect(di("/cerita/angka")).toEqual(["infografik", "/cerita/angka"]);
-    expect(di("/dataset/tema/penduduk")).toEqual(["infografik", "/dataset"]);
+    expect(di("/dataset/tema/penduduk")).toEqual(["dataset", "/dataset"]);
     expect(di("/berita")).toEqual(["berita", "/berita"]);
     expect(di("/liputan/kuliner")).toEqual(["liputan", "/liputan/kuliner"]);
     expect(di("/info/darurat")).toEqual(["layanan", "/info/darurat"]);
