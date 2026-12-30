@@ -391,7 +391,6 @@ test.describe("Cuaca dan CCTV", () => {
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
     await expect(footer).toBeInViewport();
-    await expect(footer).toContainText("Proyek independen warga Batam");
     await expect(footer.getByRole("link", { name: "Kolofon" })).toBeVisible();
   });
 

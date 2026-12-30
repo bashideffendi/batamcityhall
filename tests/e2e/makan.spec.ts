@@ -36,7 +36,7 @@ test.describe("kerangka situs", () => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
       await expect(page.getByRole("banner")).toBeVisible();
-      await expect(page.locator("footer")).toContainText("Proyek independen warga Batam");
+      await expect(page.locator("footer")).toContainText("Tentang Situs");
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     });
   }

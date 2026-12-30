@@ -154,6 +154,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 26. **Tidak ada tombol Animasi** (pemilik 30 Des 2026: "ini hilangkan lah bikin kotor"). Baris terbawah kaki situs hanya memuat hak cipta. Gerak berhenti lewat pengaturan pengurangan gerak di perangkat; jangan menambah tombolnya lagi di kaki situs atau di halaman lain.
 > 27. **Jarak menu di kepala satu nilai** (`--menu-gap` di `app/globals.css`: 20 px di ponsel, 24 px di layar lebih lebar) untuk baris info kota, menu rubrik, dan submenu. Ketiganya mulai dari tepi kiri yang sama dengan logo, tidak dibagi rata selebar layar (pemilik 30 Des 2026: "jarak antar menu kok renggang malah ada yg demept garis samping"). Menu rubrik di laptop memakai 32 px karena sebaris dengan logo. Baris info dan submenu yang lebih panjang dari layar memudar di tepi kanannya.
 > 28. **Peta di beranda tanpa judul** (pemilik 30 Des 2026: "mending hapus dulu deh tulisannya"). Lima bentuk sudah ditolak: kotak putih di bawah logo, huruf kecil, huruf tebal datar berbayang, Newsreader miring, dan huruf isometrik yang rebah di laut. Jangan dipasang lagi tanpa diminta. Tombol Jelajahi Peta, −, dan + di kanan peta supaya tidak beradu dengan logo di kiri: kanan bawah di layar lebar, kanan atas di ponsel karena kanan bawahnya menutup Pulau Galang. Atribusi OpenStreetMap di kiri bawah.
+> 29. **Kaki situs tanpa kalimat keterangan** (pemilik 30 Des 2026: "Proyek independen warga Batam. Tanpa iklan. hapus ga guna"). Di bawah logo kaki tidak ada slogan atau keterangan lain. Penjelasan tentang situs ada di halaman Tentang dan Syarat Penggunaan. Menggantikan baris 1 kaki halaman di bagian teks.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -457,7 +458,7 @@ Route boleh tetap. Ganti labelnya saja. Disetujui pemilik pada 5 November 2026.
 | 07 | Ruang Main | Kartu pos dan kalkulator belanja |
 
 **Kaki halaman**
-- Baris 1: Batam City Hall · Proyek independen warga Batam · Tanpa iklan
+- Baris 1: logo saja (blok Tampilan media butir 29)
 - Baris 2 (tautan): Tentang · Kolofon · Kirim koreksi · Privasi · Syarat penggunaan
 - Di atasnya ada pita gelombang biru (4.5).
 - Tidak ada teks lain. Kredit data pindah ke Kolofon.

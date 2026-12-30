@@ -5,7 +5,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { PETA_SAMPUL } from "../../lib/peta-sampul";
 
 // Rombak: slogan dan kalimat "bukan situs resmi" dihapus dari kaki halaman (PEDOMAN 2.9). Tersisa satu baris.
-const KAKI = "Proyek independen warga Batam. Tanpa iklan.";
 const ADA_TILE = existsSync(join(process.cwd(), "public", "tiles", "batam.pmtiles"));
 
 const ASAL_PETA = new URL(PETA_SAMPUL.dzi).origin;
@@ -42,7 +41,9 @@ test.describe("teks wajib", () => {
     test(`kaki halaman dan atribusi ada di ${path}`, async ({ page }) => {
       await page.goto(path);
       const footer = page.locator("footer");
-      await expect(footer).toContainText(KAKI);
+      // Kalimat keterangan di bawah logo kaki dihapus atas permintaan pemilik (30 Des 2026).
+      await expect(footer.locator(".bch-footer-merek")).toHaveText("Barelang");
+      await expect(footer).not.toContainText(/proyek independen|tanpa iklan/i);
       await expect(footer.locator(".bch-footer-atas")).toBeVisible();
       // Kaki situs berisi tentang situs, nomor darurat, kebijakan, dan newsletter, bukan menu.
       await expect(footer.getByRole("link", { name: "Radar Hujan" })).toHaveCount(0);

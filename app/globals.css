@@ -753,7 +753,6 @@ h4 {
   text-transform: uppercase;
   color: var(--c-di-hitam);
 }
-.bch-footer-identitas p:not(.bch-footer-merek),
 .bch-footer-newsletter p:not(.bch-footer-judul),
 .bch-footer-bawah p { margin: 0; }
 .bch-footer-bawah nav {
@@ -774,7 +773,7 @@ h4 {
   .bch-footer-atas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .bch-footer-identitas,
+  .bch-footer-merek,
   .bch-footer-newsletter {
     grid-column: 1 / -1;
   }

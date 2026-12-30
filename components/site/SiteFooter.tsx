@@ -1,6 +1,6 @@
 import Link from "next/link";
 import FormNewsletter from "@/components/site/FormNewsletter";
-import { KAKI_KETERANGAN, KIRIMAN_AKTIF, SITE_LOGO, SITE_NAME } from "@/lib/site";
+import { KIRIMAN_AKTIF, SITE_LOGO, SITE_NAME } from "@/lib/site";
 
 // Nomor nasional dari data/darurat. Ditulis di sini supaya tetap tampil walau data lain gagal dimuat.
 const DARURAT = [
@@ -28,10 +28,7 @@ export default function SiteFooter() {
     <footer className="bch-footer">
       <div className="bch-footer-inner">
         <div className="bch-footer-atas">
-          <div className="bch-footer-identitas">
-            <p className="bch-footer-merek">{SITE_LOGO}</p>
-            <p>{KAKI_KETERANGAN}</p>
-          </div>
+          <p className="bch-footer-merek">{SITE_LOGO}</p>
           <nav aria-labelledby="kaki-tentang" className="bch-footer-tautan">
             <p id="kaki-tentang" className="bch-footer-judul">
               Tentang Situs
