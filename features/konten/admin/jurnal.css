@@ -143,7 +143,7 @@
 }
 .jr-alat {
   position: sticky;
-  top: var(--nav-h);
+  top: var(--kepala-h);
   z-index: 2;
   border-bottom: var(--hairline);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -400,9 +400,9 @@
   /* Status, waktu simpan, dan tombol terbit tetap terlihat sepanjang menulis. */
   .jr-samping {
     position: sticky;
-    top: calc(var(--nav-h) + var(--sp-3));
+    top: calc(var(--kepala-h) + var(--sp-3));
     align-self: start;
-    max-height: calc(100dvh - var(--nav-h) - var(--sp-5));
+    max-height: calc(100dvh - var(--kepala-h) - var(--sp-5));
     overflow-y: auto;
     scrollbar-width: thin;
   }

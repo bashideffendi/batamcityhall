@@ -319,9 +319,14 @@ test.describe("overlay hidup", () => {
     await expect(page.getByRole("button", { name: /animasi/i })).toHaveCount(0);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(penampil(page)).toHaveAttribute("data-overlay", "diam");
-    const b = await baca();
-    await page.waitForTimeout(800);
-    expect(await baca()).toBeLessThanOrEqual(b + 1);
+    // Perintah berhenti sampai ke halaman sedikit terlambat saat laptop sibuk, jadi tunggu sampai hitungannya tetap.
+    await expect
+      .poll(async () => {
+        const b = await baca();
+        await page.waitForTimeout(800);
+        return (await baca()) - b;
+      }, { timeout: 10_000 })
+      .toBeLessThanOrEqual(1);
   });
 
   test("prefers-reduced-motion: overlay diam sejak awal", async ({ browser, baseURL }) => {

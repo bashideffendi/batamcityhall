@@ -291,6 +291,12 @@ test.describe("Cuaca dan CCTV", () => {
     await pin.focus();
     await page.keyboard.press("Enter");
     await expect(page.locator(".cctv-backdrop")).toBeVisible();
+    // Kepala situs menetap di atas: pemutar menutupinya, dan tombol tutup tetap bisa ditekan di layar pendek.
+    await page.setViewportSize({ width: page.viewportSize()?.width ?? 1280, height: 560 });
+    const tutup = page.locator(".cctv-modal").getByRole("button", { name: /^Tutup/ });
+    expect((await tutup.boundingBox())?.y ?? -1).toBeGreaterThanOrEqual(0);
+    await tutup.click();
+    await expect(page.locator(".cctv-backdrop")).toHaveCount(0);
   });
 
   test("kecamatan yang hujan ditandai label bertulisan dan jawaban menyebut namanya", async ({ page }) => {

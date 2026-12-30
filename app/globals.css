@@ -37,6 +37,8 @@
 
   --bch-measure: 42.5rem;
   --bch-gutter: 24px;
+  /* Jarak antarnama di baris info kota, menu rubrik, dan submenu. Satu nilai supaya ketiganya seirama. */
+  --menu-gap: var(--sp-5);
   --bch-seksi: var(--section-gap);
   --bch-space-1: 0.25rem;
   --bch-space-2: 0.5rem;
@@ -79,7 +81,7 @@
   --bch-status-caution-bg: transparent;
   --bch-status-danger-bg: transparent;
   --bch-shadow-lift: var(--bch-shadow-panel);
-  --bch-nav-h: var(--nav-h);
+  --bch-nav-h: var(--kepala-h);
 
   color-scheme: light;
 }
@@ -89,6 +91,7 @@
 @media (max-width: 700px) {
   :root {
     --bch-gutter: 16px;
+    --menu-gap: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -118,7 +121,7 @@
 html {
   background: var(--bch-paper);
   /* Judul tujuan tautan dan elemen yang difokus dengan papan ketik tidak tertutup menu yang menempel di atas. */
-  scroll-padding-top: calc(var(--nav-h) + var(--sp-2));
+  scroll-padding-top: calc(var(--kepala-h) + var(--sp-2));
 }
 [id] {
   scroll-margin-top: var(--sp-2);
@@ -286,24 +289,20 @@ h4 {
 
 /* ---------- Baris info kota di puncak setiap halaman ---------- */
 .bch-info {
+  position: sticky;
+  top: 0;
+  z-index: 26;
   background: var(--c-hitam);
   color: var(--c-di-hitam);
 }
-.bch-info-dalam {
+.bch-info-gulir {
   display: flex;
-  align-items: stretch;
-  gap: var(--sp-4);
+  gap: var(--menu-gap);
   width: 100%;
   max-width: var(--bch-wrap);
   margin-inline: auto;
   padding-inline: var(--bch-gutter);
   box-sizing: border-box;
-}
-.bch-info-gulir {
-  display: flex;
-  flex: 1;
-  gap: var(--sp-5);
-  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -329,21 +328,10 @@ h4 {
   outline-color: var(--aksen);
   outline-offset: -2px;
 }
-.bch-info .bch-info-darurat {
-  padding-inline: var(--sp-3);
-  background: var(--c-danger-bg);
-  font-weight: 800;
-}
-.bch-info .bch-info-darurat:hover {
-  text-decoration: underline;
-}
 @media (max-width: 1023px) {
-  .bch-info-dalam {
-    gap: 0;
-    padding-inline: 0;
-  }
-  /* Tepi kanan memudar sebagai tanda masih ada isi lain. */
-  .bch-info-gulir {
+  /* Tepi kanan memudar sebagai tanda masih ada isi lain, bukan huruf yang terpotong di tepi layar. */
+  .bch-info .bch-info-gulir,
+  .bch-submenu .bch-submenu-dalam {
     padding-inline: var(--bch-gutter) 28px;
     overscroll-behavior-x: contain;
     scroll-padding-inline: var(--bch-gutter);
@@ -353,12 +341,12 @@ h4 {
 }
 
 /* ---------- Kepala situs ----------
-   Layar lebar: logo, menu rubrik, cari, dan tema satu baris yang menempel saat digulir. Di bawah 1024 px logo satu baris
-   di atas menu, dan top negatif membuat hanya menunya yang menempel. */
+   Menempel di bawah baris info kota. Layar lebar: logo, menu rubrik, cari, dan tema satu baris. Di bawah 1024 px logo
+   satu baris di atas menu; saat digulir baris logo tersembunyi di balik baris hitam, tinggal menunya. */
 .bch-kepala {
   --merek-h: 56px;
   position: sticky;
-  top: calc(-1 * var(--merek-h));
+  top: calc(var(--info-h) - var(--merek-h));
   z-index: 25;
   background: var(--bch-paper);
   border-bottom: 2px solid var(--bch-rule-strong);
@@ -388,7 +376,7 @@ h4 {
 }
 @media (min-width: 1024px) {
   .bch-kepala {
-    top: 0;
+    top: var(--info-h);
   }
   .bch-kepala-utama {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -450,7 +438,7 @@ h4 {
 .bch-menu {
   display: flex;
   align-items: stretch;
-  gap: var(--sp-5);
+  gap: var(--menu-gap);
 }
 .bch-menu-butir {
   display: flex;
@@ -492,9 +480,6 @@ h4 {
   transform: rotate(180deg);
 }
 @media (min-width: 1024px) {
-  .bch-kepala {
-    --nav-h: 72px;
-  }
   .bch-menu {
     gap: var(--sp-6);
   }
@@ -607,7 +592,7 @@ h4 {
 }
 .bch-submenu-dalam {
   display: flex;
-  gap: var(--sp-5);
+  gap: var(--menu-gap);
   width: 100%;
   max-width: var(--bch-wrap);
   margin-inline: auto;
@@ -641,10 +626,6 @@ h4 {
 }
 @media (max-width: 700px) {
   /* Di ponsel Liputan membuka halamannya; rubriknya tampil sebagai submenu di sana. */
-  .bch-menu {
-    justify-content: space-between;
-    gap: var(--sp-4);
-  }
   .bch-menu-buka,
   .bch-menu-panel:not([hidden]) {
     display: none;
@@ -1139,7 +1120,7 @@ main h1.sr-only + :is(.bch-lede, .bch-prose, .bch-seksi-rapat, .bch-note, .jd-da
 }
 .bch-kategori-samping {
   position: sticky;
-  top: calc(var(--nav-h) + var(--bch-space-4));
+  top: calc(var(--kepala-h) + var(--bch-space-4));
   margin-top: var(--bch-space-4);
 }
 .bch-kategori-peta,

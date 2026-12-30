@@ -41,7 +41,7 @@ export default function SampulBeranda() {
         {/* Peta interaktif di atas gambar sampul; muncul setelah ubinnya selesai digambar. */}
         <PetaSampul />
         <h2 id="sampul-judul" className="bch-sampul-judul">
-          Peta Batam
+          Isometric Batam
         </h2>
         {/* Atribusi OpenStreetMap wajib (ODbL). Keterangan AI dan sumber lain di Kolofon (pemilik 11 Nov 2026). */}
         <p className="bch-sampul-atribusi">

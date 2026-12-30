@@ -219,16 +219,29 @@ main .bch-peta-gagal {
   color: var(--bch-ink);
   transform: translate(-50%, -50%);
 }
-/* Judul pita peta: kotak putih seperti kendali peta lainnya. */
+/* Judul peta tepat di atas tombol Jelajahi Peta, bukan di bawah logo, dan tanpa kotak supaya tidak menyaingi logo dan
+   tidak dikira tombol (pemilik 30 Des 2026). Bayangannya halus dan sewarna laut, supaya hurufnya tidak tampak bergaris. */
 main .bch-sampul-judul {
   position: absolute;
-  top: var(--sp-4);
+  bottom: calc(var(--sp-4) + 44px + var(--sp-2));
   left: var(--pita-tepi);
   margin: 0;
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--bch-paper);
-  color: var(--bch-ink);
-  font: 800 var(--fs-h2) / var(--lh-heading) var(--bch-font-display);
+  color: #fff;
+  font: 800 1.5rem / 1.2 var(--bch-font-display);
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 1px 2px rgb(0 32 64 / 0.55),
+    0 2px 14px rgb(0 32 64 / 0.6);
+}
+@media (min-width: 1024px) {
+  main .bch-sampul-judul {
+    font-size: 2rem;
+  }
+}
+.bch-peta-sampul:not([data-jelajah]) .bch-peta-jelajahi {
+  padding-inline: 18px;
+  font-size: var(--fs-ui);
+  font-weight: 700;
 }
 /* Di sampul (bukan Jelajahi) tombol + dan − di kanan bawah, Jelajahi Peta di kiri bawah. */
 .bch-peta-sampul:not([data-jelajah]) .bch-peta-kendali {

@@ -41,23 +41,18 @@ function useGeserAktif(kunci: string | undefined) {
   return baris;
 }
 
-/** Baris hitam di puncak semua halaman: info kota, dengan Darurat 112 yang selalu terlihat di ujung kanan. */
+/** Baris hitam di puncak semua halaman: info kota. Nomor darurat ada di kaki situs dan di Layanan Warga. */
 function BarisInfo({ path }: { path: string }) {
   const aktif = menuDiAlamat(path)?.menu.id;
   const baris = useGeserAktif(aktif);
   return (
     <nav className="bch-info" aria-label="Info Kota">
-      <div className="bch-info-dalam">
-        <div className="bch-info-gulir" ref={baris}>
-          {MENU_INFO.map((m) => (
-            <Link key={m.id} href={m.href} prefetch={false} aria-current={m.id === aktif ? "page" : undefined}>
-              {m.nama}
-            </Link>
-          ))}
-        </div>
-        <Link href="/info/darurat" prefetch={false} className="bch-info-darurat">
-          Darurat 112
-        </Link>
+      <div className="bch-info-gulir" ref={baris}>
+        {MENU_INFO.map((m) => (
+          <Link key={m.id} href={m.href} prefetch={false} aria-current={m.id === aktif ? "page" : undefined}>
+            {m.nama}
+          </Link>
+        ))}
       </div>
     </nav>
   );
@@ -83,8 +78,8 @@ function Submenu({ path }: { path: string }) {
 
 /**
  * Kepala situs, sama di semua halaman (rekonstruksi 30 Des 2026): baris info kota, lalu logo, menu rubrik, cari, dan
- * tema. Layar lebar: logo dan menu satu baris yang menempel saat digulir. Di bawah 1024 px logo di atas menu, dan hanya
- * menunya yang menempel. Tidak ada tombol burger (pemilik 12 Nov 2026).
+ * tema. Saat digulir baris info dan menu rubrik sama-sama menempel. Di bawah 1024 px logo di atas menu dan ikut tergulir;
+ * di layar lebar logo dan menu satu baris. Tidak ada tombol burger (pemilik 12 Nov 2026).
  */
 export default function SiteNav() {
   const path = usePathname();

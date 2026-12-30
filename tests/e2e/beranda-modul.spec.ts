@@ -47,7 +47,7 @@ test.describe("beranda bergaya media", () => {
     // Terbaru, bagian per rubrik, dan Agenda Mendatang hanya ada bila isinya ada.
     const bersyarat = ["Terbaru", "Berita", "Liputan", "Opini", "Agenda Mendatang"];
     expect(judul.filter((j) => !bersyarat.includes(j))).toEqual([
-      "Peta Batam",
+      "Isometric Batam",
       "Hari Ini di Batam",
       "Infografik",
       "Jelajahi Batam",

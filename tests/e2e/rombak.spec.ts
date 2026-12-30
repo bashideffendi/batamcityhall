@@ -45,15 +45,28 @@ test.describe("menu", () => {
     }
   });
 
-  test("Darurat 112 selalu terlihat di baris paling atas, nomor lain di kaki situs", async ({ page }) => {
-    for (const h of ["/", "/jalan/peta"]) {
-      await page.goto(h);
-      const darurat = page.locator(".bch-info").getByRole("link", { name: "Darurat 112", exact: true });
-      await expect(darurat, h).toBeInViewport({ ratio: 1 });
-      await expect(darurat, h).toHaveAttribute("href", "/info/darurat");
-    }
+  test("nomor darurat ada di kaki situs, tidak di baris paling atas", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".bch-info").getByRole("link", { name: /darurat/i })).toHaveCount(0);
     const kaki = page.getByRole("navigation", { name: "Nomor Darurat" }).getByRole("link");
     expect(await kaki.evaluateAll((a) => a.map((x) => x.getAttribute("href")))).toEqual(["tel:112", "tel:110", "tel:113", "tel:115", "tel:119"]);
+  });
+
+  test("di ponsel jarak antarnama sama di baris info dan menu rubrik, dari tepi kiri yang sama", async ({ page }) => {
+    for (const w of [320, 360, 390, 430, 600]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto("/tentang");
+      const ukur = (sel: string) =>
+        page.locator(sel).evaluateAll((el) => {
+          const k = el.map((e) => e.getBoundingClientRect());
+          return { kiri: k[0].left, kanan: k[k.length - 1].right, jarak: k.slice(1).map((r, i) => Math.round(r.left - k[i].right)) };
+        });
+      const [info, rubrik] = [await ukur(".bch-info-gulir a"), await ukur(".bch-menu-butir > a")];
+      const merek = (await page.locator("header .bch-wordmark").boundingBox())!;
+      expect(new Set([...info.jarak, ...rubrik.jarak]).size, `${w}`).toBe(1);
+      expect([info.kiri, rubrik.kiri], `${w}`).toEqual([merek.x, merek.x]);
+      expect(rubrik.kanan, `${w}`).toBeLessThanOrEqual(w - 16);
+    }
   });
 
   test("menu yang sedang dibuka ditandai, dan di ponsel digeser ke dalam layar", async ({ page }) => {
@@ -69,12 +82,21 @@ test.describe("menu", () => {
     }
   });
 
-  test("menu rubrik tetap di atas layar saat halaman digulir", async ({ page }, info) => {
+  test("baris info kota dan menu rubrik tetap di atas layar saat halaman digulir", async ({ page }, info) => {
     for (const h of ["/", "/jurnal/nongsa-dan-mandat-1829"]) {
       await page.goto(h);
       await page.evaluate(() => window.scrollTo(0, 900));
       const puncak = page.locator(info.project.name === "hp" ? ".bch-pita-menu" : ".bch-kepala");
-      await expect.poll(() => puncak.evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(0);
+      await expect.poll(() => puncak.evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(44);
+      expect((await page.locator(".bch-info").boundingBox())?.y, h).toBe(0);
+      await expect(page.locator(".bch-info").getByRole("link", { name: "Cuaca", exact: true })).toBeInViewport({ ratio: 1 });
+      // --kepala-h dipakai bagian lain yang ikut menempel, jadi harus sama dengan tinggi sebenarnya.
+      const [tinggi, token] = await page.evaluate(() => {
+        const ukur = document.body.appendChild(document.createElement("div"));
+        ukur.style.height = "var(--kepala-h)";
+        return [document.querySelector(".bch-kepala")!.getBoundingClientRect().bottom, ukur.getBoundingClientRect().height];
+      });
+      expect(Math.round(tinggi), h).toBe(Math.round(token));
     }
   });
 

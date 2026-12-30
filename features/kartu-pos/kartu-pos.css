@@ -30,7 +30,7 @@
 }
 .kp-pratinjau {
   position: sticky;
-  top: calc(var(--nav-h) + 1rem);
+  top: calc(var(--kepala-h) + 1rem);
   display: grid;
   gap: 0.9rem;
   min-width: 0;
