@@ -57,7 +57,7 @@ export function bacaJuga(
     ...[...lain.filter((x) => x.rubrik === t.rubrik), ...lain.filter((x) => x.rubrik !== t.rubrik)].map((x) => ({
       judul: x.judul,
       href: `/jurnal/${x.slug}`,
-      jenis: x.rubrik,
+      jenis: x.contoh ? `Contoh · ${x.rubrik}` : x.rubrik,
     })),
     ...infografik.map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })),
   ];

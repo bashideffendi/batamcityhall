@@ -1,9 +1,10 @@
-// Tulisan contoh untuk melihat tampilan selama tulisan asli belum ada (pemilik, 30 Des 2026). Semuanya karangan, tanpa
-// nama orang, lembaga, atau kejadian nyata, dan bertanda Contoh di mana pun tampil. Hanya ikut bila server dijalankan
-// dengan TULISAN_CONTOH=1 dan bukan di Railway, jadi tidak pernah tayang. Hapus berkas ini bila tulisan asli sudah cukup.
+// Tulisan contoh selama tulisan asli belum cukup. Ikut tayang sementara atas izin pemilik (30 Des 2026: "berita dummy
+// gapapa sementara push aja dulu"). Semuanya karangan, tanpa nama orang, lembaga, atau kejadian nyata, dan bertanda Contoh
+// di mana pun tampil. Tidak masuk sitemap dan RSS, dan halamannya ditutup dari mesin pencari. TULISAN_CONTOH=0 mematikannya,
+// juga di Railway; tes e2e dijalankan dengan build itu. Hapus berkas ini bila tulisan asli sudah cukup.
 import type { Tulisan } from "./data";
 
-export const PAKAI_CONTOH = process.env.TULISAN_CONTOH === "1" && !process.env.RAILWAY_ENVIRONMENT_ID;
+export const PAKAI_CONTOH = process.env.TULISAN_CONTOH !== "0";
 
 type Baris = [tanggal: string, rubrik: string, judul: string, sampul: string, ringkasan: string];
 
@@ -25,7 +26,7 @@ const BARIS: Baris[] = [
   ["2026-12-27", "Otomotif", "Mobil Bekas: Lima Hal yang Dicek Sebelum Membeli", "mobil", "Mulai dari surat, mesin, sampai bekas karat di kolong."],
   ["2026-12-27", "Opini", "Trotoar Juga Milik Pejalan Kaki", "jalan", "Kota yang ramah dimulai dari jalan yang bisa dilalui tanpa turun ke aspal."],
   ["2026-12-26", "Berita", "Kelas Sore Dibuka untuk Pekerja Sif", "industri", "Pelajaran dimulai pukul lima sore dan diulang pada akhir pekan."],
-  ["2026-12-26", "Berita", "Jam Layanan Kelurahan Bertambah Setiap Sabtu", "pelabuhan", "Warga yang bekerja di hari biasa bisa mengurus surat pada akhir pekan."],
+  ["2026-12-26", "Berita", "Kucing Dermaga yang Hafal Jam Kapal Pertama", "pelabuhan", "Setiap pagi ia sudah duduk di tepi dermaga sebelum penumpang datang."],
   ["2026-12-26", "Ekonomi & Bisnis", "Cara Pekerja Pabrik Mengatur Gaji Bulanan", "laut", "Kos, kiriman ke kampung, dan tabungan dibagi pada hari yang sama."],
   ["2026-12-26", "Musik & Film", "Film Pendek yang Dibuat dengan Satu Ponsel", "tari", "Pemainnya teman sekantor, lampunya lampu belajar."],
   ["2026-12-25", "Opini", "Kota Pendatang, Rumah Siapa?", "pelabuhan", "Hampir semua orang di sini pernah ditanya asalnya dari mana."],

@@ -66,7 +66,10 @@ export default function PanelMenu({ id, path, tutup }: Props) {
               <li key={t.href}>
                 <Link href={t.href} prefetch={false} onClick={tutup}>
                   <Image src={t.gambar} alt="" width={180} height={120} unoptimized />
-                  <span>{t.judul}</span>
+                  <span>
+                    {t.contoh && <small>Contoh · </small>}
+                    {t.judul}
+                  </span>
                 </Link>
               </li>
             ))}

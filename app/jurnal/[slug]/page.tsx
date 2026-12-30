@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = await cariTulisan(slug);
   return t
-    ? { title: t.judul, description: t.ringkasan, authors: [{ name: t.penulis }], ...(t.contoh ? { robots: { index: false, follow: false } } : {}) }
+    ? { title: t.contoh ? `Contoh: ${t.judul}` : t.judul, description: t.ringkasan, authors: [{ name: t.penulis }], ...(t.contoh ? { robots: { index: false, follow: false } } : {}) }
     : {};
 }
 

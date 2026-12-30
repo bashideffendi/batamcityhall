@@ -19,21 +19,24 @@ export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; 
   const opini = rubrik?.kelompok === "opini";
   return (
     <article className="bch-page bch-tulisan">
-      <JsonLd
-        data={grafLd(
-          artikel({
-            jenis: opini ? "OpinionNewsArticle" : "NewsArticle",
-            judul: t.judul,
-            ringkasan: t.ringkasan,
-            tanggal: t.tanggal,
-            diperbarui: t.diperbarui,
-            gambar: [t.gambar, `/jurnal/${t.slug}/opengraph-image`],
-            alamat: `/jurnal/${t.slug}`,
-            penulis: t.penulis,
-          }),
-          organisasi(),
-        )}
-      />
+      {/* Tulisan contoh tidak diumumkan ke mesin pencari sebagai berita. */}
+      {!t.contoh && (
+        <JsonLd
+          data={grafLd(
+            artikel({
+              jenis: opini ? "OpinionNewsArticle" : "NewsArticle",
+              judul: t.judul,
+              ringkasan: t.ringkasan,
+              tanggal: t.tanggal,
+              diperbarui: t.diperbarui,
+              gambar: [t.gambar, `/jurnal/${t.slug}/opengraph-image`],
+              alamat: `/jurnal/${t.slug}`,
+              penulis: t.penulis,
+            }),
+            organisasi(),
+          )}
+        />
+      )}
       <header>
         <Remah
           jejak={[
@@ -66,7 +69,7 @@ export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; 
             )}
           </span>
         </p>
-        {t.contoh && <p className="bch-tulisan-opini">Tulisan contoh. Isinya karangan untuk melihat tampilan dan tidak ikut tayang.</p>}
+        {t.contoh && <p className="bch-tulisan-opini">Tulisan contoh. Isinya karangan, bukan kejadian sungguhan.</p>}
         {opini && <p className="bch-tulisan-opini">Opini adalah pendapat penulisnya, bukan sikap redaksi Barelang.co.</p>}
       </header>
       <figure className="bch-tulisan-gambar">

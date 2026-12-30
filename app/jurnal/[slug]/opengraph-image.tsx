@@ -13,5 +13,5 @@ export default async function Gambar({ params }: { params: Promise<{ slug: strin
   const { slug } = await params;
   const t = (await semuaTulisan()).find((x) => x.slug === slug);
   if (!t) return new Response("Tidak ditemukan", { status: 404 });
-  return kartuBagikan({ kicker: t.rubrik, judul: t.judul, gambar: await sumberGambar(t.gambar) });
+  return kartuBagikan({ kicker: t.contoh ? "Tulisan Contoh" : t.rubrik, judul: t.judul, gambar: await sumberGambar(t.gambar) });
 }

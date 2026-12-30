@@ -33,8 +33,8 @@ Folder `C:\proyek\batamcityhall` (salinan lama `Desktop\batam-city-hall` terting
 | Sesi cloud | Node di cloud butuh `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` untuk menjangkau sumber data. Browser Playwright versi proyek tidak ada di cloud: pakai `executablePath: "/opt/pw-browsers/chromium"` lewat config lokal yang tidak di-commit |
 | Tes | `npm test`; `npm run build` lalu `npx playwright test --workers=3 --timeout=90000`. Matikan dulu `next start` lama di port 3100. Di Windows, menghentikan tugas latar tidak ikut mematikan proses `node` anaknya: cek port dan matikan prosesnya sebelum build, karena server lama yang masih hidup saat build bisa menyajikan halaman versi lama |
 | Gempa dan peringatan dini CAP | Jalan dengan data BMKG asli. `/api/gempa`, `/api/peringatan-cuaca`, `/cuaca/gempa`, `/cuaca/peringatan`, baris di kotak Hari Ini, poligon di radar |
-| Tampilan | Disetujui pemilik 30 Des 2026, ada di komputer pengembang dan belum tayang (izin menayangkan belum diberikan): model Mojok, hitam putih dengan aksen kuning, ilustrasi komik buatan Codex. Aturannya di PEDOMAN blok "Tampilan media dan rubrik". Untuk melihat susunan yang penuh, build dengan `TULISAN_CONTOH=1`; e2e dijalankan tanpa itu |
-| Beranda | Peta isometrik di atas, tulisan utama dan Hari Ini dengan radar, lalu tulisan per rubrik (`app/page.tsx`, `features/hari-ini/media.css`). Tulisan aslinya baru satu (Nongsa 1829), jadi perlu diisi sebelum ditayangkan |
+| Tampilan | Tayang sejak 30 Des 2026 atas izin pemilik, bersama tulisan contoh yang bertanda Contoh: model Mojok, hitam putih dengan aksen kuning, ilustrasi komik buatan Codex. Aturannya di PEDOMAN blok "Tampilan media dan rubrik". Tulisan contoh dimatikan dengan `TULISAN_CONTOH=0` (dipakai untuk build e2e), dan dihapus begitu tulisan asli cukup |
+| Beranda | Peta isometrik di atas, tulisan utama dan Hari Ini dengan radar, lalu tulisan per rubrik (`app/page.tsx`, `features/hari-ini/media.css`). Tulisan aslinya baru satu (Nongsa 1829); sisanya tulisan contoh |
 | Menulis Jurnal | Pakai skill pengguna `produksi-berita` (`~/.claude/skills/produksi-berita/`, sengaja di luar repo situs). Draf ke `konten/draf/` (tidak ikut git), diperiksa `node ~/.claude/skills/produksi-berita/scripts/periksa-naskah.mjs <draf>` dari akar repo. Terbit hanya setelah pemilik setuju |
 | `docs/COVERAGE.md` | Tanpa `[ ]`. Butir `[-] ditunda` menyimpan syaratnya |
 | `scripts/dev/build-coverage.mjs` | Jangan dijalankan lagi: akan menimpa centang |
@@ -49,7 +49,7 @@ Yang tersisa:
 
 1. **Koordinat.** Pemilik mengisi `data/koordinat_perlu_diisi.xlsx`. Masukkan dengan `python tools/impor_lembar_koordinat.py <berkas>`, butuh `pip install openpyxl`. Coba dulu dengan `--coba`. Buat ulang lembarnya dengan `tools/buat_lembar_koordinat.py`, butuh `xlsxwriter`.
 2. **Dashboard.** Layar dashboard Jurnal disetujui pemilik 29 Des 2026. Penyimpanan PostgreSQL dan login admin sudah dibuat dan teruji di komputer pengembang; Supabase tidak dipakai. Yang tersisa, menunggu pemilik:
-   - VPS dan izin memasang serta menayangkan. Langkahnya di `docs/BASISDATA.md`;
+   - VPS dan izin memasangnya. Kodenya sudah ikut tayang tetapi tertutup sampai `DATABASE_URL` terisi. Langkahnya di `docs/BASISDATA.md`;
    - gambar unggahan dan cadangan harian ke Cloudflare R2. Sampai itu gambar ada di tabel `berkas`, dan alamatnya di tulisan tidak perlu berubah saat pindah;
    - tombol Terbitkan Perubahan di Data Makanan, yang masih memanggil Railway;
    - penghapusan cadangan yang lebih tua dari 30 hari, dipasang bersama VPS-nya, karena Privasi menjanjikannya.

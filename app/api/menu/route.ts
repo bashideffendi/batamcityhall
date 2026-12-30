@@ -9,12 +9,13 @@ export const revalidate = 300;
 
 const JUMLAH = 4;
 const SAMPUL_POSTER = { penduduk: "kampung", laut: "laut", wisman: "pelabuhan", darurat: "jalan", makan: "makan" };
-export type KartuMenu = { href: string; judul: string; gambar: string };
+export type KartuMenu = { href: string; judul: string; gambar: string; contoh?: true };
 
 const kartu = (t: Tulisan): KartuMenu => ({
   href: `/jurnal/${t.slug}`,
   judul: t.judul,
   gambar: salinanKecil(t.gambar) ?? versiIlustrasi(t.gambar),
+  ...(t.contoh ? { contoh: true as const } : {}),
 });
 
 export async function GET() {

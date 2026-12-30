@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2026-12-30 · Tampilan media: hitam putih, menu rubrik, dan peta tetap di atas (belum ditayangkan)
+## 2026-12-30 · Tampilan media: hitam putih, menu rubrik, dan peta tetap di atas
 
 Permintaan pemilik: rubrik ditonjolkan, model seperti Mojok, warna hitam putih seperti Museum MACAN dengan aksen. Aturannya di `docs/PEDOMAN.md`, blok Tampilan media dan rubrik.
 
@@ -16,7 +16,7 @@ Permintaan pemilik: rubrik ditonjolkan, model seperti Mojok, warna hitam putih s
 - **Feri Hari Ini** menjadi diagram garis waktu per rute dengan kapal berikutnya. Tabel lama ada di Lihat sebagai Tabel. Harga dan lama perjalanan satu baris per rute.
 - **Semua ilustrasi baru** buatan Codex dalam gaya komik editorial: 63 ikon, 32 hidangan, 4 panduan makan, dan sampul Nongsa 1829. Ikon dan ilustrasi cat air yang tidak dipakai dihapus dari `public/grafis/`.
 - **Jarak, garis judul, sudut, dan kisi** disamakan di semua halaman, juga untuk tampilan gelap dan ponsel.
-- **Tulisan contoh** untuk melihat susunan di komputer pengembang (`TULISAN_CONTOH=1`); di server tidak pernah tampil.
+- **Tulisan contoh** ikut tayang sementara atas izin pemilik (30 Des 2026). Bertanda Contoh di kartu, menu, Baca Juga, judul tab, dan kartu bagikan; tidak masuk sitemap, RSS, dan data terstruktur, dan halamannya `noindex`. Dimatikan dengan `TULISAN_CONTOH=0`.
 - `features/berita/BeritaWidget.tsx` dan gaya yang tidak dipakai dihapus.
 
 ## 2026-12-30 · Rubrik Jurnal dan infografik di dalam tulisan (belum ditayangkan)

@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ENTRI_FERI } from "@/features/jalan/feri-data";
 import { garisWaktu, teksMenitLagi } from "@/features/jalan/feri-terakhir";
+import { GET as menu } from "@/app/api/menu/route";
 import { PAKAI_CONTOH, TULISAN_CONTOH } from "@/features/jurnal/contoh";
-import { TULISAN } from "@/features/jurnal/data";
+import { bacaJuga, TULISAN } from "@/features/jurnal/data";
+import { semuaTulisan, tulisanTerbit } from "@/features/konten/baca";
 import type { ForecastSlot } from "@/features/langit-laut/lib/api-types";
 import { CAMS, kameraDekat, MAPPED_CAMS, UNMAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
 import { ikonCuaca, kondisiKini, malamWib, slotKini } from "@/features/langit-laut/lib/ikon-cuaca";
@@ -142,8 +144,23 @@ describe("kamera terdekat", () => {
 });
 
 describe("tulisan contoh", () => {
-  it("mati kecuali diminta, dan tidak pernah berada di data tulisan asli", () => {
-    expect(PAKAI_CONTOH).toBe(false);
+  it("tampil di halaman, tetapi tidak masuk sitemap dan RSS", async () => {
+    expect(PAKAI_CONTOH).toBe(true);
+    expect((await semuaTulisan()).some((t) => t.contoh)).toBe(true);
+    expect((await tulisanTerbit()).some((t) => t.contoh || t.slug.startsWith("contoh-"))).toBe(false);
+  });
+
+  it("bertanda Contoh juga di menu dan Baca Juga", async () => {
+    const isi = Object.values((await (await menu()).json()) as Record<string, { href: string; contoh?: true }[]>).flat();
+    const contoh = isi.filter((k) => k.href.startsWith("/jurnal/contoh-"));
+    expect(contoh.length).toBeGreaterThan(0);
+    for (const k of contoh) expect(k.contoh, k.href).toBe(true);
+    for (const b of bacaJuga(TULISAN[0], await semuaTulisan(), [])) {
+      if (b.href.startsWith("/jurnal/contoh-")) expect(b.jenis).toMatch(/^Contoh · /);
+    }
+  });
+
+  it("tidak pernah berada di data tulisan asli", () => {
     const asli = new Set(TULISAN.map((t) => t.slug));
     for (const t of TULISAN_CONTOH) {
       expect(asli.has(t.slug), t.slug).toBe(false);
