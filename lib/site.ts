@@ -189,7 +189,7 @@ export const BAGIAN: Bagian[] = [
   },
   {
     id: "sejarah",
-    nama: "Sejarah",
+    nama: "Tentang Batam",
     href: "/cerita",
     lede: "Sejarah, kampung tua, nama jalan, dan budaya Melayu",
     aktifDi: ["/cerita"],
@@ -248,7 +248,7 @@ const tautan = (id: string): ButirMenu => {
 };
 const isiBagian = (id: string): ButirMenu[] => bagianDari(id).isi.map(({ label, href }) => ({ label, href, induk: id }));
 const ALAMAT_ANGKA = "/cerita/angka";
-/** Kamus tidak masuk menu (pemilik, 30 Des 2026). Jalannya dari halaman Sejarah dan Kata Hari Ini di beranda. */
+/** Kamus tidak masuk menu (pemilik, 30 Des 2026). Jalannya dari halaman Tentang Batam dan Kata Hari Ini di beranda. */
 const ALAMAT_KAMUS = "/cerita/kamus";
 
 const menuBagian = (id: string, isi: ButirMenu[] = isiBagian(id)): Menu => {

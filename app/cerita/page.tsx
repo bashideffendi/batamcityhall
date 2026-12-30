@@ -3,7 +3,7 @@ import KisiPintu from "@/components/site/KisiPintu";
 import PembukaBagian from "@/components/site/PembukaBagian";
 
 export const metadata: Metadata = {
-  title: "Sejarah",
+  title: "Tentang Batam",
   description: "Sejarah Batam, kampung tua, nama jalan, budaya Melayu, dan kamus.",
 };
 
@@ -17,8 +17,8 @@ const PINTU = [
   { href: "/cerita/angka", nama: "Batam dalam Angka", ikon: "angka", ket: "Penduduk, wisatawan, dan investasi" },
 ];
 
-/** Halaman Sejarah di baris info kota. Isinya tetap; tulisan yang terus terbit ada di rubrik Asal-Usul (/asal-usul). */
-export default function Sejarah() {
+/** Halaman Tentang Batam di baris info kota. Isinya tetap; tulisan yang terus terbit ada di rubrik Sejarah dan Asal-Usul. */
+export default function TentangBatam() {
   return (
     <div className="bch-page">
       <PembukaBagian id="sejarah" />

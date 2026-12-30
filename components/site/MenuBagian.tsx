@@ -11,7 +11,7 @@ const JEDA_TUTUP = 180;
 
 /**
  * Menu rubrik di sebelah logo: Berita, Liputan, Asal-Usul, Opini, Infografik. Rubrik yang ditunjuk memunculkan tulisan
- * terbarunya dengan gambar kecil (pemilik, 30 Des 2026). Hanya Liputan yang punya isi lain, yaitu delapan rubriknya, jadi hanya
+ * terbarunya dengan gambar kecil (pemilik, 30 Des 2026). Hanya Liputan yang punya isi lain, yaitu sembilan rubriknya, jadi hanya
  * Liputan yang punya tombol panah untuk keyboard. Esc menutup. Di ponsel panel tidak dipakai: tiap rubrik membuka
  * halamannya, dan rubrik Liputan tampil sebagai submenu di sana.
  */

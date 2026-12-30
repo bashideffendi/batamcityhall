@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: "Asal-Usul", description: KET, ...(ada ? {} : { robots: ROBOTS_KOSONG }) };
 }
 
-/** Rubrik Asal-Usul. Halaman yang isinya tetap (sejarah, kampung tua, nama jalan) ada di Sejarah, /cerita. */
+/** Rubrik Asal-Usul. Halaman yang isinya tetap (sejarah, kampung tua, nama jalan) ada di Tentang Batam, /cerita. */
 export default async function AsalUsul() {
   const [semua, tulisan, infografik] = await Promise.all([
     semuaTulisan(),

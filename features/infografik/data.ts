@@ -180,18 +180,19 @@ Belakangan mereka mampu membuat 3.000 genteng sebulan.`,
     gambar: {
       src: "/grafis/infografik/tiga-kano.webp",
       w: 1080,
-      h: 6192,
+      h: 6382,
       sampul: "/grafis/infografik/tiga-kano-sampul.webp",
       deskripsi: `September sampai Oktober 1943
 18 September: Enam orang turun dari kapal Krait di Pulau Panjang.
 22 September: Tiba di Pulau Dongas dan mengamati pelabuhan.
-24 September: Pindah ke Pulau Subar.
+24 September, malam: Serangan pertama dari Dongas batal karena arus.
+25 September, malam: Pindah ke Pulau Subar.
 26 September, malam: Memasuki pelabuhan dengan tiga kano.
 27 September, 05.15: Ranjau mulai meledak.
 2 Oktober: Krait menjemput para pendayung.
 10 Oktober: Polisi militer Jepang menggerebek sel tahanan sipil di Changi.
 19 Oktober: Krait tiba di Australia.
-Ada beberapa pulau bernama Subar. Kami belum bisa memastikan yang mana.
+Subar sekitar 4 mil di barat Pulau Sambu. Letaknya cocok dengan Pulau Subar di Kecamatan Belakang Padang.
 
 Siapa di kano mana
 Kano 1: Lyon dan Huston.
@@ -201,7 +202,7 @@ Nomor kano hanya untuk gambar ini. Lyon dan Huston terlihat oleh seorang awak Je
 
 Berapa kapal yang terkena
 7 kapal ditempeli ranjau.
-6 ledakan yang dicatat museum di Australia.
+6 atau 7: ledakan yang terdengar para pendayung, dari dua tempat berbeda.
 6 kapal yang ada catatannya, menurut peneliti Lynette Silver.
 Satu gambar mewakili satu kapal. BiblioAsia pada 2022 menulis tujuh kapal dilaporkan tenggelam atau rusak berat.
 
@@ -210,7 +211,7 @@ Akibatnya di Singapura
 15 di antaranya meninggal.
 Polisi militer Jepang mengira tahanan sipil di penjara Changi mendalangi serangan itu.`,
     },
-    sumber: "BiblioAsia, 2022 dan 2023; Museum Maritim Nasional Australia; Australian War Memorial; Hindsight, Angkatan Laut Australia, 2011; letak pulau menurut OpenStreetMap",
+    sumber: "BiblioAsia, 2022 dan 2023; Museum Maritim Nasional Australia; Australian War Memorial; Peter Cundall, 2012; John Brown, Warfare History Network; letak pulau menurut OpenStreetMap",
   },
   {
     slug: "takukon-buku-haiku-dari-kamp-rempang",

@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Sejarah"];
+const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Tentang Batam"];
 const RUBRIK = ["Berita", "Liputan", "Asal-Usul", "Opini", "Infografik"];
 const teksBersih = (d: string[]) => d.map((t) => t.trim());
 
@@ -90,7 +90,7 @@ test.describe("menu", () => {
     for (const [h, sel, nama] of [
       ["/cerita/angka", ".bch-menu-butir", "Infografik"],
       ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
-      ["/cerita/sejarah", ".bch-info-gulir", "Sejarah"],
+      ["/cerita/sejarah", ".bch-info-gulir", "Tentang Batam"],
       ["/asal-usul", ".bch-menu-butir", "Asal-Usul"],
     ]) {
       await page.goto(h);
@@ -118,7 +118,7 @@ test.describe("menu", () => {
     }
   });
 
-  test("layar lebar: dropdown Liputan berisi delapan rubrik dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
+  test("layar lebar: dropdown Liputan berisi sembilan rubrik dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
     test.skip(info.project.name === "hp", "di ponsel Liputan membuka halamannya");
     const kartu = { href: "/jurnal/tulisan-uji", judul: "Judul Uji Kuliner", gambar: "/grafis/kecil/cerita-nongsa.webp" };
     await page.route("**/api/menu", (r) => r.fulfill({ json: { kuliner: [kartu] } }));
@@ -130,6 +130,7 @@ test.describe("menu", () => {
     await expect(panel).toBeVisible();
     expect(teksBersih(await panel.locator(".rubrik a").allTextContents())).toEqual([
       "Batam Arus Bawah",
+      "Sejarah",
       "Ekonomi & Bisnis",
       "Teknologi",
       "Otomotif",
@@ -163,7 +164,7 @@ test.describe("menu", () => {
     await page.locator(".bch-menu").getByRole("link", { name: "Liputan", exact: true }).click();
     await expect(page).toHaveURL(/\/liputan$/);
     await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
-    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(9);
+    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(10);
   });
 
   test("rubrik yang belum punya tulisan tetap terbuka, dengan keterangan dan tanpa indeks", async ({ page }) => {
@@ -177,11 +178,11 @@ test.describe("menu", () => {
 
   test("submenu berisi halaman di dalam menunya dan menandai yang dibuka", async ({ page }) => {
     await page.goto("/cerita/nama-jalan");
-    const sub = page.locator('nav.bch-submenu[aria-label="Sejarah"]');
+    const sub = page.locator('nav.bch-submenu[aria-label="Tentang Batam"]');
     expect(teksBersih(await sub.locator("a").allTextContents())).toEqual(["Semua Topik", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"]);
     await expect(sub.locator('[aria-current="page"]')).toHaveText("Nama Jalan");
     await expect(sub.locator('[aria-current="page"]')).toBeInViewport();
-    // Kamus tidak masuk menu, tetapi pintunya ada di halaman Sejarah.
+    // Kamus tidak masuk menu, tetapi pintunya ada di halaman Tentang Batam.
     await page.goto("/cerita");
     await expect(page.locator('main a[href="/cerita/kamus"]')).toHaveCount(1);
   });

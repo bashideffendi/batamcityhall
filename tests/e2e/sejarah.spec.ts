@@ -21,7 +21,7 @@ test.describe("landing", () => {
   test("menaut ke enam sub-halaman, tulisannya ada di rubrik Asal-Usul, Batam Dulu disembunyikan", async ({ page }) => {
     await page.goto("/cerita");
     await expect(page.locator("main")).not.toContainText(/LOKET/i);
-    await expect(page.getByRole("heading", { level: 1, name: "Sejarah" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Tentang Batam" })).toBeVisible();
     for (const h of ["sejarah", "kampung-tua", "nama-jalan", "budaya", "kamus", "angka"]) {
       await expect(page.locator(`main a[href="/cerita/${h}"]`)).toHaveCount(1);
     }
