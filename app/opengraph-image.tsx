@@ -11,7 +11,7 @@ export default function Gambar() {
     kicker: "Batam, Rempang, Galang",
     judul: "Panduan Harian Kota Batam",
     // Pulau Batam ada di sisi kiri gambarnya.
-    gambar: "/grafis/sampul/barelang-1280.webp",
+    gambar: "/grafis/sampul/barelang-bagikan.webp",
     posisi: "left",
   });
 }

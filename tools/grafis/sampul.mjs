@@ -2,7 +2,8 @@
 // Purwarupa 9 Nov 2026 memakai dummy Harbour Bay (harbourbay_4096x2048.jpg). Peta final Barelang menyusul, jadi
 // ukuran sumber tidak dikunci: hasilnya selalu lebar layar 800/1280/1920/2560 (800 untuk HP, 20 Des 2026).
 // Sumber peta Barelang: bingkai lib/peta-sampul.ts dari ubin 1/64 versi yang tayang, laut tepinya = latar sampul.
-// Contoh: node tools/grafis/sampul.mjs sampul_sumber.png barelang
+// Sejak 30 Des 2026 lautnya tembus: sumber dari tools/peta/sampul_tembus.py. Ganti nama bila isinya berubah, karena
+// browser menyimpan gambar lama sampai sehari. Contoh: node tools/grafis/sampul.mjs sumber.png barelang-tembus
 import sharp from "sharp";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";

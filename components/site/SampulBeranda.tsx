@@ -28,8 +28,8 @@ export default function SampulBeranda() {
         <picture>
           {/* Gambar sudah diolah tools/grafis/sampul.mjs dan dipilih lewat <picture>, jadi tidak lewat next/image. */}
           <img
-            src="/grafis/sampul/barelang-1920.webp"
-            srcSet={srcset("barelang", LEBAR)}
+            src="/grafis/sampul/barelang-tembus-1920.webp"
+            srcSet={srcset("barelang-tembus", LEBAR)}
             sizes="(min-width: 1024px) 84vh, 100vw"
             width={1920}
             height={1285}
