@@ -8,7 +8,6 @@ import JsonLd from "@/components/site/JsonLd";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import Cuplikan from "@/features/infografik/Cuplikan";
 import IsiInfografik from "@/features/infografik/IsiInfografik";
-import Poster from "@/features/infografik/Poster";
 import "@/features/infografik/infografik.css";
 import KakiTulisan from "@/features/jurnal/KakiTulisan";
 import "@/features/jurnal/tulisan.css";
@@ -46,7 +45,7 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
             judul: i.judul,
             ringkasan: i.ringkasan,
             tanggal: i.tanggal,
-            gambar: [...(i.gambar ? [i.gambar.src] : []), `/infografik/${i.slug}/opengraph-image`],
+            gambar: [i.gambar.src, `/infografik/${i.slug}/opengraph-image`],
             alamat: `/infografik/${i.slug}`,
             penulis: i.penulis,
           }),
@@ -68,31 +67,23 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
         </span>
       </p>
       <figure className="ig-figur">
-        {i.poster ? (
-          <Poster id={i.poster} />
-        ) : (
-          i.gambar && (
-            <>
-              <Image
-                src={i.gambar.src}
-                alt={`Infografik: ${i.judul}`}
-                aria-describedby="ig-isi-teks"
-                width={i.gambar.w}
-                height={i.gambar.h}
-                unoptimized
-                priority
-              />
-              <figcaption>
-                <a href={i.gambar.src} className="bch-aksi" target="_blank" rel="noopener noreferrer">
-                  Buka Gambar Penuh
-                </a>
-              </figcaption>
-            </>
-          )
-        )}
+        <Image
+          src={i.gambar.src}
+          alt={`Infografik: ${i.judul}`}
+          aria-describedby="ig-isi-teks"
+          width={i.gambar.w}
+          height={i.gambar.h}
+          unoptimized
+          priority
+        />
+        <figcaption>
+          <a href={i.gambar.src} className="bch-aksi" target="_blank" rel="noopener noreferrer">
+            Buka Gambar Penuh
+          </a>
+        </figcaption>
       </figure>
       <section className="ig-isi" aria-labelledby="ig-isi">
-        <h2 id="ig-isi">{i.poster ? "Angkanya dalam Tabel" : "Isi Infografik dalam Teks"}</h2>
+        <h2 id="ig-isi">Isi Infografik dalam Teks</h2>
         <IsiInfografik i={i} id="ig-isi-teks" />
         {i.sumber && <p className="ig-sumber">Data dari {i.sumber}</p>}
       </section>

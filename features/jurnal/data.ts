@@ -1,5 +1,5 @@
 import tulisanRaw from "@/data/jurnal/tulisan.json";
-import type { Dok } from "./dok";
+import type { Blok, Dok } from "./dok";
 
 export type Tulisan = {
   slug: string;
@@ -22,7 +22,7 @@ export type Tulisan = {
   /** Ukuran gambar unggahan. Gambar di repo semuanya 1200 x 800. */
   ukuranGambar?: { w: number; h: number };
   isi: string[];
-  /** Isi lengkap dengan subjudul, kutipan, tautan, dan gambar. Hanya tulisan dari dashboard. */
+  /** Isi lengkap dengan subjudul, kutipan, tautan, gambar, dan infografik. Tulisan dari dashboard, atau tulisan di repo yang berinfografik. */
   dok?: Dok;
   /** Waktu terbit lengkap dengan zona. Hanya tulisan dari dashboard. */
   waktu?: string;
@@ -38,8 +38,22 @@ export type Tulisan = {
 
 export type BacaJuga = { judul: string; href: string; jenis: string };
 
+/** Tulisan di repo: isinya paragraf biasa, dan infografik disisipkan menurut alamatnya. */
+type TulisanRepo = Omit<Tulisan, "isi" | "dok"> & { isi: (string | { infografik: string })[] };
+
+function dariRepo({ isi, ...t }: TulisanRepo): Tulisan {
+  const paragraf = isi.filter((b) => typeof b === "string");
+  if (paragraf.length === isi.length) return { ...t, isi: paragraf };
+  const content = isi.map((b): Blok =>
+    typeof b === "string"
+      ? { type: "paragraph", content: [{ type: "text", text: b }] }
+      : { type: "infografik", attrs: { slug: b.infografik } },
+  );
+  return { ...t, isi: paragraf, dok: { type: "doc", content } };
+}
+
 /** Terbaru lebih dulu. */
-export const TULISAN: Tulisan[] = [...(tulisanRaw as Tulisan[])].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+export const TULISAN: Tulisan[] = (tulisanRaw as TulisanRepo[]).map(dariRepo).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 
 export const cariTulisan = (slug: string) => TULISAN.find((t) => t.slug === slug);
 
@@ -53,13 +67,17 @@ export function bacaJuga(
   jumlah = 3,
 ): BacaJuga[] {
   const lain = semua.filter((x) => x.slug !== t.slug);
+  // Infografik yang sudah tampil di dalam tulisannya tidak ditawarkan lagi.
+  const diTulisan = new Set(t.dok?.content.flatMap((b) => (b.type === "infografik" ? [b.attrs.slug] : [])));
   const otomatis: BacaJuga[] = [
     ...[...lain.filter((x) => x.rubrik === t.rubrik), ...lain.filter((x) => x.rubrik !== t.rubrik)].map((x) => ({
       judul: x.judul,
       href: `/jurnal/${x.slug}`,
       jenis: x.contoh ? `Contoh · ${x.rubrik}` : x.rubrik,
     })),
-    ...infografik.map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })),
+    ...infografik
+      .filter((i) => !diTulisan.has(i.slug))
+      .map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })),
   ];
   // Tulisan dan infografik pilihan bisa ditarik atau berganti judul sesudah dipilih, jadi dicocokkan dengan yang tayang.
   const tayang = new Map(otomatis.map((b) => [b.href, b]));

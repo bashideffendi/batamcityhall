@@ -75,6 +75,14 @@ const nextConfig: NextConfig = {
       { source: "/cerita/kalender", destination: "/things-to-do", permanent: true },
       { source: "/cerita/komunitas", destination: "/komunitas", permanent: true },
       { source: "/info/berita", destination: "/berita", permanent: true },
+      // Infografik lama yang digambar dari data dihapus pemilik (30 Des 2026). Angkanya tetap ada di halaman ini.
+      ...["penduduk-batam-dari-1965", "batam-sebagian-besar-laut", "wisman-batam-2025"].map((s) => ({
+        source: `/infografik/${s}`,
+        destination: "/cerita/angka",
+        permanent: true,
+      })),
+      { source: "/infografik/lima-nomor-darurat", destination: "/info/darurat", permanent: true },
+      { source: "/infografik/peta-rasa-batam", destination: "/makan/hidangan", permanent: true },
       { source: "/main", destination: "/kartu-pos", permanent: true },
       { source: "/main/kartu-pos", destination: "/kartu-pos", permanent: true },
       { source: "/main/singapura-atau-nagoya", destination: "/jalan/feri", permanent: true },

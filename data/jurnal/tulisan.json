@@ -1,5 +1,40 @@
 [
   {
+    "slug": "asal-nama-teh-obeng",
+    "judul": "Dua Cerita di Balik Nama Teh Obeng di Batam",
+    "penulis": "Redaksi Barelang.co",
+    "tanggal": "2026-12-30",
+    "rubrik": "Kuliner",
+    "topik": "Makanan",
+    "ringkasan": "Penjelasan yang paling masuk akal datang dari bahasa Hokkien. Ada juga cerita tentang penjual yang memasukkan es ke gelas dengan obeng sungguhan.",
+    "gambar": "/grafis/cerita-teh-obeng.webp",
+    "ketGambar": "Ilustrasi: Istimewa",
+    "isi": [
+      "Konon, dulu penjual minuman memasukkan es ke gelas teh dengan obeng. Esnya berupa bongkahan kecil yang berlubang di tengah. Suara Batam mencatat cerita tersebut pada 2021 sebagai salah satu asal nama teh obeng, sambil mengakui bahwa kedengarannya aneh.",
+      "Penjelasan lain datang dari bahasa Hokkien. O berarti hitam, peng berarti es. Orang yang memesan teh-o-peng ingin teh tanpa susu yang diberi es. Menurut Suara Batam, sebutan itu dibawa penjaja minuman Tionghoa dari Singapura. Di lidah orang Melayu, o-peng lama-kelamaan menjadi obeng.",
+      "Di kedai kopi Singapura, sebutan yang hampir sama bisa menghasilkan minuman yang berbeda. Teh saja berarti teh dengan susu kental manis dan gula. Teh peng adalah teh susu pakai es. Kalau yang dipesan teh-o-peng, yang datang es teh manis tanpa susu.",
+      "Di Batam huruf O bisa punya arti lain lagi. GoWest menulis pada 2023 bahwa kopi O di sini lazim dipahami sebagai kopi tanpa gula.",
+      "Good News From Indonesia menulis bahwa minuman itu semula disebut teh apeng, lalu teh openg, sebelum menjadi teh obeng. Kajian bahasa yang memastikannya belum ditemukan.",
+      "Es teh manis tanpa susu ada juga di Singapura dan Malaysia. Yang khas di sini cara menulisnya. Kami belum menemukan catatan tentang kapan kata obeng mulai muncul di papan menu kedai kopi Batam. Mungkin jawabannya ada di foto lama seseorang, pada daftar harga yang ikut terpotret di belakang meja.",
+      {
+        "infografik": "teh-teh-peng-teh-o-peng"
+      }
+    ],
+    "rujukan": [
+      "“Asal Usul Teh Obeng, Minuman Khas Kota Batam yang Melegenda Hingga Dunia”, Suara Batam, 15 Agustus 2021. Memuat cerita obeng sungguhan dan penjelasan dari bahasa Hokkien.",
+      "“Mengenal Teh Obeng Khas Kepulauan Riau”, Good News From Indonesia, 5 Juni 2020. Memuat urutan teh apeng, teh openg, dan teh obeng.",
+      "“Singapore Kopitiam Culture”, Remember Singapore, 17 Februari 2011. Memuat arti teh, teh peng, dan teh-o-peng di kedai kopi Singapura.",
+      "GoWest, 2023. Memuat arti kopi O di Batam."
+    ],
+    "terkait": [
+      {
+        "judul": "Kamus Batam",
+        "href": "/cerita/kamus",
+        "jenis": "Kamus"
+      }
+    ]
+  },
+  {
     "slug": "nongsa-dan-mandat-1829",
     "judul": "Nongsa dan Mandat 18 Desember 1829",
     "penulis": "Redaksi Barelang.co",

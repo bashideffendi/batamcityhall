@@ -25,14 +25,17 @@ async function isiGambar(src: string | Buffer): Promise<Buffer | null> {
   return berkas.startsWith(PUBLIK + sep) ? readFile(berkas) : null;
 }
 
+/** Bagian gambar yang dipertahankan. "utuh": tidak dipotong, sisa kotaknya diisi warna pojok gambarnya. */
+type Posisi = "top" | "left" | "centre" | "utuh";
+
 /** Potongan gambar sebagai data URI JPEG. Satori tidak membaca WebP. Gagal: kartu tetap jadi, tanpa gambar. */
-async function potongan(src: string | Buffer | null | undefined, w: number, h: number, posisi: "top" | "left" | "centre") {
+async function potongan(src: string | Buffer | null | undefined, w: number, h: number, posisi: Posisi) {
   if (!src) return null;
   try {
     const isi = await isiGambar(src);
     if (!isi) return null;
     const jpeg = await sharp(isi)
-      .resize(w, h, { fit: "cover", position: posisi })
+      .resize(w, h, posisi === "utuh" ? { fit: "contain", background: await warnaPojok(isi) } : { fit: "cover", position: posisi })
       .flatten({ background: "#ffffff" })
       .jpeg({ quality: 88 })
       .toBuffer();
@@ -43,6 +46,11 @@ async function potongan(src: string | Buffer | null | undefined, w: number, h: n
   }
 }
 
+async function warnaPojok(isi: Buffer) {
+  const [r, g, b] = await sharp(isi).extract({ left: 0, top: 0, width: 1, height: 1 }).flatten({ background: "#ffffff" }).raw().toBuffer();
+  return { r, g, b };
+}
+
 /** Judul panjang mengecil supaya tetap muat. */
 export const ukuranJudul = (judul: string) =>
   judul.length <= 38 ? 68 : judul.length <= 70 ? 56 : judul.length <= 110 ? 46 : 38;
@@ -51,10 +59,7 @@ export async function kartuBagikan(k: {
   kicker: string;
   judul: string;
   gambar?: string | Buffer | null;
-  /** Bagian gambar yang dipertahankan saat dipotong. */
-  posisi?: "top" | "left" | "centre";
-  /** Angka kunci infografik bawaan, menggantikan gambar. */
-  sorotan?: { angka: string; ket: string };
+  posisi?: Posisi;
 }): Promise<Response> {
   const [serif, sans, tebal, gambar] = await Promise.all([
     huruf("newsreader", "newsreader-latin-600-normal.woff"),
@@ -105,31 +110,6 @@ export async function kartuBagikan(k: {
       {gambar && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={gambar} alt="" width={LEBAR_GAMBAR} height={UKURAN_BAGIKAN.height} />
-      )}
-      {!gambar && k.sorotan && (
-        <div
-          style={{
-            width: LEBAR_GAMBAR,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: 40,
-            background: "#F4EFE6",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "Tebal",
-              fontSize: k.sorotan.angka.length > 6 ? 84 : 128,
-              letterSpacing: "-0.04em",
-              color: "#0B5C8C",
-            }}
-          >
-            {k.sorotan.angka}
-          </div>
-          <div style={{ display: "flex", marginTop: 12, fontSize: 28, lineHeight: 1.3 }}>{k.sorotan.ket}</div>
-        </div>
       )}
     </div>,
     {

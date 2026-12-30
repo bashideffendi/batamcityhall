@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { agendaBelumLewat, gabungInfografik, infografikDariBaris, lokerBelumLewat } from "@/features/konten/baca";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
-import { faktaInfografik } from "@/features/sejarah/angka";
 import { SkemaNewsletter } from "@/features/tukang/skema";
 import { buatSlug, SkemaAgenda, SkemaAksiKonten, SkemaInfografik, SkemaLoker, SkemaUbahanFoodCourt, SkemaUbahanMakan } from "@/features/konten/skema";
 import { memoriKosong, storeContoh, type BarisAgenda, type BarisLoker } from "@/features/konten/store";
@@ -228,19 +227,7 @@ describe("infografik", () => {
     const gabung = gabungInfografik(INFOGRAFIK_REPO, [db]);
     expect(gabung).toHaveLength(INFOGRAFIK_REPO.length);
     expect(gabung[0]).toMatchObject({ slug: INFOGRAFIK_REPO[0].slug, gambar: { deskripsi: "Isi dalam teks." } });
-    expect(gabung[0].poster).toBeUndefined();
-  });
-
-  it("angka poster sama dengan data Batam dalam Angka", () => {
-    expect(faktaInfografik()).toMatchObject({
-      dukcapil: "1.394.459",
-      bps: "1.296.960",
-      perairan: "2.791,09 km²",
-      daratan: "1.038,84 km²",
-      wisman: "1.613.202",
-      singapura: "789.674",
-      malaysia: "418.330",
-    });
+    expect(gabung[0].gambar.sampul).toBeUndefined();
   });
 
   it("alamat infografik bawaan unik", () => {

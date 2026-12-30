@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const TULISAN = "/jurnal/nongsa-dan-mandat-1829";
-const POSTER = "/infografik/penduduk-batam-dari-1965";
+const POSTER = "/infografik/teh-teh-peng-teh-o-peng";
 
 const ld = (page: Page) =>
   page.evaluate(() =>
@@ -56,20 +56,6 @@ test("tulisan: ponsel mengambil gambar kecil", async ({ page }, info) => {
   test.skip(info.project.name !== "hp");
   await page.goto(TULISAN);
   await expect(page.locator("article figure img")).toHaveAttribute("srcset", /kecil\/cerita-nongsa\.webp(\?v=[\w-]+)? 768w/);
-});
-
-test("infografik: teks poster terbaca, angkanya ada dalam tabel", async ({ page }) => {
-  await page.goto(POSTER);
-  const kecil = await page.locator(".ig-figur .ig-poster").evaluate((p) =>
-    [...p.querySelectorAll("*")]
-      .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
-      .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 12)
-      .map((e) => e.className),
-  );
-  expect(kecil).toEqual([]);
-  const tabel = page.getByRole("table");
-  await expect(tabel.getByRole("rowheader").first()).toHaveText("1965");
-  await expect(tabel).toContainText("1.394.459");
 });
 
 for (const [alamat, kartu] of [
@@ -130,7 +116,7 @@ test("papan ketik: elemen yang difokus tidak tertutup menu lengket", async ({ pa
   }
 });
 
-for (const alamat of [TULISAN, POSTER, "/infografik", "/jurnal"]) {
+for (const alamat of [TULISAN, "/jurnal/asal-nama-teh-obeng", POSTER, "/infografik", "/jurnal"]) {
   for (const tema of ["light", "dark"] as const) {
     test(`${alamat} lolos axe, tema ${tema}`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("bch-theme", t), tema);

@@ -167,11 +167,11 @@ describe("tampilan isi di halaman publik", () => {
   });
 
   it("infografik tampil dengan judul dan isinya sebagai teks, yang tidak dikenal dilewati", () => {
-    const h = html(bersihkanDok(dok({ type: "infografik", attrs: { slug: "penduduk-batam-dari-1965" } }, { type: "infografik", attrs: { slug: "sudah-dihapus" } })));
+    const h = html(bersihkanDok(dok({ type: "infografik", attrs: { slug: INFOGRAFIK_REPO[0].slug } }, { type: "infografik", attrs: { slug: "sudah-dihapus" } })));
     expect(h.match(/<figure/g)).toHaveLength(1);
-    expect(h).toContain('href="/infografik/penduduk-batam-dari-1965"');
+    expect(h).toContain(`href="/infografik/${INFOGRAFIK_REPO[0].slug}"`);
     expect(h).toContain("<summary>Isi Infografik dalam Teks</summary>");
-    expect(h).toContain("<table");
+    expect(h).toContain(INFOGRAFIK_REPO[0].gambar.deskripsi);
   });
 
   it("teks berisi tanda HTML tidak menjadi HTML", () => {
@@ -427,7 +427,8 @@ describe("gabungan dengan tulisan di repo", () => {
     expect(hasil.filter((x) => x.slug === TULISAN[0].slug).map((x) => x.judul)).toEqual(["Versi Baru"]);
     const pagi = { ...t, slug: "pagi" };
     const siang = { ...t, slug: "siang", waktu: "2026-12-29T13:00:00+07:00" };
-    expect(gabungTulisan(TULISAN, [pagi, siang]).map((x) => x.slug).slice(0, 2)).toEqual(["siang", "pagi"]);
+    const urut = gabungTulisan(TULISAN, [pagi, siang]).map((x) => x.slug).filter((x) => x === "siang" || x === "pagi");
+    expect(urut).toEqual(["siang", "pagi"]);
   });
 
   it("gambar, keterangan, dan teks alternatif terbawa ke halaman", () => {

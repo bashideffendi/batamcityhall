@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { daftarKata } from "@/features/budaya/data";
 import { DATASET } from "@/features/dataset/data";
-import { angkaBeranda, keAngka } from "@/features/hari-ini/angka-beranda";
 import { indeksKata, ringkasKata, tanggalWib } from "@/features/hari-ini/kata-hari-ini";
-import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { ENTRI_FERI } from "@/features/jalan/feri-data";
 import {
   keberangkatanBerikutnya,
@@ -85,26 +83,7 @@ describe("Feri ke Singapura di beranda", () => {
   });
 });
 
-describe("Batam dalam Angka di beranda", () => {
-  const angka = angkaBeranda();
-
-  it("empat angka, masing-masing menaut ke halaman yang ada", () => {
-    expect(angka).toHaveLength(4);
-    const slug = new Set(INFOGRAFIK_REPO.map((i) => `/infografik/${i.slug}`));
-    for (const a of angka) if (a.href.startsWith("/infografik/")) expect(slug.has(a.href), a.href).toBe(true);
-  });
-
-  it("angka dihitung dari data, bukan diketik", () => {
-    expect(keAngka("2.791,09 km²")).toBeCloseTo(2791.09);
-    expect(keAngka("1.394.459")).toBe(1394459);
-    const [penduduk, laut, wisman, kecamatan] = angka;
-    expect(penduduk.nilai).toBe("1,30—1,39 juta");
-    expect(laut.nilai).toBe("±73%");
-    expect(wisman.nilai).toBe("1.613.202");
-    expect(kecamatan.nilai).toBe("12");
-    expect(kecamatan.ket).toBe("64 kelurahan");
-  });
-
+describe("Dataset", () => {
   it("jumlah dataset untuk tautan Dataset", () => {
     expect(DATASET.length).toBeGreaterThan(900);
   });

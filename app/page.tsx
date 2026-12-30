@@ -163,7 +163,7 @@ export default async function Beranda() {
         <SeksiTulisan id="mx-berita" nama="Berita" href="/berita" tulisan={barisPenuh(sisa, "berita", 1)} />
         <SeksiTulisan id="mx-liputan" nama="Liputan" href="/liputan" tulisan={barisPenuh(sisa, "liputan", 2)} />
 
-        {infografik.length > 0 && (
+        {infografik.length >= JUMLAH_INFOGRAFIK && (
           <section className="mx-seksi mx-infografik" aria-labelledby="mx-infografik">
             <h2 id="mx-infografik" className="mx-label">
               <span>Infografik</span>
