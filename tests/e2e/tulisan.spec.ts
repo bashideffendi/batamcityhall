@@ -55,20 +55,26 @@ test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kanan-kiri", asyn
 });
 
 test("berita cepat: petanya di badan tulisan, tampil di Berita, dan tidak masuk halaman Infografik", async ({ page }) => {
-  const berita = "/jurnal/koridor-4-trans-batam-tanjung-uncang";
-  await page.goto(berita);
-  const peta = page.locator(".bch-tulisan-isi .bch-tulisan-gambar");
-  await expect(peta).toHaveCount(1);
-  await peta.scrollIntoViewIfNeeded();
-  await expect(peta.locator("img")).toHaveJSProperty("complete", true);
-  expect(await peta.locator("img").evaluate((g: HTMLImageElement) => g.naturalWidth)).toBe(1080);
-  await expect(peta.locator("img")).not.toHaveAttribute("srcset");
-  await expect(peta.locator("figcaption")).toContainText("data OpenStreetMap");
-  await expect(page.locator('.bch-baca-juga a[href="/jalan/trans-batam/k4"]')).toBeVisible();
-  await page.goto("/berita");
-  await expect(page.locator(`a[href="${berita}"]`).first()).toBeVisible();
+  for (const [berita, rute, jumlah] of [
+    ["/jurnal/koridor-4-trans-batam-tanjung-uncang", "/jalan/trans-batam/k4", 1],
+    ["/jurnal/koridor-7-trans-batam-botania-1", "/jalan/trans-batam/k7", 2],
+  ] as const) {
+    await page.goto(berita);
+    const peta = page.locator(".bch-tulisan-isi .bch-tulisan-gambar");
+    await expect(peta).toHaveCount(jumlah);
+    for (const p of await peta.all()) {
+      await p.scrollIntoViewIfNeeded();
+      await expect(p.locator("img")).toHaveJSProperty("complete", true);
+      expect(await p.locator("img").evaluate((g: HTMLImageElement) => g.naturalWidth)).toBe(1080);
+      await expect(p.locator("img")).not.toHaveAttribute("srcset");
+      await expect(p.locator("figcaption")).toContainText("data OpenStreetMap");
+    }
+    await expect(page.locator(`.bch-baca-juga a[href="${rute}"]`)).toBeVisible();
+    await page.goto("/berita");
+    await expect(page.locator(`a[href="${berita}"]`).first()).toBeVisible();
+  }
   await page.goto("/infografik");
-  await expect(page.locator("body")).not.toContainText("Koridor 4");
+  await expect(page.locator("body")).not.toContainText(/Koridor [47]/);
 });
 
 test("tulisan: ponsel mengambil gambar kecil", async ({ page }, info) => {

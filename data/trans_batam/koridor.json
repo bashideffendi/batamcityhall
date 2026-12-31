@@ -336,6 +336,7 @@
         "catatan": "sebelum rute bandara"
       },
       "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/",
         "https://batamtoday.com/news/trans-batam-koridor-7-resmi-layani-bandara-hang-nadim-tarif-mulai-rp-2500",
         "https://www.terasbatam.id/mulai-2-juli-trans-batam-resmi-layani-rute-bandara-hang-nadim/",
         "https://inspirasitoday.com/jadwal-trans-batam-rute-nongsa-batam-center-mei-2026/"
@@ -344,12 +345,12 @@
         "no": "K7",
         "rute": "Nongsa–Bandara Hang Nadim–Batam Centre",
         "terminal_a_ke_b": "Teluk Mata Ikan → TP Batam Center",
-        "jalan_kawasan_utama": "Nongsa, Batu Besar, Simpang Bandara, Bandara (kedatangan), Dotamana, Botania, Uniba, KDA, Puri Legenda",
+        "jalan_kawasan_utama": "Nongsa, Batu Besar, Simpang Bandara, Bandara (kedatangan), SMA 3, Botania 1, Taras, Dotamana, Botania 2, Uniba, KDA, KBC, Puri Legenda, Samsat",
         "jam_operasi": "06.00–19.00",
         "headway": "20–30 mnt",
         "hari": "Setiap hari",
         "jml_halte_sumber": "76 (sebelum Juli 2026)",
-        "status_data": "Rute baru, urutan halte bandara perlu_cek_ulang"
+        "status_data": "Rute dari pengumuman Trans Batam 31 Desember 2026; letak halte baru belum diumumkan"
       },
       "warna_palet": {
         "elemen": "K7 Nongsa–Bandara–BC",
@@ -362,6 +363,7 @@
         "sumber": "Asisten Pemkot Batam Suhar (Serantau Media, 26 Mei 2026)"
       },
       "catatan_laporan": [
+        "Mulai Jumat, 1 Januari 2027, K7 masuk Botania 1 pulang pergi (pengumuman @transbatam di Instagram, 31 Desember 2026). Empat belas titik yang disebut: SMPN 8, Batu Besar, MTC, Bandara Hang Nadim, SMA 3, Botania 1, SDN 06, TARAS, MB2, KDA, KBC, Kaliban, Samsat, Transfer Point Batam Centre. Teluk Mata Ikan dan Pelabuhan Nongsa tidak disebut.",
         "**K7 berubah besar pada Juli 2026.** Peluncuran dan uji coba lintasan dilakukan 29 Juni 2026, operasional mulai 2 Juli 2026. Menurut Kepala UPT Trans Batam Bambang Cipto (BatamToday, 3 Juli 2026), K7 beroperasi setiap hari pukul 06.00–19.00 WIB dengan interval kedatangan sekitar 20–30 menit (sekitar 20 menit di jam sibuk pagi, 30 menit siang–sore), 5 armada plus 1 cadangan, dan waktu tempuh bandara–Batam Centre sekitar 30 menit. Halte bandara ada di **area pintu kedatangan**. Daftar halte K7 sebelum Juli 2026 (76 halte) belum memuat halte bandara, jadi posisinya di urutan halte harus dicek ulang.",
         "**Sumber terbaik untuk K7**: berita peluncuran 29 Juni–3 Juli 2026 (BatamToday, Tribun Batam, ANTARA Kepri, RRI, Terasbatam), yang mengutip langsung Kepala UPT Trans Batam. Artikel InspirasiToday Mei 2026 (06.00–18.00, 3 bus) sudah **usang** untuk K7.",
         "**Dua penomoran lama yang harus diabaikan**: RailTravel Station (terakhir diubah April 2024, isinya era 2017, tarif Rp4.000) memakai K5 = Piayu–Jodoh, K6 = Nongsa–BC, K7 = Punggur–Jodoh. Moovit versi Indonesia juga masih memakai penomoran lama ini. **Jangan dipakai.**"

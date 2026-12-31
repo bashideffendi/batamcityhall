@@ -129,6 +129,17 @@ Ruas yang memutar: Panbil Mukakuning / Kawasan Industri Panbil → Best Western 
 Dilewati karena letak tebakannya membuat rute memutar: Masjid Jami; Bidadari
 
 ## Koridor 7 · Nongsa—Bandara Hang Nadim—Batam Centre (pergi)
+Mulai 1 Januari 2027 masuk Botania 1 pulang pergi (pengumuman Trans Batam 31 Desember 2026). Letak halte baru masih perkiraan di tepi jalan:
+- SMA 3: sekarang 1.130544, 104.103136 (Jl. Tengku Sulung dekat SMA Negeri 3) → 
+- Botania 1: sekarang 1.125637, 104.099070 (pertokoan Botania 1) → 
+- SDN 006 Batam Kota: sekarang 1.120149, 104.094245 → 
+- Taras: sekarang 1.116761, 104.092640 (depan Taman Raya Square) → 
+- KBC: sekarang 1.104669, 104.075282 (King Business Centre, Jl. Raja Isa) → 
+- Kaliban Batam Centre: sekarang 1.116413, 104.058387 (Jl. Raja Isa dekat Grand Niaga Mas) → 
+- Samsat Batam Centre: sekarang 1.123958, 104.057548 (Jl. Raja Isa) → 
+
+Daftar di bawah ini dari draf pertama, sebelum halte dicek ke Google Maps:
+
 29.6 km · 2 dari 12 titik bukan perkiraan
 
 Ujung yang masih perkiraan:

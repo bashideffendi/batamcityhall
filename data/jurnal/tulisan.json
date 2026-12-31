@@ -1,5 +1,60 @@
 [
   {
+    "slug": "koridor-7-trans-batam-botania-1",
+    "judul": "Koridor 7 Trans Batam Masuk Botania 1 Mulai 1 Januari 2027",
+    "penulis": "Redaksi Barelang.co",
+    "tanggal": "2026-12-31",
+    "rubrik": "Berita",
+    "topik": "Transportasi",
+    "ringkasan": "Bus Nongsa—Batam Centre akan lewat SMA 3, Botania 1, dan Taras, pergi dan pulang. Trans Batam menyebut 14 titik pemberhentian.",
+    "gambar": "/grafis/cerita-koridor-7.webp",
+    "ketGambar": "Ilustrasi: Istimewa",
+    "altGambar": "Peta bergaya komik dengan bus kuning dan rute Koridor 7 dari Nongsa lewat bandara dan Botania 1 ke Batam Centre.",
+    "isi": [
+      "Koridor 7 Trans Batam masuk kawasan Botania 1, pergi dan pulang, mulai Jumat, 1 Januari 2027. Trans Batam mengumumkannya di Instagram pada Kamis, 31 Desember 2026.",
+      "Pengumuman itu memuat 14 titik pemberhentian. Urutan dari Nongsa: SMPN 8, Batu Besar, MTC, Bandara Hang Nadim, SMA 3, Botania 1, SDN 06, TARAS, MB2, KDA, KBC, Kaliban, Samsat, dan Transfer Point Batam Centre.",
+      {
+        "gambar": {
+          "src": "/grafis/peta-koridor-7.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Peta rute Koridor 7 dari SMPN 8 di Nongsa, lewat Batu Besar, Bandara Hang Nadim, dan Botania 1, sampai Batam Centre. Jalur dari bandara ke Taras ditandai sebagai jalur baru.",
+          "ket": "Rute Koridor 7 mulai 1 Januari 2027. Letak titik 5 sampai 8 dan 11 sampai 13 perkiraan di tepi jalan.",
+          "kredit": "Peta: Barelang.co, data OpenStreetMap"
+        }
+      },
+      "Jalur barunya menyusuri Jl. Tengku Sulung. Di jalan itu bus melewati SMA Negeri 3, pertokoan Botania 1, SDN 006 Batam Kota, dan Taman Raya Square yang ditulis TARAS di pengumuman. MB2 adalah Mall Botania 2.",
+      {
+        "gambar": {
+          "src": "/grafis/peta-koridor-7-botania.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Peta jalur baru Koridor 7 dari Bandara Hang Nadim ke SMA 3, lalu menyusuri Jalan Tengku Sulung lewat Botania 1, SDN 006 Batam Kota, dan Taman Raya Square, sampai Mall Botania 2.",
+          "ket": "Jalur baru di Botania 1. Letak titik 5 sampai 8 perkiraan di tepi jalan.",
+          "kredit": "Peta: Barelang.co, data OpenStreetMap"
+        }
+      },
+      "Teluk Mata Ikan dan Pelabuhan Nongsa, yang selama ini ada di daftar halte Koridor 7 kami, tidak termasuk dalam 14 titik itu.",
+      "Khusus 1 Januari 2027, layanan Trans Batam dimulai pukul 07.00 WIB, lalu kembali normal pada 2 Januari. Tarif Trans Batam Rp5.000 untuk umum dan Rp2.500 untuk pelajar."
+    ],
+    "rujukan": [
+      "Unggahan Trans Batam di Instagram tentang jalur baru Koridor 7, 31 Desember 2026",
+      "Unggahan Trans Batam di Threads tentang jam operasional Tahun Baru, 31 Desember 2026"
+    ],
+    "terkait": [
+      {
+        "judul": "Rute Koridor 7 Trans Batam",
+        "href": "/jalan/trans-batam/k7",
+        "jenis": "Transportasi"
+      },
+      {
+        "judul": "Koridor 4 Trans Batam Kembali ke Tanjung Uncang Mulai Januari 2027",
+        "href": "/jurnal/koridor-4-trans-batam-tanjung-uncang",
+        "jenis": "Berita"
+      }
+    ]
+  },
+  {
     "slug": "koridor-4-trans-batam-tanjung-uncang",
     "judul": "Koridor 4 Trans Batam Kembali ke Tanjung Uncang Mulai Januari 2027",
     "penulis": "Redaksi Barelang.co",

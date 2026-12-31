@@ -28,7 +28,8 @@
       "nama": "Transferpoint Batam Center",
       "nama_di_sumber": [
         "Transferpoint Batam Center",
-        "Transfer Point Batam Center"
+        "Transfer Point Batam Center",
+        "Transfer Point Batam Centre"
       ],
       "kelompok": "tp-batam-center",
       "koridor": [
@@ -53,7 +54,7 @@
         "K5_ke_jodoh_moovit": 1,
         "K5_ke_batam_center_moovit_ujung": 13,
         "K6_pergi": 27,
-        "K7_pergi": 28
+        "K7_pergi": 44
       },
       "kecamatan": "Batam Kota",
       "kecamatan_sumber": "seed_json",
@@ -70,7 +71,8 @@
       "catatan_urutan": null,
       "catatan": null,
       "sumber_url": [
-        "https://en.wikipedia.org/wiki/Batam_Center_Ferry_Terminal"
+        "https://en.wikipedia.org/wiki/Batam_Center_Ferry_Terminal",
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
       ]
     },
     {
@@ -192,7 +194,8 @@
       "id": "bandara-hang-nadim",
       "nama": "Bandara Hang Nadim (pintu kedatangan)",
       "nama_di_sumber": [
-        "Bandara Hang Nadim, halte pintu kedatangan"
+        "Bandara Hang Nadim, halte pintu kedatangan",
+        "Bandara Hang Nadim"
       ],
       "kelompok": "bandara-hang-nadim",
       "koridor": [
@@ -202,7 +205,7 @@
         "K7": "setelah Simpang Bandara (perlu_cek_ulang)"
       },
       "urutan_pola": {
-        "K7_pergi": 15
+        "K7_pergi": 20
       },
       "kecamatan": "Nongsa",
       "kecamatan_sumber": "seed_json",
@@ -218,7 +221,8 @@
       },
       "catatan": "Halte bandara ada di area pintu kedatangan (mulai 2 Juli 2026). Daftar halte K7 sebelum Juli 2026 belum memuat halte bandara; posisi urutan perlu_cek_ulang.",
       "sumber_url": [
-        "https://en.wikipedia.org/wiki/Hang_Nadim_International_Airport"
+        "https://en.wikipedia.org/wiki/Hang_Nadim_International_Airport",
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
       ]
     },
     {
@@ -547,7 +551,7 @@
         "K5_ke_batam_center": 16,
         "K5_ke_batam_center_moovit_ujung": 12,
         "K6_pergi": 37,
-        "K7_pergi": 34
+        "K7_pergi": 43
       },
       "kecamatan": "Batam Kota",
       "kecamatan_sumber": "seed_json",
@@ -692,7 +696,7 @@
         "K9": 9
       },
       "urutan_pola": {
-        "K7_pergi": 7,
+        "K7_pergi": 8,
         "K9_pergi": 9
       },
       "kecamatan": "Nongsa",
@@ -4772,7 +4776,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 4,
+        "K7_pergi": 5,
         "K9_pergi": 12
       },
       "kecamatan": null,
@@ -4801,7 +4805,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 5,
+        "K7_pergi": 6,
         "K9_pergi": 11
       },
       "kecamatan": null,
@@ -4830,7 +4834,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 6,
+        "K7_pergi": 7,
         "K9_pergi": 10
       },
       "kecamatan": null,
@@ -4859,7 +4863,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 8,
+        "K7_pergi": 9,
         "K9_pergi": 26
       },
       "kecamatan": null,
@@ -4887,7 +4891,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 9
+        "K7_pergi": 12
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -4914,7 +4918,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 10
+        "K7_pergi": 14
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -4941,7 +4945,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 11
+        "K7_pergi": 15
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -4968,7 +4972,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 12
+        "K7_pergi": 16
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -4987,7 +4991,8 @@
       "id": "pasar-mtc",
       "nama": "Pasar MTC",
       "nama_di_sumber": [
-        "Pasar MTC"
+        "Pasar MTC",
+        "MTC"
       ],
       "kelompok": "pasar-mtc",
       "koridor": [
@@ -4995,7 +5000,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 13
+        "K7_pergi": 18
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5008,7 +5013,9 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
     },
     {
       "id": "simpang-bandara",
@@ -5022,7 +5029,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 14
+        "K7_pergi": 19
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5049,7 +5056,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 16
+        "K7_pergi": 25
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5076,7 +5083,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 17
+        "K7_pergi": 27
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5103,7 +5110,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 18
+        "K7_pergi": 28
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5122,7 +5129,8 @@
       "id": "botania-2",
       "nama": "Botania 2",
       "nama_di_sumber": [
-        "Botania 2"
+        "Botania 2",
+        "MB2"
       ],
       "kelompok": "botania-2",
       "koridor": [
@@ -5130,7 +5138,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 19
+        "K7_pergi": 29
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5142,8 +5150,10 @@
       "status_data": null,
       "catatan_tabel": null,
       "catatan_urutan": null,
-      "catatan": null,
-      "sumber_url": []
+      "catatan": "Pengumuman 31 Desember 2026 menulisnya MB2 (Mall Botania 2).",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
     },
     {
       "id": "uniba",
@@ -5157,7 +5167,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 20
+        "K7_pergi": 30
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5184,7 +5194,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 21
+        "K7_pergi": 31
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5211,7 +5221,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 22
+        "K7_pergi": 32
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5238,7 +5248,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 23
+        "K7_pergi": 33
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5251,7 +5261,9 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
     },
     {
       "id": "puri-legenda",
@@ -5265,7 +5277,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 24
+        "K7_pergi": 36
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5292,7 +5304,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 25
+        "K7_pergi": 38
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5319,7 +5331,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 26
+        "K7_pergi": 39
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5346,7 +5358,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 27
+        "K7_pergi": 40
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5491,7 +5503,7 @@
       "urutan_seed": null,
       "urutan_pola": {
         "K9_pergi": 7,
-        "K7_pergi": 10
+        "K7_pergi": 11
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -5520,7 +5532,7 @@
       "urutan_seed": null,
       "urutan_pola": {
         "K9_pergi": 8,
-        "K7_pergi": 9
+        "K7_pergi": 10
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -7010,7 +7022,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 15
+        "K7_pergi": 17
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -7039,7 +7051,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 20
+        "K7_pergi": 26
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -7068,7 +7080,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 28
+        "K7_pergi": 35
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -7097,7 +7109,7 @@
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K7_pergi": 33
+        "K7_pergi": 42
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -7939,6 +7951,267 @@
       "catatan": "Pengumuman hanya menyebut Marina. Halte rute lama di kawasan ini: Mitra Marina Mas, Marina Waterfront, Harris Resort, Jambu Marina.",
       "sumber_url": [
         "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
+    },
+    {
+      "id": "smpn-8-sambau",
+      "nama": "SMPN 8 Sambau",
+      "nama_di_sumber": [
+        "SMPN 8"
+      ],
+      "kelompok": "smpn-8-sambau",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 4
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Penanda halte di Google Maps: SMPN 8 Sambau.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "simp-batu-besar",
+      "nama": "Simpang Batu Besar",
+      "nama_di_sumber": [
+        "Batu Besar"
+      ],
+      "kelompok": "simp-batu-besar",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 13
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Penanda halte di Google Maps: Simp. Batu Besar A dan B.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "sma-3",
+      "nama": "SMA 3",
+      "nama_di_sumber": [
+        "SMA 3"
+      ],
+      "kelompok": "sma-3",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 21
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari SMA Negeri 3 Batam, Jl. Tengku Sulung.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "botania-1",
+      "nama": "Botania 1",
+      "nama_di_sumber": [
+        "Botania 1"
+      ],
+      "kelompok": "botania-1",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 22
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari pertokoan Botania 1, Jl. Tengku Sulung.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "sdn-006-batam-kota",
+      "nama": "SDN 006 Batam Kota",
+      "nama_di_sumber": [
+        "SDN 06"
+      ],
+      "kelompok": "sdn-006-batam-kota",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 23
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari SD Negeri 006 Batam Kota, Jl. Tengku Sulung.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "taras",
+      "nama": "Taras",
+      "nama_di_sumber": [
+        "TARAS"
+      ],
+      "kelompok": "taras",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 24
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari Taman Raya Square (Taras), Jl. Tengku Sulung.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "kbc",
+      "nama": "KBC",
+      "nama_di_sumber": [
+        "KBC"
+      ],
+      "kelompok": "kbc",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 34
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari King Business Centre (KBC), Jl. Raja Isa.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "kaliban-batam-centre",
+      "nama": "Kaliban Batam Centre",
+      "nama_di_sumber": [
+        "Kaliban"
+      ],
+      "kelompok": "kaliban-batam-centre",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 37
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari Kaliban di Jl. Raja Isa. Halte Kaliban di Koridor 8 dan 9 tempatnya lain, dekat Kabil.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
+      ]
+    },
+    {
+      "id": "samsat-batam-centre",
+      "nama": "Samsat Batam Centre",
+      "nama_di_sumber": [
+        "Samsat"
+      ],
+      "kelompok": "samsat-batam-centre",
+      "koridor": [
+        "K7"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K7_pergi": 41
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan; di garis draf dipakai tepi jalan terdekat dari Samsat Batam Kota, Jl. Raja Isa.",
+      "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/"
       ]
     }
   ],
@@ -9914,14 +10187,15 @@
     {
       "id": "K7_pergi",
       "koridor": "K7",
-      "arah": "Nongsa → Bandara Hang Nadim → Batam Centre",
-      "sumber": "InspirasiToday Mei 2026 + berita Juli 2026; dilengkapi Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)",
+      "arah": "Nongsa → Bandara Hang Nadim → Botania 1 → Batam Centre",
+      "sumber": "Pengumuman Trans Batam 31 Desember 2026; InspirasiToday Mei 2026 + berita Juli 2026; dilengkapi Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)",
       "jumlah_halte_sumber": {
         "nilai": 76,
         "catatan": "sebelum rute bandara"
       },
       "lengkap": false,
       "sumber_url": [
+        "https://www.instagram.com/transbatam/p/Dhmi1T5hcSA/",
         "https://inspirasitoday.com/jadwal-trans-batam-rute-nongsa-batam-center-mei-2026/",
         "https://batamtoday.com/news/trans-batam-koridor-7-resmi-layani-bandara-hang-nadim-tarif-mulai-rp-2500",
         "https://www.terasbatam.id/mulai-2-juli-trans-batam-resmi-layani-rute-bandara-hang-nadim/"
@@ -9944,6 +10218,12 @@
           "nama_di_sumber": "Turi Beach",
           "urut_di_daftar": 3,
           "halte_id": "turi-beach"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "smpn-8-sambau",
+          "nama_di_sumber": "SMPN 8",
+          "sumber": "Trans Batam, 31 Desember 2026"
         },
         {
           "jenis": "halte",
@@ -9995,6 +10275,12 @@
         },
         {
           "jenis": "halte",
+          "halte_id": "simp-batu-besar",
+          "nama_di_sumber": "Batu Besar",
+          "sumber": "Trans Batam, 31 Desember 2026"
+        },
+        {
+          "jenis": "halte",
           "nama_di_sumber": "Darul Falah",
           "urut_di_daftar": 10,
           "halte_id": "darul-falah"
@@ -10035,6 +10321,30 @@
           "catatan": "posisi urutan perlu_cek_ulang",
           "urut_di_daftar": 15,
           "halte_id": "bandara-hang-nadim"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "sma-3",
+          "nama_di_sumber": "SMA 3",
+          "sumber": "Trans Batam, 31 Desember 2026"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "botania-1",
+          "nama_di_sumber": "Botania 1",
+          "sumber": "Trans Batam, 31 Desember 2026"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "sdn-006-batam-kota",
+          "nama_di_sumber": "SDN 06",
+          "sumber": "Trans Batam, 31 Desember 2026"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "taras",
+          "nama_di_sumber": "TARAS",
+          "sumber": "Trans Batam, 31 Desember 2026"
         },
         {
           "jenis": "halte",
@@ -10092,6 +10402,12 @@
         },
         {
           "jenis": "halte",
+          "halte_id": "kbc",
+          "nama_di_sumber": "KBC",
+          "sumber": "Trans Batam, 31 Desember 2026"
+        },
+        {
+          "jenis": "halte",
           "halte_id": "tunas-kda",
           "nama_di_sumber": "Tunas",
           "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
@@ -10101,6 +10417,12 @@
           "nama_di_sumber": "Puri Legenda",
           "urut_di_daftar": 24,
           "halte_id": "puri-legenda"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "kaliban-batam-centre",
+          "nama_di_sumber": "Kaliban",
+          "sumber": "Trans Batam, 31 Desember 2026"
         },
         {
           "jenis": "halte",
@@ -10119,6 +10441,12 @@
           "nama_di_sumber": "Gedung LAM",
           "urut_di_daftar": 27,
           "halte_id": "gedung-lam"
+        },
+        {
+          "jenis": "halte",
+          "halte_id": "samsat-batam-centre",
+          "nama_di_sumber": "Samsat",
+          "sumber": "Trans Batam, 31 Desember 2026"
         },
         {
           "jenis": "halte",

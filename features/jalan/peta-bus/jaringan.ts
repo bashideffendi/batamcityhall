@@ -7,6 +7,9 @@
 // Koridor 4 mengikuti pengumuman Trans Batam 31 Desember 2026 (Tanjung Uncang—Sekupang, mulai Januari 2027). Hanya
 // titik yang diumumkan yang digambar; di ruas bersama koridor lain, `hanya` membatasi haltenya.
 //
+// Koridor 7 masuk Botania 1 mulai 1 Januari 2027 (pengumuman Trans Batam 31 Desember 2026). Halte lamanya tetap digambar,
+// karena pengumuman itu perluasan layanan dan tidak menyebut halte yang dihapus.
+//
 // Tata letak dan bentuk pulau mengikuti Peta Bus Batam yang sama, atas permintaan pemilik. Posisi x,y adalah
 // posisi diagram, bukan koordinat halte.
 
@@ -330,17 +333,25 @@ export const RUAS: DefRuas[] = [
     label: ["e", "w", "e", "e", "e", "e", "e"],
   },
   { dari: "K7N", ke: "SMB", halte: [], label: "s" },
-  { dari: "K7N", ke: "NGS", halte: ["turi-beach"], label: "e" },
+  { dari: "K7N", ke: "NGS", halte: ["smpn-8-sambau", "turi-beach"], label: "e" },
   { dari: "NGS", ke: "TMI", halte: [], label: "s" },
   // K7 ke bandara dan Batam Centre
   {
     dari: "JNB",
     ke: "SBD",
-    halte: ["simpang-ojek", "darul-falah", "pura-asri", "family-garden", "permata-bandara", "pasar-mtc"],
+    halte: ["simpang-ojek", "simp-batu-besar", "darul-falah", "pura-asri", "family-garden", "permata-bandara", "pasar-mtc"],
     label: "w",
   },
   { dari: "SBD", ke: "BDR", halte: [], label: "e" },
-  { dari: "BDR", ke: "DTM", lewat: [[1240, 681]], halte: [], label: "e" },
+  // K7 lewat Jl. Tengku Sulung (Botania 1)
+  {
+    dari: "BDR",
+    ke: "DTM",
+    lewat: [[1240, 681]],
+    halte: ["sma-3", "botania-1", "sdn-006-batam-kota", "taras"],
+    perPotongan: [0, 4],
+    label: "e",
+  },
   {
     dari: "DTM",
     ke: "X4",
@@ -358,14 +369,17 @@ export const RUAS: DefRuas[] = [
       "mustafa-plaza",
       "kantor-camat-batam-kota",
       "kda",
+      "kbc",
       "tunas-kda",
       "puri-legenda",
+      "kaliban-batam-centre",
       "grand-mas",
       "purimas",
       "gedung-lam",
+      "samsat-batam-centre",
       "bpk-pgn",
     ],
-    label: ["e", "e", "s", "n", "s", "n", "s", "n", "w", "e", "e", "e", "e", "e"],
+    label: ["e", "e", "s", "n", "s", "n", "s", "n", "s", "w", "e", "e", "e", "e", "e", "e", "e"],
   },
 ];
 

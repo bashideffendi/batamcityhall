@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import Logo from "@/components/site/Logo";
 import MenuBagian from "@/components/site/MenuBagian";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
-import { MENU_INFO, menuDiAlamat, SITE_LOGO, submenuDi } from "@/lib/site";
+import { MENU_INFO, menuDiAlamat, submenuDi } from "@/lib/site";
 import { followSystemTheme, toggleTheme } from "@/lib/theme";
 
 const Icon = ({ d }: { d: string }) => (
@@ -114,7 +115,7 @@ export default function SiteNav() {
       <header className="bch-kepala">
         <div className="bch-kepala-utama">
           <Link href="/" className="bch-wordmark" aria-current={path === "/" ? "page" : undefined}>
-            {SITE_LOGO}
+            <Logo />
           </Link>
           <div className="bch-pita-menu">
             <MenuBagian path={path} />

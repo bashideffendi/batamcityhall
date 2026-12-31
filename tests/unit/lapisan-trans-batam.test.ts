@@ -118,6 +118,22 @@ describe("lapisan rute Trans Batam", () => {
     }
   });
 
+  it("Koridor 7 masuk Botania 1 pergi dan pulang lewat Jl. Tengku Sulung, bukan Jl. Hang Tuah", () => {
+    const botania = ["sma-3", "botania-1", "sdn-006-batam-kota", "taras"];
+    for (const pola of ["K7_pergi", "K7_pergi__balik"]) {
+      const titik = halte
+        .filter((f) => f.properties.pola === pola)
+        .sort((a, b) => (a.properties.urut as number) - (b.properties.urut as number))
+        .map((f) => f.properties.kelompok as string);
+      const urut = titik.filter((k) => botania.includes(k));
+      expect(urut, pola).toEqual(pola === "K7_pergi" ? botania : [...botania].reverse());
+      const garis = rute.filter((f) => f.properties.pola === pola).flatMap((f) => f.geometry.coordinates as number[][]);
+      const dekat = (x: number, y: number) => Math.min(...garis.map(([a, b]) => Math.hypot(a - x, b - y))) * 111320;
+      expect(dekat(104.09907, 1.125637), pola).toBeLessThan(60); // pertokoan Botania 1
+      expect(dekat(104.101, 1.119), pola).toBeGreaterThan(300); // Jl. Hang Tuah di selatan bandara
+    }
+  });
+
   it("urutan halte sama dengan halaman Trans Batam", () => {
     expect(urutan.koridor.map((k) => k.id)).toEqual(KORIDOR.map((k) => k.id));
     for (const k of urutan.koridor) {

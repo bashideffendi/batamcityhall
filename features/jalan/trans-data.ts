@@ -68,6 +68,7 @@ export const CATATAN_DAFTAR_HALTE = "Daftar halte dihimpun pada November 2026 da
 /** Koridor yang daftarnya bukan dari himpunan November 2026. */
 export const CATATAN_DAFTAR_KORIDOR: Record<string, string> = {
   K4: "Daftar titik diumumkan akhir Desember 2026 dan belum lengkap.",
+  K7: "Daftar halte dihimpun pada November 2026, ditambah titik yang diumumkan akhir Desember 2026. Mungkin belum lengkap.",
 };
 
 export const slugKoridor = (id: string) => id.toLowerCase();
@@ -222,7 +223,7 @@ export const JEDA_JUMAT: Record<string, string> = {
 
 export const CATATAN_KORIDOR: Record<string, string> = {
   K4: "Rute ini berlaku mulai 1 Januari 2027, sebelumnya Sagulung—Sekupang. Untuk warga Sagulung, Trans Batam menyebut layanan tetap tersedia lewat Bus Feeder Trans Batam; rute dan jadwalnya belum diumumkan. Jam di atas dari rute lama.",
-  K7: "Lewat bandara sejak 2 Juli 2026. Halte bandara ada di area pintu kedatangan. Bandara ke Batam Centre sekitar 30 menit. Armada lima bus dan satu cadangan. Posisi bus ada di aplikasi SIP TB dan Mitra Darat.",
+  K7: "Mulai 1 Januari 2027 rute ini masuk Botania 1 pulang pergi, lewat Jl. Tengku Sulung. Halte bandara ada di area pintu kedatangan. Bandara ke Batam Centre sekitar 30 menit. Armada lima bus dan satu cadangan. Posisi bus ada di aplikasi SIP TB dan Mitra Darat.",
   K9: "Keberangkatan pertama dari Nongsa pukul 06.00 WIB dan dari Punggur pukul 06.40 WIB.",
 };
 
@@ -234,7 +235,7 @@ const CATATAN_POLA: Record<string, string> = {
   K4_ke_sekupang: "Hanya titik yang diumumkan Trans Batam pada akhir Desember 2026. Halte lain di antaranya belum diumumkan.",
   K5_ke_jodoh_moovit: "Daftar dari jadwal lama, mungkin sudah berubah.",
   K5_ke_batam_center_moovit_ujung: "Daftar dari jadwal lama, hanya ujung rute.",
-  K7_pergi: "Polda Kepri, Bandoeng Resto, Citra Mas, dan Kampung Mangga juga dilayani K9.",
+  K7_pergi: "SMA 3, Botania 1, SDN 006, Taras, KBC, Kaliban, dan Samsat dari pengumuman Trans Batam pada 31 Desember 2026. Polda Kepri, Bandoeng Resto, Citra Mas, dan Kampung Mangga juga dilayani K9.",
   K9_pergi: "Halte dari Punggur sampai Kabil Raya sama dengan K8. Berakhir di Kampung Sambau.",
 };
 

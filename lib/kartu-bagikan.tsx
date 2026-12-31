@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { join, normalize, sep } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { SIMBOL_LOGO } from "@/components/site/Logo";
 import { SITE_LOGO, SITE_TAGLINE } from "./site";
 
 export const UKURAN_BAGIKAN = { width: 1200, height: 630 };
@@ -102,8 +103,13 @@ export async function kartuBagikan(k: {
             {k.judul}
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", borderTop: "2px solid #161616", paddingTop: 20 }}>
-          <span style={{ fontFamily: "Tebal", fontSize: 34, letterSpacing: "0.02em" }}>{SITE_LOGO.toUpperCase()}</span>
+        <div style={{ display: "flex", alignItems: "center", borderTop: "2px solid #161616", paddingTop: 20 }}>
+          <svg width="26" height="33" viewBox="18.5 9 67 84" fill="#161616" style={{ marginRight: 10 }}>
+            {SIMBOL_LOGO.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </svg>
+          <span style={{ fontFamily: "Tebal", fontSize: 34, letterSpacing: "-0.02em" }}>{SITE_LOGO.toUpperCase()}</span>
           <span style={{ marginLeft: 18, fontSize: 24, color: "#595959" }}>{SITE_TAGLINE}</span>
         </div>
       </div>

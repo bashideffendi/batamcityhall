@@ -34,7 +34,7 @@
 | K4 T. Uncang–Sekupang | Emas tua (riso flat gold, digelapkan) | #9A7533 |
 | K5 Jodoh–BC | Merah marine (riso) | #C0444F |
 | K6 Piayu–BC | Burgundy (riso) | #7A4466 |
-| K7 Nongsa–Bandara–BC | Aqua laut | #2E86A8 |
+| K7 Nongsa–Bandara–Botania 1–BC | Aqua laut | #2E86A8 |
 | K8 Punggur–Jodoh | Hijau lumut | #5E7D3A |
 | K9 Punggur–Nongsa | Abu baja | #6B7F8E |
 | Rencana (K10/feeder) | Garis putus tinta 40% | #1C1B19 @ 40% |

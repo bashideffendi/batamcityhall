@@ -3554,6 +3554,96 @@
     ],
     "sumber": "perkiraan"
    }
+  ],
+  "sma-3": [
+   {
+    "nama": "tepi Jl. Tengku Sulung dekat SMA Negeri 3 Batam (bukan penanda halte)",
+    "xy": [
+     104.103136,
+     1.130544
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "botania-1": [
+   {
+    "nama": "tepi Jl. Tengku Sulung di pertokoan Botania 1 (bukan penanda halte)",
+    "xy": [
+     104.09907,
+     1.125637
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "sdn-006-batam-kota": [
+   {
+    "nama": "tepi Jl. Tengku Sulung dekat SD Negeri 006 Batam Kota (bukan penanda halte)",
+    "xy": [
+     104.094245,
+     1.120149
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "taras": [
+   {
+    "nama": "tepi Jl. Tengku Sulung di depan Taman Raya Square (bukan penanda halte)",
+    "xy": [
+     104.09264,
+     1.116761
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "kbc": [
+   {
+    "nama": "tepi Jl. Raja Isa di depan King Business Centre (bukan penanda halte)",
+    "xy": [
+     104.075282,
+     1.104669
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "kaliban-batam-centre": [
+   {
+    "nama": "tepi Jl. Raja Isa di depan Kaliban (bukan penanda halte)",
+    "xy": [
+     104.058387,
+     1.116413
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "samsat-batam-centre": [
+   {
+    "nama": "tepi Jl. Raja Isa dekat Samsat Batam Kota (bukan penanda halte)",
+    "xy": [
+     104.057548,
+     1.123958
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "pemandu-tengku-sulung-utara": [
+   {
+    "nama": "Jl. Tengku Sulung di Botania 1 (pemandu garis, bukan halte)",
+    "xy": [
+     104.09907,
+     1.125637
+    ],
+    "sumber": "osm"
+   }
+  ],
+  "pemandu-tengku-sulung-selatan": [
+   {
+    "nama": "Jl. Tengku Sulung di Taras (pemandu garis, bukan halte)",
+    "xy": [
+     104.09264,
+     1.116761
+    ],
+    "sumber": "osm"
+   }
   ]
  }
 }

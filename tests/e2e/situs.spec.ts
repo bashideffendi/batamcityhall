@@ -43,6 +43,9 @@ test.describe("teks wajib", () => {
       const footer = page.locator("footer");
       // Kalimat keterangan di bawah logo kaki dihapus atas permintaan pemilik (30 Des 2026).
       await expect(footer.locator(".bch-footer-merek")).toHaveText("Barelang");
+      // Logo lengkap: simbol Pasang Surut di depan tulisannya, di kepala dan di kaki.
+      await expect(page.locator("header .bch-wordmark .bch-simbol")).toBeVisible();
+      await expect(footer.locator(".bch-footer-merek .bch-simbol")).toBeVisible();
       await expect(footer).not.toContainText(/proyek independen|tanpa iklan/i);
       await expect(footer.locator(".bch-footer-atas")).toBeVisible();
       // Kaki situs berisi tentang situs, nomor darurat, kebijakan, dan newsletter, bukan menu.

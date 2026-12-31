@@ -409,11 +409,18 @@ h4 {
   font-weight: 800;
   font-size: 30px;
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--bch-ink);
   text-decoration: none;
   white-space: nowrap;
+}
+/* Simbol logo: tingginya 0,95 kali ukuran huruf, sama dengan logo lengkap di Desktop pemilik. */
+.bch-simbol {
+  flex: none;
+  width: auto;
+  height: 0.95em;
+  margin-right: 0.28em;
 }
 .bch-wordmark:hover {
   color: var(--bch-ink);
@@ -756,9 +763,12 @@ h4 {
   font-size: 34px;
   line-height: 1.1;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--c-di-hitam);
+  display: flex;
+  align-items: center;
+  align-self: start;
 }
 .bch-footer-newsletter p:not(.bch-footer-judul),
 .bch-footer-bawah p { margin: 0; }

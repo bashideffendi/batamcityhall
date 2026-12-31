@@ -3,7 +3,7 @@
 import { LIPUTAN } from "@/lib/rubrik";
 
 export const SITE_NAME = "Barelang.co";
-/** Logo di kepala, sampul, dan kaki: BARELANG huruf besar tanpa .co, Plus Jakarta Sans (pemilik, 11 Nov 2026). */
+/** Tulisan di logo: BARELANG huruf besar tanpa .co, Plus Jakarta Sans (pemilik, 11 Nov 2026). Simbolnya di components/site/Logo.tsx. */
 export const SITE_LOGO = "Barelang";
 export const SITE_TAGLINE = "Informasi Kota Batam";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

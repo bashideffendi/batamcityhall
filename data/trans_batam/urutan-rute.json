@@ -1440,7 +1440,7 @@
         {
           "id": "K4_ke_sekupang",
           "label": "Tanjung Uncang → Sekupang",
-          "catatan": "Hanya titik yang diumumkan Trans Batam pada 31 Desember 2026. Halte lain di antaranya belum diumumkan.",
+          "catatan": "Hanya titik yang diumumkan Trans Batam pada akhir Desember 2026. Halte lain di antaranya belum diumumkan.",
           "tercatat": "11 halte tercatat.",
           "garis": false,
           "draf": true,
@@ -2331,9 +2331,9 @@
       "arah": [
         {
           "id": "K7_pergi",
-          "label": "Nongsa → Bandara Hang Nadim → Batam Centre",
-          "catatan": "Polda Kepri, Bandoeng Resto, Citra Mas, dan Kampung Mangga juga dilayani K9.",
-          "tercatat": "35 dari 76 halte tercatat.",
+          "label": "Nongsa → Bandara Hang Nadim → Botania 1 → Batam Centre",
+          "catatan": "SMA 3, Botania 1, SDN 006, Taras, KBC, Kaliban, dan Samsat dari pengumuman Trans Batam pada 31 Desember 2026. Polda Kepri, Bandoeng Resto, Citra Mas, dan Kampung Mangga juga dilayani K9.",
+          "tercatat": "44 dari 76 halte tercatat.",
           "garis": false,
           "draf": true,
           "osm": null,
@@ -2353,6 +2353,12 @@
             {
               "nama": "Turi Beach",
               "kelompok": "turi-beach",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SMPN 8 Sambau",
+              "kelompok": "smpn-8-sambau",
               "ujung": false,
               "transit": []
             },
@@ -2419,6 +2425,12 @@
               "transit": []
             },
             {
+              "nama": "Simpang Batu Besar",
+              "kelompok": "simp-batu-besar",
+              "ujung": false,
+              "transit": []
+            },
+            {
               "nama": "Darul Falah",
               "kelompok": "darul-falah",
               "ujung": false,
@@ -2457,6 +2469,30 @@
             {
               "nama": "Bandara Hang Nadim (pintu kedatangan)",
               "kelompok": "bandara-hang-nadim",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SMA 3",
+              "kelompok": "sma-3",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Botania 1",
+              "kelompok": "botania-1",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "SDN 006 Batam Kota",
+              "kelompok": "sdn-006-batam-kota",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Taras",
+              "kelompok": "taras",
               "ujung": false,
               "transit": []
             },
@@ -2515,6 +2551,12 @@
               "transit": []
             },
             {
+              "nama": "KBC",
+              "kelompok": "kbc",
+              "ujung": false,
+              "transit": []
+            },
+            {
               "nama": "Tunas",
               "kelompok": "tunas-kda",
               "ujung": false,
@@ -2523,6 +2565,12 @@
             {
               "nama": "Puri Legenda",
               "kelompok": "puri-legenda",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Kaliban Batam Centre",
+              "kelompok": "kaliban-batam-centre",
               "ujung": false,
               "transit": []
             },
@@ -2541,6 +2589,12 @@
             {
               "nama": "Gedung LAM",
               "kelompok": "gedung-lam",
+              "ujung": false,
+              "transit": []
+            },
+            {
+              "nama": "Samsat Batam Centre",
+              "kelompok": "samsat-batam-centre",
               "ujung": false,
               "transit": []
             },

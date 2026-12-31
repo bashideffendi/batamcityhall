@@ -129,6 +129,19 @@ test.describe("Trans Batam", () => {
     await expect(page.locator(".bch-page")).not.toContainText(/Pelabuhan Sagulung|Latrade/);
   });
 
+  test("K7: titik Botania 1 dari pengumuman 31 Desember 2026 ada di kedua arah", async ({ page }) => {
+    await page.goto("/jalan/trans-batam/k7");
+    await expect(page.locator(".bch-daftar").first()).toContainText("Mulai 1 Januari 2027 rute ini masuk Botania 1 pulang pergi");
+    const daftar = page.locator('.jl-strip-daftar[data-arah="K7_pergi"] > li');
+    const nama = (await daftar.allTextContents()).join(" | ");
+    let dari = -1;
+    for (const n of ["SMPN 8 Sambau", "Simpang Batu Besar", "SMA 3", "Botania 1", "SDN 006 Batam Kota", "Taras", "Botania 2", "KBC", "Samsat Batam Centre"]) {
+      const i = nama.indexOf(n);
+      expect(i, n).toBeGreaterThan(dari);
+      dari = i;
+    }
+  });
+
   test("K8: urutan lengkap dari Punggur sampai Jodoh, tanpa celah", async ({ page }) => {
     await page.goto("/jalan/trans-batam/k8");
     const daftar = page.locator('.jl-strip-daftar[data-arah="K8_ke_jodoh"] > li');

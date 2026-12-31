@@ -16,13 +16,13 @@ const svg = readFileSync(join(ROOT, "public", "logo", "monogram.svg"), "utf8");
 
 await page.setViewportSize({ width: 180, height: 180 });
 await page.setContent(
-  `<!doctype html><style>html,body{margin:0;background:${LATAR}}svg{display:block;width:150px;height:150px;margin:15px}</style>${svg}`,
+  `<!doctype html><style>html,body{margin:0;background:${LATAR}}svg{display:block;width:120px;height:120px;margin:30px}</style>${svg}`,
 );
 writeFileSync(join(ROOT, "app", "apple-icon.png"), await page.screenshot());
 console.log("apple-icon.png: 180×180");
 
 for (const ukuran of [192, 512]) {
-  const sisi = Math.round(ukuran * 0.72);
+  const sisi = Math.round(ukuran * 0.6);
   await page.setViewportSize({ width: ukuran, height: ukuran });
   await page.setContent(
     `<!doctype html><style>html,body{margin:0;background:${LATAR};display:grid;place-items:center;height:100%}svg{display:block;width:${sisi}px;height:${sisi}px}</style>${svg}`,

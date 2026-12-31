@@ -628,6 +628,32 @@
     "kelompok": "bandara-hang-nadim"
    },
    {
+    "nama": "SMA 3",
+    "kelompok": "sma-3"
+   },
+   {
+    "nama": "pemandu",
+    "kelompok": "pemandu-tengku-sulung-utara",
+    "pemandu": true
+   },
+   {
+    "nama": "Botania 1",
+    "kelompok": "botania-1"
+   },
+   {
+    "nama": "SDN 006 Batam Kota",
+    "kelompok": "sdn-006-batam-kota"
+   },
+   {
+    "nama": "pemandu",
+    "kelompok": "pemandu-tengku-sulung-selatan",
+    "pemandu": true
+   },
+   {
+    "nama": "Taras",
+    "kelompok": "taras"
+   },
+   {
     "nama": "Dotamana",
     "kelompok": "dotamana"
    },
@@ -664,8 +690,16 @@
     "kelompok": "kda"
    },
    {
+    "nama": "KBC",
+    "kelompok": "kbc"
+   },
+   {
     "nama": "Puri Legenda",
     "kelompok": "puri-legenda"
+   },
+   {
+    "nama": "Kaliban Batam Centre",
+    "kelompok": "kaliban-batam-centre"
    },
    {
     "nama": "Grand Mas",
@@ -682,6 +716,10 @@
    {
     "nama": "Graha Kepri",
     "kelompok": "graha-kepri"
+   },
+   {
+    "nama": "Samsat Batam Centre",
+    "kelompok": "samsat-batam-centre"
    },
    {
     "nama": "Mega Mall",
@@ -710,6 +748,10 @@
     "kelompok": "bkn"
    },
    {
+    "nama": "Samsat Batam Centre",
+    "kelompok": "samsat-batam-centre"
+   },
+   {
     "nama": "Gedung LAM",
     "kelompok": "gedung-lam"
    },
@@ -722,8 +764,16 @@
     "kelompok": "grand-mas"
    },
    {
+    "nama": "Kaliban Batam Centre",
+    "kelompok": "kaliban-batam-centre"
+   },
+   {
     "nama": "Puri Legenda",
     "kelompok": "puri-legenda"
+   },
+   {
+    "nama": "KBC",
+    "kelompok": "kbc"
    },
    {
     "nama": "KDA",
@@ -760,6 +810,32 @@
    {
     "nama": "Dotamana",
     "kelompok": "dotamana"
+   },
+   {
+    "nama": "Taras",
+    "kelompok": "taras"
+   },
+   {
+    "nama": "pemandu",
+    "kelompok": "pemandu-tengku-sulung-selatan",
+    "pemandu": true
+   },
+   {
+    "nama": "SDN 006 Batam Kota",
+    "kelompok": "sdn-006-batam-kota"
+   },
+   {
+    "nama": "Botania 1",
+    "kelompok": "botania-1"
+   },
+   {
+    "nama": "pemandu",
+    "kelompok": "pemandu-tengku-sulung-utara",
+    "pemandu": true
+   },
+   {
+    "nama": "SMA 3",
+    "kelompok": "sma-3"
    },
    {
     "nama": "Bandara Hang Nadim (pintu kedatangan)",
@@ -2200,5 +2276,6 @@
     "kelompok": "tp-sekupang"
    }
   ]
- }
+ },
+ "k7": "Bagian Bandara—Botania 1—Dotamana dan titik KBC, Kaliban, Samsat dari pengumuman Trans Batam 31 Desember 2026."
 }

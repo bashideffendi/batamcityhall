@@ -145,6 +145,33 @@
   margin-top: 0;
 }
 
+/* Baru ada dua tulisan: keduanya sama besar dan berdampingan, supaya kartu kedua tidak sendirian di barisnya. */
+@media (min-width: 701px) {
+  .jd-daftar[data-utama]:has(> li:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jd-daftar[data-utama]:has(> li:nth-child(2):last-child) > li {
+    grid-column: auto;
+  }
+  .jd-daftar[data-utama] > li:first-child:nth-last-child(2) .jd-kartu {
+    display: flex;
+  }
+  .jd-daftar[data-utama] > li:first-child:nth-last-child(2) .bch-grafis {
+    height: auto;
+  }
+  .jd-daftar[data-utama] > li:first-child:nth-last-child(2) .teks {
+    justify-content: flex-start;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .jd-daftar[data-utama]:has(> li:nth-child(2):last-child) .judul {
+    font: 800 var(--fs-h3) / 1.25 var(--bch-font-display);
+  }
+  .jd-daftar[data-utama] > li:first-child:nth-last-child(2) .ringkas {
+    display: none;
+  }
+}
+
 /* Baris bergambar kecil */
 .jd-baris {
   display: grid;
