@@ -61,6 +61,30 @@ test.describe("beranda bergaya media", () => {
     }
   });
 
+  test("gambar tulisan utama tampil utuh dan tidak ikut tinggi jendela", async ({ page }, info) => {
+    await page.goto("/");
+    const ukur = () =>
+      page.evaluate(() => {
+        const [k, g, l] = [".mx-utama > a", ".mx-utama .bch-grafis", ".mx-utama .bch-label"].map((s) => document.querySelector(s)!.getBoundingClientRect());
+        return { tinggi: k.height, lebar: k.width, gambar: g.height, bersih: (l.top - k.top) / g.height };
+      });
+    // Zoom peramban hanya mengubah lebar dan tinggi jendela dalam px CSS.
+    for (const w of info.project.name === "hp" ? [320, 360, 390, 430, 600] : [768, 1024, 1160, 1450, 1936, 2904]) {
+      const hasil = [];
+      for (const h of [560, 910, 1820]) {
+        await page.setViewportSize({ width: w, height: h });
+        hasil.push(await ukur());
+      }
+      for (const u of hasil) {
+        expect(Math.abs(u.tinggi - hasil[0].tinggi), `lebar ${w}: tinggi kartu`).toBeLessThanOrEqual(1);
+        expect(Math.abs(u.lebar / u.gambar - 1.5), `lebar ${w}: gambar 3:2`).toBeLessThan(0.02);
+        expect(u.tinggi, `lebar ${w}: gambar muat di kartu`).toBeGreaterThanOrEqual(u.gambar - 1);
+        // Paling tidak separuh atas gambar bersih dari teks.
+        expect(u.bersih, `lebar ${w}: gambar di atas label`).toBeGreaterThanOrEqual(0.5);
+      }
+    }
+  });
+
   test("urutan bagian sesuai rancangan, dan judul tulisan utama hanya sekali", async ({ page }) => {
     await page.goto("/");
     const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua|Selengkapnya).*$/, "").trim());
