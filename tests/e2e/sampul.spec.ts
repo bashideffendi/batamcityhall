@@ -22,7 +22,8 @@ test.describe("sampul beranda", () => {
     expect(Math.abs((kotak?.y ?? 0) - ((kepala?.y ?? 0) + (kepala?.height ?? 0)))).toBeLessThanOrEqual(1);
     const utama = await page.locator(".mx-utama").boundingBox();
     expect(utama?.y ?? 0).toBeGreaterThanOrEqual((kotak?.y ?? 0) + (kotak?.height ?? 0));
-    await expect(page.locator(".mx-judul-utama")).toBeInViewport({ ratio: 1 });
+    // Gambar utama selalu utuh 3:2 (PEDOMAN butir 11), jadi di laptop pendek judulnya cukup mulai terlihat.
+    await expect(page.locator(".mx-judul-utama")).toBeInViewport();
     await expect(sampul.getByRole("link", { name: "© OpenStreetMap" })).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
     // Petanya tanpa judul, dan tombolnya di kanan, tidak di bawah logo (pemilik 30 Des 2026).
     await expect(sampul.getByRole("heading")).toHaveCount(0);
