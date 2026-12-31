@@ -245,8 +245,23 @@ export function kalimatPeringatan(p: PeringatanCuaca, now: number): string {
   return `${p.kejadian || p.judul}${tempat ? ` di ${tempat}` : ""}${belum ? `, mulai ${waktuWib(p.mulai, now)}` : ""} sampai ${waktuWib(p.sampai, now)}.`;
 }
 
+export type RingkasPeringatan = { bahaya: string; tempat: string; waktu: string; lain: number };
+/** Isi yang sama dengan `kalimatPeringatan`, dipecah untuk kotak peringatan. `lain` = jumlah peringatan lain untuk Batam. */
+export function ringkasPeringatan(p: PeringatanCuaca, now: number, lain = 0): RingkasPeringatan {
+  const sampai = waktuWib(p.sampai, now);
+  return {
+    bahaya: p.kejadian || p.judul,
+    tempat: p.batam.length ? daftarNama(p.batam) : p.wilayah,
+    waktu: Date.parse(p.mulai) > now ? `Mulai ${waktuWib(p.mulai, now)} sampai ${sampai}` : `Sampai ${sampai}`,
+    lain,
+  };
+}
+
 export type StatusBatam =
-  { jenis: "memuat" } | { jenis: "tidak-ada" } | { jenis: "gagal"; teks: string } | { jenis: "aktif"; teks: string };
+  | { jenis: "memuat" }
+  | { jenis: "tidak-ada" }
+  | { jenis: "gagal"; teks: string }
+  | { jenis: "aktif"; teks: string; ringkas: RingkasPeringatan };
 
 /**
  * Isi baris peringatan cuaca di kotak Hari Ini. Tidak tahu tetap ditulis tidak tahu. "tidak-ada" hanya
@@ -257,7 +272,11 @@ export function statusUntukBatam(data: PeringatanResponse | null, error: boolean
   const batam = aktifPada(data.peringatan, now).filter((p) => p.batam.length > 0);
   if (batam.length) {
     const lagi = batam.length > 1 ? ` Ada ${batam.length - 1} peringatan lain untuk Batam.` : "";
-    return { jenis: "aktif", teks: `${kalimatPeringatan(batam[0], now)}${lagi}` };
+    return {
+      jenis: "aktif",
+      teks: `${kalimatPeringatan(batam[0], now)}${lagi}`,
+      ringkas: ringkasPeringatan(batam[0], now, batam.length - 1),
+    };
   }
   if (error || data.status === "gagal" || data.status === "basi") {
     return { jenis: "gagal", teks: "Peringatan cuaca terbaru belum dapat dimuat." };

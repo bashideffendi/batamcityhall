@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 · Kotak Peringatan Dini dirapikan
+
+Permintaan pemilik. Kalimat panjangnya dipecah: "Peringatan Dini" dan jam berlakunya di baris atas, jenis bahaya paling besar, lalu kecamatannya. Berlaku di Radar Hujan, Cuaca, dan beranda. Seluruh kotak tetap menuju halaman Peringatan Dini. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 42.
+
 ## 2026-12-31 · Sumber kamera di halaman CCTV
 
 Permintaan pemilik. Ditayangkan 31 Desember 2026. Halaman CCTV menulis "Sumber: Matanya Batam" di bawah kartu jawaban, sama seperti di Radar Hujan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.

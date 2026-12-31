@@ -31,9 +31,6 @@
 .br-peringatan {
   margin: var(--bch-space-3) 0 0;
 }
-.br-peringatan a {
-  color: inherit;
-}
 .br-catatan {
   margin: var(--bch-space-3) 0;
   font-size: 0.875rem;

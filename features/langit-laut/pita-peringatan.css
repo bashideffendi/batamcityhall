@@ -1,0 +1,79 @@
+/* Kotak Peringatan Dini: jenis bahaya paling besar, jam di pojok, kecamatan di bawah. Seluruh kotak bisa ditekan. */
+.prg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 14px 16px 16px;
+  border-radius: var(--radius-md);
+  background: var(--c-danger-bg);
+  color: #ffffff;
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  text-align: start;
+  text-decoration: none;
+}
+.prg-atas {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 6px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.prg-atas svg {
+  width: 20px;
+  height: 20px;
+}
+.prg-jam {
+  margin-inline-start: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #b42318;
+  white-space: nowrap;
+}
+.prg-bahaya,
+.prg-tempat,
+.prg-lain {
+  grid-column: 1;
+  display: block;
+}
+.prg-bahaya {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.prg-lain {
+  font-size: var(--fs-small);
+}
+.prg > svg {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  width: 22px;
+  height: 22px;
+}
+.prg:hover .prg-bahaya {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Beranda: tanpa bidang merah, cukup garis kiri seperti catatan bahaya lain. */
+.prg[data-polos] {
+  padding: 2px 0 2px 14px;
+  border-inline-start: 3px solid var(--c-danger);
+  border-radius: 0;
+  background: none;
+  color: var(--c-ink);
+}
+.prg[data-polos] .prg-atas {
+  justify-content: flex-start;
+  margin-bottom: 2px;
+}
+.prg[data-polos] .prg-jam {
+  margin-inline-start: 4px;
+  background: var(--c-danger-bg);
+  color: #ffffff;
+}

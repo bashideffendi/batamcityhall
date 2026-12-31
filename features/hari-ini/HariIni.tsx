@@ -12,6 +12,7 @@ import PetaBeranda from "./PetaBeranda";
 import { useRadarKini } from "./useRadarKini";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import { IconWarn } from "@/features/langit-laut/components/icons";
+import { PitaPeringatan } from "@/features/langit-laut/components/PitaPeringatan";
 import type {
   GempaResponse,
   PerairanResponse,
@@ -209,11 +210,9 @@ export default function HariIni() {
           <p className="br-pembuka sr-only">{[paragrafLaut, paragrafFeri].filter(Boolean).join(" ")}</p>
         )}
         {sCuaca.jenis === "aktif" && (
-          <p className="bch-note br-peringatan" data-tone="danger" data-baris="cuaca">
-            <Link href="/cuaca/peringatan" prefetch={false}>
-              Peringatan dini: {sCuaca.teks}
-            </Link>
-          </p>
+          <div className="br-peringatan" data-baris="cuaca">
+            <PitaPeringatan ringkas={sCuaca.ringkas} polos />
+          </div>
         )}
         {sCuaca.jenis === "gagal" && (
           <p className="br-catatan" data-baris="cuaca">
