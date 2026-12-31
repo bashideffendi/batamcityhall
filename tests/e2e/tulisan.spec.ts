@@ -54,6 +54,23 @@ test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kanan-kiri", asyn
   await expect(page.locator(".bch-tulisan-dek")).toHaveCSS("text-align", "start");
 });
 
+test("berita cepat: petanya di badan tulisan, tampil di Berita, dan tidak masuk halaman Infografik", async ({ page }) => {
+  const berita = "/jurnal/koridor-4-trans-batam-tanjung-uncang";
+  await page.goto(berita);
+  const peta = page.locator(".bch-tulisan-isi .bch-tulisan-gambar");
+  await expect(peta).toHaveCount(1);
+  await peta.scrollIntoViewIfNeeded();
+  await expect(peta.locator("img")).toHaveJSProperty("complete", true);
+  expect(await peta.locator("img").evaluate((g: HTMLImageElement) => g.naturalWidth)).toBe(1080);
+  await expect(peta.locator("img")).not.toHaveAttribute("srcset");
+  await expect(peta.locator("figcaption")).toContainText("data OpenStreetMap");
+  await expect(page.locator('.bch-baca-juga a[href="/jalan/trans-batam/k4"]')).toBeVisible();
+  await page.goto("/berita");
+  await expect(page.locator(`a[href="${berita}"]`).first()).toBeVisible();
+  await page.goto("/infografik");
+  await expect(page.locator("body")).not.toContainText("Koridor 4");
+});
+
 test("tulisan: ponsel mengambil gambar kecil", async ({ page }, info) => {
   test.skip(info.project.name !== "hp");
   await page.goto(TULISAN);

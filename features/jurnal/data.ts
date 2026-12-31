@@ -1,5 +1,5 @@
 import tulisanRaw from "@/data/jurnal/tulisan.json";
-import type { Blok, Dok } from "./dok";
+import type { Blok, Dok, GambarTulisan } from "./dok";
 
 export type Tulisan = {
   slug: string;
@@ -38,8 +38,8 @@ export type Tulisan = {
 
 export type BacaJuga = { judul: string; href: string; jenis: string };
 
-/** Tulisan di repo: paragraf biasa, subjudul, daftar (bahan atau langkah resep), dan infografik menurut alamatnya. */
-type BlokRepo = string | { infografik: string } | { subjudul: string } | { daftar: string[]; urut?: boolean };
+/** Tulisan di repo: paragraf biasa, subjudul, daftar (bahan atau langkah resep), gambar, dan infografik menurut alamatnya. */
+type BlokRepo = string | { infografik: string } | { gambar: GambarTulisan } | { subjudul: string } | { daftar: string[]; urut?: boolean };
 type TulisanRepo = Omit<Tulisan, "isi" | "dok"> & { isi: BlokRepo[] };
 
 const paragrafDok = (text: string) => ({ type: "paragraph" as const, content: [{ type: "text" as const, text }] });
@@ -49,6 +49,7 @@ function dariRepo({ isi, ...t }: TulisanRepo): Tulisan {
   if (paragraf.length === isi.length) return { ...t, isi: paragraf };
   const content = isi.map((b): Blok => {
     if (typeof b === "string") return paragrafDok(b);
+    if ("gambar" in b) return { type: "gambar", attrs: b.gambar };
     if ("infografik" in b) return { type: "infografik", attrs: { slug: b.infografik } };
     if ("subjudul" in b) return { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: b.subjudul }] };
     return { type: "daftar", attrs: { urut: b.urut ?? false }, content: b.daftar.map(paragrafDok) };

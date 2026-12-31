@@ -26,7 +26,7 @@ Folder `C:\proyek\batamcityhall` (salinan lama `Desktop\batam-city-hall` terting
 | Mural | Satu segmen placeholder, sisanya "segera" |
 | Redirect situs lama | Siap di `deploy/situs-lama/`, belum dijalankan |
 | `public/tiles/batam.pmtiles` | Di-gitignore, 46 MB. Kalau hilang: `node scripts/siapkan-peta.mjs` (unduh dari cabang `aset-peta`, cepat) atau `node scripts/extract-basemap.mjs` (kurang dari 30 menit) |
-| Pratinjau | Tayang di https://batam.masbash.id, layanan Railway dari cabang `fase-1-fondasi`. Push ke cabang itu langsung men-deploy. `SITE_PRATINJAU=1`, jadi `robots.txt` menutup situs dari mesin pencari |
+| Situs tayang | https://barelang.co, layanan Railway dari cabang `fase-1-fondasi`. Push ke cabang itu langsung men-deploy. Terbuka untuk mesin pencari sejak 31 Des 2026 (`SITE_PRATINJAU` dihapus pemilik) |
 | Direktori | Sejak 11 Nov 2026 memakai data Google Maps pemilik: `data/tempat-google.json` (11.447 tempat, 682 Rekomendasi) dari `tools/google/impor.py` dengan masukan `Direktori_Batam_diperbaiki.xlsx` di Desktop pemilik (tidak ikut repo). Data Overture tidak dipakai lagi. Lihat PEDOMAN koreksi rombak butir 13 |
 | Nama situs | Logo BARELANG (Plus Jakarta Sans, huruf besar). Barelang.co sejak 11 Nov 2026 (sebelumnya Batam City Hall). Domain barelang.co belum dibeli; alamat situs tetap dari `NEXT_PUBLIC_SITE_URL`. Ikon situs huruf B dalam bingkai (`app/icon.svg`, `public/logo/monogram.svg`, PNG dari `node scripts/build-aset.mjs`) |
 | Cabang lain | `paket-review` (bahan audit Claude Research), `aset-peta` (hanya `batam.pmtiles`). Keduanya orphan, jangan di-merge |

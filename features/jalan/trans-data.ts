@@ -67,7 +67,7 @@ export const VERSI_DATA = koridorRaw.meta.versi;
 export const CATATAN_DAFTAR_HALTE = "Daftar halte dihimpun pada November 2026 dan mungkin belum lengkap.";
 /** Koridor yang daftarnya bukan dari himpunan November 2026. */
 export const CATATAN_DAFTAR_KORIDOR: Record<string, string> = {
-  K4: "Daftar titik diumumkan pada 31 Desember 2026 dan belum lengkap.",
+  K4: "Daftar titik diumumkan akhir Desember 2026 dan belum lengkap.",
 };
 
 export const slugKoridor = (id: string) => id.toLowerCase();
@@ -221,7 +221,7 @@ export const JEDA_JUMAT: Record<string, string> = {
 };
 
 export const CATATAN_KORIDOR: Record<string, string> = {
-  K4: "Rute ini berlaku mulai Januari 2027, sebelumnya Sagulung—Sekupang. Warga Sagulung dilayani Bus Feeder Trans Batam. Jam di atas dari rute lama; jam rute baru belum diumumkan.",
+  K4: "Rute ini berlaku mulai Januari 2027, sebelumnya Sagulung—Sekupang. Untuk warga Sagulung, Trans Batam menyebut layanan tetap tersedia lewat Bus Feeder Trans Batam; rute dan jadwalnya belum diumumkan. Jam di atas dari rute lama; jam rute baru belum diumumkan.",
   K7: "Lewat bandara sejak 2 Juli 2026. Halte bandara ada di area pintu kedatangan. Bandara ke Batam Centre sekitar 30 menit. Armada lima bus dan satu cadangan. Posisi bus ada di aplikasi SIP TB dan Mitra Darat.",
   K9: "Keberangkatan pertama dari Nongsa pukul 06.00 WIB dan dari Punggur pukul 06.40 WIB.",
 };
@@ -231,7 +231,7 @@ const CATATAN_POLA: Record<string, string> = {
   K1_balik: "Arah balik lewat jalan berbeda: Green Land, Yos Sudarso, Cipta Puri, Sei Harapan.",
   K2_ke_tanjung_uncang: "Arah sebaliknya diawali Hidayatullah A.",
   K3_balik: "Arah balik lewat jalan berbeda: Top 100 Jodoh, DC Mall SW, Pasar Induk, Windsor, Vihara, Penuin.",
-  K4_ke_sekupang: "Hanya titik yang diumumkan Trans Batam pada 31 Desember 2026. Halte lain di antaranya belum diumumkan.",
+  K4_ke_sekupang: "Hanya titik yang diumumkan Trans Batam pada akhir Desember 2026. Halte lain di antaranya belum diumumkan.",
   K5_ke_jodoh_moovit: "Daftar dari jadwal lama, mungkin sudah berubah.",
   K5_ke_batam_center_moovit_ujung: "Daftar dari jadwal lama, hanya ujung rute.",
   K7_pergi: "Polda Kepri, Bandoeng Resto, Citra Mas, dan Kampung Mangga juga dilayani K9.",

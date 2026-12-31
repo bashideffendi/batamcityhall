@@ -604,7 +604,7 @@ export const punyaHalaman = (p: Place) =>
   !!catatanPublik(p);
 
 /**
- * Tempat yang didaftarkan ke mesin pencari (PEDOMAN butir 42). Halaman dari data terbuka hanya berisi nama dan alamat, dan
+ * Tempat yang didaftarkan ke mesin pencari (PEDOMAN butir 43). Halaman dari data terbuka hanya berisi nama dan alamat, dan
  * kartu kampung tua sudah punya halaman lengkap di /cerita/kampung-tua. Keduanya tetap bisa dibuka dan dicari di situs.
  */
 export const layakDicari = (p: Place) => punyaHalaman(p) && !adalahTerbuka(p) && !kartuMinimal(p);

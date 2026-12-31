@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Budaya Melayu per kategori dan berilustrasi
 
-Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 43.
+Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 44.
 
 - `/cerita/budaya` dipecah menjadi delapan kategori: adat dan upacara, permainan rakyat, tari dan teater, musik, sastra, busana, makanan, serta rumah dan perahu. Tombol di atas menyaring satu kategori dan tersimpan di alamat.
 - Isinya 25 entri, sebelumnya 15. Yang baru: gasing, jong, sampan layar, zikir bermadah, musik dangkong, teluk belanga, tanjak, sambal gamat, lendot, Rumah Limas Potong, dan sampan kajang. Pernikahan Melayu dan Tari Jogi memuat urutannya, Gurindam Dua Belas dan pantun memuat baitnya.
@@ -12,13 +12,34 @@ Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemili
 
 ## 2026-12-31 · Lebih mudah ditemukan di mesin pencari
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 42.
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 43.
 
 - Judul halaman untuk mesin pencari sekarang menyebut Batam. Tulisan di menu dan di halaman tetap.
 - Judul utama beranda untuk mesin pencari menjadi nama situs dan taglinenya. Tampilannya tidak berubah.
 - Radar Hujan, Tinggi Gelombang, dan CCTV langsung berisi tulisan sebelum petanya termuat.
 - `sitemap.xml` hanya memuat halaman yang isinya cukup. Halaman Cari dan Simpanan tidak didaftarkan.
 - Acara bertanggal di Things to Do diberi data terstruktur, jadi mesin pencari bisa menampilkan tanggal dan tempatnya.
+
+## 2026-12-31 · Berita rute baru Koridor 4 Trans Batam
+
+Permintaan pemilik. Ditayangkan 31 Desember 2026.
+
+- Berita pertama di rubrik Berita: `/jurnal/koridor-4-trans-batam-tanjung-uncang`, dengan peta rute bergaya komik di dalam tulisannya. Petanya tidak masuk halaman Infografik karena ini berita cepat (keputusan pemilik).
+- Tulisan di repo sekarang bisa memuat gambar di dalam isi (`{"gambar": {...}}` di `data/jurnal/tulisan.json`), dengan teks alternatif, keterangan, dan kredit.
+- Koridor 4 mengikuti pengumuman Trans Batam 31 Desember 2026: mulai Januari 2027 rutenya Tanjung Uncang—Sekupang, sebelumnya Sagulung—Sekupang. Untuk warga Sagulung, Trans Batam menyebut layanan tetap tersedia lewat bus feeder.
+- Halaman koridor memuat sepuluh titik yang diumumkan dan ujung Sekupang, dengan catatan bahwa halte lain dan jam rute baru belum diumumkan. Jumlah halte lama (69) dan tautan ke Pelabuhan Sagulung dihapus.
+- Peta Bus dan garis draf di Jelajahi Peta memakai jalan baru lewat Jl. Brigjen Katamso.
+
+## 2026-12-31 · Kotak Peringatan Dini dirapikan
+
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Kalimat panjangnya dipecah: "Peringatan Dini" dan jam berlakunya di baris atas, jenis bahaya paling besar, lalu kecamatannya. Berlaku di Radar Hujan, Cuaca, dan beranda. Seluruh kotak tetap menuju halaman Peringatan Dini. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 42.
+
+## 2026-12-31 · Situs terbuka untuk Google
+
+Permintaan pemilik.
+
+- Pemilik menghapus `SITE_PRATINJAU` di Railway dan situs dibangun ulang pukul 14.32. `robots.txt` kini mengizinkan mesin pencari dan tetap menolak robot pelatih AI. Diperiksa di situs hidup: 232 halaman terbuka, 33 halaman (tulisan contoh, `/admin`, dan halaman tersembunyi) tetap `noindex` dan tidak ada di sitemap.
+- Beranda membawa tanda verifikasi Google Search Console (`app/page.tsx`). Jangan dihapus: verifikasinya gugur bila tandanya hilang.
 
 ## 2026-12-31 · Sumber kamera di halaman CCTV
 

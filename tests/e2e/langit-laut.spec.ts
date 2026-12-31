@@ -608,7 +608,9 @@ test.describe("peringatan cuaca di kotak Hari Ini", () => {
     await tiruPeringatan(page, [PERINGATAN_BATAM]);
     await page.goto("/");
     const baris = page.locator('.br-pertama [data-baris="cuaca"]');
-    await expect(baris).toContainText("Hujan Lebat dan Petir di Batu Aji dan Sagulung sampai");
+    await expect(baris.locator(".prg-bahaya")).toHaveText("Hujan Lebat dan Petir");
+    await expect(baris.locator(".prg-tempat")).toHaveText("Batu Aji dan Sagulung");
+    await expect(baris.locator(".prg-jam")).toContainText(/^Sampai .*WIB$/);
     await expect(baris.locator("a")).toHaveAttribute("href", "/cuaca/peringatan");
   });
 
@@ -774,7 +776,14 @@ test.describe("peringatan cuaca di radar", () => {
     await petaSiap(page);
     await bukaPanel(page);
     const chip = page.locator("[data-peringatan-cuaca]");
-    await expect(chip).toContainText("Hujan Lebat dan Petir di Batu Aji dan Sagulung");
+    // Pemilik 31 Des 2026: judulnya tidak boleh menyatu dengan kalimat isinya; bahaya, tempat, dan jam terpisah.
+    const [judul, bahaya, tempat] = [".prg-atas", ".prg-bahaya", ".prg-tempat"].map((k) => chip.locator(k));
+    await expect(judul).toContainText(/Peringatan Dini\s*Sampai .*WIB/);
+    await expect(bahaya).toHaveText("Hujan Lebat dan Petir");
+    await expect(tempat).toHaveText("Batu Aji dan Sagulung");
+    const [a, b, c] = await Promise.all([judul, bahaya, tempat].map((x) => x.boundingBox()));
+    expect(b!.y).toBeGreaterThanOrEqual(a!.y + a!.height);
+    expect(c!.y).toBeGreaterThanOrEqual(b!.y + b!.height);
     await expect(chip.getByRole("link")).toHaveAttribute("href", "/cuaca/peringatan");
   });
 

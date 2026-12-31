@@ -43,5 +43,5 @@ export function kaidahJudul(teks: string, tugas: ReadonlySet<string> = KATA_TUGA
     .join(" ");
 }
 
-/** Judul untuk mesin pencari (PEDOMAN butir 42): nama kotanya disebut, tetapi tidak dua kali. */
+/** Judul untuk mesin pencari (PEDOMAN butir 43): nama kotanya disebut, tetapi tidak dua kali. */
 export const diBatam = (judul: string) => (/\bbatam\b/i.test(judul) ? judul : `${judul} di Batam`);

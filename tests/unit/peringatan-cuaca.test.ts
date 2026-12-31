@@ -7,6 +7,7 @@ import {
   butirKepri,
   daftarNama,
   kalimatPeringatan,
+  ringkasPeringatan,
   KECAMATAN_BATAM,
   kecamatanBatam,
   keGeoJson,
@@ -319,6 +320,27 @@ describe("teks", () => {
     expect(kalimatPeringatan(p, NOW)).toBe(
       "Hujan Lebat dan Petir di Batu Aji dan Sagulung, mulai 10.20 WIB sampai 12.30 WIB.",
     );
+  });
+});
+
+describe("ringkasPeringatan", () => {
+  it("bahaya, tempat, dan jam terpisah", () => {
+    expect(ringkasPeringatan(peringatan(), NOW)).toEqual({
+      bahaya: "Hujan Lebat dan Petir",
+      tempat: "Batu Aji dan Sagulung",
+      waktu: "Sampai 10.10 WIB",
+      lain: 0,
+    });
+  });
+
+  it("belum mulai ditulis jam mulainya, dan di luar Batam menyebut provinsi", () => {
+    const p = peringatan({ batam: [], mulai: "2026-11-05T03:20:00.000Z", sampai: "2026-11-05T05:30:00.000Z" });
+    expect(ringkasPeringatan(p, NOW, 2)).toEqual({
+      bahaya: "Hujan Lebat dan Petir",
+      tempat: "Kep. Riau",
+      waktu: "Mulai 10.20 WIB sampai 12.30 WIB",
+      lain: 2,
+    });
   });
 });
 

@@ -48,7 +48,7 @@
 .pc-halaman > * {
   margin: 0;
 }
-.pc-halaman > .pc-pita {
+.pc-halaman > :is(.prg, .pc-pita) {
   margin-bottom: calc(var(--sp-5) - var(--section-gap));
 }
 .pc-daftar {
@@ -82,10 +82,6 @@
   font-weight: 600;
   line-height: 1.4;
   text-align: start;
-}
-a.pc-pita {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .pc-pita svg {
   width: 20px;

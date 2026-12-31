@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// PEDOMAN butir 42. Semua dibaca dari HTML server, karena itu yang pertama kali dilihat mesin pencari.
+// PEDOMAN butir 43. Semua dibaca dari HTML server, karena itu yang pertama kali dilihat mesin pencari.
 const JUDUL: [string, string][] = [
   ["/cuaca/hujan", "Radar Hujan Batam Hari Ini · Barelang.co"],
   ["/cuaca/gelombang", "Tinggi Gelombang Laut Batam Hari Ini · Barelang.co"],

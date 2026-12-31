@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { salinanKecil } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import Form from "next/form";
@@ -34,6 +35,9 @@ import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import "@/features/hari-ini/beranda.css";
 import "@/features/hari-ini/media.css";
 import "@/features/infografik/infografik.css";
+
+// Tanda pemilik situs untuk Google Search Console. Bukan rahasia dan bukan pelacak. Bila dihapus, verifikasinya gugur.
+export const metadata: Metadata = { verification: { google: "D5ooZCsKyMJZ5mPAkjXVENFu1Ry3anLF_3irB77jZ0I" } };
 
 // Jumlah dihitung dari data saat build (PEDOMAN 5.3).
 const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import type { Infografik } from "@/features/infografik/data";
 import Sisipan from "@/features/infografik/Sisipan";
-import { srcSetUnggahan } from "@/lib/gambar-unggahan";
+import { srcSetUnggahan, unggahanBerukuran } from "@/lib/gambar-unggahan";
 import { ketDanKredit, type Dok, type Sebaris } from "./dok";
 
 function Teks({ s }: { s: Sebaris }) {
@@ -75,7 +75,7 @@ export default function IsiDok({ dok, infografik }: { dok: Dok; infografik: Info
             <img
               className="bch-grafis"
               src={g.src}
-              srcSet={srcSetUnggahan(g.src, g.w)}
+              srcSet={unggahanBerukuran(g.src) ? srcSetUnggahan(g.src, g.w) : undefined}
               sizes="(max-width: 680px) calc(100vw - 32px), 648px"
               alt={g.alt}
               width={g.w}

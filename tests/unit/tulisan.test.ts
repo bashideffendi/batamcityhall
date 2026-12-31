@@ -39,6 +39,19 @@ describe("infografik di tulisan repo", () => {
   });
 });
 
+describe("gambar di dalam tulisan repo", () => {
+  it("berkasnya ada, ukurannya sesuai, dan punya teks alternatif serta kredit", async () => {
+    const gambar = TULISAN.flatMap((t) => t.dok?.content.flatMap((b) => (b.type === "gambar" ? [b.attrs] : [])) ?? []);
+    expect(gambar.length).toBeGreaterThan(0);
+    for (const g of gambar) {
+      const m = await sharp(`public${g.src}`).metadata();
+      expect([m.width, m.height], g.src).toEqual([g.w, g.h]);
+      expect(g.alt).toBeTruthy();
+      expect(g.kredit).toBeTruthy();
+    }
+  });
+});
+
 describe("resep di tulisan repo", () => {
   it("bahan menjadi daftar, langkah bernomor, dan keterangan belum diuji tetap ada", () => {
     const t = TULISAN.find((x) => x.slug === "resep-roti-kirai")!;
