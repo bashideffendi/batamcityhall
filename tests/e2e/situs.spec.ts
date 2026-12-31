@@ -199,11 +199,11 @@ test.describe("aksesibilitas", () => {
 });
 
 // Tanpa tanda ini verifikasi Google Search Console gugur.
-test("beranda membawa tanda Search Console, judul dan ringkasannya tetap", async ({ page }) => {
+test("beranda membawa tanda Search Console, judul, dan ringkasan yang menyebut Batam", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute("content", /^[\w-]{43}$/);
   await expect(page).toHaveTitle("Barelang.co: Informasi Kota Batam");
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Panduan harian Kota Batam/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Radar hujan, CCTV, jadwal feri.*Kota Batam/);
 });
 
 // PEDOMAN bagian 6: tetap ada di kode, tetapi noindex dan tidak ditautkan.
