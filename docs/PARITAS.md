@@ -130,4 +130,4 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Ubin berwarna di beranda (29 Des 2026): hanya tampilan, tidak ada alamat atau fitur yang berubah — unit dan e2e
 - Tahap 1 perbaikan tampilan (29 Des 2026): kotak cari di beranda, kepala satu baris, acara mulai dari hari ini, tema peta ikut situs; tidak ada alamat yang berubah — unit dan e2e, tayang 29 Des 2026
 - Tampilan media (30 Des 2026): susunan, menu, dan gambar berubah di semua halaman; alamat dan fitur tetap. Tabel feri, teks lengkap peringatan, dan rincian rute dilipat, tidak dihapus. Judul media lain pindah dari beranda ke /berita — unit dan e2e, belum tayang
-- Halaman depan Tempat Makan (31 Des 2026): susunan baru; semua alamat, saringan, dan tempat tetap ada. Hidangan yang belum ada tempatnya kini hanya tampil di /makan/hidangan — unit dan e2e
+- Halaman depan Tempat Makan (31 Des 2026): susunan baru; semua alamat, saringan, dan tempat tetap ada. Hidangan yang belum ada tempatnya kini hanya tampil di /makan/hidangan — unit dan e2e, tayang 31 Des 2026

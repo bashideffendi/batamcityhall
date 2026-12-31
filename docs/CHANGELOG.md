@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Halaman Tempat Makan disusun ulang
 
-Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 38.
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 38.
 
 - Paling atas: jumlah tempat, kotak cari selebar halaman, dan enam saringan yang sama lebar. Panduan unggulan pindah ke bagian Panduan.
 - Mau Makan Apa? menjadi satu kisi berisi hidangan yang sudah ada tempatnya saja. Tujuh hidangan yang masih kosong tetap ada di halaman Hidangan. Sisa baris terakhir diisi kotak "Bingung Pilih?" dengan tombol Satu Tempat Acak dan Semua Tempat.
