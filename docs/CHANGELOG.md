@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 · Gambar tulisan utama di beranda tampil utuh
+
+Permintaan pemilik. Di zoom 100% kartunya gepeng dan gambarnya tertutup teks, sedangkan di 75% pas, karena tingginya mengikuti tinggi jendela. Sekarang gambarnya selalu utuh 3:2 dan separuh atasnya bersih dari teks di semua zoom, laptop, tablet, dan ponsel. Diperiksa di 19 ukuran layar. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 11.
+
 ## 2026-12-31 · Berita rute baru Koridor 4 Trans Batam
 
 Permintaan pemilik. Ditayangkan 31 Desember 2026.

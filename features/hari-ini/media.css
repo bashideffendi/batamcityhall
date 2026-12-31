@@ -96,9 +96,11 @@
   }
 }
 
-/* Tulisan utama: judul terbesar di halaman, di atas gambarnya. Gambar mengisi kotaknya, dan kotaknya ikut meninggi bila
-   judulnya panjang, jadi judul tidak pernah terpotong. Tinggi dasarnya dari ::before di sel yang sama dengan teksnya, bukan
-   aspect-ratio: dengan aspect-ratio kotaknya tidak ikut meninggi. */
+/* Tulisan utama: judul terbesar di halaman, di atas gambarnya. Gambarnya selalu tampil utuh 3:2 di puncak kotak dan memudar
+   ke hitam di dasarnya. Tingginya hanya ikut lebar kotak, tidak ikut tinggi jendela: dengan svh, kartunya gepeng di zoom 100%
+   dan pas di 75% (pemilik, 31 Des 2026: "mau ukuran berapapun harusnya oke"). Kotaknya ikut meninggi bila judulnya panjang,
+   jadi judul tidak pernah terpotong. Tinggi dasarnya dari ::before di sel yang sama dengan teksnya, bukan aspect-ratio: dengan
+   aspect-ratio kotaknya tidak ikut meninggi. */
 .mx-utama > a {
   position: relative;
   display: grid;
@@ -111,14 +113,18 @@
 .mx-utama > a::before {
   content: "";
   grid-area: 1 / 1;
-  padding-top: 100%;
+  padding-top: calc(100% * 2 / 3);
 }
 .mx-utama .bch-grafis {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+  /* Gambar unggahan yang lebih tinggi dari 3:2 dipotong dari bawah, bukan wajahnya. */
+  object-position: 50% 20%;
+  mask-image: linear-gradient(to bottom, #000000 70%, transparent);
 }
 .mx-utama .teks {
   position: relative;
@@ -126,6 +132,8 @@
   display: grid;
   justify-items: start;
   gap: var(--sp-3);
+  /* Bagian atas gambar selalu bersih dari teks dan bayangannya. */
+  margin-top: 18%;
   padding: 96px var(--sp-4) var(--sp-4);
   background: linear-gradient(to top, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.76) 62%, transparent);
 }
@@ -457,9 +465,6 @@
 }
 
 @media (min-width: 640px) {
-  .mx-utama > a::before {
-    padding-top: calc(100% * 2 / 3);
-  }
   .mx-utama .teks {
     padding: 128px var(--sp-6) var(--sp-6);
   }
@@ -502,14 +507,6 @@
   }
   .mx-atas > :is(.mx-utama, .mx-terbaru) {
     grid-column: 1 / span 8;
-  }
-  /* Setinggi sisa layar di bawah kepala dan peta Batam, supaya judulnya sudah terbaca di layar pertama. */
-  .mx-utama > a::before {
-    padding-top: clamp(24rem, calc(60svh - 9.5rem), 36rem);
-  }
-  /* Kotaknya lebih pendek dari gambarnya: bagian atas, tempat wajah biasanya, jangan ikut terpotong. */
-  .mx-utama .bch-grafis {
-    object-position: 50% 20%;
   }
   .mx > .br-ringkas {
     grid-column: 9 / span 4;
