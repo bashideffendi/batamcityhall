@@ -4,6 +4,13 @@
 
 Permintaan pemilik. Kalimat panjangnya dipecah: "Peringatan Dini" dan jam berlakunya di baris atas, jenis bahaya paling besar, lalu kecamatannya. Berlaku di Radar Hujan, Cuaca, dan beranda. Seluruh kotak tetap menuju halaman Peringatan Dini. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 42.
 
+## 2026-12-31 · Situs terbuka untuk Google
+
+Permintaan pemilik.
+
+- Pemilik menghapus `SITE_PRATINJAU` di Railway dan situs dibangun ulang pukul 14.32. `robots.txt` kini mengizinkan mesin pencari dan tetap menolak robot pelatih AI. Diperiksa di situs hidup: 232 halaman terbuka, 33 halaman (tulisan contoh, `/admin`, dan halaman tersembunyi) tetap `noindex` dan tidak ada di sitemap.
+- Beranda membawa tanda verifikasi Google Search Console (`app/page.tsx`). Jangan dihapus: verifikasinya gugur bila tandanya hilang.
+
 ## 2026-12-31 · Sumber kamera di halaman CCTV
 
 Permintaan pemilik. Ditayangkan 31 Desember 2026. Halaman CCTV menulis "Sumber: Matanya Batam" di bawah kartu jawaban, sama seperti di Radar Hujan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
