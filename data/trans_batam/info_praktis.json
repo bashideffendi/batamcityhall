@@ -201,15 +201,6 @@
       ]
     },
     {
-      "titik_penting": "Pelabuhan Sagulung",
-      "halte_terdekat": "Pelabuhan Sagulung",
-      "koridor": "K4",
-      "status": "perlu_cek_ulang",
-      "halte_id": [
-        "pelabuhan-sagulung"
-      ]
-    },
-    {
       "titik_penting": "Bandara Hang Nadim",
       "halte_terdekat": "Halte pintu kedatangan",
       "koridor": "K7",
@@ -282,11 +273,13 @@
     },
     {
       "titik_penting": "Kawasan Tanjung Uncang",
-      "halte_terdekat": "Hidayatullah (ujung K2)",
-      "koridor": "K2",
+      "halte_terdekat": "Hidayatullah (ujung K2); Rusun Batamec dan Perum Putra Jaya (K4)",
+      "koridor": "K2, K4",
       "status": "perlu_cek_ulang",
       "halte_id": [
-        "hidayatullah"
+        "hidayatullah",
+        "rusun-batamec",
+        "perum-putra-jaya"
       ]
     },
     {
@@ -310,9 +303,9 @@
     },
     {
       "titik_penting": "RS BP Batam (Sekupang)",
-      "halte_terdekat": "RSBP (rute K4 versi 2022)",
+      "halte_terdekat": "RS BP Batam",
       "koridor": "K4",
-      "status": "perlu_cek_ulang",
+      "status": "dari pengumuman Trans Batam 31 Desember 2026",
       "halte_id": [
         "rsbp"
       ]

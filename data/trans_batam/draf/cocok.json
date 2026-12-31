@@ -2593,81 +2593,24 @@
  ],
  "K4_ke_sekupang": [
   {
-   "nama": "Pelabuhan Sagulung",
-   "kelompok": "pelabuhan-sagulung",
-   "osm": [
-    {
-     "osm": "node/12408548853",
-     "nama": "Pelabuhan Sagulung",
-     "xy": [
-      103.926596,
-      1.027511
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Latrade",
-   "kelompok": "latrade",
-   "osm": [
-    {
-     "osm": "node/12408548851",
-     "nama": "Latrade",
-     "xy": [
-      103.926873,
-      1.045853
-     ]
-    },
-    {
-     "osm": "node/12408548852",
-     "nama": "Latrade A",
-     "xy": [
-      103.926763,
-      1.045857
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Hidayatullah",
-   "kelompok": "hidayatullah",
-   "osm": [
-    {
-     "osm": "node/10595266572",
-     "nama": "Hidayatullah A",
-     "xy": [
-      103.932179,
-      1.051159
-     ]
-    },
-    {
-     "osm": "node/12408548848",
-     "nama": "Hidayatullah B",
-     "xy": [
-      103.932061,
-      1.050938
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Masjid Agung Sultan Riayat Syah",
-   "kelompok": "masjid-agung-sultan-riayat-syah",
+   "nama": "Rusun Batamec",
+   "kelompok": "rusun-batamec",
    "osm": []
   },
   {
-   "nama": "TP Tanjung Uncang",
-   "kelompok": "tanjung-uncang-tp",
-   "osm": [
-    {
-     "osm": "node/10595266570",
-     "nama": "TP TG Uncang",
-     "xy": [
-      103.936299,
-      1.047941
-     ]
-    }
-   ]
+   "nama": "Perum Putra Jaya",
+   "kelompok": "perum-putra-jaya",
+   "osm": []
+  },
+  {
+   "nama": "Perum Central Raya",
+   "kelompok": "perum-central-raya",
+   "osm": []
+  },
+  {
+   "nama": "Perum Pluto",
+   "kelompok": "perum-pluto",
+   "osm": []
   },
   {
    "nama": "Fanindo",
@@ -2682,69 +2625,6 @@
      ]
     }
    ]
-  },
-  {
-   "nama": "MTs",
-   "kelompok": "mts",
-   "osm": [
-    {
-     "osm": "node/10595266569",
-     "nama": "MTS",
-     "xy": [
-      103.939316,
-      1.046359
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "JPO PJB",
-   "kelompok": "jpo-pjb",
-   "osm": [
-    {
-     "osm": "node/10595266567",
-     "nama": "JPO PJB A",
-     "xy": [
-      103.941272,
-      1.047453
-     ]
-    },
-    {
-     "osm": "node/10595266568",
-     "nama": "JPO PJB B",
-     "xy": [
-      103.941489,
-      1.047288
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Taman Carina",
-   "kelompok": "taman-carina",
-   "osm": [
-    {
-     "osm": "node/10595266566",
-     "nama": "Taman Carina A",
-     "xy": [
-      103.943683,
-      1.04865
-     ]
-    },
-    {
-     "osm": "node/12408548856",
-     "nama": "Taman Carina B",
-     "xy": [
-      103.943793,
-      1.048447
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "SMPN 9 Batam",
-   "kelompok": "smpn-9-batam",
-   "osm": []
   },
   {
    "nama": "Base Camp",
@@ -2769,177 +2649,9 @@
    ]
   },
   {
-   "nama": "SMPN 47",
-   "kelompok": "smpn-47",
-   "osm": [
-    {
-     "osm": "node/12408548860",
-     "nama": "SMPN 47 A",
-     "xy": [
-      103.951372,
-      1.054371
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "D Merlion Hotel",
-   "kelompok": "d-merlion-hotel",
-   "osm": [
-    {
-     "osm": "node/12408548861",
-     "nama": "D Merlion Hotel",
-     "xy": [
-      103.948622,
-      1.056323
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Prima Garden",
-   "kelompok": "prima-garden",
+   "nama": "Marina",
+   "kelompok": "marina",
    "osm": []
-  },
-  {
-   "nama": "Permata Laguna",
-   "kelompok": "permata-laguna",
-   "osm": [
-    {
-     "osm": "node/7063854185",
-     "nama": "Permata Laguna",
-     "xy": [
-      103.943696,
-      1.0572
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Jupiter",
-   "kelompok": "jupiter",
-   "osm": []
-  },
-  {
-   "nama": "Mitra Marina Mas",
-   "kelompok": "mitra-marina-mas",
-   "osm": [
-    {
-     "osm": "node/12408548864",
-     "nama": "Mitra Marina Mas",
-     "xy": [
-      103.933219,
-      1.058736
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Pratama Residence",
-   "kelompok": "pratama-residence",
-   "osm": []
-  },
-  {
-   "nama": "Balai Pelatihan Kesehatan",
-   "kelompok": "balai-pelatihan-kesehatan",
-   "osm": [
-    {
-     "osm": "node/12408548866",
-     "nama": "Balai Pelatihan Kesehatan",
-     "xy": [
-      103.92972,
-      1.06891
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Marina Waterfront",
-   "kelompok": "marina-waterfront",
-   "osm": [
-    {
-     "osm": "node/12408548867",
-     "nama": "Marina Waterfront B",
-     "xy": [
-      103.933558,
-      1.078032
-     ]
-    },
-    {
-     "osm": "node/12408548868",
-     "nama": "Marina Waterfront A",
-     "xy": [
-      103.933763,
-      1.077985
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Harris Resort",
-   "kelompok": "harris-resort",
-   "osm": [
-    {
-     "osm": "node/12408548869",
-     "nama": "Harris Resort A",
-     "xy": [
-      103.937471,
-      1.0818
-     ]
-    },
-    {
-     "osm": "node/12408548870",
-     "nama": "Harris Resort B",
-     "xy": [
-      103.937569,
-      1.081692
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Jambu Marina",
-   "kelompok": "jambu-marina",
-   "osm": [
-    {
-     "osm": "node/12408548871",
-     "nama": "Jambu Marina A",
-     "xy": [
-      103.942235,
-      1.086226
-     ]
-    },
-    {
-     "osm": "node/12408548872",
-     "nama": "Jambu Marina B",
-     "xy": [
-      103.942445,
-      1.086049
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Subdit Agribisnis",
-   "kelompok": "subdit-agribisnis",
-   "osm": [
-    {
-     "osm": "node/12408548873",
-     "nama": "Subdit Agribisnis A",
-     "xy": [
-      103.9343,
-      1.095317
-     ]
-    },
-    {
-     "osm": "node/12408548874",
-     "nama": "Subdit Agribisnis B",
-     "xy": [
-      103.934436,
-      1.095088
-     ]
-    }
-   ]
   },
   {
    "nama": "Tanjung Riau",
@@ -2954,35 +2666,6 @@
      ]
     }
    ]
-  },
-  {
-   "nama": "Baitul Hikmah",
-   "kelompok": "baitul-hikmah",
-   "osm": []
-  },
-  {
-   "nama": "SMAN 24",
-   "kelompok": "sman-24",
-   "osm": [
-    {
-     "osm": "node/12408548877",
-     "nama": "SMAN 24",
-     "xy": [
-      103.940657,
-      1.100441
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "SDN 008",
-   "kelompok": "sdn-008",
-   "osm": []
-  },
-  {
-   "nama": "Sunbread",
-   "kelompok": "sunbread",
-   "osm": []
   },
   {
    "nama": "Sei Harapan",
@@ -3015,103 +2698,9 @@
    ]
   },
   {
-   "nama": "Kartini",
-   "kelompok": "kartini",
-   "osm": [
-    {
-     "osm": "node/10594193815",
-     "nama": "Kartini A",
-     "xy": [
-      103.951021,
-      1.108683
-     ]
-    },
-    {
-     "osm": "node/10594193852",
-     "nama": "Kartini B",
-     "xy": [
-      103.951744,
-      1.107672
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "PCI",
-   "kelompok": "pci",
-   "osm": [
-    {
-     "osm": "node/10594193814",
-     "nama": "PCI",
-     "xy": [
-      103.948116,
-      1.110572
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Lampu Merah Patam Lestari",
-   "kelompok": "lampu-merah-patam-lestari",
+   "nama": "RS BP Batam",
+   "kelompok": "rsbp",
    "osm": []
-  },
-  {
-   "nama": "Shangrila",
-   "kelompok": "shangrila",
-   "osm": [
-    {
-     "osm": "node/10594193811",
-     "nama": "Shangrila A",
-     "xy": [
-      103.943917,
-      1.114078
-     ]
-    },
-    {
-     "osm": "node/10594193812",
-     "nama": "Shangrila B",
-     "xy": [
-      103.943828,
-      1.113796
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Telkom Sekupang",
-   "kelompok": "telkom-sekupang",
-   "osm": [
-    {
-     "osm": "node/10594193810",
-     "nama": "Telkom Sekupang",
-     "xy": [
-      103.940378,
-      1.116031
-     ]
-    },
-    {
-     "osm": "node/12408548881",
-     "nama": "Telkom Sekupang",
-     "xy": [
-      103.940541,
-      1.11631
-     ]
-    }
-   ]
-  },
-  {
-   "nama": "Taman Palapa",
-   "kelompok": "taman-palapa",
-   "osm": [
-    {
-     "osm": "node/10594193809",
-     "nama": "Taman Palapa",
-     "xy": [
-      103.937884,
-      1.118405
-     ]
-    }
-   ]
   },
   {
    "nama": "Transferpoint Sekupang",

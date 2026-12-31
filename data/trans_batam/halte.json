@@ -13,7 +13,8 @@
       "urutan_pola": "Posisi halte di tiap daftar berurutan (lihat \"pola\"); dihitung hanya dari halte yang tercantum. Karena daftar sumber punya gap (\"…\"), angka setelah gap BUKAN nomor urut sebenarnya di rute lengkap.",
       "koridor_tambahan_tabel_transit": "Koridor yang hanya disebut tabel \"Halte transit/persinggungan utama\", tidak ada di daftar berurutan.",
       "kecamatan_sumber": "seed_json, atau tabel K1/K6 (kolom \"Kecamatan (perkiraan)\"). Laporan hanya memberi kecamatan per halte untuk K1 dan K6; selain itu null.",
-      "status_koordinat": "Aturan skema tempat: lat/lng null -> perlu_diisi_user; angka dari landmark -> perlu_cek_ulang. Belum ada satu pun koordinat halte terverifikasi."
+      "status_koordinat": "Aturan skema tempat: lat/lng null -> perlu_diisi_user; angka dari landmark -> perlu_cek_ulang. Belum ada satu pun koordinat halte terverifikasi.",
+      "koridor_lama": "Koridor yang dulu berhenti di halte ini dan sampai kapan. Tidak dipakai di halaman."
     },
     "status_enum": [
       "terverifikasi",
@@ -94,7 +95,7 @@
         "K1_balik": 15,
         "K3_pergi": 1,
         "K3_balik": 20,
-        "K4_ke_sekupang": 14
+        "K4_ke_sekupang": 11
       },
       "kecamatan": "Sekupang",
       "kecamatan_sumber": "seed_json",
@@ -289,15 +290,11 @@
         "Pelabuhan Sagulung"
       ],
       "kelompok": "pelabuhan-sagulung",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": {
         "K4": 1
       },
-      "urutan_pola": {
-        "K4_ke_sekupang": 1
-      },
+      "urutan_pola": {},
       "kecamatan": "Sagulung",
       "kecamatan_sumber": "seed_json",
       "alamat": "Pelabuhan Rakyat Sagulung",
@@ -311,7 +308,10 @@
       "catatan": null,
       "sumber_url": [
         "https://www.waze.com/id/live-map/directions/id/kepulauan-riau/pelabuhan-rakyat-sagulung-batam?to=place.ChIJScMGBvaT2TERTuNEtDjrbXo"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "hidayatullah",
@@ -322,16 +322,14 @@
       ],
       "kelompok": "hidayatullah",
       "koridor": [
-        "K2",
-        "K4"
+        "K2"
       ],
       "urutan_seed": {
         "K2": "akhir",
         "K4": 3
       },
       "urutan_pola": {
-        "K2_ke_tanjung_uncang": 37,
-        "K4_ke_sekupang": 3
+        "K2_ke_tanjung_uncang": 37
       },
       "kecamatan": "Sagulung",
       "kecamatan_sumber": "seed_json",
@@ -346,7 +344,10 @@
       "catatan": null,
       "sumber_url": [
         "https://kepri.pikiran-rakyat.com/kepri/pr-2689482853/jadwal-dan-tarif-trans-batam-rute-batam-center-ke-tanjung-uncang-juli-2025"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "tanjung-piayu-laut",
@@ -718,16 +719,14 @@
       "kelompok": "taman-palapa",
       "koridor": [
         "K1",
-        "K3",
-        "K4"
+        "K3"
       ],
       "urutan_seed": null,
       "urutan_pola": {
         "K1_pergi": 2,
         "K3_pergi": 2,
         "K1_balik": 28,
-        "K3_balik": 37,
-        "K4_ke_sekupang": 35
+        "K3_balik": 37
       },
       "kecamatan": "Sekupang",
       "kecamatan_sumber": "tabel_K1 (perkiraan)",
@@ -740,7 +739,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "telkom-sekupang",
@@ -751,16 +753,14 @@
       "kelompok": "telkom-sekupang",
       "koridor": [
         "K1",
-        "K3",
-        "K4"
+        "K3"
       ],
       "urutan_seed": null,
       "urutan_pola": {
         "K1_pergi": 3,
         "K3_pergi": 3,
         "K1_balik": 27,
-        "K3_balik": 36,
-        "K4_ke_sekupang": 34
+        "K3_balik": 36
       },
       "kecamatan": "Sekupang",
       "kecamatan_sumber": "tabel_K1 (perkiraan)",
@@ -773,7 +773,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "shangrila-a",
@@ -784,16 +787,14 @@
       "kelompok": "shangrila",
       "koridor": [
         "K1",
-        "K3",
-        "K4"
+        "K3"
       ],
       "urutan_seed": null,
       "urutan_pola": {
         "K1_pergi": 4,
         "K3_pergi": 4,
         "K1_balik": 26,
-        "K3_balik": 35,
-        "K4_ke_sekupang": 33
+        "K3_balik": 35
       },
       "kecamatan": "Sekupang",
       "kecamatan_sumber": "tabel_K1 (perkiraan)",
@@ -806,7 +807,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "lampu-merah-patam-lestari",
@@ -817,16 +821,14 @@
       "kelompok": "lampu-merah-patam-lestari",
       "koridor": [
         "K1",
-        "K3",
-        "K4"
+        "K3"
       ],
       "urutan_seed": null,
       "urutan_pola": {
         "K1_pergi": 5,
         "K3_pergi": 5,
         "K1_balik": 25,
-        "K3_balik": 34,
-        "K4_ke_sekupang": 32
+        "K3_balik": 34
       },
       "kecamatan": "Sekupang",
       "kecamatan_sumber": "tabel_K1 (perkiraan)",
@@ -839,7 +841,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "kartini",
@@ -850,16 +855,14 @@
       "kelompok": "kartini",
       "koridor": [
         "K1",
-        "K3",
-        "K4"
+        "K3"
       ],
       "urutan_seed": null,
       "urutan_pola": {
         "K1_pergi": 6,
         "K1_balik": 13,
         "K3_pergi": 6,
-        "K3_balik": 32,
-        "K4_ke_sekupang": 30
+        "K3_balik": 32
       },
       "kecamatan": "Sekupang",
       "kecamatan_sumber": "tabel_K1 (perkiraan)",
@@ -874,7 +877,10 @@
       },
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "stc",
@@ -1787,10 +1793,10 @@
       "urutan_seed": null,
       "urutan_pola": {
         "K1_balik": 12,
-        "K4_ke_sekupang": 13,
         "K1_pergi": 8,
         "K3_pergi": 8,
-        "K3_balik": 31
+        "K3_balik": 31,
+        "K4_ke_sekupang": 9
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -1803,7 +1809,9 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
     },
     {
       "id": "pci",
@@ -1814,16 +1822,14 @@
       "kelompok": "pci",
       "koridor": [
         "K1",
-        "K3",
-        "K4"
+        "K3"
       ],
       "urutan_seed": null,
       "urutan_pola": {
         "K1_balik": 14,
         "K1_pergi": 6,
         "K3_pergi": 6,
-        "K3_balik": 33,
-        "K4_ke_sekupang": 31
+        "K3_balik": 33
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -1836,7 +1842,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "masjid-agung",
@@ -2452,13 +2461,11 @@
       ],
       "kelompok": "smpn-9-batam",
       "koridor": [
-        "K2",
-        "K4"
+        "K2"
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K2_ke_tanjung_uncang": 31,
-        "K4_ke_sekupang": 10
+        "K2_ke_tanjung_uncang": 31
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -2471,7 +2478,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "taman-carina-b",
@@ -2481,13 +2491,11 @@
       ],
       "kelompok": "taman-carina",
       "koridor": [
-        "K2",
-        "K4"
+        "K2"
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K2_ke_tanjung_uncang": 32,
-        "K4_ke_sekupang": 9
+        "K2_ke_tanjung_uncang": 32
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -2500,7 +2508,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "jpo-pjb-b",
@@ -2510,13 +2521,11 @@
       ],
       "kelompok": "jpo-pjb",
       "koridor": [
-        "K2",
-        "K4"
+        "K2"
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K2_ke_tanjung_uncang": 33,
-        "K4_ke_sekupang": 8
+        "K2_ke_tanjung_uncang": 33
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -2529,7 +2538,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "mts",
@@ -2539,13 +2551,11 @@
       ],
       "kelompok": "mts",
       "koridor": [
-        "K2",
-        "K4"
+        "K2"
       ],
       "urutan_seed": null,
       "urutan_pola": {
-        "K2_ke_tanjung_uncang": 34,
-        "K4_ke_sekupang": 7
+        "K2_ke_tanjung_uncang": 34
       },
       "kecamatan": null,
       "kecamatan_sumber": null,
@@ -2558,7 +2568,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "top-100-regency-b",
@@ -3300,13 +3313,9 @@
         "Latrade"
       ],
       "kelompok": "latrade",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 2
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -3318,7 +3327,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "masjid-agung-sultan-riayat-syah",
@@ -3328,12 +3340,10 @@
       ],
       "kelompok": "masjid-agung-sultan-riayat-syah",
       "koridor": [
-        "K4"
+        "K2"
       ],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 4
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -3345,16 +3355,21 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "fanindo",
       "nama": "Fanindo",
       "nama_di_sumber": [
-        "Fanindo"
+        "Fanindo",
+        "Pasar Fanindo"
       ],
       "kelompok": "fanindo",
       "koridor": [
+        "K2",
         "K4"
       ],
       "koridor_tambahan_tabel_transit": [
@@ -3375,13 +3390,16 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
     },
     {
       "id": "basecamp",
       "nama": "Basecamp",
       "nama_di_sumber": [
-        "Basecamp"
+        "Basecamp",
+        "Simpang Basecamp"
       ],
       "kelompok": "basecamp",
       "koridor": [
@@ -3405,7 +3423,9 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
     },
     {
       "id": "jupiter",
@@ -3414,13 +3434,9 @@
         "Jupiter"
       ],
       "kelompok": "jupiter",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 7
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -3432,7 +3448,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "balai-pelatihan-kesehatan",
@@ -3441,6 +3460,84 @@
         "Balai Pelatihan Kesehatan"
       ],
       "kelompok": "balai-pelatihan-kesehatan",
+      "koridor": [],
+      "urutan_seed": null,
+      "urutan_pola": {},
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": null,
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
+    },
+    {
+      "id": "marina-waterfront",
+      "nama": "Marina Waterfront",
+      "nama_di_sumber": [
+        "Marina Waterfront"
+      ],
+      "kelompok": "marina-waterfront",
+      "koridor": [],
+      "urutan_seed": null,
+      "urutan_pola": {},
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": null,
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
+    },
+    {
+      "id": "harris-resort",
+      "nama": "Harris Resort",
+      "nama_di_sumber": [
+        "Harris Resort"
+      ],
+      "kelompok": "harris-resort",
+      "koridor": [],
+      "urutan_seed": null,
+      "urutan_pola": {},
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": null,
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
+    },
+    {
+      "id": "tanjung-riau",
+      "nama": "Tanjung Riau",
+      "nama_di_sumber": [
+        "Tanjung Riau"
+      ],
+      "kelompok": "tanjung-riau",
       "koridor": [
         "K4"
       ],
@@ -3459,88 +3556,9 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
-    },
-    {
-      "id": "marina-waterfront",
-      "nama": "Marina Waterfront",
-      "nama_di_sumber": [
-        "Marina Waterfront"
-      ],
-      "kelompok": "marina-waterfront",
-      "koridor": [
-        "K4"
-      ],
-      "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 9
-      },
-      "kecamatan": null,
-      "kecamatan_sumber": null,
-      "alamat": null,
-      "lat": null,
-      "lng": null,
-      "status_koordinat": "perlu_diisi_user",
-      "catatan_koordinat": null,
-      "status_data": null,
-      "catatan_tabel": null,
-      "catatan_urutan": null,
-      "catatan": null,
-      "sumber_url": []
-    },
-    {
-      "id": "harris-resort",
-      "nama": "Harris Resort",
-      "nama_di_sumber": [
-        "Harris Resort"
-      ],
-      "kelompok": "harris-resort",
-      "koridor": [
-        "K4"
-      ],
-      "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 10
-      },
-      "kecamatan": null,
-      "kecamatan_sumber": null,
-      "alamat": null,
-      "lat": null,
-      "lng": null,
-      "status_koordinat": "perlu_diisi_user",
-      "catatan_koordinat": null,
-      "status_data": null,
-      "catatan_tabel": null,
-      "catatan_urutan": null,
-      "catatan": null,
-      "sumber_url": []
-    },
-    {
-      "id": "tanjung-riau",
-      "nama": "Tanjung Riau",
-      "nama_di_sumber": [
-        "Tanjung Riau"
-      ],
-      "kelompok": "tanjung-riau",
-      "koridor": [
-        "K4"
-      ],
-      "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 11
-      },
-      "kecamatan": null,
-      "kecamatan_sumber": null,
-      "alamat": null,
-      "lat": null,
-      "lng": null,
-      "status_koordinat": "perlu_diisi_user",
-      "catatan_koordinat": null,
-      "status_data": null,
-      "catatan_tabel": null,
-      "catatan_urutan": null,
-      "catatan": null,
-      "sumber_url": []
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
     },
     {
       "id": "sunbread",
@@ -3549,13 +3567,9 @@
         "Sunbread"
       ],
       "kelompok": "sunbread",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 12
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -3567,7 +3581,10 @@
       "catatan_tabel": null,
       "catatan_urutan": null,
       "catatan": null,
-      "sumber_url": []
+      "sumber_url": [],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "pasar-angkasa",
@@ -5547,16 +5564,19 @@
     },
     {
       "id": "rsbp",
-      "nama": "RSBP",
+      "nama": "RS BP Batam",
       "nama_di_sumber": [
-        "RSBP"
+        "RSBP",
+        "RS BP Batam"
       ],
       "kelompok": "rsbp",
       "koridor": [
         "K4"
       ],
       "urutan_seed": null,
-      "urutan_pola": {},
+      "urutan_pola": {
+        "K4_ke_sekupang": 10
+      },
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -5564,11 +5584,13 @@
       "lng": null,
       "status_koordinat": "perlu_diisi_user",
       "catatan_koordinat": null,
-      "status_data": "perlu_cek_ulang",
+      "status_data": null,
       "catatan_tabel": null,
       "catatan_urutan": null,
-      "catatan": "Versi 2022 (Batamnews) menyebut juga RSBP sebelum Sekupang (rute K4); konektivitas: \"RS BP Batam (Sekupang) | RSBP (rute K4 versi 2022) | K4 | perlu_cek_ulang\". Di daftar koordinat ditandai \"RSBP (perlu_cek_ulang)\" tetapi laporan tidak memberi angka koordinat.",
-      "sumber_url": []
+      "catatan": "Disebut di pengumuman rute baru K4 (31 Desember 2026), sesudah Sei Harapan. Versi 2022 (Batamnews) juga menyebut RSBP sebelum Sekupang.",
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
     },
     {
       "id": "masjid-raya-a",
@@ -7387,13 +7409,9 @@
         "TP Tanjung Uncang"
       ],
       "kelompok": "tanjung-uncang-tp",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 5
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7407,7 +7425,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "tunas-b",
@@ -7445,13 +7466,9 @@
         "SMPN 47"
       ],
       "kelompok": "smpn-47",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 12
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7465,7 +7482,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "d-merlion-hotel",
@@ -7474,13 +7494,9 @@
         "D Merlion Hotel"
       ],
       "kelompok": "d-merlion-hotel",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 13
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7494,7 +7510,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "prima-garden",
@@ -7503,13 +7522,9 @@
         "Prima Garden"
       ],
       "kelompok": "prima-garden",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 14
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7523,7 +7538,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "permata-laguna",
@@ -7532,13 +7550,9 @@
         "Permata Laguna"
       ],
       "kelompok": "permata-laguna",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 15
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7552,7 +7566,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "mitra-marina-mas",
@@ -7561,13 +7578,9 @@
         "Mitra Marina Mas"
       ],
       "kelompok": "mitra-marina-mas",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 17
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7581,7 +7594,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "pratama-residence",
@@ -7590,13 +7606,9 @@
         "Pratama Residence"
       ],
       "kelompok": "pratama-residence",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 18
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7610,7 +7622,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "jambu-marina",
@@ -7619,13 +7634,9 @@
         "Jambu Marina"
       ],
       "kelompok": "jambu-marina",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 22
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7639,7 +7650,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "subdit-agribisnis",
@@ -7648,13 +7662,9 @@
         "Subdit Agribisnis"
       ],
       "kelompok": "subdit-agribisnis",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 23
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7668,7 +7678,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "sman-24",
@@ -7677,13 +7690,9 @@
         "SMAN 24"
       ],
       "kelompok": "sman-24",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 26
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7697,7 +7706,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "baitul-hikmah",
@@ -7706,13 +7718,9 @@
         "Baitul Hikmah"
       ],
       "kelompok": "baitul-hikmah",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 25
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7726,7 +7734,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "sdn-008",
@@ -7735,13 +7746,9 @@
         "SDN 008"
       ],
       "kelompok": "sdn-008",
-      "koridor": [
-        "K4"
-      ],
+      "koridor": [],
       "urutan_seed": null,
-      "urutan_pola": {
-        "K4_ke_sekupang": 27
-      },
+      "urutan_pola": {},
       "kecamatan": null,
       "kecamatan_sumber": null,
       "alamat": null,
@@ -7755,7 +7762,10 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
-      ]
+      ],
+      "koridor_lama": {
+        "K4": "rute Sagulung–Sekupang, sampai Desember 2026"
+      }
     },
     {
       "id": "masjid-jami",
@@ -7784,6 +7794,151 @@
       "catatan": "Dari Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0).",
       "sumber_url": [
         "https://s.id/TransitMapBTM"
+      ]
+    },
+    {
+      "id": "rusun-batamec",
+      "nama": "Rusun Batamec",
+      "nama_di_sumber": [
+        "Rusun Batamec"
+      ],
+      "kelompok": "rusun-batamec",
+      "koridor": [
+        "K4"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K4_ke_sekupang": 1
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan. Gedungnya di Google Maps: Rumah Susun Batamec Pemko Batam, Jl. Brigjen Katamso, Tanjung Uncang, Batu Aji (1.0838707, 103.9025887). Garis draf mulai dari tepi jalan terdekat, sekitar 200 m dari gedung.",
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
+    },
+    {
+      "id": "perum-putra-jaya",
+      "nama": "Perum Putra Jaya",
+      "nama_di_sumber": [
+        "Perum Putra Jaya"
+      ],
+      "kelompok": "perum-putra-jaya",
+      "koridor": [
+        "K4"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K4_ke_sekupang": 2
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan. Penanda terdekat di tepi Jl. Brigjen Katamso: Fathan 3D Cafe, Perumahan Putra Jaya.",
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
+    },
+    {
+      "id": "perum-central-raya",
+      "nama": "Perum Central Raya",
+      "nama_di_sumber": [
+        "Perum Central Raya"
+      ],
+      "kelompok": "perum-central-raya",
+      "koridor": [
+        "K4"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K4_ke_sekupang": 3
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan. Penanda terdekat di tepi Jl. Brigjen Katamso: Toko Bintang, Ruko Central Raya.",
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
+    },
+    {
+      "id": "perum-pluto",
+      "nama": "Perum Pluto",
+      "nama_di_sumber": [
+        "Perum Pluto"
+      ],
+      "kelompok": "perum-pluto",
+      "koridor": [
+        "K4"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K4_ke_sekupang": 4
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Letak halte belum diumumkan. Penanda terdekat di tepi Jl. Brigjen Katamso: BPR LSE Manggala, Komplek Ruko Pluto.",
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
+      ]
+    },
+    {
+      "id": "marina",
+      "nama": "Marina",
+      "nama_di_sumber": [
+        "Marina"
+      ],
+      "kelompok": "marina",
+      "koridor": [
+        "K4"
+      ],
+      "urutan_seed": null,
+      "urutan_pola": {
+        "K4_ke_sekupang": 7
+      },
+      "kecamatan": null,
+      "kecamatan_sumber": null,
+      "alamat": null,
+      "lat": null,
+      "lng": null,
+      "status_koordinat": "perlu_diisi_user",
+      "catatan_koordinat": null,
+      "status_data": null,
+      "catatan_tabel": null,
+      "catatan_urutan": null,
+      "catatan": "Pengumuman hanya menyebut Marina. Halte rute lama di kawasan ini: Mitra Marina Mas, Marina Waterfront, Harris Resort, Jambu Marina.",
+      "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
       ]
     }
   ],
@@ -8988,232 +9143,82 @@
     {
       "id": "K4_ke_sekupang",
       "koridor": "K4",
-      "arah": "Sagulung → Sekupang",
-      "sumber": "Kepri Post Februari 2026; daftar ringkas, total 69; dilengkapi Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)",
-      "jumlah_halte_sumber": 69,
+      "arah": "Tanjung Uncang → Sekupang",
+      "sumber": "Pengumuman Trans Batam di Threads, 31 Desember 2026, dan TribunBatam, 30 Desember 2026; berlaku mulai Januari 2027",
+      "jumlah_halte_sumber": null,
       "lengkap": false,
       "sumber_url": [
-        "https://kepri.pikiran-rakyat.com/kepri/pr-2689989631/jadwal-dan-tarif-tiket-trans-batam-rute-sagulung-sekupang-februari-2026?page=all"
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P"
       ],
       "halte": [
         {
           "jenis": "halte",
-          "nama_di_sumber": "Pelabuhan Sagulung",
+          "nama_di_sumber": "Rusun Batamec",
           "urut_di_daftar": 1,
-          "halte_id": "pelabuhan-sagulung"
+          "halte_id": "rusun-batamec"
         },
         {
           "jenis": "halte",
-          "nama_di_sumber": "Latrade",
+          "nama_di_sumber": "Perum Putra Jaya",
           "urut_di_daftar": 2,
-          "halte_id": "latrade"
+          "halte_id": "perum-putra-jaya"
         },
         {
           "jenis": "halte",
-          "nama_di_sumber": "Hidayatullah",
+          "nama_di_sumber": "Perum Central Raya",
           "urut_di_daftar": 3,
-          "halte_id": "hidayatullah"
+          "halte_id": "perum-central-raya"
         },
         {
           "jenis": "halte",
-          "nama_di_sumber": "Masjid Agung Sultan Riayat Syah",
+          "nama_di_sumber": "Perum Pluto",
           "urut_di_daftar": 4,
-          "halte_id": "masjid-agung-sultan-riayat-syah"
+          "halte_id": "perum-pluto"
         },
         {
           "jenis": "halte",
-          "halte_id": "tanjung-uncang-tp",
-          "nama_di_sumber": "TP Tanjung Uncang",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Fanindo",
+          "nama_di_sumber": "Pasar Fanindo",
           "urut_di_daftar": 5,
           "halte_id": "fanindo"
         },
         {
           "jenis": "halte",
-          "halte_id": "mts",
-          "nama_di_sumber": "MTs",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "jpo-pjb-b",
-          "nama_di_sumber": "JPO PJB B",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "taman-carina-b",
-          "nama_di_sumber": "Taman Carina B",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "smpn-9-batam-b",
-          "nama_di_sumber": "SMPN 9 Batam B",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Basecamp",
+          "nama_di_sumber": "Simpang Basecamp",
           "urut_di_daftar": 6,
           "halte_id": "basecamp"
         },
         {
           "jenis": "halte",
-          "halte_id": "smpn-47",
-          "nama_di_sumber": "SMPN 47",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "d-merlion-hotel",
-          "nama_di_sumber": "D Merlion Hotel",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "prima-garden",
-          "nama_di_sumber": "Prima Garden",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "permata-laguna",
-          "nama_di_sumber": "Permata Laguna",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Jupiter",
+          "nama_di_sumber": "Marina",
           "urut_di_daftar": 7,
-          "halte_id": "jupiter"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "mitra-marina-mas",
-          "nama_di_sumber": "Mitra Marina Mas",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "pratama-residence",
-          "nama_di_sumber": "Pratama Residence",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Balai Pelatihan Kesehatan",
-          "urut_di_daftar": 8,
-          "halte_id": "balai-pelatihan-kesehatan"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Marina Waterfront",
-          "urut_di_daftar": 9,
-          "halte_id": "marina-waterfront"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Harris Resort",
-          "urut_di_daftar": 10,
-          "halte_id": "harris-resort"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "jambu-marina",
-          "nama_di_sumber": "Jambu Marina",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "subdit-agribisnis",
-          "nama_di_sumber": "Subdit Agribisnis",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
+          "halte_id": "marina"
         },
         {
           "jenis": "halte",
           "nama_di_sumber": "Tanjung Riau",
-          "urut_di_daftar": 11,
+          "urut_di_daftar": 8,
           "halte_id": "tanjung-riau"
         },
         {
           "jenis": "halte",
-          "halte_id": "baitul-hikmah",
-          "nama_di_sumber": "Baitul Hikmah",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "sman-24",
-          "nama_di_sumber": "SMAN 24",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "sdn-008",
-          "nama_di_sumber": "SDN 008",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Sunbread",
-          "urut_di_daftar": 12,
-          "halte_id": "sunbread"
-        },
-        {
-          "jenis": "halte",
           "nama_di_sumber": "Sei Harapan",
-          "urut_di_daftar": 13,
+          "urut_di_daftar": 9,
           "halte_id": "sei-harapan"
         },
         {
           "jenis": "halte",
-          "halte_id": "kartini",
-          "nama_di_sumber": "Kartini",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
+          "nama_di_sumber": "RS BP Batam",
+          "urut_di_daftar": 10,
+          "halte_id": "rsbp"
         },
         {
           "jenis": "halte",
-          "halte_id": "pci",
-          "nama_di_sumber": "PCI",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "lampu-merah-patam-lestari",
-          "nama_di_sumber": "Lampu Merah Patam Lestari",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "shangrila-a",
-          "nama_di_sumber": "Shangrila A",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "telkom-sekupang",
-          "nama_di_sumber": "Telkom Sekupang",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "halte_id": "taman-palapa",
-          "nama_di_sumber": "Taman Palapa",
-          "sumber": "Peta Bus Batam (Farhan S. Fadhillah, Oktober 2024, CC BY 4.0)"
-        },
-        {
-          "jenis": "halte",
-          "nama_di_sumber": "Transferpoint Sekupang",
-          "urut_di_daftar": 14,
+          "nama_di_sumber": "Sekupang",
+          "urut_di_daftar": 11,
           "halte_id": "tp-sekupang"
         }
       ],
-      "catatan": "Versi 2022 (Batamnews) menyebut juga RSBP sebelum Sekupang. Kecamatan: Sagulung → Batu Aji → Sekupang.",
+      "catatan": "Hanya titik yang disebut di pengumuman, ditambah ujung Sekupang. Halte lain di antaranya belum diumumkan. Sebelumnya Sagulung → Sekupang.",
       "status_data": null
     },
     {
@@ -10678,9 +10683,9 @@
       "fungsi": "Transit ke Nongsa"
     },
     {
-      "halte": "Fanindo, Basecamp, Hidayatullah",
+      "halte": "Fanindo, Basecamp",
       "koridor": "K2, K4",
-      "fungsi": "Transit ke Sagulung dan Batu Aji"
+      "fungsi": "Transit di Batu Aji"
     }
   ],
   "urutan_ringkas_seed": {

@@ -66,20 +66,14 @@ Belum ketemu letaknya:
 
 Dilewati karena letak tebakannya membuat rute memutar: DC Mall; Hotel Harmoni; Bank Mandiri; Windsor
 
-## Koridor 4 · Sagulung—Sekupang (ke sekupang)
-20.8 km · 27 dari 27 titik bukan perkiraan
+## Koridor 4 · Tanjung Uncang—Sekupang (mulai Januari 2027)
+Rute baru dari pengumuman Trans Batam 31 Desember 2026. Garis masih draf dan mulai dari tepi jalan di depan Rusun Batamec.
 
-Belum ketemu letaknya:
-- Masjid Agung Sultan Riayat Syah → 
-- SMPN 9 Batam → 
-- Prima Garden → 
-- Jupiter → 
-- Pratama Residence → 
-- Baitul Hikmah → 
-- Sunbread → 
-- Lampu Merah Patam Lestari → 
-
-Dilewati karena letak tebakannya membuat rute memutar: SDN 008
+Letak halte masih perkiraan (penanda tempat di tepi Jl. Brigjen Katamso, bukan penanda halte):
+- Rusun Batamec (ujung rute): sekarang 1.08358, 103.90433 (tepi jalan terdekat dari gedung Rumah Susun Batamec Pemko Batam, sekitar 200 m) → 
+- Perum Putra Jaya: sekarang 1.081305, 103.904076 (Fathan 3D Cafe) → 
+- Perum Central Raya: sekarang 1.062629, 103.917254 (Toko Bintang) → 
+- Perum Pluto: sekarang 1.057291, 103.920367 (BPR LSE Manggala) → 
 
 ## Koridor 5 · Jodoh—Batam Centre (ke batam center)
 13.4 km · 12 dari 17 titik bukan perkiraan

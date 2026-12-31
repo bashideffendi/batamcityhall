@@ -2,7 +2,8 @@
 // Fungsi murni, tanpa React, supaya bisa dites dan dipratinjau di luar Next.
 //
 // Model: halte duduk di ruas (jalan di antara dua simpul). Semua koridor yang melewati ruas berhenti di semua
-// halte ruas itu, seperti peta transit pada umumnya. Simpul adalah ujung, persimpangan, atau halte transit.
+// halte ruas itu, seperti peta transit pada umumnya, kecuali yang dibatasi `hanya` (ruas) atau `lewat` (simpul).
+// Simpul adalah ujung, persimpangan, atau halte transit.
 
 export type Titik = [number, number];
 export type Arah = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
@@ -20,6 +21,8 @@ export type DefSimpul = {
   utama?: boolean;
   /** Jarak tambahan label dari simpul. */
   jarak?: number;
+  /** Koridor yang melintas tanpa halte tercatat di simpul ini. */
+  lewat?: string[];
 };
 
 export type DefRuas = {
@@ -39,6 +42,10 @@ export type DefRuas = {
   rentang?: [number, number];
   /** Jumlah halte di tiap potongan lurus (urut dari `dari`). Kosong: disebar rata sepanjang ruas. */
   perPotongan?: number[];
+  /** Geseran seluruh berkas garis, dalam jarak antargaris: garis tetap lurus saat satu koridor keluar dari ruas. */
+  geser?: number;
+  /** Koridor yang hanya tercatat berhenti di sebagian halte ruas ini. Tanpa entri: berhenti di semua halte. */
+  hanya?: Record<string, string[]>;
 };
 export type SisiLabel = Arah | "kiri" | "kanan";
 
@@ -393,7 +400,7 @@ export function susunPeta(sumber: Jaringan): PetaBus {
       ? [...r.urutan, ...kor.filter((k) => !r.urutan?.includes(k))]
       : [...kor].sort((a, b) => j.urutan.indexOf(a) - j.urutan.indexOf(b));
     const ada = urut.filter((k) => kor.includes(k));
-    ada.forEach((k, n) => geserKor.set(`${i}|${k}`, (n - (ada.length - 1) / 2) * sp));
+    ada.forEach((k, n) => geserKor.set(`${i}|${k}`, (n - (ada.length - 1) / 2 + (r.geser ?? 0)) * sp));
   });
 
   const indeks = new Map<string, number>();
@@ -425,8 +432,8 @@ export function susunPeta(sumber: Jaringan): PetaBus {
         const akhir = segs[segs.length - 1];
         const na = kiri(awal.d);
         const nb = kiri(akhir.d);
-        catat(r[i], [awal.a[0] + na[0] * o, awal.a[1] + na[1] * o]);
-        catat(r[i + 1], [akhir.b[0] + nb[0] * o, akhir.b[1] + nb[1] * o]);
+        if (!j.simpul[r[i]].lewat?.includes(kor)) catat(r[i], [awal.a[0] + na[0] * o, awal.a[1] + na[1] * o]);
+        if (!j.simpul[r[i + 1]].lewat?.includes(kor)) catat(r[i + 1], [akhir.b[0] + nb[0] * o, akhir.b[1] + nb[1] * o]);
       }
       const { jalur, titik } = jalurSejajar(segs);
       for (const [x, y] of titik) {
@@ -478,6 +485,9 @@ export function susunPeta(sumber: Jaringan): PetaBus {
       else arah = r.label;
       if (arah === undefined) throw new Error(`Label kurang: ruas ${r.dari}>${r.ke}, halte ${entri}`);
       const ids = entri.split("+");
+      const berhenti = (h: string) => kor.filter((x) => !r.hanya?.[x] || r.hanya[x].includes(h));
+      const korHalte = kor.filter((x) => ids.some((h) => berhenti(h).includes(x)));
+      const offsHalte = korHalte.map((x) => geserKor.get(`${i}|${x}`) ?? 0);
       const tk = UKURAN.tick;
       ids.forEach((h, urut) => {
         const sisi = urut === 0 ? arah : LAWAN[arah];
@@ -494,9 +504,12 @@ export function susunPeta(sumber: Jaringan): PetaBus {
             const b: Titik = [pangkal[0] + nSisi[0] * tk, pangkal[1] + nSisi[1] * tk];
             halte.push({ id: entri, ruas: i, koridor: kor, a, b, jenis: "tick" });
           } else {
-            const a: Titik = [t[0] + nk[0] * (omin - 4), t[1] + nk[1] * (omin - 4)];
-            const b: Titik = [t[0] + nk[0] * (omax + 4), t[1] + nk[1] * (omax + 4)];
-            halte.push({ id: entri, ruas: i, koridor: kor, a, b, jenis: "batang" });
+            // Batang hanya menyentuh garis koridor yang berhenti di sini.
+            const hmin = Math.min(...offsHalte) - 4;
+            const hmax = Math.max(...offsHalte) + 4;
+            const a: Titik = [t[0] + nk[0] * hmin, t[1] + nk[1] * hmin];
+            const b: Titik = [t[0] + nk[0] * hmax, t[1] + nk[1] * hmax];
+            halte.push({ id: entri, ruas: i, koridor: korHalte, a, b, jenis: "batang" });
           }
         }
         // Label ditambatkan di sisi garis yang dipilih, lalu digeser ke arah label.
@@ -508,7 +521,7 @@ export function susunPeta(sumber: Jaringan): PetaBus {
             ? [Math.sign(acuan[0]), 0]
             : [Math.round(acuan[0]), Math.round(acuan[1])];
         label.push(
-          buatLabel(h, j.nama(h), tambat, sisiTeks, UKURAN.celah - 3, UKURAN.font, false, kor, Math.abs(d[0]) > 0.9 ? 7 : 18),
+          buatLabel(h, j.nama(h), tambat, sisiTeks, UKURAN.celah - 3, UKURAN.font, false, berhenti(h), Math.abs(d[0]) > 0.9 ? 7 : 18),
         );
       });
     });
@@ -532,7 +545,7 @@ export function susunPeta(sumber: Jaringan): PetaBus {
       }
     }
     const kor = Object.entries(j.jalur)
-      .filter(([, rantai]) => rantai.some((r) => r.includes(id)))
+      .filter(([k, rantai]) => !s.lewat?.includes(k) && rantai.some((r) => r.includes(id)))
       .map(([k]) => k);
     if (!s.halte && !s.pos) continue;
     let ikonDi: Titik | null = null;

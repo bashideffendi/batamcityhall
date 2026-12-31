@@ -11,10 +11,12 @@ import { LEBAR_KANVAS, TINGGI_KANVAS } from "@/features/jalan/peta-bus/siluet";
 import { koridorPerRuas, polilinRuas, tabrakanLabel } from "@/features/jalan/peta-bus/susun";
 import {
   arahStrip,
+  CATATAN_KORIDOR,
   HALTE,
   hitungGap,
   HUB_TANPA_TITIK,
   kelompokDariHalte,
+  konektivitasKoridor,
   kontras,
   KORIDOR,
   koridorDariSlug,
@@ -24,8 +26,11 @@ import {
   pindahKoridor,
   POLA,
   polaKoridor,
+  ruteKoridor,
   teksHeadway,
+  teksJumlah,
   teksJumlahHalte,
+  teksSelang,
   titikTransDiPeta,
   transitKoridor,
   warnaMalam,
@@ -36,8 +41,8 @@ import type { StyleSpecification } from "maplibre-gl";
 
 const halteMentah = halteJson.halte as { id: string; status_koordinat: string; sumber_url?: string[] }[];
 
-// Halte di data yang sengaja tidak masuk peta: daftar jadwal lama Moovit untuk K5 dan RSBP versi 2022.
-const BUKAN_DI_PETA = new Set(["melchem-2", "tg-sengkuang", "lurah-sengkuang", "tvs-2", "sindo-2", "batu-ampar", "rsbp"]);
+// Halte di data yang sengaja tidak masuk peta: daftar jadwal lama Moovit untuk K5.
+const BUKAN_DI_PETA = new Set(["melchem-2", "tg-sengkuang", "lurah-sengkuang", "tvs-2", "sindo-2", "batu-ampar"]);
 
 describe("peta bus", () => {
   it("semua ruas bersudut kelipatan 45 derajat dan tiap rantai tersambung", () => {
@@ -97,6 +102,22 @@ describe("peta bus", () => {
       expect(l.kotak[0], l.id).toBeGreaterThanOrEqual(0);
       expect(l.kotak[2], l.id).toBeLessThanOrEqual(LEBAR_KANVAS);
     }
+  });
+
+  it("K4 rute Januari 2027: dari Rusun Batamec, tanpa halte Sagulung, hanya berhenti di titik yang diumumkan", () => {
+    expect(JALUR.K4).toHaveLength(1);
+    expect(SIMPUL[JALUR.K4[0][0]].halte).toBe("rusun-batamec");
+    expect(SIMPUL[JALUR.K4[0].at(-1)!].halte).toBe("tp-sekupang");
+    const diPeta = halteDiPeta();
+    for (const h of ["pelabuhan-sagulung", "latrade", "tanjung-uncang-tp"]) expect(diPeta.has(h), h).toBe(false);
+    const tanda = [
+      ...PETA.halte.filter((h) => h.koridor.includes("K4")).flatMap((h) => h.id.split("+")),
+      ...PETA.simpul.filter((s) => s.koridor.includes("K4")).map((s) => s.halte!),
+    ].filter((h) => h !== "top-100-regency"); // seberang Fanindo, satu tanda di diagram
+    const diumumkan = polaKoridor("K4")[0].halte.flatMap((h) => (h.jenis === "halte" ? [kelompokDariHalte(h.halte_id)] : []));
+    expect(tanda.sort()).toEqual(diumumkan.sort());
+    // Garis K4 melintas di Hidayatullah, ujung Koridor 2, tanpa halte tercatat.
+    expect(PETA.simpul.find((s) => s.id === "HDY")!.koridor).toEqual(["K2"]);
   });
 
   it("data November 2026 menang: K7 lewat bandara", () => {
@@ -199,6 +220,40 @@ describe("teks koridor", () => {
     expect(teksHeadway(k("k5")).perluCek).toBe(true);
     expect(teksHeadway(k("k2")).teks).toBe("belum diketahui");
     expect(teksHeadway(k("k9")).teks).toContain("jarang");
+  });
+
+  it("K4: Tanjung Uncang ke Sekupang mulai Januari 2027, tanpa jumlah halte dan tautan Sagulung", () => {
+    const k4 = koridorDariSlug("k4")!;
+    expect(k4.nama).toBe("Tanjung Uncang—Sekupang");
+    expect(ruteKoridor(k4)).toBe("Rusun Batamec—Transferpoint Sekupang");
+    expect(teksJumlah(k4)).toBeNull();
+    expect(teksSelang(k4)).toBeNull();
+    expect(CATATAN_KORIDOR.K4).toMatch(/Januari 2027.*Sagulung—Sekupang.*Bus Feeder Trans Batam/);
+    const [pola, ...lain] = polaKoridor("K4").map(arahStrip);
+    expect(lain).toEqual([]);
+    expect(pola.baris.map((b) => (b.jenis === "halte" ? b.nama : b.label))).toEqual([
+      "Rusun Batamec",
+      "Perum Putra Jaya",
+      "Perum Central Raya",
+      "Perum Pluto",
+      "Fanindo",
+      "Base Camp",
+      "Marina",
+      "Tanjung Riau",
+      "Sei Harapan",
+      "RS BP Batam",
+      "Transferpoint Sekupang",
+    ]);
+    expect(pola.catatan).toContain("belum diumumkan");
+    // Halte yang tidak disebut di pengumuman tidak lagi tertaut ke K4.
+    const milik = new Set(pola.baris.flatMap((b) => (b.jenis === "halte" ? [b.kelompok] : [])));
+    expect(HALTE.filter((h) => h.koridor.includes("K4")).map((h) => h.kelompok).filter((g) => !milik.has(g))).toEqual([]);
+    expect(JSON.stringify([transitKoridor("K4"), konektivitasKoridor("K4")])).not.toMatch(/Sagulung|Hidayatullah, /);
+    expect(pindahKoridor("K4")).toEqual([
+      { koridor: "K1", halte: ["Sei Harapan", "Transferpoint Sekupang"] },
+      { koridor: "K2", halte: ["Fanindo", "Base Camp"] },
+      { koridor: "K3", halte: ["Sei Harapan", "Transferpoint Sekupang"] },
+    ]);
   });
 
   it("K10 berlabel rencana", () => {

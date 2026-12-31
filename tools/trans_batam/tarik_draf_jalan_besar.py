@@ -4,7 +4,8 @@
 # Titik halte: draf/halte-google.json (penanda Google Maps + titik pemilik), lalu OSM di draf/cocok.json.
 # Pemakaian (dari akar repo): python -X utf8 tools/trans_batam/tarik_draf_jalan_besar.py <jalan.json> [pola ...]
 # Urutan per arah: draf/urutan-peta-bus.json (Peta Bus Batam, Farhan S. Fadhillah, CC BY 4.0); arah yang tidak ada di
-# situ memakai urutan kurasi, dibalik untuk arah pulang.
+# situ memakai urutan kurasi, dibalik untuk arah pulang. Entri bertanda `pemandu` hanya menuntun garis lewat jalan yang
+# dikenal (halte rute lama K4 yang tidak disebut di pengumuman rute baru), tidak ikut jadi titik atau potong.
 # jalan.json: [[id way OSM, kelas, oneway, nama, [[node, lon, lat], ...]], ...] dari snapshot OSM setempat.
 # Hasil: draf/draf-rute.geojson.json (arah pergi) dan draf/draf-rute-balik.geojson.json (arah pulang).
 import heapq, json, math, sys, time
@@ -139,9 +140,10 @@ def tarik(pola, baris):
     semua = peta_bus.get(pola) or [b for b in baris if not b.get("celah")]
     halte = [{**b, "k": google.get(b["kelompok"]) or [{"xy": o["xy"], "sumber": "osm", "nama": o["osm"]} for o in osm_halte.get(b["kelompok"], [])]}
              for b in semua]
-    tak = [b["nama"] for b in halte if not b["k"]]
+    tak = [b["nama"] for b in halte if not b["k"] and not b.get("pemandu")]
     halte = [b for b in halte if b["k"]]
     ruas = cari(halte, 6000 if pola in peta_bus else LEWAT, pola.startswith(KETAT))                  # urutan dari peta bus: halte wajib dilewati
+    halte = [b for b in halte if not b.get("pemandu")]
     P = [simpul[E[ruas[0]][0]]] + [simpul[E[i][1]] for i in ruas]
     X = [xy(p) for p in P]
     cum = [0]

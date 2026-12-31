@@ -1,5 +1,6 @@
 {
  "sumber": "Peta Bus Batam (Trans Batam), Farhan S. Fadhillah, kontribusi Hazakura, akurat per 24 Oktober 2024, CC BY 4.0. Dikirim pemilik 28 Des 2026; urutan halte per arah dibaca dari peta itu.",
+ "k4": "Koridor 4 bukan dari peta itu: urutannya dari pengumuman Trans Batam 31 Desember 2026 (rute baru mulai Januari 2027). Halte rute lama di antaranya bertanda `pemandu`: hanya menuntun garis lewat jalan yang sama, tidak ikut jadi titik.",
  "urutan": {
   "K2_ke_tanjung_uncang__balik": [
    {
@@ -1561,24 +1562,35 @@
   ],
   "K4_ke_sekupang": [
    {
-    "nama": "Pelabuhan Sagulung",
-    "kelompok": "pelabuhan-sagulung"
+    "nama": "Rusun Batamec",
+    "kelompok": "rusun-batamec"
    },
    {
-    "nama": "Latrade",
-    "kelompok": "latrade"
+    "nama": "Perum Putra Jaya",
+    "kelompok": "perum-putra-jaya"
+   },
+   {
+    "nama": "Perum Central Raya",
+    "kelompok": "perum-central-raya"
+   },
+   {
+    "nama": "Perum Pluto",
+    "kelompok": "perum-pluto"
    },
    {
     "nama": "Hidayatullah",
-    "kelompok": "hidayatullah"
+    "kelompok": "hidayatullah",
+    "pemandu": true
    },
    {
     "nama": "Masjid Agung Sultan Riayat Syah",
-    "kelompok": "masjid-agung-sultan-riayat-syah"
+    "kelompok": "masjid-agung-sultan-riayat-syah",
+    "pemandu": true
    },
    {
     "nama": "TP Tanjung Uncang",
-    "kelompok": "tanjung-uncang-tp"
+    "kelompok": "tanjung-uncang-tp",
+    "pemandu": true
    },
    {
     "nama": "Fanindo",
@@ -1586,15 +1598,18 @@
    },
    {
     "nama": "JPO PJB",
-    "kelompok": "jpo-pjb"
+    "kelompok": "jpo-pjb",
+    "pemandu": true
    },
    {
     "nama": "Taman Carina",
-    "kelompok": "taman-carina"
+    "kelompok": "taman-carina",
+    "pemandu": true
    },
    {
     "nama": "SMPN 9 Batam",
-    "kelompok": "smpn-9-batam"
+    "kelompok": "smpn-9-batam",
+    "pemandu": true
    },
    {
     "nama": "Base Camp",
@@ -1602,51 +1617,67 @@
    },
    {
     "nama": "SMPN 47",
-    "kelompok": "smpn-47"
+    "kelompok": "smpn-47",
+    "pemandu": true
    },
    {
     "nama": "D Merlion Hotel",
-    "kelompok": "d-merlion-hotel"
+    "kelompok": "d-merlion-hotel",
+    "pemandu": true
    },
    {
     "nama": "Prima Garden",
-    "kelompok": "prima-garden"
+    "kelompok": "prima-garden",
+    "pemandu": true
    },
    {
     "nama": "Permata Laguna",
-    "kelompok": "permata-laguna"
+    "kelompok": "permata-laguna",
+    "pemandu": true
    },
    {
     "nama": "Jupiter",
-    "kelompok": "jupiter"
+    "kelompok": "jupiter",
+    "pemandu": true
    },
    {
     "nama": "Mitra Marina Mas",
-    "kelompok": "mitra-marina-mas"
+    "kelompok": "mitra-marina-mas",
+    "pemandu": true
    },
    {
     "nama": "Pratama Residence",
-    "kelompok": "pratama-residence"
+    "kelompok": "pratama-residence",
+    "pemandu": true
    },
    {
     "nama": "Balai Pelatihan Kesehatan",
-    "kelompok": "balai-pelatihan-kesehatan"
+    "kelompok": "balai-pelatihan-kesehatan",
+    "pemandu": true
    },
    {
     "nama": "Marina Waterfront",
-    "kelompok": "marina-waterfront"
+    "kelompok": "marina-waterfront",
+    "pemandu": true
+   },
+   {
+    "nama": "Marina",
+    "kelompok": "marina"
    },
    {
     "nama": "Harris Resort",
-    "kelompok": "harris-resort"
+    "kelompok": "harris-resort",
+    "pemandu": true
    },
    {
     "nama": "Jambu Marina",
-    "kelompok": "jambu-marina"
+    "kelompok": "jambu-marina",
+    "pemandu": true
    },
    {
     "nama": "Subdit Agribisnis",
-    "kelompok": "subdit-agribisnis"
+    "kelompok": "subdit-agribisnis",
+    "pemandu": true
    },
    {
     "nama": "Tanjung Riau",
@@ -1654,19 +1685,23 @@
    },
    {
     "nama": "Baitul Hikmah",
-    "kelompok": "baitul-hikmah"
+    "kelompok": "baitul-hikmah",
+    "pemandu": true
    },
    {
     "nama": "SMAN 24",
-    "kelompok": "sman-24"
+    "kelompok": "sman-24",
+    "pemandu": true
    },
    {
     "nama": "SDN 008",
-    "kelompok": "sdn-008"
+    "kelompok": "sdn-008",
+    "pemandu": true
    },
    {
     "nama": "Sunbread",
-    "kelompok": "sunbread"
+    "kelompok": "sunbread",
+    "pemandu": true
    },
    {
     "nama": "Sei Harapan",
@@ -1674,31 +1709,38 @@
    },
    {
     "nama": "Kartini",
-    "kelompok": "kartini"
+    "kelompok": "kartini",
+    "pemandu": true
    },
    {
     "nama": "PCI",
-    "kelompok": "pci"
+    "kelompok": "pci",
+    "pemandu": true
    },
    {
     "nama": "Lampu Merah Patam Lestari",
-    "kelompok": "lampu-merah-patam-lestari"
+    "kelompok": "lampu-merah-patam-lestari",
+    "pemandu": true
    },
    {
     "nama": "Shangrila",
-    "kelompok": "shangrila"
+    "kelompok": "shangrila",
+    "pemandu": true
    },
    {
     "nama": "Telkom Sekupang",
-    "kelompok": "telkom-sekupang"
+    "kelompok": "telkom-sekupang",
+    "pemandu": true
    },
    {
     "nama": "Bandar Victory",
-    "kelompok": "bandar-victory"
+    "kelompok": "bandar-victory",
+    "pemandu": true
    },
    {
     "nama": "Taman Palapa",
-    "kelompok": "taman-palapa"
+    "kelompok": "taman-palapa",
+    "pemandu": true
    },
    {
     "nama": "RS BP Batam",
@@ -1716,31 +1758,38 @@
    },
    {
     "nama": "Taman Palapa",
-    "kelompok": "taman-palapa"
+    "kelompok": "taman-palapa",
+    "pemandu": true
    },
    {
     "nama": "Bandar Victory",
-    "kelompok": "bandar-victory"
+    "kelompok": "bandar-victory",
+    "pemandu": true
    },
    {
     "nama": "Telkom Sekupang",
-    "kelompok": "telkom-sekupang"
+    "kelompok": "telkom-sekupang",
+    "pemandu": true
    },
    {
     "nama": "Shangrila",
-    "kelompok": "shangrila"
+    "kelompok": "shangrila",
+    "pemandu": true
    },
    {
     "nama": "Lampu Merah Patam Lestari",
-    "kelompok": "lampu-merah-patam-lestari"
+    "kelompok": "lampu-merah-patam-lestari",
+    "pemandu": true
    },
    {
     "nama": "PCI",
-    "kelompok": "pci"
+    "kelompok": "pci",
+    "pemandu": true
    },
    {
     "nama": "Kartini",
-    "kelompok": "kartini"
+    "kelompok": "kartini",
+    "pemandu": true
    },
    {
     "nama": "Sei Harapan",
@@ -1748,19 +1797,23 @@
    },
    {
     "nama": "Sunbread",
-    "kelompok": "sunbread"
+    "kelompok": "sunbread",
+    "pemandu": true
    },
    {
     "nama": "SDN 008",
-    "kelompok": "sdn-008"
+    "kelompok": "sdn-008",
+    "pemandu": true
    },
    {
     "nama": "SMAN 24",
-    "kelompok": "sman-24"
+    "kelompok": "sman-24",
+    "pemandu": true
    },
    {
     "nama": "Baitul Hikmah",
-    "kelompok": "baitul-hikmah"
+    "kelompok": "baitul-hikmah",
+    "pemandu": true
    },
    {
     "nama": "Tanjung Riau",
@@ -1768,51 +1821,67 @@
    },
    {
     "nama": "Subdit Agribisnis",
-    "kelompok": "subdit-agribisnis"
+    "kelompok": "subdit-agribisnis",
+    "pemandu": true
    },
    {
     "nama": "Jambu Marina",
-    "kelompok": "jambu-marina"
+    "kelompok": "jambu-marina",
+    "pemandu": true
    },
    {
     "nama": "Harris Resort",
-    "kelompok": "harris-resort"
+    "kelompok": "harris-resort",
+    "pemandu": true
    },
    {
     "nama": "Marina Waterfront",
-    "kelompok": "marina-waterfront"
+    "kelompok": "marina-waterfront",
+    "pemandu": true
+   },
+   {
+    "nama": "Marina",
+    "kelompok": "marina"
    },
    {
     "nama": "Balai Pelatihan Kesehatan",
-    "kelompok": "balai-pelatihan-kesehatan"
+    "kelompok": "balai-pelatihan-kesehatan",
+    "pemandu": true
    },
    {
     "nama": "Pratama Residence",
-    "kelompok": "pratama-residence"
+    "kelompok": "pratama-residence",
+    "pemandu": true
    },
    {
     "nama": "Mitra Marina Mas",
-    "kelompok": "mitra-marina-mas"
+    "kelompok": "mitra-marina-mas",
+    "pemandu": true
    },
    {
     "nama": "Jupiter",
-    "kelompok": "jupiter"
+    "kelompok": "jupiter",
+    "pemandu": true
    },
    {
     "nama": "Permata Laguna",
-    "kelompok": "permata-laguna"
+    "kelompok": "permata-laguna",
+    "pemandu": true
    },
    {
     "nama": "Prima Garden",
-    "kelompok": "prima-garden"
+    "kelompok": "prima-garden",
+    "pemandu": true
    },
    {
     "nama": "D Merlion Hotel",
-    "kelompok": "d-merlion-hotel"
+    "kelompok": "d-merlion-hotel",
+    "pemandu": true
    },
    {
     "nama": "SMPN 47",
-    "kelompok": "smpn-47"
+    "kelompok": "smpn-47",
+    "pemandu": true
    },
    {
     "nama": "Base Camp",
@@ -1820,43 +1889,63 @@
    },
    {
     "nama": "SMPN 9 Batam",
-    "kelompok": "smpn-9-batam"
+    "kelompok": "smpn-9-batam",
+    "pemandu": true
    },
    {
     "nama": "Taman Carina",
-    "kelompok": "taman-carina"
+    "kelompok": "taman-carina",
+    "pemandu": true
    },
    {
     "nama": "JPO PJB",
-    "kelompok": "jpo-pjb"
+    "kelompok": "jpo-pjb",
+    "pemandu": true
    },
    {
     "nama": "MTs",
-    "kelompok": "mts"
+    "kelompok": "mts",
+    "pemandu": true
    },
    {
     "nama": "Top 100 Regency",
-    "kelompok": "top-100-regency"
+    "kelompok": "top-100-regency",
+    "pemandu": true
+   },
+   {
+    "nama": "Fanindo",
+    "kelompok": "fanindo"
    },
    {
     "nama": "Tunas B",
-    "kelompok": "tunas-b"
+    "kelompok": "tunas-b",
+    "pemandu": true
    },
    {
     "nama": "Tunas",
-    "kelompok": "tunas"
+    "kelompok": "tunas",
+    "pemandu": true
    },
    {
     "nama": "Hidayatullah",
-    "kelompok": "hidayatullah"
+    "kelompok": "hidayatullah",
+    "pemandu": true
    },
    {
-    "nama": "Latrade",
-    "kelompok": "latrade"
+    "nama": "Perum Pluto",
+    "kelompok": "perum-pluto"
    },
    {
-    "nama": "Pelabuhan Sagulung",
-    "kelompok": "pelabuhan-sagulung"
+    "nama": "Perum Central Raya",
+    "kelompok": "perum-central-raya"
+   },
+   {
+    "nama": "Perum Putra Jaya",
+    "kelompok": "perum-putra-jaya"
+   },
+   {
+    "nama": "Rusun Batamec",
+    "kelompok": "rusun-batamec"
    }
   ],
   "K3_pergi": [
@@ -2111,6 +2200,5 @@
     "kelompok": "tp-sekupang"
    }
   ]
- },
- "catatan": "Koridor 7 masuk Bandara Hang Nadim (titik kedatangan) sejak 2 Juli 2026, lebih baru dari peta 2024. Sumber: Wikipedia bahasa Indonesia \"Trans Batam\"; GoWest.ID Juni 2026 (Kepala UPT Trans Batam: bus masuk area bandara hingga titik kedatangan). Dibaca 28 Des 2026."
+ }
 }
