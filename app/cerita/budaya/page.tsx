@@ -228,6 +228,9 @@ export default function HalamanBudaya() {
               Tahunnya adalah tahun penetapan sebagai Warisan Budaya Takbenda Indonesia. Sebagian besar tradisi di halaman
               ini milik Melayu Kepulauan Riau, bukan hanya Batam.
             </p>
+            <Link href="/cerita/kamus" className="bch-aksi" prefetch={false}>
+              Kamus Melayu Kepri dan Bahasa Batam <span aria-hidden="true">→</span>
+            </Link>
           </section>
         }
       />

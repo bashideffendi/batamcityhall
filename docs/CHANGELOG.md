@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-31 · Susunan menu baru
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 6, dan 9.
+
+- Dataset pindah ke menu di sebelah logo, sesudah Infografik.
+- Sejarah Batam, Kampung Tua, Nama Jalan, dan Budaya Melayu masing-masing punya tempat sendiri di baris hitam. Submenu Tentang Batam tidak ada lagi.
+- Alamat semua halaman tetap. Halaman Tentang Batam (`/cerita`) masih bisa dibuka, dan Kamus punya pintu di ujung halaman Budaya Melayu.
+
 ## 2026-12-31 · Koridor 7 Trans Batam masuk Botania 1
 
 Permintaan pemilik. Ditayangkan 31 Desember 2026.

@@ -185,7 +185,7 @@ export default async function Tempat({ params }: Props) {
             {idKartuKampung(p) ? (
               <Link href={`/cerita/kampung-tua/${idKartuKampung(p)}`}>Baca ceritanya di Kampung Tua</Link>
             ) : (
-              "Ceritanya ada di Tentang Batam."
+              <Link href="/cerita/kampung-tua">Kampung lain ada di Kampung Tua</Link>
             )}
           </p>
         ) : (

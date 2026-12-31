@@ -23,8 +23,8 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Dataset", "Tentang Batam"];
-const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik"];
+const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"];
+const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik", "Dataset"];
 const teksBersih = (d: string[]) => d.map((t) => t.trim());
 
 /** Poster di deretan infografik tampil utuh: bandingannya sama dengan berkasnya, dan yang sebaris sama tinggi. */
@@ -90,9 +90,10 @@ test.describe("menu", () => {
     for (const [h, sel, nama] of [
       ["/cerita/angka", ".bch-menu-butir", "Infografik"],
       ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
-      ["/cerita/sejarah", ".bch-info-gulir", "Tentang Batam"],
+      ["/cerita/sejarah", ".bch-info-gulir", "Sejarah Batam"],
+      ["/cerita/budaya", ".bch-info-gulir", "Budaya Melayu"],
       ["/liputan/asal-usul", ".bch-menu-butir", "Liputan"],
-      ["/dataset/tema/ekonomi", ".bch-info-gulir", "Dataset"],
+      ["/dataset/tema/ekonomi", ".bch-menu-butir", "Dataset"],
     ]) {
       await page.goto(h);
       const aktif = page.locator(`${sel} > a[aria-current="page"]`);
@@ -179,13 +180,16 @@ test.describe("menu", () => {
   });
 
   test("submenu berisi halaman di dalam menunya dan menandai yang dibuka", async ({ page }) => {
-    await page.goto("/cerita/nama-jalan");
-    const sub = page.locator('nav.bch-submenu[aria-label="Tentang Batam"]');
-    expect(teksBersih(await sub.locator("a").allTextContents())).toEqual(["Semua Topik", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"]);
-    await expect(sub.locator('[aria-current="page"]')).toHaveText("Nama Jalan");
+    await page.goto("/cuaca/gempa");
+    const sub = page.locator('nav.bch-submenu[aria-label="Cuaca"]');
+    expect(teksBersih(await sub.locator("a").allTextContents())).toEqual(["Sekarang", "Radar Hujan", "Tinggi Gelombang", "Peringatan Dini", "Kualitas Udara", "Gempa Terkini"]);
+    await expect(sub.locator('[aria-current="page"]')).toHaveText("Gempa Terkini");
     await expect(sub.locator('[aria-current="page"]')).toBeInViewport();
-    // Kamus tidak masuk menu, tetapi pintunya ada di halaman Tentang Batam.
-    await page.goto("/cerita");
+    // Halaman tentang Batam berdiri sendiri, tanpa submenu. Kamus tidak masuk menu, tetapi pintunya ada di Budaya Melayu.
+    for (const h of ["/cerita/nama-jalan", "/cerita/budaya"]) {
+      await page.goto(h);
+      await expect(page.locator("nav.bch-submenu"), h).toHaveCount(0);
+    }
     await expect(page.locator('main a[href="/cerita/kamus"]')).toHaveCount(1);
   });
 

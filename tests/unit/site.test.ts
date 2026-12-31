@@ -19,10 +19,12 @@ describe("menu", () => {
       "Things to Do",
       "Komunitas",
       "Layanan Warga",
-      "Dataset",
-      "Tentang Batam",
+      "Sejarah Batam",
+      "Kampung Tua",
+      "Nama Jalan",
+      "Budaya Melayu",
     ]);
-    expect(MENU_RUBRIK.map((m) => m.nama)).toEqual(["Berita", "Liputan", "Opini", "Infografik"]);
+    expect(MENU_RUBRIK.map((m) => m.nama)).toEqual(["Berita", "Liputan", "Opini", "Infografik", "Dataset"]);
     expect(MENU_RUBRIK.find((m) => m.id === "liputan")?.isi.map((s) => s.label)).toEqual([
       "Semua Liputan",
       "Batam Arus Bawah",
@@ -38,11 +40,11 @@ describe("menu", () => {
     ]);
   });
 
-  it("semua halaman bagian ada di menu, masing-masing sekali, kecuali Kamus dan Tulisan Terbaru", () => {
+  it("semua halaman bagian ada di menu, masing-masing sekali, kecuali Tentang Batam, Kamus, dan Tulisan Terbaru", () => {
     const bagian = BAGIAN.flatMap((b) => [b.href, ...b.isi.map((s) => s.href)]);
     const menu = MENU.flatMap((m) => m.isi.map((s) => s.href));
     expect(new Set(menu).size).toBe(menu.length);
-    expect([...new Set(bagian)].filter((h) => !menu.includes(h)).sort()).toEqual(["/cerita/kamus", "/jurnal"]);
+    expect([...new Set(bagian)].filter((h) => !menu.includes(h)).sort()).toEqual(["/cerita", "/cerita/kamus", "/jurnal"]);
   });
 
   it("setiap alamat di menu punya halaman", () => {
@@ -64,6 +66,8 @@ describe("menu", () => {
     expect(di("/makan/tempat/golden-prawn")).toEqual(["makanan", "/makan"]);
     expect(di("/kartu-pos")).toEqual(["kegiatan", "/kartu-pos"]);
     expect(di("/cerita/sejarah")).toEqual(["sejarah", "/cerita/sejarah"]);
+    expect(di("/cerita/kampung-tua/nongsa-pantai")).toEqual(["kampung-tua", "/cerita/kampung-tua"]);
+    expect(di("/cerita/kamus")).toBeUndefined();
     expect(di("/liputan/asal-usul")).toEqual(["liputan", "/liputan/asal-usul"]);
     expect(di("/cerita/angka")).toEqual(["infografik", "/cerita/angka"]);
     expect(di("/dataset/tema/penduduk")).toEqual(["dataset", "/dataset"]);
@@ -75,9 +79,8 @@ describe("menu", () => {
   });
 
   it("submenu hanya di menu yang punya lebih dari satu halaman", () => {
-    for (const p of ["/berita", "/opini", "/cctv", "/komunitas", "/"]) expect(submenuDi(p), p).toBeUndefined();
+    for (const p of ["/berita", "/opini", "/cctv", "/komunitas", "/dataset", "/cerita/budaya", "/"]) expect(submenuDi(p), p).toBeUndefined();
     expect(submenuDi("/liputan/otomotif")?.isi.length).toBe(11);
-    expect(submenuDi("/cerita")?.isi.map((s) => s.label)).not.toContain("Kamus");
   });
 
   it("urutan bagian sesuai keputusan pemilik", () => {

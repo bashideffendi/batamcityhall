@@ -94,7 +94,7 @@
     --menu-gap: 20px;
   }
 }
-/* Lima nama rubrik harus muat sebaris tanpa digeser sampai layar 320 px. Ukuran hurufnya di .bch-menu-butir. */
+/* Lima nama di menu bawah harus muat sebaris tanpa digeser sampai layar 320 px. Ukuran hurufnya di .bch-menu-butir. */
 @media (max-width: 374px) {
   :root {
     --menu-gap: 14px;
@@ -338,6 +338,15 @@ h4 {
 .bch-info a:focus-visible {
   outline-color: var(--aksen);
   outline-offset: -2px;
+}
+/* Sebelas nama harus muat sebaris tanpa digeser sejak 1024 px. */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .bch-info-gulir {
+    gap: 14px;
+  }
+  .bch-info a {
+    font-size: var(--fs-caption);
+  }
 }
 @media (max-width: 1023px) {
   /* Tepi kanan memudar sebagai tanda masih ada isi lain, bukan huruf yang terpotong di tepi layar. */

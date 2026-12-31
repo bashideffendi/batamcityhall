@@ -1,5 +1,5 @@
 // Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sepuluh rubrik di dalam Liputan, dan Opini.
-// Infografik punya data sendiri. Halaman Tentang Batam di baris info kota (/cerita) isinya tetap dan bukan rubrik.
+// Infografik punya data sendiri. Sejarah Batam, Kampung Tua, Nama Jalan, dan Budaya Melayu di baris info kota isinya tetap dan bukan rubrik.
 // Tanpa impor lain, supaya menu dan dashboard bisa memakainya.
 
 export type Kelompok = "berita" | "liputan" | "opini";

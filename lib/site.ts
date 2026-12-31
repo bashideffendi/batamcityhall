@@ -245,12 +245,21 @@ const tautan = (id: string): ButirMenu => {
 };
 const isiBagian = (id: string): ButirMenu[] => bagianDari(id).isi.map(({ label, href }) => ({ label, href, induk: id }));
 const ALAMAT_ANGKA = "/cerita/angka";
-/** Kamus tidak masuk menu (pemilik, 30 Des 2026). Jalannya dari halaman Tentang Batam dan Kata Hari Ini di beranda. */
-const ALAMAT_KAMUS = "/cerita/kamus";
+/**
+ * Halaman tentang Batam yang berdiri sebagai menu sendiri, tanpa submenu (pemilik, 31 Des 2026). Kamus tidak masuk menu;
+ * jalannya dari Budaya Melayu dan Kata Hari Ini di beranda.
+ */
+const TOPIK = ["/cerita/sejarah", "/cerita/kampung-tua", "/cerita/nama-jalan", "/cerita/budaya"];
 
 const menuBagian = (id: string, isi: ButirMenu[] = isiBagian(id)): Menu => {
   const b = bagianDari(id);
   return { id, nama: b.nama, href: b.href, isi: [{ label: b.depan ?? b.nama, href: b.href }, ...isi] };
+};
+
+const menuTopik = (href: string): Menu => {
+  const s = bagianDari("sejarah").isi.find((x) => x.href === href);
+  if (!s) throw new Error(`halaman tidak dikenal: ${href}`);
+  return { id: href.slice("/cerita/".length), nama: s.label, href, isi: [{ label: s.label, href }] };
 };
 
 /** Baris hitam di puncak halaman: info kota, tanpa dropdown (pemilik, 30 Des 2026). */
@@ -267,11 +276,7 @@ export const MENU_INFO: Menu[] = [
     ...isiBagian("tukang").slice(1),
     ...(KIRIMAN_AKTIF ? [tautan("loker")] : []),
   ]),
-  menuBagian("dataset"),
-  menuBagian(
-    "sejarah",
-    isiBagian("sejarah").filter((s) => s.href !== ALAMAT_ANGKA && s.href !== ALAMAT_KAMUS),
-  ),
+  ...TOPIK.map(menuTopik),
 ];
 
 /** Menu utama di sebelah logo: rubrik. Hanya Liputan yang punya dropdown (pemilik, 30 Des 2026). */
@@ -285,6 +290,7 @@ export const MENU_RUBRIK: Menu[] = [
   },
   { id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] },
   menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }]),
+  menuBagian("dataset"),
 ];
 
 export const MENU: Menu[] = [...MENU_INFO, ...MENU_RUBRIK];

@@ -17,7 +17,7 @@ const PINTU = [
   { href: "/cerita/angka", nama: "Batam dalam Angka", ikon: "angka", ket: "Penduduk, wisatawan, dan investasi" },
 ];
 
-/** Halaman Tentang Batam di baris info kota. Isinya tetap; tulisan yang terus terbit ada di rubrik Sejarah dan Asal-Usul. */
+/** Pintu ke semua halaman tentang Batam. Tidak ada di menu sejak 31 Des 2026, karena isinya sudah menjadi menu sendiri; alamatnya tetap jalan. */
 export default function TentangBatam() {
   return (
     <div className="bch-page">
