@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Things to Do disusun ulang
 
-Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 39.
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 39.
 
 - Paling atas panel Konser: malam pergantian tahun dengan Cakra Khan dan empat konser 2027 yang sudah diumumkan, lengkap dengan artis, tempat, jam, harga, dan tautan tiket.
 - Acara Terdekat: pameran, lari, dan acara lain yang sudah bertanggal.
@@ -13,7 +13,7 @@ Permintaan pemilik, disetujui dari contoh gambar. Belum ditayangkan. Aturannya d
 
 ## 2026-12-31 · Tulisan sumber di Radar Hujan dipersingkat
 
-Permintaan pemilik. Belum ditayangkan. "Sumber radar: Meteorological Service Singapore" menjadi "Sumber: Meteorological Service Singapore". Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
+Permintaan pemilik. Ditayangkan 31 Desember 2026. "Sumber radar: Meteorological Service Singapore" menjadi "Sumber: Meteorological Service Singapore". Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
 
 ## 2026-12-31 · Halaman Tempat Makan disusun ulang
 
