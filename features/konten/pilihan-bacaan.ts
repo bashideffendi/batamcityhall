@@ -2,7 +2,7 @@
 import { TULISAN } from "@/features/jurnal/data";
 import { KAMPUNG } from "@/features/kampung-tua/data";
 import { TOKOH } from "@/features/nama-jalan/data";
-import { ESAI } from "@/features/sejarah/esai";
+import { BABAK } from "@/features/sejarah/babak";
 import type { KelompokBacaan } from "./admin/EditorJurnal";
 import type { PilihanInfografik } from "./admin/SimpulInfografik";
 import { semuaInfografik, tulisanTerbit } from "./baca";
@@ -17,7 +17,7 @@ export async function pilihanBacaan(
   const bacaan: KelompokBacaan[] = [
     { nama: "Tulisan", isi: tulisan.filter((t) => t.slug !== kecuali).map((t) => ({ judul: t.judul, href: `/jurnal/${t.slug}`, jenis: t.rubrik })) },
     { nama: "Infografik", isi: infografik.map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })) },
-    { nama: "Seri Sejarah", isi: ESAI.map((e) => ({ judul: e.judul, href: `/cerita/sejarah#${e.id}`, jenis: "Seri Sejarah" })) },
+    { nama: "Seri Sejarah", isi: BABAK.map((b) => ({ judul: b.judul, href: `/cerita/sejarah#${b.id}`, jenis: "Seri Sejarah" })) },
     { nama: "Kampung Tua", isi: KAMPUNG.map((k) => ({ judul: k.nama, href: `/cerita/kampung-tua/${k.id}`, jenis: "Kampung Tua" })).sort(urutJudul) },
     { nama: "Nama Jalan", isi: TOKOH.map((t) => ({ judul: t.nama, href: `/cerita/nama-jalan/${t.id}`, jenis: "Nama Jalan" })).sort(urutJudul) },
   ];

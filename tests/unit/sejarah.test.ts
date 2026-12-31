@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createElement, Fragment } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import fakta from "@/data/budaya/fakta_infografis.json";
 import perubahan from "@/data/sejarah/perubahan_fisik.json";
@@ -17,7 +21,9 @@ import {
 import { ARSIP, KARTU_DULU, RENTANG, TITIK_DULU } from "@/features/sejarah/dulu";
 import { gayaDulu, titikKeGeoJson } from "@/features/sejarah/dulu-peta";
 import { keadaanPada, perhentian } from "@/features/sejarah/dulu-slider";
-import { ESAI } from "@/features/sejarah/esai";
+import { BABAK, BACA_JUGA, REMPANG, TOKOH_JALAN } from "@/features/sejarah/babak";
+import { GAMBAR_BABAK } from "@/features/sejarah/GambarBabak";
+import { cariTulisan } from "@/features/jurnal/data";
 import { jalurBatang, seriPenduduk, titikLepas } from "@/features/sejarah/hitung-grafik";
 import { bacaanLanjutan, namaTempat, versiNama } from "@/features/sejarah/md";
 import { rapiTeks } from "@/features/sejarah/rapi";
@@ -119,10 +125,55 @@ describe("garis waktu", () => {
     expect(tahunUrut("awal Masehi")).toBe(0);
   });
 
-  it("esai hanya merujuk entri yang ada, dan Rempang tanpa luas", () => {
-    const ada = new Set(GARIS_WAKTU.map((e) => e.id));
-    for (const l of ESAI) for (const id of l.rujukan) expect(ada.has(id), id).toBe(true);
-    expect(JSON.stringify(ESAI)).not.toMatch(/8\.142|7\.572|17\.000/);
+  it("Keppres 74/1971 hanya untuk sebagian pulau, seluruhnya baru 1973", () => {
+    expect(GARIS_WAKTU.find((e) => e.id === "gw-015")!.teks).toMatch(/^Sebagian Pulau Batam/);
+  });
+});
+
+describe("delapan babak", () => {
+  it("tanda pagarnya tetap, dan setiap babak punya gambar, keterangan, dan rujukan", () => {
+    expect(BABAK.map((b) => b.id)).toEqual([
+      "mandat",
+      "pabrik-bata",
+      "proyek-negara",
+      "bandara",
+      "waduk",
+      "batamindo",
+      "jembatan",
+      "bertemu",
+    ]);
+    expect(Object.keys(GAMBAR_BABAK)).toEqual(BABAK.map((b) => b.id));
+    for (const b of BABAK) {
+      expect(b.gambar.length, b.id).toBeGreaterThan(0);
+      expect(b.rujukan.length, b.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("tulisan dan tokoh yang ditautkan ada", () => {
+    for (const s of [...BABAK.flatMap((b) => b.baca), ...BACA_JUGA.flatMap((k) => k.slug)])
+      expect(cariTulisan(s), s).toBeTruthy();
+    for (const id of TOKOH_JALAN)
+      expect(
+        tokoh.some((t) => t.id === id),
+        id,
+      ).toBe(true);
+  });
+
+  it("Rempang tanpa luas lahan proyek", () => {
+    expect(JSON.stringify([BABAK, REMPANG])).not.toMatch(/8\.142|7\.572|17\.000/);
+  });
+
+  it("jumlah satuan di gambar sesuai angkanya", () => {
+    const html = renderToStaticMarkup(
+      createElement(Fragment, null, ...["pabrik-bata", "waduk"].map((id) => GAMBAR_BABAK[id].isi)),
+    );
+    // Satu gambar bata 1.000 bata; satu tetes 10 liter per detik.
+    expect(html.match(/<rect[^>]*height="34"/g)).toHaveLength(30);
+    expect([...html.matchAll(/data-tetes="(\d+)"/g)].map((m) => Number(m[1]) * 10)).toEqual([30, 60, 210, 2200]);
+    const css = readFileSync(join(process.cwd(), "features/sejarah/babak.css"), "utf8");
+    for (const m of css.matchAll(/calc\(100% \/ (\d+)\) calc\(100% \/ (\d+)\)/g))
+      expect(Number(m[1]) * Number(m[2])).toBe(448);
+    expect(Math.round((320 * 10_000) / (105 * 68))).toBe(448);
   });
 });
 
@@ -155,12 +206,13 @@ describe("asal nama dan bacaan", () => {
 
 describe("penduduk dan wisman", () => {
   it("semua titik punya metode", () => {
-    expect(PENDUDUK).toHaveLength(11);
+    expect(PENDUDUK).toHaveLength(12);
     expect(PENDUDUK.filter((p) => p.metode === "registrasi_disdukcapil").map((p) => p.jumlah)).toEqual([
       1037187, 1294548, 1394459,
     ]);
     expect(PENDUDUK.filter((p) => p.metode === "proyeksi_bps").map((p) => p.jumlah)).toEqual([1276930, 1296960]);
-    expect(PENDUDUK.filter((p) => p.metode === "perkiraan_populer")).toHaveLength(4);
+    expect(PENDUDUK.filter((p) => p.metode === "sensus_bps").map((p) => p.jumlah)).toEqual([105820, 944285, 1196396]);
+    expect(PENDUDUK.filter((p) => p.metode === "supas_bps").map((p) => p.jumlah)).toEqual([616088, 1184978]);
   });
 
   it("metode yang tidak dikenal menggagalkan build, bukan ditebak", () => {
@@ -171,6 +223,15 @@ describe("penduduk dan wisman", () => {
     const seri = seriPenduduk(PENDUDUK);
     for (const s of seri) expect(new Set(s.titik.map((t) => t.metode)).size).toBe(1);
     expect(seri.flatMap((s) => s.titik).length + titikLepas(PENDUDUK).length).toBe(PENDUDUK.length);
+  });
+
+  it("sensus 1990 tidak disambung ke garis kota, karena wilayahnya lebih kecil", () => {
+    expect(
+      seriPenduduk(PENDUDUK)
+        .flatMap((s) => s.titik)
+        .some((t) => t.tahun === 1990),
+    ).toBe(false);
+    expect(titikLepas(PENDUDUK).some((t) => t.tahun === 1990)).toBe(true);
   });
 
   it("angka 1,79 juta tidak masuk data grafik", () => {

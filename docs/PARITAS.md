@@ -130,10 +130,11 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Rancang ulang F6 sampai F10 (29 Des 2026): topik di Dari Media Lain, Rujukan dan Baca Juga di tulisan, tabel angka infografik, gambar bagikan; semuanya tambahan, tidak ada alamat atau fitur yang hilang — unit dan e2e, tayang 29 Des 2026
 - Ubin berwarna di beranda (29 Des 2026): hanya tampilan, tidak ada alamat atau fitur yang berubah — unit dan e2e
 - Tahap 1 perbaikan tampilan (29 Des 2026): kotak cari di beranda, kepala satu baris, acara mulai dari hari ini, tema peta ikut situs; tidak ada alamat yang berubah — unit dan e2e, tayang 29 Des 2026
-- Tampilan media (30 Des 2026): susunan, menu, dan gambar berubah di semua halaman; alamat dan fitur tetap. Tabel feri, teks lengkap peringatan, dan rincian rute dilipat, tidak dihapus. Judul media lain pindah dari beranda ke /berita — unit dan e2e, belum tayang
+- Tampilan media (30 Des 2026): susunan, menu, dan gambar berubah di semua halaman; alamat dan fitur tetap. Tabel feri, teks lengkap peringatan, dan rincian rute dilipat, tidak dihapus. Judul media lain pindah dari beranda ke /berita — unit dan e2e, sudah tayang
 - Halaman depan Tempat Makan (31 Des 2026): susunan baru; semua alamat, saringan, dan tempat tetap ada. Hidangan yang belum ada tempatnya kini hanya tampil di /makan/hidangan — unit dan e2e, tayang 31 Des 2026
 - Things to Do (31 Des 2026): susunan baru dengan konser dan kartu tanggal; ke-34 acara sepanjang tahun tetap ada, saringan status dan tampilan Per Bulan dihapus — unit dan e2e, tayang 31 Des 2026
 - Nama Jalan (31 Des 2026): Peta Jalan ditambahkan di atas daftar tokoh; tokoh, tabel, silsilah, dan bacaan tetap — unit dan e2e, tayang 31 Des 2026
 - Kampung Tua (31 Des 2026): titik dipindah ke tempat bernama; daftar dan kartunya tetap — unit dan e2e, tayang 31 Des 2026
-- Mesin pencari (31 Des 2026): judul halaman, sitemap, dan data terstruktur; tidak ada alamat atau tampilan yang berubah — unit dan e2e, belum tayang
-- Budaya Melayu (31 Des 2026): dipecah delapan kategori; jangkar `#tr-001` sampai `#tr-014` tetap, `#tr-015` (kuliner tradisi) dan label status dihapus — unit dan e2e, belum tayang
+- Mesin pencari (31 Des 2026): judul halaman, sitemap, dan data terstruktur; tidak ada alamat atau tampilan yang berubah — unit dan e2e, tayang 31 Des 2026
+- Budaya Melayu (31 Des 2026): dipecah delapan kategori; jangkar `#tr-001` sampai `#tr-014` tetap, `#tr-015` (kuliner tradisi) dan label status dihapus — unit dan e2e, tayang 31 Des 2026
+- Sejarah Batam (31 Des 2026): delapan babak bergambar menggantikan esai gulir; garis waktu 49 entri, asal nama, perubahan fisik, penduduk, wisman, dan bacaan tetap ada di bagian lipat, semua jangkar lama tetap — unit dan e2e, tayang 31 Des 2026

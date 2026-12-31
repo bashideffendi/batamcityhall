@@ -77,7 +77,7 @@ Aturan:
     - [-] Kartu dulu vs sekarang ada; kolom saya ingat ini dan foto warga belum, menunggu fase 6 · OldNYC (~50.000 foto, koreksi typo warga, kode open source): fitur "Batam Dulu vs Sekarang" + kolom "saya ingat ini" {F5}
     - [-] Slider tahun ada; tag dan unduh tidak ada karena belum ada foto · Fortepan (slider tahun, tag, unduh): "Geser tahun, lihat Batam berubah" {F5}
     - [x] /main/vibe, features/main/PetaVibe.tsx: hanya ngopi dan macet (CCTV) dari data yang ada, tanpa label kiriman warga, tanpa kategori kelompok · Hoodmaps: peta vibe; kategori harus aman (ngopi, macet jam pulang pabrik, angin kencang); tanpa etnis/kelas; moderasi stereotip {F9}
-    - [x] /cerita/sejarah#esai (features/sejarah/EsaiGulir.tsx), /cerita/angka (features/sejarah/Grafik.tsx) · The Pudding (Tale of Two Cities, Population Mountains): format esai visual ("Kenapa Batam penuh ruko?", asal daerah warga, kecamatan paling banyak tukang jahit) {F5}
+    - [x] /cerita/sejarah (features/sejarah/babak.ts, GambarBabak.tsx), /cerita/angka (features/sejarah/Grafik.tsx) · The Pudding (Tale of Two Cities, Population Mountains): format esai visual ("Kenapa Batam penuh ruko?", asal daerah warga, kecamatan paling banyak tukang jahit) {F5}
     - [-] konteks, tidak perlu fitur: referensi visual; Peta Kampung Tua ada di /cerita/kampung-tua, infografis Lauk-Pauk ada di baris 108 · Kontinentalist (Malay Lauk-Pauk): referensi visual/budaya untuk infografis Lauk Melayu Kepri & Peta Kampung Tua {F5}
     - [-] menunggu pemilik: kolom editorial kuliner butuh penulis dan opini pemilik; jalur kuliner kurasi ada di /makan/jalur · Manual Jakarta: editorial + direktori di satu tempat; kolom editorial untuk Makan {F2}
     - [-] konteks, tidak perlu fitur: inspirasi gaya peta tangan · Steady Hand Maps: peta tangan "terbaik dan teraneh"; inspirasi gaya hand-drawn {F1}
@@ -94,10 +94,10 @@ Aturan:
     - [-] Catatan riset yang memang hanya referensi, tidak tampil di situs. · Recyclopedia.sg & Bangsar portal: metodologi belum terverifikasi; hanya referensi {F6}
     - [-] Catatan posisi, bukan fitur; tidak ada profil berbayar atau verifikasi dokumen. · Sejasa (pembanding komersial: 750.000 pelanggan, 300+ kategori, verifikasi dokumen): jangan bersaing, posisi "mulut ke mulut yang dibukukan" {F6}
     - [-] Catatan riset berupa inferensi, sengaja tidak ditulis sebagai klaim di situs. · Celah pasar: tidak ada direktori tukang komunitas terdokumentasi di Indonesia/Batam (inferensi, bukan survei) {F6}
-  - [x] /cerita/dulu, /cerita/sejarah#esai, /cerita/kalender, /jalan/feri; audio walk dan Batam yang hilang ditunda · 01 › 3. Fitur umum dan unik di website kota (selain cuaca, ombak, CCTV, kuliner)
+  - [x] /cerita/dulu, /cerita/sejarah, /cerita/kalender, /jalan/feri; audio walk dan Batam yang hilang ditunda · 01 › 3. Fitur umum dan unik di website kota (selain cuaca, ombak, CCTV, kuliner)
     - [-] Peta /cerita/dulu hanya memakai 5 titik kurasi; kiriman warga menunggu fase 6 · Peta crowdsourced bertema (neon, foto lama, vibe) {F5}
     - [x] /cerita/dulu, features/sejarah/DuluVsSekarang.tsx · Timeline/slider tahun (Fortepan, Neon Timeline) {F5}
-    - [x] /cerita/sejarah#esai, features/sejarah/EsaiGulir.tsx · Esai visual/scrollytelling {F5}
+    - [x] /cerita/sejarah, features/sejarah/GambarBabak.tsx (sejak 31 Des 2026 delapan babak bergambar, bukan esai gulir) · Esai visual/scrollytelling {F5}
     - [-] menunggu pemilik: tur audio butuh rekaman suara dan rute jalan kaki yang diverifikasi di lapangan · Audio walk/tur jalan kaki (NEONSIGNS.HK) {F5}
     - [x] /cerita/kalender · Kalender komunitas + direktori bisnis + forum (FPF): kalender acara {F5}
     - [-] Tukang tidak punya titik demi privasi; tidak ada API pihak ketiga yang dipakai. · Peta layanan reparasi via API pihak ketiga {F6}
@@ -105,7 +105,7 @@ Aturan:
     - [x] /jalan/feri, /cerita/kamus, /info/direktori/layanan-publik, /cerita/kalender; harga pangan di baris E, cerita warga belum dibuat · Fitur relevan Batam lain: jadwal feri, info harga pangan, kamus dialek, layanan publik, event, cerita warga {F3}
   - [x] /cerita/kampung-tua, /info/tempat/jembatan-barelang-1, /jalan/feri · 01 › 4. Konteks Batam yang bisa jadi bahan fitur
     - [x] /cerita/kampung-tua#jumlah; angka 1.600 ha sengaja tidak tampil · Kampung Tua: permukiman pra-1970, cagar budaya Perda RTRW; jumlah beda sumber (37 titik 2019 Antara; 37 titik ~1.600 ha RKWB 2019; 134 STPN dgn 33 mainland; 33/36 sumber lain); tulis sumber+tahun; nada netral {F5}
-    - [x] /info/tempat/jembatan-barelang-1 sampai jembatan-barelang-6 dari data/places.json, /cerita/sejarah (features/sejarah/esai.ts: enam jembatan 1992-1998) · Barelang: 6 jembatan, 1992-1998, total bentang ~2 km (Wikipedia ~2,26 km) {F5}
+    - [x] /info/tempat/jembatan-barelang-1 sampai jembatan-barelang-6 dari data/places.json, /cerita/sejarah (features/sejarah/babak.ts: enam jembatan 1992-1998) · Barelang: 6 jembatan, 1992-1998, total bentang ~2 km (Wikipedia ~2,26 km) {F5}
     - [x] /jalan/feri, /jalan/pompong, /jalan/feri/panduan, features/jalan/feri-data.ts · Feri: sejak Juli 2026 semua feri HarbourFront berangkat dari Singapore Cruise Centre baru (5 HarbourFront Avenue); rute utama BatamFast/Sindo/Majestic ke Batam Centre, ke Sekupang, Harbour Bay (Horizon), Tanah Merah-Batam Centre/Nongsapura; feri terakhir Batam Centre-HarbourFront ~20:30 WIB; selalu "cek ke operator" {F4}
     - [-] konteks, tidak perlu fitur: daftar ide; sebagian terwujud di /jalan/feri, /cerita/budaya, /cerita/kalender · Ide khas Batam: melting pot, pekerja kawasan industri (shift, bus karyawan), angin/ombak penentu feri pulau, ruko, budaya Melayu pesisir {F5}
 - [x] /, lib/site.ts LOKET, /cuaca, /makan, /tukang, /mural; fitur yang belum ada tercatat di anak butir · 01 › Konsep Lengkap "Batam City Hall"
@@ -751,7 +751,7 @@ Aturan:
     - [-] dicabut PEDOMAN 4 dan 5 (5 Nov 2026); sebelumnya: app/globals.css, public/tex · Jangan: feTurbulence live di area besar, grain beranimasi, backdrop-filter di atas peta {F1}
     - [-] dicabut PEDOMAN 4 dan 5 (5 Nov 2026); sebelumnya: components/site/Emblem.tsx · Jangan: gradasi emas, kuning-merah-hijau, perisai, keris, siluet Barelang sebagai logo {F1}
     - [-] aturan berlaku terus, dijaga: motif Melayu hanya garis kecil (.bch-rebung di app/globals.css), huruf hanya Source Serif 4, Plus Jakarta Sans, IBM Plex Mono (app/layout.tsx), butiran kertas dibuat skrip (scripts/build-aset.mjs) bukan scan Rumsey, dicatat di app/kolofon/page.tsx · Jangan: ornamen Melayu penuh warna sebagai wallpaper, font "Arab-Melayu" dekoratif untuk UI, tekstur Rumsey/blog {F1}
-    - [-] aturan berlaku terus, dijaga: CSS situs tanpa bounce, parallax, atau kursor kustom (dicek dengan grep; features/sejarah/EsaiGulir.tsx menyatakan tanpa parallax), status tampil sebagai kata di lencana (features/direktori/data.ts), terakota BD6439 hanya untuk nomor Loket berukuran 5rem ke atas (.bch-loket-no di app/globals.css) · Jangan: animasi bounce/spring, parallax berat, kursor kustom, status hanya dibedakan warna, teks #BD6439 di bawah 24 px {F1}
+    - [-] aturan berlaku terus, dijaga: CSS situs tanpa bounce, parallax, atau kursor kustom (dicek dengan grep), status tampil sebagai kata di lencana (features/direktori/data.ts), terakota BD6439 hanya untuk nomor Loket berukuran 5rem ke atas (.bch-loket-no di app/globals.css) · Jangan: animasi bounce/spring, parallax berat, kursor kustom, status hanya dibedakan warna, teks #BD6439 di bawah 24 px {F1}
   - [-] aturan berlaku terus, dijaga: pedoman tulisan di data/design/boleh_jangan.md dan microcopy.json; tidak ada pemeriksa nada otomatis, hanya tests/unit/mural.test.ts yang menolak kata terlarang di teks mural · 05 › Tulisan
     - [-] aturan berlaku terus, dijaga: ketidakpastian dan tanggal dicek tampil lewat lencana dan teksDicek (Belum dicek ulang sejak riset Nov 2026) di features/direktori/data.ts; contoh nada di data/design/microcopy.json · Boleh: kalimat pendek, fakta dulu, satu lelucon kering; tanggal "terakhir dicek" di setiap data; jujur soal ketidakpastian; nama lokal spesifik (Tanjung Uma, Sekupang, Belakangpadang) {F1}
     - [-] ditunda: label Hits masih tampil di /makan (features/makan/lib/i18n.tsx, FilterBar.tsx, HalamanMakan.tsx) sebagai warisan batam-bites; syarat: pemilik setuju mengganti nama label karena menyentuh paritas; kata terlarang lain tidak ditemukan di kode situs · Jangan: "surga tersembunyi/wajib dikunjungi/hits/instagramable/healing"; tanda seru berderet/emoji judul/kapital teriak; bercanda saat peringatan aktif; lelucon merendahkan kelompok; bahasa birokrasi {F1}
@@ -1502,7 +1502,7 @@ Aturan:
 
 
 - [x] /cerita/sejarah · 15 › Sejarah Batam: Riset Garis Waktu, Asal Nama, Perubahan Kota, Arsip Foto, dan Data Infografis (untuk Batam City Hall)
-  - [x] /cerita/sejarah#esai, features/sejarah/esai.ts · Dua poros narasi: jejak pemerintahan lokal (mandat Raja Isa 18 Des 1829, arsip Riouw) dan kota hasil proyek negara 1969–1971 (Pertamina lalu Otorita); Batam bukan "pulau kosong" {F5}
+  - [x] /cerita/sejarah, features/sejarah/babak.ts · Dua poros narasi: jejak pemerintahan lokal (mandat Raja Isa 18 Des 1829, arsip Riouw) dan kota hasil proyek negara 1969–1971 (Pertamina lalu Otorita); Batam bukan "pulau kosong" {F5}
 - [x] /cerita/sejarah, /cerita/dulu, features/sejarah/ · 15 › TL;DR
   - [x] /cerita/sejarah#garis-waktu, features/sejarah/GarisWaktu.tsx · Garis waktu kuat: Temenggung di Bulang (akhir abad ke-18), mandat 1829, kamp tentara Jepang Rempang–Galang 1945–1946, lalu rangkaian regulasi Keppres 74/1971, Keppres 41/1973, PP 34/1983, Keppres 28/1992, UU 53/1999, UU 44/2007 + PP 46/2007, PP 62/2019, PP 4/2025 {F5}
   - [x] /cerita/sejarah#garis-waktu, features/sejarah/GarisWaktu.tsx; /cerita/sejarah#asal-nama, features/sejarah/md.ts · Prasejarah dan asal-usul nama "Batam" ditampilkan sebagai belum terverifikasi / cerita rakyat {F5}
@@ -1581,7 +1581,7 @@ Aturan:
   - [x] /cerita/sejarah#bacaan · Celah: jurnal kampus lokal (UNRIKA, UMRAH, UIB) dan kajian STPN belum terjaring; cari via Garuda {F5}
 - [x] /cerita/angka, /cerita/sejarah#penduduk dan #wisman · 15 › 6. Data untuk Infografis
   - [x] /cerita/sejarah#penduduk, features/sejarah/Grafik.tsx, data/sejarah/data_penduduk.json · Penduduk
-    - [x] /cerita/sejarah#penduduk, features/sejarah/Grafik.tsx · 11 titik data 1965–2025; 1980–2010 satu sumber populer berlabel "perkiraan" {F5}
+    - [x] /cerita/sejarah#penduduk, features/sejarah/Grafik.tsx · 11 titik data 1965–2025; 1980–2010 satu sumber populer berlabel "perkiraan" {F5} — sejak 31 Des 2026 12 titik: angka populer diganti sensus BPS 1990, 2010, 2020 dan Survei Antarsensus BPS 2005, 2015
     - [x] /cerita/sejarah#penduduk, features/sejarah/Grafik.tsx; metode di features/sejarah/data.ts · Jangan campur BPS (proyeksi) dan Disdukcapil (registrasi) dalam satu garis tanpa keterangan metode; tambahkan field `metode` di kode {F5}
     - [x] /cerita/sejarah#penduduk, features/sejarah/Grafik.tsx; tidak ada di grafik. Tetap tercantum berlabel beda versi di /cerita/angka karena prompt meminta semua item tampil · Angka Databoks 1,79 juta (2025) JANGAN dipakai {F5}
   - [x] /cerita/angka (Luas dan investasi), features/sejarah/angka.ts · Luas wilayah, lahan, dan investasi

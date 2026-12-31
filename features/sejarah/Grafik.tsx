@@ -1,5 +1,5 @@
 import { LABEL_METODE, type MetodePenduduk, type TitikPenduduk, type TitikWisman } from "./data";
-import { jalurBatang, seriPenduduk, skalaLinear, titikLepas } from "./hitung-grafik";
+import { jalurBatang, METODE_BERGARIS, seriPenduduk, skalaLinear, titikLepas } from "./hitung-grafik";
 
 const ribu = (n: number) => n.toLocaleString("id-ID");
 
@@ -7,7 +7,8 @@ function Penanda({ metode, x, y }: { metode: MetodePenduduk; x: number; y: numbe
   if (metode === "registrasi_disdukcapil")
     return <rect x={x - 5} y={y - 5} width={10} height={10} className="sj-m" data-m={metode} />;
   if (metode === "proyeksi_bps") return <path d={`M${x} ${y - 6}l6 11h-12z`} className="sj-m" data-m={metode} />;
-  if (metode === "perkiraan_populer") return <circle cx={x} cy={y} r={5} className="sj-m" data-m={metode} />;
+  if (metode === "sensus_bps" || metode === "supas_bps")
+    return <circle cx={x} cy={y} r={5} className="sj-m" data-m={metode} />;
   return <path d={`M${x} ${y - 6}l6 6-6 6-6-6z`} className="sj-m" data-m={metode} />;
 }
 
@@ -18,7 +19,7 @@ function BidangPenduduk({ data, ringkas }: { data: TitikPenduduk[]; ringkas: boo
   const fx = skalaLinear(1965, 2025, m.k, lebar - m.n);
   const fy = skalaLinear(0, 1_500_000, tinggi - m.b, m.a);
   const sumbuY = [0, 500_000, 1_000_000, 1_500_000];
-  const sumbuX = ringkas ? [1965, 1990, 2010, 2025] : [1965, 1980, 1990, 2000, 2010, 2025];
+  const sumbuX = ringkas ? [1965, 1990, 2010, 2025] : [1965, 1990, 2000, 2010, 2025];
   const akhirReg = data.filter((d) => d.metode === "registrasi_disdukcapil").at(-1)!;
   const akhirPro = data.filter((d) => d.metode === "proyeksi_bps").at(-1)!;
   const juta = (n: number) =>
@@ -59,7 +60,7 @@ function BidangPenduduk({ data, ringkas }: { data: TitikPenduduk[]; ringkas: boo
           <Penanda metode={t.metode} x={fx(t.tahun)} y={fy(t.jumlah)} />
         </g>
       ))}
-      <text x={fx(1965) + 10} y={fy(6000) - (ringkas ? 34 : 10)} className="sj-g-teks">
+      <text x={fx(1965) + (ringkas ? -4 : 10)} y={fy(6000) - (ringkas ? 14 : 10)} className="sj-g-teks">
         sekitar 6.000
       </text>
       <text x={lebar - m.n + 10} y={fy(akhirReg.jumlah) + 4} className="sj-g-nilai">
@@ -75,7 +76,8 @@ function BidangPenduduk({ data, ringkas }: { data: TitikPenduduk[]; ringkas: boo
 const KUNCI: { metode: MetodePenduduk; teks: string }[] = [
   { metode: "registrasi_disdukcapil", teks: "Registrasi Disdukcapil (KTP/KK)" },
   { metode: "proyeksi_bps", teks: "Proyeksi BPS (sensus)" },
-  { metode: "perkiraan_populer", teks: "Perkiraan, satu sumber populer" },
+  { metode: "sensus_bps", teks: "Sensus BPS" },
+  { metode: "supas_bps", teks: "Survei Antarsensus BPS" },
   { metode: "catatan_bp_batam", teks: "Titik lepas: BP Batam 1965, skripsi 2012" },
 ];
 
@@ -86,7 +88,7 @@ export function GrafikPenduduk({ data }: { data: TitikPenduduk[] }) {
         {KUNCI.map((k) => (
           <li key={k.metode}>
             <svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true">
-              {k.metode !== "catatan_bp_batam" && (
+              {METODE_BERGARIS.includes(k.metode) && (
                 <line x1={0} x2={28} y1={7} y2={7} className="sj-garis-data" data-m={k.metode} />
               )}
               <Penanda metode={k.metode} x={14} y={7} />
@@ -99,7 +101,7 @@ export function GrafikPenduduk({ data }: { data: TitikPenduduk[] }) {
       <BidangPenduduk data={data} ringkas />
       <figcaption className="sj-kecil">
         Garis tidak disambung antarmetode: registrasi menghitung yang ber-KTP/KK Batam, proyeksi BPS berangkat dari
-        sensus. Angka 1980 sampai 2010 berasal dari satu sumber populer tanpa rujukan primer.
+        sensus. Sensus 1990 berdiri sendiri karena wilayahnya masih tiga kecamatan, belum termasuk Rempang dan Galang.
       </figcaption>
     </figure>
   );

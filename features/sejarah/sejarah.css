@@ -39,75 +39,6 @@
   scroll-margin-top: var(--bch-space-4);
 }
 
-/* Esai */
-.sj-esai {
-  display: grid;
-  gap: var(--bch-space-6);
-}
-.sj-panel {
-  display: none;
-}
-@media (min-width: 900px) {
-  .sj-esai {
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    align-items: start;
-  }
-  .sj-panel {
-    display: block;
-    position: sticky;
-    top: calc(var(--kepala-h) + var(--bch-space-4));
-    padding: var(--bch-space-4);
-    border: var(--bch-stroke-base) solid var(--bch-rule);
-    border-radius: var(--bch-radius-1);
-  }
-}
-.sj-panel-tahun {
-  margin: 0 0 var(--bch-space-2);
-  min-height: 3em;
-}
-.sj-esai-teks {
-  display: grid;
-  gap: var(--bch-space-7);
-  max-width: var(--bch-measure);
-}
-.sj-langkah {
-  padding-left: var(--bch-space-4);
-  border-left: var(--bch-stroke-base) solid var(--bch-rule);
-  transition: border-color var(--bch-dur-fast) var(--bch-ease);
-}
-.sj-langkah[data-aktif] {
-  border-left-color: var(--bch-accent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .sj-langkah,
-  .sj-penanda {
-    transition: none;
-  }
-}
-.sj-poros {
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.sj-poros[data-poros="lokal"] {
-  stroke: var(--bch-accent);
-}
-.sj-poros[data-poros="negara"] {
-  stroke: var(--bch-sea-ink);
-}
-.sj-sumbu {
-  stroke: var(--bch-rule-strong);
-  stroke-width: 1;
-}
-.sj-penanda {
-  stroke: var(--bch-ink);
-  stroke-width: 1;
-}
-.sj-penanda-titik {
-  fill: var(--bch-ink);
-  stroke: var(--bch-paper);
-  stroke-width: 2;
-}
-
 /* Garis waktu */
 .sj-filter {
   display: grid;
@@ -230,10 +161,6 @@
   font-size: 12px;
   font-family: var(--bch-font-sans);
 }
-/* Garis waktu di samping esai selebar 286 px untuk bidang gambar 320. */
-.sj-panel .sj-g-teks {
-  font-size: 13.5px;
-}
 .sj-g-nilai {
   fill: var(--bch-ink);
   font-size: 12px;
@@ -257,9 +184,8 @@
 .sj-garis-data[data-m="proyeksi_bps"] {
   stroke: var(--bch-sea-ink);
 }
-.sj-garis-data[data-m="perkiraan_populer"] {
+.sj-garis-data[data-m="sensus_bps"] {
   stroke: var(--bch-ink);
-  stroke-dasharray: 4 5;
 }
 .sj-m {
   stroke: var(--bch-paper);
@@ -271,10 +197,11 @@
 .sj-m[data-m="proyeksi_bps"] {
   fill: var(--bch-sea-ink);
 }
-.sj-m[data-m="perkiraan_populer"] {
+.sj-m[data-m="supas_bps"] {
   fill: var(--bch-paper);
   stroke: var(--bch-ink);
 }
+.sj-m[data-m="sensus_bps"],
 .sj-m[data-m="catatan_bp_batam"],
 .sj-m[data-m="dikutip_skripsi"] {
   fill: var(--bch-ink);
@@ -542,8 +469,4 @@
   .sj-tabel td::before {
     display: none;
   }
-}
-/* Jarak antarparagraf esai. */
-.sj-langkah p + p {
-  margin-top: 0.75em;
 }

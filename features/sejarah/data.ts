@@ -95,7 +95,7 @@ const UBAHAN: Record<string, Ubahan> = {
   "gw-011": {
     status: "perbedaan_versi",
     teks:
-      'Pabrik bata pertama di Batam dijalankan Raja Ali Kelana dan pengusaha Singapura Ong Sam Leong. Bata bertuliskan "Batam Brick ' +
+      'Pabrik bata di Batam ini dijalankan Raja Ali Kelana dan pengusaha Singapura Ong Sam Leong. Bata bertuliskan "Batam Brick ' +
       'works" masih ada di Perigi Batu Pulau Buluh (cagar budaya). Disbudpar Kota Batam (2021) menyebut pabriknya di Batu Aji, ' +
       '"sekitar tahun 1896"; sumber lain menyebut 1901.',
   },
@@ -167,11 +167,12 @@ export const JUMLAH_MENTAH = garisWaktu.length;
 // ---------- Penduduk ----------
 
 export type MetodePenduduk =
-  "catatan_bp_batam" | "perkiraan_populer" | "dikutip_skripsi" | "registrasi_disdukcapil" | "proyeksi_bps";
+  "catatan_bp_batam" | "sensus_bps" | "supas_bps" | "dikutip_skripsi" | "registrasi_disdukcapil" | "proyeksi_bps";
 
 export const LABEL_METODE: Record<MetodePenduduk, string> = {
   catatan_bp_batam: "Catatan BP Batam",
-  perkiraan_populer: "Perkiraan, sumber populer",
+  sensus_bps: "Sensus BPS",
+  supas_bps: "Survei Antarsensus BPS",
   dikutip_skripsi: "Dikutip skripsi",
   registrasi_disdukcapil: "Registrasi Disdukcapil",
   proyeksi_bps: "Proyeksi BPS",
@@ -180,8 +181,9 @@ export const LABEL_METODE: Record<MetodePenduduk, string> = {
 /** File data belum memuat metode (brief 15). Dibaca dari kolom catatan, baris yang tidak dikenal menggagalkan tes. */
 export function metodePenduduk(catatan: string): MetodePenduduk {
   if (/Disdukcapil/.test(catatan)) return "registrasi_disdukcapil";
+  if (/^Survei Antarsensus BPS/.test(catatan)) return "supas_bps";
+  if (/^Sensus BPS/.test(catatan)) return "sensus_bps";
   if (/BPS/.test(catatan)) return "proyeksi_bps";
-  if (/Sumber populer/.test(catatan)) return "perkiraan_populer";
   if (/BP Batam/.test(catatan)) return "catatan_bp_batam";
   if (/skripsi/.test(catatan)) return "dikutip_skripsi";
   throw new Error(`Metode penduduk tidak dikenal: ${catatan}`);
@@ -198,7 +200,13 @@ export type TitikPenduduk = {
 };
 
 // Catatan yang hanya mengulang label metode tidak perlu ditulis dua kali.
-const CATATAN_ULANG = ["Sumber populer", "Dikutip skripsi", "Disdukcapil", "Disdukcapil (registrasi)"];
+const CATATAN_ULANG = [
+  "Sensus BPS",
+  "Survei Antarsensus BPS",
+  "Dikutip skripsi",
+  "Disdukcapil",
+  "Disdukcapil (registrasi)",
+];
 
 export const PENDUDUK: TitikPenduduk[] = dataPenduduk.map((b) => ({
   kunci: `${b.periode_tabel}-${b.jumlah}`,
@@ -207,7 +215,7 @@ export const PENDUDUK: TitikPenduduk[] = dataPenduduk.map((b) => ({
   jumlah: b.jumlah,
   jumlahTeks: b.jumlah_tabel,
   metode: metodePenduduk(b.catatan),
-  catatan: CATATAN_ULANG.includes(b.catatan) ? null : b.catatan,
+  catatan: CATATAN_ULANG.includes(b.catatan) ? null : b.catatan.replace("Sensus BPS, ", ""),
 }));
 
 // ---------- Wisman ----------

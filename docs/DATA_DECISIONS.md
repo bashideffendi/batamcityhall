@@ -49,6 +49,8 @@ Keputusan soal data, dengan alasan. Pemilik proyek bisa mengubah semuanya. Butir
 | Jadwal berstatus usang | Tidak pernah jadi "terakhir" | Brief 14 |
 | 1,79 juta penduduk (Databoks) | Tampil berlabel beda versi di `/cerita/angka`, tidak masuk grafik | Brief melarang, prompt minta semua item tampil |
 | `gw-008`, `gw-011` | Status diturunkan ke beda versi | Laporan 04, 15, 16 berbeda |
+| Penduduk 1980 sampai 2010 (31 Des 2026) | Angka satu sumber populer dibuang, diganti sensus BPS 1990, 2010, 2020 dan Survei Antarsensus BPS 2005, 2015 | Angka lama tidak cocok dengan sensus. Sensus 1990 tidak disambung ke garis karena wilayahnya masih tiga kecamatan |
+| `gw-015`, Keppres 74 Tahun 1971 (31 Des 2026) | "Sebagian Pulau Batam", bukan seluruhnya | Seluruh pulau baru lewat Keppres 41 Tahun 1973 |
 | Lima butir legalitas kampung tua | Tanggal dan sumber tampil, isi soal luas dan status lahan tidak | Prompt bagian 6 |
 | Enam kutipan Rempang | Berlabel "tautan belum tercatat" | Riset tidak menyimpan URL-nya |
 | `sumber_rekomendasi_warga.json` | Tidak ditampilkan | Catatan riset, bukan data untuk warga |

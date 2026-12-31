@@ -202,7 +202,7 @@ test.describe("beranda bergaya media", () => {
     await page.goto("/");
     const bab = modul(page, "mx-seri").locator(".mx-seri li");
     await expect(bab).toHaveCount(5);
-    await expect(bab.first()).toContainText("Dari Prasejarah ke Bulang");
+    await expect(bab.first()).toContainText("Umur Batam Dihitung dari Surat untuk Raja Isa");
     // Tiap kartu menuju babnya sendiri, dan bab itu ada di halaman sejarah.
     const href = await bab.locator("a").evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""));
     expect(new Set(href).size).toBe(5);

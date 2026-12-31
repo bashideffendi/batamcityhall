@@ -1,8 +1,17 @@
 # CHANGELOG
 
+## 2026-12-31 · Halaman Sejarah Batam: delapan babak bergambar
+
+Permintaan pemilik, disetujui dari contoh tampilan, dengan naskah dari sesi Kliping. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 47.
+
+- Halaman sekarang bercerita dalam delapan babak tentang berdirinya dan dibangunnya Batam, dari surat untuk Raja Isa 1829 sampai satu pimpinan 2019. Tiap babak punya satu gambar yang menghitung atau memetakan sesuatu: tumpukan bata, landasan satu skala, tetes air, lapangan bola, peta sebelum dan sesudah jembatan. Peta pulaunya dari OpenStreetMap (`tools/peta/peta_sejarah.py`).
+- Garis waktu lengkap, asal nama, perubahan fisik, penduduk, wisman, bacaan, dan rujukan tetap ada, terlipat di bawah. Tautan `#garis-waktu`, `#penduduk`, dan `#gw-…` membuka bagiannya sendiri. Tautan `#esai` lama menuju deretan babak.
+- Esai gulir lama dihapus. Kartu Sejarah di beranda dan daftar pilihan bacaan memakai babak yang baru.
+- Penduduk: angka 1980 sampai 2010 dari satu sumber populer diganti sensus BPS (1990, 2010, 2020) dan Survei Antarsensus BPS (2005, 2015). Keppres 74 Tahun 1971 dibetulkan: hanya sebagian Pulau Batam, seluruhnya baru pada 1973. Keduanya tercatat di Log Koreksi.
+
 ## 2026-12-31 · Susunan menu baru
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 6, dan 9.
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 5, 6, dan 9.
 
 - Dataset pindah ke menu di sebelah logo, sesudah Infografik.
 - Sejarah Batam, Kampung Tua, Nama Jalan, dan Budaya Melayu masing-masing punya tempat sendiri di baris hitam. Submenu Tentang Batam tidak ada lagi.

@@ -27,7 +27,7 @@ import { hargaRingkas } from "@/features/makan/lib/format";
 import { grafisHidanganKecil } from "@/features/makan/lib/hidangan";
 import { urutkan } from "@/features/makan/lib/saring";
 import PetaMuat from "@/features/peta/PetaMuat";
-import { ESAI } from "@/features/sejarah/esai";
+import { BABAK } from "@/features/sejarah/babak";
 import { grafLd, organisasi, situsWeb } from "@/lib/data-terstruktur";
 import { tanggalSebaris } from "@/features/agenda/susun";
 import { diKelompok, type Kelompok } from "@/lib/rubrik";
@@ -65,7 +65,7 @@ const barisPenuh = (sisa: Tulisan[], kelompok: Kelompok, deret: number) => {
   const isi = sisa.filter((t) => diKelompok(t.rubrik, kelompok));
   return isi.slice(0, Math.min(deret, Math.floor(isi.length / SEDERET)) * SEDERET);
 };
-const SERI = ESAI.slice(0, 5);
+const SERI = BABAK.slice(0, 5);
 const KATA = daftarKata().map(ringkasKata);
 
 // Hanya tempat yang jam bukanya diketahui, pilihan kurator lebih dulu. Yang tampil dipilih di peramban menurut jam WIB.
@@ -248,7 +248,7 @@ export default async function Beranda() {
         <section className="mx-seksi mx-bagian-seri" aria-labelledby="mx-seri">
           <h2 id="mx-seri" className="mx-label">
             <span>Seri Sejarah Batam</span>
-            <Link className="bch-aksi" href="/cerita/sejarah#esai" prefetch={false}>
+            <Link className="bch-aksi" href="/cerita/sejarah" prefetch={false}>
               Semua Bab →
             </Link>
           </h2>
@@ -256,7 +256,7 @@ export default async function Beranda() {
             {SERI.map((b) => (
               <li key={b.id}>
                 <Link href={`/cerita/sejarah#${b.id}`} prefetch={false}>
-                  <span className="bch-data">{b.label}</span>
+                  <span className="bch-data">{b.waktu}</span>
                   <span className="judul">{b.judul}</span>
                 </Link>
               </li>
