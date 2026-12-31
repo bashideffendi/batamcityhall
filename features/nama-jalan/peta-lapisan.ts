@@ -140,7 +140,7 @@ const labelDipakai = (l: LayerSpecification) => l.type === "symbol" && !/^(roads
 /** Tulisan PULAU BATAM jatuh tepat di pangkal Jalan S. Parman. */
 const tanpaPulauBatam = (l: LayerSpecification): LayerSpecification =>
   l.id === "earth_label_islands" && l.type === "symbol"
-    ? { ...l, filter: ["all", l.filter ?? true, ["!=", ["get", "name"], "Pulau Batam"]] as unknown as typeof l.filter }
+    ? { ...l, filter: ["all", ["==", ["get", "kind"], "island"], ["!=", ["get", "name"], "Pulau Batam"]] }
     : l;
 
 /** Arah nama terhadap titik tengah jalannya. */

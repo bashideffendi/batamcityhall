@@ -1,3 +1,4 @@
+import { validateStyleMin } from "@maplibre/maplibre-gl-style-spec";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import jalanRaw from "@/data/tokoh/jalan.json";
@@ -214,6 +215,7 @@ describe("peta jalan", () => {
       nama: new Map(JALAN_PETA.map((j) => [j.id, j.nama])),
       pilih: "p31",
     });
+    expect(validateStyleMin(gaya).map((e) => e.message)).toEqual([]);
     const id = gaya.layers.map((l) => l.id);
     expect(id.filter((x) => /^(roads_labels|places_)/.test(x))).toEqual([]);
     expect(new Set(id).size).toBe(id.length);
