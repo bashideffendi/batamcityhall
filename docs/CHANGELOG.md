@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Peta nama jalan dan titik kampung tua
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 40 dan 41.
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 40 dan 41.
 
 - `/cerita/nama-jalan` dibuka dengan Peta Jalan: 34 jalan bernama tokoh, masing-masing satu warna, dengan daftar jalan sewarna di bawahnya. Memilih jalan mendekatkan peta dan membuka kartu tokohnya. Garisnya dari OpenStreetMap (`tools/nama_jalan/ambil_jalan.py`, `data/tokoh/jalan.json`).
 - Tujuh jalan belum ada garisnya di OpenStreetMap dan tetap di Daftar Nama Tempat: Temenggung Abdul Jamal, Raja Maimunah, Laksamana, Raja Ali Kelana, Hang Lekir, Dang Anom, dan Batin Bidin.
