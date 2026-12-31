@@ -2,9 +2,9 @@
 
 Diperbarui 5 November 2026 setelah pedoman diterapkan. Situs tayang sebagai pratinjau. Kode sudah di repo publik `bashideffendi/batamcityhall`. Tidak ada satu pun yang menyentuh situs lama, DNS, atau Vercel.
 
-## Pratinjau
+## Situs tayang
 
-Tayang di https://batam.masbash.id (Railway, cabang `fase-1-fondasi`). Selama `SITE_PRATINJAU=1`, mesin pencari tidak mengindeks situs. Hapus variabel itu saat situs diumumkan.
+Tayang di https://barelang.co (Railway, cabang `fase-1-fondasi`) dan terbuka untuk mesin pencari sejak 31 Desember 2026.
 
 ## Rombak menu: yang perlu Anda lakukan
 
