@@ -2,13 +2,16 @@
 
 import { kaidahJudul } from "@/lib/judul";
 import TautanKirim from "@/components/site/TautanKirim";
+import { useFotoTempat } from "@/features/konten/useFotoTempat";
+import { versiIlustrasi } from "@/lib/ilustrasi";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { areaMap, categoryMap, ferryMap, getPlace, tempatTerdekat } from "../lib/data";
 import { useCurrency } from "../lib/currency";
 import { alamatBersih, formatBulan, formatJam, formatKmDesimal, hargaRingkas, jamSgt } from "../lib/format";
-import { slugHidangan } from "../lib/hidangan";
+import { grafisHidanganKecil, slugHidangan } from "../lib/hidangan";
 import { catName, miring, namaTerminal, placeDesc, useI18n } from "../lib/i18n";
 import { panduanUntuk } from "../lib/panduan";
 import { HalalBadge, LabelBadge, StatusBuka } from "./Badges";
@@ -26,6 +29,7 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
   const { fmt } = useCurrency();
   const [pesan, setPesan] = useState("");
   const p = getPlace(slug);
+  const foto = useFotoTempat(slug);
   if (!p) return null;
 
   const kategori = catName(lang, categoryMap[p.category]);
@@ -57,7 +61,7 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
 
   return (
     <div className="bch-page mk-detail">
-      <header className="mk-detail-kepala">
+      <header className="mk-detail-kepala" data-ilustrasi={foto.length ? undefined : ""}>
         <Remah
           isi={[
             { teks: t("nav_home"), href: "/makan" },
@@ -74,6 +78,9 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
           {label && <LabelBadge label={label} />}
           <StatusBuka hours={p.hours} sgt />
         </div>
+        {!foto.length && (
+          <Image className="mk-detail-ilustrasi" src={versiIlustrasi(grafisHidanganKecil(p.category))} alt="" width={352} height={352} priority unoptimized />
+        )}
         <div className="mk-aksi">
           <a href={p.gmaps} target="_blank" rel="noopener noreferrer" className="bch-btn">
             {t("navigate")}
@@ -90,13 +97,14 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
         </div>
       </header>
 
-      <div className="mk-detail-galeri">
-        <GaleriTempat id={p.id} nama={p.name} kategori={p.category} />
-      </div>
+      {foto.length > 0 && (
+        <div className="mk-detail-galeri">
+          <GaleriTempat foto={foto} nama={p.name} />
+        </div>
+      )}
 
       <div className="mk-detail-utama">
         {desc && <p className="mk-detail-dek">{miring(desc)}</p>}
-
 
         {menu.length > 0 && (
           <section className="mk-detail-menu">

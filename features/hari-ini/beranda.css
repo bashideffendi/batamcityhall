@@ -115,7 +115,8 @@
   max-width: 28rem;
 }
 .br-cari .bch-input {
-  min-height: 42px;
+  min-height: var(--tap-min);
+  border-color: var(--bch-ink);
 }
 .br-cari-hasil {
   position: absolute;
@@ -191,19 +192,25 @@
   right: 12px;
   z-index: 5;
   display: grid;
-  gap: 6px;
-}
-/* Kotak putih bergaris tinta seperti kendali peta lain (PEDOMAN 5.2), persegi seperti kotak di sampul. */
-.br-zoom button {
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid var(--bch-ink);
-  border-radius: 0;
+  overflow: hidden;
   background: var(--bch-paper);
+  border: 1.5px solid var(--bch-ink);
+  border-radius: var(--radius-sm);
+}
+/* Satu kotak bergaris tinta, sama dengan kendali peta di CCTV, Radar, dan Gelombang. */
+.br-zoom button {
+  width: 42px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--bch-ink);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
+}
+.br-zoom button + button {
+  border-top: 1px solid var(--bch-ink);
 }
 .br-panel {
   position: absolute;

@@ -93,9 +93,9 @@ function SeksiTulisan({ id, nama, href, tulisan }: { id: string; nama: string; h
         <TautanSelengkapnya href={href} tentang={nama} />
       </h2>
       <ul className="jd-daftar">
-        {tulisan.map((t) => (
+        {tulisan.map((t, n) => (
           <li key={t.slug}>
-            <KartuTulisan t={t} />
+            <KartuTulisan t={t} pertama={n === 0} />
           </li>
         ))}
       </ul>
@@ -196,8 +196,8 @@ export default async function Beranda() {
               name="q"
               enterKeyHint="search"
               autoComplete="off"
-              placeholder="Cari tempat atau makanan"
-              aria-label="Cari tempat, makanan, atau layanan"
+              placeholder="Cari tulisan atau tempat"
+              aria-label="Cari tulisan, tempat, atau makanan"
             />
             <button type="submit" className="bch-btn">
               Cari

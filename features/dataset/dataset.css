@@ -117,7 +117,7 @@
 }
 .ds-asal h2 {
   margin: 0 0 var(--sp-3);
-  font: 700 var(--fs-body) / var(--lh-heading) var(--bch-font-display);
+  font: 800 var(--fs-h3) / var(--lh-heading) var(--bch-font-display);
 }
 
 .ds-tema {

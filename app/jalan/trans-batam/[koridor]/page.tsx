@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BacaanHalaman from "@/features/jurnal/BacaanHalaman";
 import PetaBus from "@/features/jalan/peta-bus/PetaBus";
 import { kapital } from "@/features/jalan/feri-terakhir";
 import InfoPraktisTrans from "@/features/jalan/InfoPraktisTrans";
@@ -29,6 +30,8 @@ import {
   teksSelang,
   transitKoridor,
 } from "@/features/jalan/trans-data";
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return KORIDOR.map((k) => ({ koridor: slugKoridor(k.id) }));
@@ -65,7 +68,17 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
         <span className="jl-chip jl-chip-besar">
           <span className="jl-chip-warna" aria-hidden="true" />
         </span>{" "}
-        Koridor {nomorKoridor(k)}: {k.nama}
+        Koridor {nomorKoridor(k)}:{" "}
+        {/* Garisnya ikut kata sebelumnya, tidak mengawali baris. */}
+        {k.nama.split(/(\S+—)/).map((s, i) =>
+          i % 2 ? (
+            <span key={i} className="whitespace-nowrap">
+              {s}
+            </span>
+          ) : (
+            s
+          ),
+        )}
       </h1>
       {lencana.length > 0 && (
         <div className="bch-badges mt-2">
@@ -226,6 +239,10 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
 
       <div className="mt-7">
         <InfoPraktisTrans />
+      </div>
+
+      <div className="mt-7">
+        <BacaanHalaman href={`/jalan/trans-batam/${koridor}`} />
       </div>
 
       <p className="jl-catatan-kecil mt-7">

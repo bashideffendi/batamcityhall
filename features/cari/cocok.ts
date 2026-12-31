@@ -2,14 +2,16 @@
 import { ejaanLain } from "@/lib/ejaan";
 import type { Bagian } from "@/lib/site";
 
-export const HASIL_MAKS = 30;
+/** Baris yang tampil lebih dulu, dan tambahannya tiap tombol Tampilkan Lainnya ditekan. */
+export const LANGKAH_HASIL = 30;
 
-export type HalamanSitus = { nama: string; href: string; bagian: string; kata?: string };
+/** Satu halaman, tulisan, atau infografik. `kata` ikut dicari tetapi tidak tampil. */
+export type IsiSitus = { nama: string; href: string; bagian: string; kata?: string };
 
 /** Semua bagian dan submenunya, sebagai daftar yang bisa dicari. */
-export function halamanSitus(bagian: Bagian[]): HalamanSitus[] {
+export function halamanSitus(bagian: Bagian[]): IsiSitus[] {
   return bagian.flatMap((b) => [
-    { nama: b.nama, href: b.href, bagian: b.lede },
+    { nama: b.nama, href: b.href, bagian: b.lede, kata: b.kata },
     ...b.isi.filter((s) => s.href !== b.href).map((s) => ({ nama: s.label, href: s.href, bagian: b.nama, kata: s.kata })),
   ]);
 }
@@ -30,9 +32,15 @@ function denganEjaan(s: string): string {
   return lain.length ? `${s} ${lain.join(" ")}` : s;
 }
 
-/** Satu kata yang dicari di teks. "mi" yang diikuti kata lain harus kata utuh, supaya "mi ayam" bukan "Ayam Minang". */
-const memuat = (teks: string, k: string, terakhir: boolean) =>
-  !terakhir && ejaanLain(k) ? new RegExp(`(^|[^a-z])${k}([^a-z]|$)`).test(teks) : teks.includes(k);
+/**
+ * Pemeriksa satu kata yang dicari. Katanya harus mengawali sebuah kata di teks, supaya "nasi" tidak menemukan
+ * "Internasional". "mi" yang diikuti kata lain harus kata utuh, supaya "mi ayam" bukan "Ayam Minang".
+ */
+function pemeriksa(k: string, terakhir: boolean): (teks: string) => boolean {
+  const aman = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pola = new RegExp(`(?:^|[^a-z0-9])${aman}${!terakhir && ejaanLain(k) ? "(?:[^a-z]|$)" : ""}`);
+  return (teks) => pola.test(teks);
+}
 
 /**
  * Semua kata harus ada. Nama yang memuat semua kata tampil lebih dulu, lalu yang diawali kata pertama.
@@ -41,7 +49,8 @@ const memuat = (teks: string, k: string, terakhir: boolean) =>
 export function cariDi<T>(daftar: T[], q: string, teks: (x: T) => string[]): T[] {
   const kata = pecah(q);
   if (!kata.length) return [];
-  const semuaAda = (t: string) => kata.every((k, i) => memuat(t, k, i === kata.length - 1));
+  const periksa = kata.map((k, i) => pemeriksa(k, i === kata.length - 1));
+  const semuaAda = (t: string) => periksa.every((ada) => ada(t));
   const hasil: { x: T; skor: number }[] = [];
   for (const x of daftar) {
     const bagian = teks(x).map(rapikan);
@@ -56,11 +65,13 @@ export function cariDi<T>(daftar: T[], q: string, teks: (x: T) => string[]): T[]
 /** Menu yang membuat sebuah tempat ikut ditemukan, untuk ditulis di barisnya. Kosong bila namanya sudah menjelaskan. */
 export function menuCocok(q: string, nama: string, menu: string[] = []): string | undefined {
   const namanya = denganEjaan(rapikan(nama));
-  const sisa = pecah(q).filter((k) => !namanya.includes(k));
+  const sisa = pecah(q)
+    .map((k) => pemeriksa(k, true))
+    .filter((ada) => !ada(namanya));
   let terbaik: { m: string; n: number } | undefined;
   for (const m of menu) {
     const teks = denganEjaan(rapikan(m));
-    const n = sisa.filter((k) => teks.includes(k)).length;
+    const n = sisa.filter((ada) => ada(teks)).length;
     if (n > (terbaik?.n ?? 0)) terbaik = { m, n };
   }
   return terbaik?.m;

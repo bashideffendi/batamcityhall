@@ -109,7 +109,7 @@ export default async function HalamanInfografik({ params }: { params: Promise<{ 
         </p>
       )}
 
-      <KakiTulisan bacaan={[]} />
+      <KakiTulisan judul={i.judul} bacaan={[]} />
 
       {lain.length > 0 && (
         <section className="bch-seksi-rapat" aria-labelledby="ig-lain">

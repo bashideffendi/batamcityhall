@@ -216,12 +216,6 @@
 .cu-skala-titik span:first-child {
   transform: none;
 }
-.cu-skala-titik .meter {
-  right: 0;
-  left: auto;
-  transform: none;
-  font-weight: 400;
-}
 .cu-legenda-kamera {
   display: flex;
   gap: 14px;
@@ -375,7 +369,7 @@ main .cu-jawab p {
 .app-root .cu-panel .cu-sub,
 .app-root .cu-panel h3 {
   margin: 0 0 10px;
-  font-size: 1.0625rem;
+  font-size: var(--fs-h3);
   font-weight: 800;
   line-height: 1.3;
 }

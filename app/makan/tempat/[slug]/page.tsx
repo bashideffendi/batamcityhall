@@ -19,7 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPlace(slug);
   if (!p) return {};
-  return { title: p.name, description: p.desc_id, openGraph: bagikan(p.name, p.desc_id) };
+  const jenis = categoryMap[p.category]?.name_id;
+  // Keterangan yang pendek dilengkapi dengan isi halamannya, supaya hasil pencarian tidak hanya satu frasa.
+  const keterangan = p.desc_id.length < 90 ? `${p.desc_id} ${jenis ? `${jenis}. ` : ""}Alamat, jam buka, dan titiknya di peta.` : p.desc_id;
+  return { title: p.name, description: keterangan, openGraph: bagikan(p.name, keterangan, false) };
 }
 
 export default async function Halaman({ params }: { params: Promise<{ slug: string }> }) {

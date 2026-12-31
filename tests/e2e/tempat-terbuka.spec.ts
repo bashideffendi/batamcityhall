@@ -34,7 +34,7 @@ test.describe("halaman tempat dari data Google", () => {
   test("kartu bagikan dibuat saat diminta", async ({ request }) => {
     const r = await request.get(`/info/tempat/${HOTEL.id}/opengraph-image`);
     expect(r.status()).toBe(200);
-    expect(r.headers()["content-type"]).toContain("image/png");
+    expect(r.headers()["content-type"]).toContain("image/jpeg");
   });
 
   test("id yang tidak ada tetap 404", async ({ page }) => {

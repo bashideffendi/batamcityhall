@@ -1,4 +1,4 @@
-// Salinan kecil gambar tulisan (768 px) dan infografik (540 px) buatan tools/grafis/kecil.py. Hanya di server.
+// Salinan kecil gambar tulisan (768 px dan 384 px) dan infografik (540 px) buatan tools/grafis/kecil.py. Hanya di server.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { srcSetUnggahan, unggahanBerukuran, versiUkuran } from "./gambar-unggahan";
@@ -11,6 +11,13 @@ export function salinanKecil(path: string): string | null {
   const map = ["/grafis/sampul-komik/", "/grafis/infografik/"].find((m) => path.startsWith(m)) ?? "/grafis/";
   const kecil = `${map}kecil/${nama}`;
   return path.startsWith("/grafis/") && existsSync(join(process.cwd(), "public", kecil)) ? versiIlustrasi(kecil) : null;
+}
+
+/** Salinan 384 px untuk gambar yang tampil selebar jempol sampai sepertiga halaman, atau null bila belum ada. */
+export function salinanMini(path: string): string | null {
+  const nama = path.match(/^\/grafis\/(?:sampul-komik\/|budaya\/)?([^/]+\.webp)$/)?.[1];
+  const mini = `/grafis/mini/${nama}`;
+  return nama && existsSync(join(process.cwd(), "public", mini)) ? versiIlustrasi(mini) : null;
 }
 
 /** Ukuran asli dan salinannya untuk srcSet. Kosong bila tidak ada salinan. `lebar` hanya untuk gambar unggahan. */

@@ -26,7 +26,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = tokohPerId.get((await params).id);
   if (!t) return {};
-  return { title: t.nama, description: t.ringkasan, openGraph: bagikan(t.nama, t.ringkasan) };
+  return { title: t.nama, description: t.ringkasan, openGraph: bagikan(t.nama, t.ringkasan, false) };
 }
 
 export default async function KartuTokoh({ params }: Props) {

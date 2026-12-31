@@ -44,6 +44,18 @@
   background: var(--aksen);
   color: #000;
 }
+/* Tanggal penyelenggaraan terakhir: bergaris, bukan berisi, supaya tidak terbaca sebagai jadwal yang akan datang. */
+.ttd-tanggal[data-nada="lama"] {
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.ttd-tanggal[data-nada="lama"] small {
+  color: var(--c-ink-2);
+}
+.ttd-tanggal[data-nada="lama"] small:first-child {
+  margin-bottom: 3px;
+}
 .ttd-tanggal[data-nada="batal"] {
   background: var(--c-line);
   color: var(--c-ink);

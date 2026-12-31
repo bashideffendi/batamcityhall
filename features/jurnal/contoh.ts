@@ -4,7 +4,7 @@
 // juga di Railway; tes e2e dijalankan dengan build itu. Hapus berkas ini bila tulisan asli sudah cukup.
 import type { Tulisan } from "./data";
 
-export const PAKAI_CONTOH = process.env.TULISAN_CONTOH !== "0";
+export const PAKAI_CONTOH = process.env.TULISAN_CONTOH === "1";
 
 type Baris = [tanggal: string, rubrik: string, judul: string, sampul: string, ringkasan: string];
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/site/JsonLd";
 import { grafLd, organisasi } from "@/lib/data-terstruktur";
+import AkunResmi from "@/components/site/AkunResmi";
 import { KIRIMAN_AKTIF, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -83,6 +84,11 @@ export default function StandarRedaksi() {
           Isi tidak diubah atas permintaan pihak yang ditulis, kecuali datanya memang keliru. Permintaan menghapus data
           kantor atau data pribadi dilayani sesuai <Link href="/privasi">Kebijakan Privasi</Link>.
         </p>
+        {!KIRIMAN_AKTIF && (
+          <p>
+            Kesalahan dan permintaan hak jawab dikirim lewat pesan ke <AkunResmi />.
+          </p>
+        )}
         {KIRIMAN_AKTIF && (
           <p>
             Kesalahan bisa dilaporkan lewat <Link href="/koreksi">Kirim Koreksi</Link>. Tautannya juga ada di setiap

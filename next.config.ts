@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import ALIHAN_DATASET from "./data/dataset/alihan.json";
+import tulisan from "./data/jurnal/tulisan.json";
 import { alamatBasisData } from "./lib/basisdata-alamat";
 
 // Header keamanan dibawa dari hujandibatam (next.config.ts). Beda satu hal:
@@ -29,7 +30,11 @@ const CACHE_GLYPH = [{ key: "Cache-Control", value: "public, max-age=604800" }];
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Peramban hanya perlu tahu apakah basis data terpasang, bukan alamatnya. Dibaca saat build.
-  env: { NEXT_PUBLIC_BASIS_DATA: alamatBasisData() ? "1" : "" },
+  env: {
+    NEXT_PUBLIC_BASIS_DATA: alamatBasisData() ? "1" : "",
+    // Rubrik yang belum punya tulisan tidak tampil di menu (lib/rubrik.ts). Dengan tulisan contoh semuanya tampil.
+    ...(process.env.TULISAN_CONTOH === "1" ? {} : { NEXT_PUBLIC_RUBRIK_TERISI: [...new Set(tulisan.map((t) => t.rubrik))].join("|") }),
+  },
   // Dari hujandibatam: cache build Turbopack pernah menghasilkan CSS basi di produksi
   // (deploy 006ab42, 29 Sep 2026). Build bersih sedikit lebih lama, hasilnya selalu sesuai kode.
   experimental: {
@@ -40,6 +45,10 @@ const nextConfig: NextConfig = {
     return [
       // Alamat lama pindah ke domain baru (keputusan pemilik 11 Nov 2026). Jalur dan kueri ikut terbawa.
       { source: "/:path*", has: [{ type: "host", value: "batam.masbash.id" }], destination: "https://barelang.co/:path*", permanent: true },
+      // www tidak dipakai. Biasanya sudah dialihkan layanan barelang-www di Railway; baris ini untuk server lain.
+      { source: "/:path*", has: [{ type: "host", value: "www.barelang.co" }], destination: "https://barelang.co/:path*", permanent: true },
+      // Nomor koridor saja, seperti yang disebut orang: /jalan/trans-batam/7.
+      { source: "/jalan/trans-batam/:nomor(\\d+)", destination: "/jalan/trans-batam/k:nomor", permanent: true },
       { source: "/makan/daftar", destination: "/makan/peta", permanent: true },
       { source: "/makan/kategori", destination: "/makan/hidangan", permanent: true },
       { source: "/makan/jalur", destination: "/makan/panduan", permanent: true },

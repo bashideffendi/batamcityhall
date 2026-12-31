@@ -36,7 +36,8 @@ export type Tulisan = {
   contoh?: true;
 };
 
-export type BacaJuga = { judul: string; href: string; jenis: string };
+/** `gambar` diisi bacaJuga untuk tulisan dan infografik. Halaman lain memakai gambar di ./sampul-bacaan. */
+export type BacaJuga = { judul: string; href: string; jenis: string; gambar?: string };
 
 /** Tulisan di repo: paragraf biasa, subjudul, daftar (bahan atau langkah resep), gambar, dan infografik menurut alamatnya. */
 type BlokRepo = string | { infografik: string } | { gambar: GambarTulisan } | { subjudul: string } | { daftar: string[]; urut?: boolean };
@@ -68,7 +69,7 @@ export const KET_ILUSTRASI = "Ilustrasi dibuat dengan AI.";
 export function bacaJuga(
   t: Tulisan,
   semua: Tulisan[],
-  infografik: { slug: string; judul: string }[],
+  infografik: { slug: string; judul: string; gambar?: { src: string } }[],
   jumlah = 3,
 ): BacaJuga[] {
   const lain = semua.filter((x) => x.slug !== t.slug);
@@ -79,10 +80,11 @@ export function bacaJuga(
       judul: x.judul,
       href: `/jurnal/${x.slug}`,
       jenis: x.contoh ? `Contoh · ${x.rubrik}` : x.rubrik,
+      gambar: x.gambar,
     })),
     ...infografik
       .filter((i) => !diTulisan.has(i.slug))
-      .map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik" })),
+      .map((i) => ({ judul: i.judul, href: `/infografik/${i.slug}`, jenis: "Infografik", gambar: i.gambar?.src })),
   ];
   // Tulisan dan infografik pilihan bisa ditarik atau berganti judul sesudah dipilih, jadi dicocokkan dengan yang tayang.
   const tayang = new Map(otomatis.map((b) => [b.href, b]));

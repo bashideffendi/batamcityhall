@@ -246,6 +246,10 @@ h4 {
   flex: 1;
   box-sizing: border-box;
 }
+.bch-page > :last-child:not(details, table),
+.bch-page > .bch-prose:last-child > :last-child {
+  margin-bottom: 0;
+}
 .bch-prose {
   max-width: var(--bch-measure);
 }
@@ -687,8 +691,8 @@ h4 {
 }
 
 /* ---------- Kaki halaman: peta situs ---------- */
+/* Jarak di atas kaki situs hanya dari padding bawah halaman, supaya sama di semua halaman. */
 .bch-footer {
-  margin-top: var(--bch-space-7);
   font-size: var(--fs-small);
   color: var(--c-di-hitam-2);
   background: var(--c-hitam);
@@ -704,10 +708,36 @@ h4 {
 }
 .bch-footer-atas {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.5fr);
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
   gap: var(--bch-space-5) 40px;
   padding-bottom: var(--bch-space-5);
   border-bottom: 1px solid var(--c-garis-hitam);
+}
+.bch-footer-atas[data-newsletter] {
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.5fr);
+}
+.bch-footer-akun {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--bch-space-4);
+  margin-top: var(--bch-space-2);
+}
+.bch-footer-akun a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--tap-min);
+  color: var(--c-di-hitam);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bch-footer-akun a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bch-footer-akun span {
+  font-size: 1.125rem;
+  line-height: 1;
 }
 .bch-footer-judul {
   margin: 0 0 var(--bch-space-2);
@@ -796,10 +826,11 @@ h4 {
   color: var(--c-di-hitam);
 }
 @media (max-width: 1000px) {
-  .bch-footer-atas {
+  .bch-footer-atas,
+  .bch-footer-atas[data-newsletter] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .bch-footer-merek,
+  .bch-footer-kepala,
   .bch-footer-newsletter {
     grid-column: 1 / -1;
   }
@@ -1470,25 +1501,29 @@ a.bch-card:hover {
   min-height: 44px;
   background: var(--bch-paper);
   border: 1.5px solid var(--bch-garis-isian);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   padding: var(--bch-space-2) var(--bch-space-4);
   color: var(--bch-ink);
   font: inherit;
   font-weight: 400;
   box-sizing: border-box;
 }
-.bch-textarea {
-  border-radius: 0;
-}
 .bch-input:focus,
 .bch-select:focus,
 .bch-textarea:focus {
   border-color: var(--bch-ink);
 }
+/* Garis fokus menimpa bingkai isian, jadi hanya satu garis yang terlihat. */
+.bch-input:focus-visible,
+.bch-select:focus-visible,
+.bch-textarea:focus-visible {
+  border-color: var(--bch-link);
+  outline-offset: -2px;
+}
 .bch-cari-besar {
   height: 58px;
   border: 2px solid var(--bch-ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   padding-inline: var(--bch-space-5);
   font-size: 1.0625rem;
 }
@@ -2094,16 +2129,52 @@ main h1 + .bch-note {
 }
 
 /* ---------- Cari ---------- */
+/* Tinggi tetap sejak awal, supaya kaki halaman tidak melompat saat hasilnya muncul. */
+.bch-cari {
+  min-height: 80svh;
+}
+.bch-cari-contoh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bch-cari-contoh button {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border: 1px solid var(--bch-rule);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--bch-ink);
+  font: 600 var(--fs-small) / 1.2 var(--bch-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bch-cari-contoh button:hover {
+  border-color: var(--bch-ink);
+}
+.bch-cari-lagi {
+  margin-top: var(--sp-4);
+}
 .bch-cari-hasil {
   display: grid;
   gap: var(--bch-space-5);
   margin-top: var(--bch-space-5);
 }
 .bch-cari-daftar {
-  margin: var(--bch-space-2) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 2px solid var(--bch-rule-strong);
+}
+/* Garis judul sudah menjadi garis atas daftarnya. */
+.bch-cari-hasil .bch-judul-seksi {
+  margin-bottom: 0;
+}
+/* Data yang masih dimuat menahan satu layar, supaya isi di bawahnya tidak melompat saat datanya datang. */
+.bch-tunggu {
+  min-height: 100svh;
 }
 .bch-cari-daftar a,
 .bch-cari-daftar .polos {
@@ -2212,7 +2283,7 @@ main h1 + .bch-note {
 
 /* ---------- Halaman baca: satu kolom di tengah, sama dengan Jurnal ---------- */
 .bch-page.bch-baca {
-  max-width: calc(46rem + 2 * var(--bch-gutter));
+  max-width: calc(40.5rem + 2 * var(--bch-gutter));
 }
 .bch-baca .bch-kartu-museum {
   max-width: none;
@@ -2304,9 +2375,18 @@ main h1 + .bch-note {
   .bch-baris-tel {
     min-height: 44px;
   }
-  .maplibregl-ctrl-group button {
+  .maplibregl-ctrl.maplibregl-ctrl-group button {
     width: 44px;
     height: 44px;
+  }
+  /* Tautan sebaris: bidang sentuhnya diperlebar tanpa menggeser tata letaknya. */
+  :is(.bch-aksi, .jl-feri-teks, .mk-fakta-tautan, .kp-kembali) {
+    position: relative;
+  }
+  :is(.bch-aksi, .jl-feri-teks, .mk-fakta-tautan, .kp-kembali)::after {
+    content: "";
+    position: absolute;
+    inset: -11px -6px;
   }
 }
 .bch-baris-tel {

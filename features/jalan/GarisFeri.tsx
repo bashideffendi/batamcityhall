@@ -162,7 +162,8 @@ function Panel({ p }: { p: PanelGaris }) {
               {String(j).padStart(2, "0")}
             </span>
           ))}
-          <span className="gf-sekarang" style={{ left: letak(p.kini) }}>
+          {/* Ditahan di dalam panel: sebelum pukul 06.00 dan menjelang tengah malam kapalnya ada di tepi. */}
+          <span className="gf-sekarang" style={{ left: `clamp(20px, ${letak(p.kini)}, 100% - 20px)` }}>
             <IkonKomik nama="feri" ukuran={40} />
             <b>{jam}</b>
           </span>

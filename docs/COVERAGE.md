@@ -32,6 +32,7 @@ Aturan:
 - [x] lib/redirect-lama.ts (dites tests/unit/redirect-lama.test.ts), deploy/situs-lama/ (vercel.json dan sw.js per situs); eksekusi menunggu izin pemilik · Peta redirect 301 + sw.js pengganti siap (eksekusi hanya setelah izin pemilik proyek)
 - [x] features/berita/topik.ts, tentukan-topik.ts, DaftarBerita.tsx · Rancang ulang F6: Dari Media Lain per topik dengan saringan topik dan media
 - [x] app/jurnal/[slug], features/jurnal/KakiTulisan.tsx, lib/kartu-bagikan.tsx, components/site/Remah.tsx, lib/data-terstruktur.ts · Rancang ulang F7: templat tulisan, Rujukan, Baca Juga, gambar bagikan, jejak halaman, data terstruktur
+- [x] features/cari, lib/rubrik.ts, lib/gambar-halaman.ts, lib/kartu-bagikan.tsx, features/jurnal/BacaanHalaman.tsx, components/site/AkunResmi.tsx · Audit situs 1 Jan 2027: pencarian menyeluruh, rubrik kosong disembunyikan, gambar bagikan per halaman, kontak redaksi, daftar panjang dilipat, halaman lebih ringan (rinci di CHANGELOG)
 - [x] app/infografik, features/infografik/Cuplikan.tsx · Rancang ulang F8: daftar berketerangan; sejak 30 Des 2026 gambarnya tidak dipotong
 - [x] lib/gambar-kecil.ts, tools/grafis/kecil.py, components/site/PetaSampul.tsx, app/layout.tsx · Rancang ulang F9: gambar kecil, data lapisan peta saat dibuka, huruf miring terpisah
 - [x] app/globals.css, features/jalan/peta-bus, features/langit-laut, tests/e2e/tulisan.spec.ts · Rancang ulang F10: fokus tidak tertutup menu, teks paling kecil 12 px, kontras, tautan dalam situs

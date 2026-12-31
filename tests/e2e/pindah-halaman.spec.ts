@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 // CSS halaman yang sudah dibuka tetap terpasang saat pembaca pindah lewat menu. Aturan satu halaman yang terlalu umum
 // merusak halaman berikutnya, padahal halaman itu rapi bila dibuka langsung (Cuaca, 30 Des 2026). Tes ini membandingkan
 // keduanya: lebar dan letak mendatar tiap unsur harus sama.
-const HALAMAN = ["/cuaca", "/jalan", "/makan", "/things-to-do", "/komunitas", "/info", "/cerita/budaya", "/berita", "/liputan", "/opini", "/infografik", "/dataset"];
+const HALAMAN = ["/cuaca", "/jalan", "/makan", "/things-to-do", "/komunitas", "/info", "/cerita/budaya", "/berita", "/liputan", "/infografik", "/dataset"];
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", (r) => r.fulfill({ status: 503, json: {} }));

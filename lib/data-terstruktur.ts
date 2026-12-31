@@ -1,6 +1,6 @@
 // Data terstruktur schema.org (JSON-LD) untuk mesin pencari dan asisten AI. Hanya alamat internal situs. Tidak ada
 // data pajak, nomor telepon, rating pihak lain, atau koordinat perkiraan.
-import { SITE_LOGO, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
+import { AKUN, SITE_LOGO, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
 
 export const urlPenuh = (alamat: string) => new URL(alamat, SITE_URL).toString();
 export const ID_ORGANISASI = urlPenuh("/#organisasi");
@@ -25,6 +25,7 @@ export function organisasi(): Simpul {
     correctionsPolicy: urlPenuh("/standar-redaksi#koreksi"),
     actionableFeedbackPolicy: urlPenuh("/standar-redaksi#koreksi"),
     ownershipFundingInfo: urlPenuh("/tentang"),
+    sameAs: [AKUN.instagram, AKUN.threads],
   };
 }
 

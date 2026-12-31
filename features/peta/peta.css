@@ -24,8 +24,10 @@
   right: calc(var(--peta-tepi) + var(--bch-space-3));
   bottom: calc(var(--peta-tepi) + var(--bch-space-7));
   display: grid;
+  overflow: hidden;
   background: var(--bch-paper);
-  border: var(--bch-stroke-base) solid var(--bch-ink);
+  border: 1.5px solid var(--bch-ink);
+  border-radius: var(--radius-sm);
 }
 .peta-zoom-btn {
   width: 44px;

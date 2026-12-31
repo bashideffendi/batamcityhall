@@ -1,43 +1,10 @@
 "use client";
 
-import { versiIlustrasi } from "@/lib/ilustrasi";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as PE } from "react";
-import { useFotoTempat } from "@/features/konten/useFotoTempat";
-import { BINGKAI_KOSONG, polaMosaik, type Foto } from "../lib/foto";
-import { grafisHidangan } from "../lib/hidangan";
+import { polaMosaik, type Foto } from "../lib/foto";
 import { useI18n } from "../lib/i18n";
 import Ikon from "./Ikon";
-
-// Bingkai kosong gaya lembar tata letak majalah: garis silang menandai tempat foto.
-function BingkaiKosong({ nomor }: { nomor: number }) {
-  return (
-    <span className="mk-bingkai" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-        <line x1="0" y1="0" x2="100" y2="100" vectorEffect="non-scaling-stroke" />
-        <line x1="100" y1="0" x2="0" y2="100" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <span className="mk-bingkai-no">{String(nomor).padStart(2, "0")}</span>
-    </span>
-  );
-}
-
-function GaleriKosong({ kategori }: { kategori: string }) {
-  const { t } = useI18n();
-  return (
-    <figure className="mk-galeri" data-pola="kosong">
-      <div className="mk-galeri-kisi" tabIndex={0} role="group" aria-label={t("gallery")}>
-        <span className="mk-galeri-ilustrasi">
-          <Image src={versiIlustrasi(grafisHidangan(kategori))} alt="" width={720} height={720} priority unoptimized />
-        </span>
-        {Array.from({ length: BINGKAI_KOSONG }, (_, i) => (
-          <BingkaiKosong key={i} nomor={i + 1} />
-        ))}
-      </div>
-      <figcaption>{t("gallery_soon")}</figcaption>
-    </figure>
-  );
-}
 
 function Lightbox({ foto, nama, awal, tutup }: { foto: Foto[]; nama: string; awal: number; tutup: () => void }) {
   const { t } = useI18n();
@@ -153,11 +120,6 @@ function GaleriIsi({ foto, nama }: { foto: Foto[]; nama: string }) {
   );
 }
 
-/**
- * Galeri foto di detail tempat. Foto diambil dari public/foto/makan/<id>/ lewat scripts/foto-makan.mjs.
- * Selama belum ada foto, tampil ilustrasi hidangan dan bingkai kosong.
- */
-export default function GaleriTempat({ id, nama, kategori }: { id: string; nama: string; kategori: string }) {
-  const foto = useFotoTempat(id);
-  return foto.length ? <GaleriIsi foto={foto} nama={nama} /> : <GaleriKosong kategori={kategori} />;
-}
+/** Galeri foto di detail tempat. Foto diambil dari public/foto/makan/<id>/ lewat scripts/foto-makan.mjs, atau dari admin.
+ *  Selama belum ada foto galerinya tidak ada, dan kepala halaman memuat ilustrasi hidangannya. */
+export default GaleriIsi;

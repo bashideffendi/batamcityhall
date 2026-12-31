@@ -87,7 +87,7 @@ export default function TulisanLengkap({ t, bacaan, infografik }: { t: Tulisan; 
         {t.ketGambar && <figcaption>{t.ketGambar}</figcaption>}
       </figure>
       <div className="bch-tulisan-isi">{t.dok ? <IsiDok dok={t.dok} infografik={infografik} /> : t.isi.map((p) => <p key={p}>{p}</p>)}</div>
-      <KakiTulisan rujukan={t.rujukan} bacaan={bacaan} />
+      <KakiTulisan judul={t.judul} rujukan={t.rujukan} bacaan={bacaan} />
     </article>
   );
 }

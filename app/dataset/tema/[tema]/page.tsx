@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ tema: string }> }): Promise<Metadata> {
   const t = temaDari((await params).tema);
   return t
-    ? { title: `Dataset Batam: ${t.nama}`, description: `${t.jumlah} dataset tentang Kota Batam bertema ${t.nama}.` }
+    ? { title: `Dataset Batam: ${t.nama}`, description: `${t.jumlah} dataset tentang Kota Batam bertema ${t.nama}, dengan pratinjau isi dan nama penyedianya.` }
     : {};
 }
 

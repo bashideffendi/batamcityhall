@@ -6,7 +6,7 @@ import { ROBOTS_KOSONG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Simpanan",
   robots: ROBOTS_KOSONG,
-  description: "Tempat makan yang kamu simpan, tanpa akun.",
+  description: "Tempat makan di Batam yang kamu simpan di perangkat ini, tanpa perlu membuat akun.",
 };
 
 // useSearchParams di halaman statis harus berada di dalam Suspense.

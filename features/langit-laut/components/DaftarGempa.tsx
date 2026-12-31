@@ -120,7 +120,7 @@ export default function DaftarGempa() {
 
   return (
     <div className="pc-halaman" data-daftar-gempa>
-      {!data && !error && <p className="m-0">Memuat data</p>}
+      {!data && !error && <p className="m-0 bch-tunggu">Memuat data</p>}
       {!data && error && (
         <p className="m-0" data-status="gagal">
           Data gempa belum dapat dimuat.{" "}

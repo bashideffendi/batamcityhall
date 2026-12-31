@@ -49,7 +49,7 @@
 }
 .kp-pratinjau-kepala h2 {
   margin: 0;
-  font: 650 0.875rem/1.25 var(--bch-font-sans);
+  font: 800 var(--fs-h3) / 1.25 var(--bch-font-display);
 }
 .kp-sisi {
   display: inline-flex;

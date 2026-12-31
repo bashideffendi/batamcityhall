@@ -15,7 +15,9 @@ export default function TautanSelengkapnya({
 }) {
   return (
     <Link href={href} className={className} prefetch={false}>
-      Selengkapnya<span className="sr-only"> tentang {tentang}</span> <span aria-hidden="true">→</span>
+      Selengkapnya<span className="sr-only"> tentang {tentang}</span>
+      {/* Spasi tetap: panahnya tidak turun sendirian ke baris berikutnya. */}
+      <span aria-hidden="true">{"\u00a0"}→</span>
     </Link>
   );
 }

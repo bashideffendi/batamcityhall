@@ -9,8 +9,11 @@ export const DESAIN = [
   { id: "pulau", nama: "Pulau", gambar: "/kartu-pos/pulau.webp" },
 ] as const;
 
-/** Versi 874 x 620 untuk pilihan desain dan beranda. Berkas aslinya dipakai untuk kartu besar dan cetak. */
+/** Versi 874 x 620 untuk kartu besar di layar. Berkas aslinya hanya untuk cetak. */
 export const gambarLayar = (gambar: string) => gambar.replace("/kartu-pos/", "/kartu-pos/layar/");
+
+/** Versi 320 x 227 untuk deretan pilihan ilustrasi. */
+export const gambarPilihan = (gambar: string) => gambar.replace("/kartu-pos/", "/kartu-pos/kecil/");
 
 /** Versi baru untuk kedua ukuran, agar cache tidak memakai ilustrasi sebelum koleksi cat air. */
 export const versiGambarKartu = (gambar: string) => `${gambar}?v=cat-air-1`;

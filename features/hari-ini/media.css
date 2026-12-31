@@ -253,6 +253,15 @@
   padding-inline: 0;
   border-left: 0;
 }
+/* Seluruh kotaknya bisa disentuh, bukan hanya namanya. */
+.br-ringkas .br-angka dl > div {
+  position: relative;
+}
+.br-ringkas .br-angka dt a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .br-ringkas .br-angka dt {
   font: 600 var(--fs-small) / var(--lh-ui) var(--bch-font-sans);
 }
@@ -476,6 +485,16 @@
     gap: var(--sp-5);
     min-height: 112px;
   }
+  /* Menjelang subuh bisa hanya satu atau dua tempat yang buka; kartunya melebar, bukan meninggalkan lubang. */
+  .mx-makan-daftar[data-jumlah="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mx-makan-daftar:is([data-jumlah="1"], [data-jumlah="0"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.mx-makan-daftar:is([data-jumlah="2"], [data-jumlah="1"], [data-jumlah="0"]) {
+  min-height: 0;
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .mx-alat {

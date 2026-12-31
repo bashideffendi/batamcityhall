@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { KartuMenu } from "@/app/api/menu/route";
-import { LIPUTAN } from "@/lib/rubrik";
+import { LIPUTAN, punyaTulisan } from "@/lib/rubrik";
+
+const RUBRIK_LIPUTAN = LIPUTAN.filter(punyaTulisan);
 
 type Isi = Record<string, KartuMenu[]>;
 // Cukup diambil sekali selama situs terbuka.
@@ -19,10 +21,10 @@ export const ambilMenu = () =>
 
 type Props = { id: string; path: string; tutup: () => void };
 
-/** Isi panel satu rubrik: tulisan terbaru dengan gambar kecil. Liputan juga memuat sepuluh rubriknya di kiri. */
+/** Isi panel satu rubrik: tulisan terbaru dengan gambar kecil. Liputan juga memuat rubriknya di kiri. */
 export default function PanelMenu({ id, path, tutup }: Props) {
   const liputan = id === "liputan";
-  const [pilih, setPilih] = useState(() => LIPUTAN.find((r) => path.startsWith(r.href)) ?? LIPUTAN[0]);
+  const [pilih, setPilih] = useState(() => RUBRIK_LIPUTAN.find((r) => path.startsWith(r.href)) ?? RUBRIK_LIPUTAN[0]);
   const [isi, setIsi] = useState<Isi | "gagal" | null>(null);
   useEffect(() => {
     let batal = false;
@@ -42,7 +44,7 @@ export default function PanelMenu({ id, path, tutup }: Props) {
     <div className="bch-panel-isi" data-liputan={liputan || undefined} data-poster={id === "infografik" || undefined}>
       {liputan && (
         <ul className="rubrik">
-          {LIPUTAN.map((r) => (
+          {RUBRIK_LIPUTAN.map((r) => (
             <li key={r.id}>
               <Link
                 href={r.href}

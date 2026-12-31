@@ -13,7 +13,8 @@ type Props = {
   catatanHikayat: string[];
 };
 
-// Tanpa JavaScript pun semua kartu tampil: filter hanya menyembunyikan.
+// Kelompok pertama terbuka, sisanya dilipat supaya halamannya tidak puluhan layar di ponsel. Begitu disaring, kelompok
+// yang cocok terbuka semua. Tanpa JavaScript pun lipatannya tetap bisa dibuka.
 export default function DaftarTokoh({ tokoh, kelompok, grupStatus, catatanHikayat }: Props) {
   const [k, setK] = useState("");
   const [s, setS] = useState("");
@@ -65,49 +66,52 @@ export default function DaftarTokoh({ tokoh, kelompok, grupStatus, catatanHikaya
         {tampil.length} tokoh
       </p>
 
-      {kelompok.map((g) => {
-        const isi = tampil.filter((t) => t.kelompok === g.id);
-        if (!isi.length) return null;
-        return (
-          <section key={g.id} aria-labelledby={`kelompok-${g.id}`} data-kelompok={g.id}>
-            <h3 id={`kelompok-${g.id}`} className="mt-5">
-              {kaidahJudul(g.nama)}
-            </h3>
-            {g.id === "b" && (
-              <div className="kt-cerita" data-catatan-hikayat>
-                <p className="kt-cerita-label">
-                  <IkonCeritaRakyat /> Hikayat dan legenda, bukan catatan sejarah
-                </p>
-                <ul className="m-0 pl-5">
-                  {catatanHikayat.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <ul className="bch-grid mt-3">
-              {isi.map((t) => (
-                <li key={t.id} data-tokoh={t.id}>
-                  <article className="bch-card nj-kartu h-full" data-hikayat={t.status.hikayat}>
-                    <h4 className="m-0">
-                      <Link href={`/cerita/nama-jalan/${t.id}`} prefetch={false}>
-                        {t.nama}
-                      </Link>
-                    </h4>
-                    {t.gelar && <p className="bch-card-loc">{t.gelar}</p>}
-                    {t.masaHidup && <p className="bch-card-meta m-0">{t.masaHidup}</p>}
-                    <p className="mt-2 mb-2 nj-ringkas">{t.ringkasan}</p>
-                    <span className="bch-badge" data-tone={t.status.nada}>
-                      {t.status.grup === "hikayat" && <IkonCeritaRakyat ukuran={12} />}
-                      {t.status.teks}
-                    </span>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+      <div className="nj-lipatan">
+        {kelompok.map((g, n) => {
+          const isi = tampil.filter((t) => t.kelompok === g.id);
+          if (!isi.length) return null;
+          return (
+            <details key={`${g.id}-${k}-${s}`} open={n === 0 || !!k || !!s} data-kelompok={g.id}>
+              <summary>
+                <h3>{kaidahJudul(g.nama)}</h3>
+                <span>{isi.length} tokoh</span>
+              </summary>
+              {g.id === "b" && (
+                <div className="kt-cerita" data-catatan-hikayat>
+                  <p className="kt-cerita-label">
+                    <IkonCeritaRakyat /> Hikayat dan legenda, bukan catatan sejarah
+                  </p>
+                  <ul className="m-0 pl-5">
+                    {catatanHikayat.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <ul className="bch-grid mt-3">
+                {isi.map((t) => (
+                  <li key={t.id} data-tokoh={t.id}>
+                    <article className="bch-card nj-kartu h-full" data-hikayat={t.status.hikayat}>
+                      <h4 className="m-0">
+                        <Link href={`/cerita/nama-jalan/${t.id}`} prefetch={false}>
+                          {t.nama}
+                        </Link>
+                      </h4>
+                      {t.gelar && <p className="bch-card-loc">{t.gelar}</p>}
+                      {t.masaHidup && <p className="bch-card-meta m-0">{t.masaHidup}</p>}
+                      <p className="mt-2 mb-2 nj-ringkas">{t.ringkasan}</p>
+                      <span className="bch-badge" data-tone={t.status.nada}>
+                        {t.status.grup === "hikayat" && <IkonCeritaRakyat ukuran={12} />}
+                        {t.status.teks}
+                      </span>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </div>
       {tampil.length === 0 && <p>Tidak ada tokoh untuk saringan ini.</p>}
     </>
   );

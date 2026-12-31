@@ -5,10 +5,14 @@ import { JENIS_LOKER } from "@/features/konten/skema";
 import { tanggalTulisan } from "@/features/jurnal/data";
 import "@/features/budaya/budaya.css";
 
-export const metadata: Metadata = {
-  title: "Info Loker Batam",
-  description: "Lowongan kerja di Batam, dengan tanggal posting dan batas lamaran.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Info Loker Batam",
+    description: "Lowongan kerja di Batam, dengan tanggal posting, batas lamaran, dan cara melamar yang tidak dipungut biaya.",
+    // Selama belum ada lowongan, halamannya tidak dilink dari menu dan tidak perlu masuk hasil pencarian.
+    ...((await lokerAktif()).length === 0 ? { robots: { index: false } } : {}),
+  };
+}
 
 export const revalidate = 300;
 

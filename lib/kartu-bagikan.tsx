@@ -26,8 +26,10 @@ async function isiGambar(src: string | Buffer): Promise<Buffer | null> {
   return berkas.startsWith(PUBLIK + sep) ? readFile(berkas) : null;
 }
 
-/** Bagian gambar yang dipertahankan. "utuh": tidak dipotong, sisa kotaknya diisi warna pojok gambarnya. */
-type Posisi = "top" | "left" | "centre" | "utuh";
+/** Bagian gambar yang dipertahankan. "utuh": tidak dipotong, sisa kotaknya diisi warna pojok gambarnya. "ikon": gambar
+ *  berlatar tembus, diletakkan di tengah bidang krem. Angka: tepi kiri potongannya, 0 sampai 1 dari lebar gambar. */
+export type Posisi = "top" | "left" | "centre" | "utuh" | "ikon" | number;
+const KREM = "#fff7e8";
 
 /** Potongan gambar sebagai data URI JPEG. Satori tidak membaca WebP. Gagal: kartu tetap jadi, tanpa gambar. */
 async function potongan(src: string | Buffer | null | undefined, w: number, h: number, posisi: Posisi) {
@@ -35,6 +37,8 @@ async function potongan(src: string | Buffer | null | undefined, w: number, h: n
   try {
     const isi = await isiGambar(src);
     if (!isi) return null;
+    if (posisi === "ikon") return await ikonDiKrem(isi, w, h);
+    if (typeof posisi === "number") return await potonganDari(isi, w, h, posisi);
     const jpeg = await sharp(isi)
       .resize(w, h, posisi === "utuh" ? { fit: "contain", background: await warnaPojok(isi) } : { fit: "cover", position: posisi })
       .flatten({ background: "#ffffff" })
@@ -45,6 +49,23 @@ async function potongan(src: string | Buffer | null | undefined, w: number, h: n
     console.error("Gambar bagikan gagal dibaca:", e instanceof Error ? e.message : "galat tidak dikenal");
     return null;
   }
+}
+
+async function potonganDari(isi: Buffer, w: number, h: number, mulai: number) {
+  const { width = w, height = h } = await sharp(isi).metadata();
+  const lebar = Math.min(width, Math.round((height * w) / h));
+  const left = Math.min(width - lebar, Math.round(width * mulai));
+  const jpeg = await sharp(isi).extract({ left, top: 0, width: lebar, height }).resize(w, h).jpeg({ quality: 88 }).toBuffer();
+  return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+}
+
+async function ikonDiKrem(isi: Buffer, w: number, h: number) {
+  const ikon = await sharp(isi).resize(Math.round(w * 0.76), Math.round(h * 0.76), { fit: "inside" }).toBuffer();
+  const jpeg = await sharp({ create: { width: w, height: h, channels: 3, background: KREM } })
+    .composite([{ input: ikon, gravity: "centre" }])
+    .jpeg({ quality: 88 })
+    .toBuffer();
+  return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
 }
 
 async function warnaPojok(isi: Buffer) {

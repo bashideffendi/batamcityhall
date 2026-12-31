@@ -1,10 +1,16 @@
 // Identitas situs, menu, dan teks wajib. Struktur menu: koreksi pemilik 5 November 2026. Nama Barelang.co: keputusan pemilik 11 November 2026 (sebelumnya Batam City Hall).
 
-import { LIPUTAN } from "@/lib/rubrik";
+import { cariRubrik, LIPUTAN, punyaTulisan } from "@/lib/rubrik";
 
 export const SITE_NAME = "Barelang.co";
 /** Tulisan di logo: BARELANG huruf besar tanpa .co, Plus Jakarta Sans (pemilik, 11 Nov 2026). Simbolnya di components/site/Logo.tsx. */
 export const SITE_LOGO = "Barelang";
+/** Akun resmi, sekaligus cara menghubungi redaksi (1 Jan 2027). Surel pemilik tidak ditampilkan. */
+export const AKUN = {
+  nama: "@barelang.co",
+  instagram: "https://www.instagram.com/barelang.co/",
+  threads: "https://www.threads.com/@barelang.co",
+};
 export const SITE_TAGLINE = "Informasi Kota Batam";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -45,6 +51,8 @@ export type Bagian = {
   ikon: string;
   /** Nama halaman depannya di submenu, supaya tidak mengulang nama bagian yang sudah menyala di atasnya. */
   depan?: string;
+  /** Kata pencarian tambahan untuk halaman depannya. */
+  kata?: string;
   /** Submenu. Kosong bila bagian hanya satu halaman. */
   isi: { label: string; href: string; /** Kata pencarian tambahan. */ kata?: string }[];
 };
@@ -71,9 +79,9 @@ export const BAGIAN: Bagian[] = [
     ikon: "cerah-berawan",
     depan: "Sekarang",
     isi: [
-      { label: "Radar Hujan", href: "/cuaca/hujan" },
-      { label: "Tinggi Gelombang", href: "/cuaca/gelombang" },
-      { label: "Peringatan Dini", href: "/cuaca/peringatan" },
+      { label: "Radar Hujan", href: "/cuaca/hujan", kata: "cuaca mendung" },
+      { label: "Tinggi Gelombang", href: "/cuaca/gelombang", kata: "ombak laut" },
+      { label: "Peringatan Dini", href: "/cuaca/peringatan", kata: "BMKG badai petir hujan lebat" },
       { label: "Kualitas Udara", href: "/cuaca/udara", kata: "AQI polusi asap kabut PM2.5" },
       { label: "Gempa Terkini", href: "/cuaca/gempa" },
     ],
@@ -83,6 +91,7 @@ export const BAGIAN: Bagian[] = [
     nama: "CCTV",
     href: "/cctv",
     lede: "Kamera lalu lintas di jalan utama Batam",
+    kata: "macet kamera jalan simpang",
     aktifDi: ["/cctv"],
     ikon: "cctv",
     isi: [],
@@ -96,10 +105,10 @@ export const BAGIAN: Bagian[] = [
     ikon: "bus",
     depan: "Hari Ini",
     isi: [
-      { label: "Trans Batam", href: "/jalan/trans-batam" },
-      { label: "Feri", href: "/jalan/feri" },
-      { label: "Pompong", href: "/jalan/pompong" },
-      { label: "Panduan Menyeberang", href: "/jalan/feri/panduan" },
+      { label: "Trans Batam", href: "/jalan/trans-batam", kata: "bus halte koridor rute jadwal tarif" },
+      { label: "Feri", href: "/jalan/feri", kata: "jadwal kapal ferry pelabuhan tiket Singapura Johor HarbourFront Tanah Merah" },
+      { label: "Pompong", href: "/jalan/pompong", kata: "perahu pulau penyeberangan" },
+      { label: "Panduan Menyeberang", href: "/jalan/feri/panduan", kata: "paspor imigrasi visa feri Singapura Johor" },
       { label: "Peta Transportasi", href: "/jalan/peta" },
     ],
   },
@@ -112,10 +121,10 @@ export const BAGIAN: Bagian[] = [
     ikon: "dokumen",
     depan: "Semua Layanan",
     isi: [
-      { label: "Nomor Darurat", href: "/info/darurat" },
-      { label: "Direktori", href: "/info/direktori" },
-      { label: "Urusan Tanah dan Rumah", href: "/info/urusan-tanah" },
-      { label: "Bantuan Hukum", href: "/info/bantuan-hukum" },
+      { label: "Nomor Darurat", href: "/info/darurat", kata: "polisi ambulans pemadam kebakaran telepon" },
+      { label: "Direktori", href: "/info/direktori", kata: "alamat telepon kantor rumah sakit sekolah" },
+      { label: "Urusan Tanah dan Rumah", href: "/info/urusan-tanah", kata: "UWTO sertifikat notaris" },
+      { label: "Bantuan Hukum", href: "/info/bantuan-hukum", kata: "pengacara advokat" },
       { label: "Jasa Dokumen dan Usaha", href: "/info/jasa-dokumen" },
     ],
   },
@@ -142,6 +151,7 @@ export const BAGIAN: Bagian[] = [
     nama: "Things to Do",
     href: "/things-to-do",
     lede: "Acara sepanjang tahun dan tempat untuk dikunjungi",
+    kata: "wisata liburan pantai konser festival event agenda",
     aktifDi: ["/things-to-do", "/kartu-pos"],
     ikon: "acara",
     depan: "Acara dan Tempat",
@@ -286,9 +296,9 @@ export const MENU_RUBRIK: Menu[] = [
     id: "liputan",
     nama: "Liputan",
     href: "/liputan",
-    isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.map((r) => ({ label: r.nama, href: r.href }))],
+    isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.filter(punyaTulisan).map((r) => ({ label: r.nama, href: r.href }))],
   },
-  { id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] },
+  ...(punyaTulisan(cariRubrik("Opini")!) ? [{ id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] }] : []),
   menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }]),
   menuBagian("dataset"),
 ];

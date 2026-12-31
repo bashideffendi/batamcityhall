@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import AkunResmi from "@/components/site/AkunResmi";
 
 export const metadata: Metadata = {
   title: "Kolofon",
-  description: "Huruf, peta, grafis, dan kredit data Barelang.co.",
+  description: "Penerbit, kontak, huruf, peta, grafis, dan kredit data Barelang.co.",
 };
 
 // Satu-satunya halaman yang memuat kredit data (PEDOMAN 2.9 dan 3.10). Ditulis sebagai teks, tanpa tautan.
@@ -26,6 +28,12 @@ export default function Kolofon() {
       <h1>Kolofon</h1>
 
       <div className="bch-prose">
+        <h2>Redaksi</h2>
+        <p>
+          Barelang.co diterbitkan secara independen oleh warga Batam. Redaksi bertanggung jawab atas seluruh isinya dan
+          bekerja menurut <Link href="/standar-redaksi">Standar Redaksi</Link>. Kontak redaksi: <AkunResmi />.
+        </p>
+
         <h2>Huruf</h2>
         <p>Newsreader dan Plus Jakarta Sans (SIL Open Font License).</p>
 

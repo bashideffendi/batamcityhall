@@ -7,7 +7,7 @@ import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 
 export const metadata: Metadata = {
   title: "Infografik tentang Batam",
-  description: "Data Batam dalam satu gambar.",
+  description: "Infografik tentang Batam: penduduk, sejarah, nama tempat, makanan, dan transportasi, masing-masing dalam satu gambar.",
 };
 
 export const revalidate = 300;

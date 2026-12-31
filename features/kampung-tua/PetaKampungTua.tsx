@@ -70,7 +70,7 @@ function buatPenanda(p: PenandaKampung, onPilih: (id: string) => void): HTMLButt
   el.dataset.kampung = p.id;
   el.dataset.jenis = p.perkiraan ? "perkiraan" : "gapura";
   el.setAttribute("aria-label", `${p.nama}, ${p.perkiraan ? "lokasi perkiraan" : "lokasi terverifikasi"}`);
-  el.innerHTML = svgPenanda("kampung", WARNA.cerita, p.perkiraan);
+  el.innerHTML = svgPenanda("kampung", WARNA.cerita, p.perkiraan, false);
   el.addEventListener("click", () => onPilih(p.id));
   return el;
 }

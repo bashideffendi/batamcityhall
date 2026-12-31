@@ -1,7 +1,7 @@
 import IkonKomik from "@/components/site/IkonKomik";
 import type { BarisAgenda } from "@/features/konten/store";
 import { jenisAgenda } from "./jenis";
-import { jangkarAcara, kartuTanggal } from "./susun";
+import { jangkarAcara, kartuTanggal, tanggalLama } from "./susun";
 import TautanAcara from "./TautanAcara";
 import Tanggal from "./Tanggal";
 
@@ -12,7 +12,7 @@ export default function BarisAcara({ a, hariIni, aksen, jangkar = "" }: { a: Bar
   return (
     <details className="ttd-acara" id={jangkar + jangkarAcara(a.nama)} data-acara={a.id} data-batal={a.batal || undefined}>
       <summary>
-        <Tanggal isi={kartuTanggal(a, hariIni)} nada={a.batal ? "batal" : aksen ? "aksen" : undefined} />
+        <Tanggal isi={kartuTanggal(a, hariIni)} nada={a.batal ? "batal" : tanggalLama(a, hariIni) ? "lama" : aksen ? "aksen" : undefined} />
         <span className="ttd-isi">
           <strong>{a.nama}</strong>
           <span>{a.lokasi}</span>

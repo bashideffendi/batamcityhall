@@ -10,7 +10,7 @@ import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } fr
 import FeriTerakhirMuat from "@/features/jalan/FeriTerakhirMuat";
 import { areaCounts, areaMap, categoryCounts, categoryMap, dalamKategori, ferries, kawasanBerisi, places } from "../lib/data";
 import { FilterProvider, useAlamat, useFilters } from "../lib/filters";
-import { DEK_HIDANGAN, grafisHidangan, kategoriDariSlug, RUMPUN } from "../lib/hidangan";
+import { DEK_HIDANGAN, grafisHidanganKecil, kategoriDariSlug, RUMPUN } from "../lib/hidangan";
 import { catName, HALAL_LABEL, miring, useI18n, type KunciTeks } from "../lib/i18n";
 import { getPanduan, ID_SAMPUL, panduan, type Panduan } from "../lib/panduan";
 import { RADIUS_FERI_KM, tautanPeta } from "../lib/saring";
@@ -94,7 +94,7 @@ function EntriPanduan({ g }: { g: Panduan }) {
   return (
     <Link href={`/makan/panduan/${g.id}`} className="mk-entri">
       <span className="mk-entri-gambar">
-        <Image src={versiIlustrasi(g.grafis)} alt="" width={720} height={720} loading="lazy" unoptimized />
+        <Image src={versiIlustrasi(g.grafis)} alt="" width={352} height={352} loading="lazy" unoptimized />
       </span>
       <span className="mk-entri-teks">
         <span className="mk-entri-judul">{g.judul(lang)}</span>
@@ -321,17 +321,17 @@ function KepalaHidangan({ kategori }: { kategori: string }) {
         <h1 className="mk-judul">{nama}</h1>
         <p className="bch-lede">{miring(DEK_HIDANGAN[kategori]?.[lang] ?? "")}</p>
       </div>
-      <Image className="bch-grafis" src={versiIlustrasi(grafisHidangan(kategori))} alt="" width={720} height={720} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(grafisHidanganKecil(kategori))} alt="" width={352} height={352} priority unoptimized />
     </div>
   );
 }
 
-export function HidanganHalaman({ slug }: { slug: string }) {
+export function HidanganHalaman({ slug, bacaan }: { slug: string; bacaan?: ReactNode }) {
   const kategori = kategoriDariSlug(slug) ?? "";
   const dasar = useCallback((p: PlaceWithGeo) => dalamKategori(p, kategori), [kategori]);
   return (
     <FilterProvider dasar={dasar}>
-      <HalamanDaftar kepala={<KepalaHidangan kategori={kategori} />} tanpa={["hidangan"]} />
+      <HalamanDaftar kepala={<KepalaHidangan kategori={kategori} />} tanpa={["hidangan"]} bawah={bacaan} />
     </FilterProvider>
   );
 }
@@ -403,7 +403,7 @@ function KepalaFeri({ aktif }: { aktif: string }) {
           ))}
         </div>
       </div>
-      <Image className="bch-grafis" src={versiIlustrasi("/grafis/panduan/dekat-feri.webp")} alt="" width={720} height={720} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi("/grafis/panduan/kecil/dekat-feri.webp")} alt="" width={352} height={352} priority unoptimized />
     </div>
   );
 }
@@ -461,7 +461,7 @@ function KepalaPanduan({ g }: { g: Panduan }) {
           {durasi && ` · ${durasi}`}
         </p>
       </div>
-      <Image className="bch-grafis" src={versiIlustrasi(g.grafis)} alt="" width={720} height={720} priority unoptimized />
+      <Image className="bch-grafis" src={versiIlustrasi(g.grafis)} alt="" width={352} height={352} priority unoptimized />
     </div>
   );
 }

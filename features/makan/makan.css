@@ -1151,6 +1151,10 @@
   grid-area: daftar;
   min-width: 0;
 }
+.mk-lagi {
+  width: 100%;
+  margin-top: var(--bch-space-4);
+}
 .mk-tata-bawah {
   margin-top: var(--bch-space-6);
 }
@@ -1340,7 +1344,7 @@
 }
 .mk-kartu-mini h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--fs-h3);
   line-height: 1.15;
 }
 .mk-kartu-mini h2 a {
@@ -1368,6 +1372,31 @@
 }
 .mk-detail-kepala h1 {
   margin: var(--bch-space-2) 0 0;
+}
+/* Tanpa foto, ilustrasi hidangannya berdiri di kanan nama. */
+.mk-detail-kepala[data-ilustrasi] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--bch-space-5);
+}
+.mk-detail-kepala[data-ilustrasi] > :not(.mk-detail-ilustrasi) {
+  grid-column: 1;
+}
+.mk-detail-ilustrasi {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  align-self: center;
+  width: 216px;
+  height: auto;
+}
+@media (max-width: 800px) {
+  .mk-detail-ilustrasi {
+    grid-row: 2 / span 3;
+    width: 104px;
+  }
+  .mk-detail-kepala[data-ilustrasi] > :is(.bch-remah, .mk-aksi) {
+    grid-column: 1 / -1;
+  }
 }
 .mk-detail-lencana {
   display: flex;
@@ -1553,55 +1582,6 @@
   grid-column: span 2;
   grid-row: span 2;
 }
-.mk-galeri figcaption {
-  margin-top: 6px;
-  font: 400 0.75rem/1.4 var(--bch-font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--bch-ink-muted);
-  text-align: right;
-}
-.mk-galeri-ilustrasi {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  overflow: hidden;
-}
-.mk-galeri-ilustrasi img {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-.mk-bingkai {
-  position: relative;
-  display: block;
-  min-height: 0;
-  border: 1px solid var(--bch-garis-isian);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.mk-bingkai svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.mk-bingkai line {
-  stroke: var(--bch-garis-isian);
-  stroke-width: 1;
-}
-.mk-bingkai-no {
-  position: absolute;
-  left: 8px;
-  top: 7px;
-  padding-inline: 3px;
-  background: var(--bch-paper);
-  font: 400 0.75rem/1.3 var(--bch-font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--bch-ink-muted);
-}
 .mk-galeri-foto {
   position: relative;
   display: block;
@@ -1668,9 +1648,6 @@
   }
   .mk-galeri[data-pola="1"] .mk-galeri-kisi > * {
     flex-basis: 100%;
-  }
-  .mk-galeri figcaption {
-    text-align: left;
   }
 }
 
@@ -1790,7 +1767,7 @@
 }
 .mk-cara-isi h2 {
   margin: 0 0 var(--bch-space-2);
-  font-size: 1.75rem;
+  font-size: var(--fs-h2);
 }
 .mk-cara-isi p {
   margin: 0;

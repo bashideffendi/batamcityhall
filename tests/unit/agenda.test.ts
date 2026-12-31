@@ -3,7 +3,7 @@ import acara from "@/data/budaya/acara.json";
 import tempat from "@/data/places.json";
 import { daftarTradisi } from "@/features/budaya/data";
 import { AGENDA_REPO } from "@/features/agenda/data";
-import { bagiKolom, barisArtis, jangkarAcara, kartuTanggal, perBulan, sudahLewat, tanggalSebaris } from "@/features/agenda/susun";
+import { bagiKolom, barisArtis, jangkarAcara, kartuTanggal, perBulan, sudahLewat, tanggalLama, tanggalSebaris } from "@/features/agenda/susun";
 import { SkemaAgenda } from "@/features/konten/skema";
 import type { BarisAgenda } from "@/features/konten/store";
 
@@ -69,6 +69,18 @@ describe("kartu tanggal", () => {
     expect(kartuTanggal(cari("Hari Jadi Batam: Ziarah dan Batam Bersepeda"), HARI)).toEqual({ atas: "12, 14", tengah: "Des", bawah: "2025" });
     expect(kartuTanggal(cari("Tour de Batam (UCI)"), HARI)).toEqual({ atas: "Batal" });
     expect(kartuTanggal(buat({ mulai: null, tahunan: true }), HARI)).toEqual({ atas: "Belum pasti" });
+  });
+});
+
+describe("tanggal lama", () => {
+  const acaraUji = (isi: Partial<BarisAgenda>) => ({ ...AGENDA_REPO[0], mulai: null, selesai: null, tulisan_tanggal: null, ...isi }) as BarisAgenda;
+
+  it("menandai tanggal yang sudah lewat dan tahun yang sudah berganti", () => {
+    expect(tanggalLama(acaraUji({ mulai: "2026-08-10" }), "2027-01-01")).toBe(true);
+    expect(tanggalLama(acaraUji({ mulai: "2026-12-30", selesai: "2027-01-02" }), "2027-01-01")).toBe(false);
+    expect(tanggalLama(acaraUji({ mulai: "2027-01-01" }), "2027-01-01")).toBe(false);
+    expect(tanggalLama(acaraUji({ tulisan_tanggal: "Agustus 2026" }), "2027-01-01")).toBe(true);
+    expect(tanggalLama(acaraUji({ tulisan_tanggal: "Agustus" }), "2027-01-01")).toBe(false);
   });
 });
 

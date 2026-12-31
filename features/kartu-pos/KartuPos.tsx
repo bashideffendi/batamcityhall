@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { KECAMATAN } from "@/lib/data/konstanta";
-import { DESAIN, gambarLayar, salamDari, versiGambarKartu } from "./desain";
+import { DESAIN, gambarLayar, gambarPilihan, salamDari, versiGambarKartu } from "./desain";
 
 const MAKS_PESAN = 240;
 const MAKS_BARIS_PESAN = 6;
@@ -122,7 +122,7 @@ export default function KartuPos() {
                     setDesain(d.id);
                     setSisi("depan");
                   }} />
-                  <Image src={versiGambarKartu(gambarLayar(d.gambar))} alt="" width={437} height={310} unoptimized loading="lazy" />
+                  <Image src={versiGambarKartu(gambarPilihan(d.gambar))} alt="" width={320} height={227} unoptimized loading="lazy" />
                   <span>{d.nama}</span>
                 </label>
               ))}

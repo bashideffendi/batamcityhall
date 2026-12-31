@@ -56,7 +56,7 @@ export default function Kalender({ agenda, hariIni }: { agenda: BarisAgenda[]; h
           </button>
         ))}
       </div>
-      <p className="ttd-ket">Tanggalnya dari acara terakhir yang tercatat. Tanyakan penyelenggara sebelum datang.</p>
+      <p className="ttd-ket">Kartu bertulisan Terakhir memuat tanggal penyelenggaraan sebelumnya, sekadar perkiraan waktunya. Tanyakan penyelenggara sebelum datang.</p>
       {bulan.length === 0 && <p>Tidak ada acara untuk jenis ini.</p>}
       <div className="ttd-kalender" data-kolom={kolom.length}>
         {kolom.map((k) => (

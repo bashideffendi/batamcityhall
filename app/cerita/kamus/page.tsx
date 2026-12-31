@@ -9,7 +9,7 @@ const judulLede = (jumlah: number) => `Berisi ${jumlah} kata yang sering terdeng
 
 export const metadata: Metadata = {
   title: "Kamus Melayu Kepri dan Bahasa Batam",
-  description: judulLede(daftarKata().length),
+  description: `${judulLede(daftarKata().length)} Arti kata Melayu Kepri dan bahasa sehari-hari warganya.`,
 };
 
 export default function HalamanKamus() {

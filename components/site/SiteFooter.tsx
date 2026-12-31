@@ -1,7 +1,9 @@
 import Link from "next/link";
 import FormNewsletter from "@/components/site/FormNewsletter";
 import Logo from "@/components/site/Logo";
-import { KIRIMAN_AKTIF, SITE_NAME } from "@/lib/site";
+import { AKUN, KIRIMAN_AKTIF, SITE_NAME } from "@/lib/site";
+import TahunIni from "./TahunIni";
+import { IkonInstagram } from "./TautanInstagram";
 
 // Nomor nasional dari data/darurat. Ditulis di sini supaya tetap tampil walau data lain gagal dimuat.
 const DARURAT = [
@@ -12,7 +14,7 @@ const DARURAT = [
   { nomor: "119", nama: "Ambulans" },
 ];
 
-/** Kaki situs: tentang situs, nomor darurat, kebijakan, dan newsletter. Menu tidak diulang di sini (koreksi pemilik 7 Nov 2026). */
+/** Kaki situs: akun resmi, tentang situs, nomor darurat, kebijakan, dan newsletter. Menu tidak diulang di sini (koreksi pemilik 7 Nov 2026). */
 export default function SiteFooter() {
   const donasi = process.env.NEXT_PUBLIC_DONASI_URL;
   const tentang = [
@@ -28,10 +30,20 @@ export default function SiteFooter() {
   return (
     <footer className="bch-footer">
       <div className="bch-footer-inner">
-        <div className="bch-footer-atas">
-          <p className="bch-footer-merek">
-            <Logo />
-          </p>
+        <div className="bch-footer-atas" data-newsletter={KIRIMAN_AKTIF || undefined}>
+          <div className="bch-footer-kepala">
+            <p className="bch-footer-merek">
+              <Logo />
+            </p>
+            <nav aria-label="Akun Resmi" className="bch-footer-akun">
+              <a href={AKUN.instagram} target="_blank" rel="noopener noreferrer">
+                <IkonInstagram /> Instagram
+              </a>
+              <a href={AKUN.threads} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">@</span> Threads
+              </a>
+            </nav>
+          </div>
           <nav aria-labelledby="kaki-tentang" className="bch-footer-tautan">
             <p id="kaki-tentang" className="bch-footer-judul">
               Tentang Situs
@@ -77,7 +89,7 @@ export default function SiteFooter() {
         </div>
         <div className="bch-footer-bawah">
           <p>
-            © {new Date().getFullYear()} {SITE_NAME}
+            © <TahunIni /> {SITE_NAME}
           </p>
         </div>
       </div>

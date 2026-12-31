@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   if (!Object.hasOwn(areaMap, id)) return {};
-  return { title: areaMap[id].name, description: `${areaCounts[id] ?? 0} tempat makan di ${areaMap[id].name}.` };
+  return { title: areaMap[id].name, description: `Daftar ${areaCounts[id] ?? 0} tempat makan di ${areaMap[id].name}, Batam, dengan alamat, jam buka, dan petanya.` };
 }
 
 export default async function Halaman({ params }: { params: Promise<{ id: string }> }) {

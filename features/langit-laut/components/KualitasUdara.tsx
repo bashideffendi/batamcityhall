@@ -41,7 +41,7 @@ export default function KualitasUdara() {
         </button>
       </p>
     ) : (
-      <p className="m-0">Memuat data</p>
+      <p className="m-0 bch-tunggu">Memuat data</p>
     );
   }
 

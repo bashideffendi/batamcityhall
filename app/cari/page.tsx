@@ -5,7 +5,7 @@ import { ROBOTS_KOSONG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Cari",
   robots: ROBOTS_KOSONG,
-  description: "Cari halaman dan tempat di Batam.",
+  description: "Cari tulisan, halaman, tempat, dan makanan di Batam.",
 };
 
 export default function HalamanCari() {

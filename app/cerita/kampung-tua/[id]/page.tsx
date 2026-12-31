@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const k = kampungPerId.get((await params).id);
   if (!k) return {};
   const description = [lapisanDari(k.id).nama, lokasiKampung(k)].filter(Boolean).join(", ") + `. ${k.ringkasan}`;
-  return { title: `${k.nama}, Batam`, description, openGraph: bagikan(k.nama, description) };
+  return { title: `${k.nama}, Batam`, description, openGraph: bagikan(k.nama, description, false) };
 }
 
 // Tokoh yang kartunya berkaitan langsung. Hanya yang disebut di ringkasan kampungnya sendiri.

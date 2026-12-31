@@ -249,7 +249,7 @@ test.describe("kartu tempat", () => {
     const url = await page.locator('meta[property="og:image"]').getAttribute("content");
     const res = await request.get(new URL(url as string).pathname);
     expect(res.status()).toBe(200);
-    expect(res.headers()["content-type"]).toContain("image/png");
+    expect(res.headers()["content-type"]).toContain("image/jpeg");
   });
 
   test("hujan di kecamatan muncul hanya kalau radar melihat hujan", async ({ page }) => {

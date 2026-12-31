@@ -51,6 +51,13 @@ export function sudahLewat(a: BarisAgenda, hariIni: string): boolean {
   return akhir !== null && bulanAcara(a) === Number(hariIni.slice(5, 7)) && akhir < hariIni.slice(5);
 }
 
+/** Tanggalnya dari penyelenggaraan yang sudah lewat, jadi belum tentu jadwal berikutnya. */
+export function tanggalLama(a: BarisAgenda, hariIni: string): boolean {
+  if (a.mulai) return (a.selesai ?? a.mulai) < hariIni;
+  const tahun = a.tulisan_tanggal?.match(/\b\d{4}\b/)?.[0];
+  return tahun !== undefined && tahun < hariIni.slice(0, 4);
+}
+
 export type BulanAcara = { kode: string; nama: string; ini: boolean; isi: BarisAgenda[] };
 
 /** Acara sepanjang tahun per bulan, mulai bulan berjalan. Di bulan ini yang masih akan datang lebih dulu. */

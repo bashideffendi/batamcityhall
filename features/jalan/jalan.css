@@ -334,7 +334,7 @@
   height: 44px;
   padding: 0;
   border: 1.5px solid var(--bch-ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--bch-paper);
   color: var(--bch-ink);
   font: 600 1.375rem/1 var(--bch-font-sans);
@@ -359,7 +359,7 @@
   transform: translateX(-50%);
   margin: 0;
   padding: var(--bch-space-1) var(--bch-space-3);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--bch-ink) 86%, transparent);
   color: var(--bch-paper);
   font-size: var(--bch-text-small);
@@ -893,4 +893,9 @@
   min-height: 44px;
   font: 700 1.25rem/1.25 var(--bch-font-display);
   cursor: pointer;
+}
+
+/* Selama jadwalnya dimuat, satu layar ditahan supaya isi di bawahnya tidak melompat. */
+.jl-feri-tahan:not(:has(.gf, .bch-note)) {
+  min-height: 100svh;
 }

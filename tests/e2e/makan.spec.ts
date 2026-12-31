@@ -175,7 +175,10 @@ test.describe("saringan", () => {
   test("angka di tombol sama dengan hasil, dan saringan tersimpan di alamat", async ({ page }) => {
     await page.goto("/makan/peta");
     await jumlah(page, "117 tempat");
-    await expect(page.locator(".mk-baris")).toHaveCount(117);
+    // Daftar panjang dicicil 24 per 24 (PEDOMAN, blok Tampilan media butir 53); angka di atasnya tetap jumlah seluruhnya.
+    await expect(page.locator(".mk-baris")).toHaveCount(24);
+    await page.getByRole("button", { name: "Tampilkan 24 Tempat Lagi" }).click();
+    await expect(page.locator(".mk-baris")).toHaveCount(48);
 
     const halal = page.getByRole("button", { name: /^Halal/ }).first();
     await expect(halal.locator(".mk-chip-n")).toHaveText("80");
@@ -319,13 +322,11 @@ test.describe("detail tempat", () => {
     await expect(page.locator(".maplibregl-ctrl-attrib")).toContainText("OpenStreetMap");
   });
 
-  test("galeri: ilustrasi hidangan dan empat bingkai selama belum ada foto", async ({ page }) => {
+  test("ilustrasi hidangan di samping nama selama belum ada foto, tanpa bingkai kosong", async ({ page }) => {
     await page.goto("/makan/tempat/golden-prawn-933");
-    const galeri = page.locator(".mk-galeri");
-    await expect(galeri).toHaveAttribute("data-pola", "kosong");
-    await expect(galeri.locator(".mk-bingkai")).toHaveCount(4);
-    await expect(galeri.locator("img")).toHaveAttribute("src", /grafis\/hidangan\/seafood/);
-    await expect(galeri.getByText("Foto menyusul")).toBeVisible();
+    await expect(page.locator(".mk-detail-kepala img")).toHaveAttribute("src", /grafis\/hidangan\/kecil\/seafood/);
+    await expect(page.locator(".mk-galeri")).toHaveCount(0);
+    await expect(page.getByText("Foto menyusul")).toHaveCount(0);
   });
 
   test("di dekat sini dan panduan yang memuat tempat ini", async ({ page }) => {

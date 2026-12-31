@@ -95,6 +95,7 @@ const DICT = {
     zh: "无法获取位置，请允许定位后重试。",
   },
   results: { id: "tempat", en: "places", zh: "家" },
+  show_more: { id: "Tampilkan {n} Tempat Lagi", en: "Show {n} More Places", zh: "再显示 {n} 家" },
   no_results: {
     id: "Tidak ada yang cocok. Coba hapus saringan.",
     en: "Nothing matches. Try clearing a filter.",
@@ -145,7 +146,6 @@ const DICT = {
   view_label: { id: "Tampilan", en: "View", zh: "视图" },
 
   gallery: { id: "Foto", en: "Photos", zh: "照片" },
-  gallery_soon: { id: "Foto menyusul", en: "Photos coming", zh: "照片稍后补上" },
   gallery_all: { id: "Semua Foto", en: "All photos", zh: "全部照片" },
   gallery_open: { id: "Buka foto {n}", en: "Open photo {n}", zh: "查看第 {n} 张" },
   gallery_prev: { id: "Foto sebelumnya", en: "Previous photo", zh: "上一张" },

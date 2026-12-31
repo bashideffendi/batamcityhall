@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2027-01-01 · Audit situs dan perbaikannya
+
+Permintaan pemilik ("audit bug pada websiteku", lalu "kerjakan semua tanpa berhenti dan bertanya"). Belum tayang sampai pemilik berkata "Tayangkan". Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 48 sampai 55. Laporan auditnya di `konten/draf/audit-situs-2027-01-01.md` (tidak ikut git).
+
+- **Pencarian** mencari sekaligus di tulisan, halaman, tempat, dan makanan, dan mengurutkan yang paling cocok di atas (`features/cari/cocok.ts`). Isinya diambil dari `/cari/isi.json`, bukan ikut dikirim bersama halaman.
+- **Rubrik yang belum punya tulisan tidak tampil** di menu, panel, kaki situs, dan beranda (`punyaTulisan` di `lib/rubrik.ts`). Tulisan contoh hanya tampil bila `TULISAN_CONTOH=1`.
+- **Kontak redaksi** lewat akun Instagram dan Threads @barelang.co (`components/site/AkunResmi.tsx`) di Tentang, Kolofon, Standar Redaksi, Privasi, dan ujung tulisan.
+- **Ujung tulisan** punya tombol Bagikan, kontak, dan Baca Juga bergambar. Halaman hidangan dan koridor bus menautkan balik ke tulisan yang membahasnya (`features/jurnal/BacaanHalaman.tsx`).
+- **Dua belas tulisan panjang** diberi subjudul. Nama media masa kini dihapus dari badan tulisan dan kotak Rujukan; koran lama yang menjadi arsip sejarah tetap disebut.
+- **Gambar bagikan** untuk semua halaman utama, tempat makan, hidangan, koridor bus, kampung tua, nama jalan, dan tempat di direktori. Sebelumnya hampir semuanya memakai gambar beranda.
+- **Keterangan untuk mesin pencari** diperpanjang di halaman yang sebelumnya hanya satu frasa, dan jumlahnya dihitung dari data.
+- **Halaman panjang dilipat:** daftar Nama Jalan per kelompok, dan daftar tempat makan 24 per 24 dengan tombol Tampilkan.
+- **Lebih ringan:** gambar kartu mengikuti lebar layar. Berat halaman di laptop: Tempat Makan 4,1 MB menjadi 1,8 MB, Hidangan 3,8 MB menjadi 1,4 MB. Beranda dan Radar Hujan hampir tetap, karena beratnya peta dan citra radar.
+- **Isi tidak meloncat saat dimuat:** pergeseran tata letak paling besar turun dari 0,60 menjadi 0,08.
+- **Jarak, judul, dan kisi kartu** diseragamkan. Tombol peta, tautan kecil, dan empat angka di beranda lebih mudah disentuh di ponsel.
+- **Things to Do** memisahkan acara yang sudah lewat ke bagian Terakhir.
+- **www.barelang.co** dialihkan permanen ke barelang.co lewat layanan Railway kecil tersendiri (sudah berjalan 1 Januari 2027).
+
 ## 2026-12-31 · Halaman Sejarah Batam: delapan babak bergambar
 
 Permintaan pemilik, disetujui dari contoh tampilan, dengan naskah dari sesi Kliping. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 47.
@@ -634,7 +652,7 @@ Keputusan pemilik 11 November 2026 ("manfaatkan semua data di direktori itu"; "l
 
 - barelang.co (dibeli pemilik 11 Nov 2026, DNS di Hostinger) tersambung ke layanan Railway: ALIAS `@` ke target Railway dan TXT `_railway-verify`, diisi pemilik. Hostinger tercantum di dokumen Railway sebagai penyedia tanpa CNAME flattening, tetapi ALIAS-nya berjalan: barelang.co menunjuk IP Railway, sertifikat Let's Encrypt terbit (berlaku sampai 9 Februari 2027, diperpanjang Railway), dan halaman menjawab 200. Kalau suatu saat sertifikat gagal diperpanjang, jalan cadangannya memindah nameserver ke Cloudflare.
 - **batam.masbash.id dialihkan permanen (308) ke barelang.co** dengan jalur dan kueri yang sama (`next.config.ts`, aturan `has` host). Host lain tidak terpengaruh. Diperiksa di build lokal dengan kepala Host, lalu tayang sejak `08fd998` (11 Nov 2026) dan diperiksa di situs.
-- www.barelang.co belum jalan: paket Railway pemilik sudah mencapai batas domain kustom (batam.masbash.id dan barelang.co).
+- www.barelang.co belum jalan: paket Railway pemilik sudah mencapai batas domain kustom (batam.masbash.id dan barelang.co). Sejak 1 Januari 2027 dialihkan ke barelang.co lewat layanan terpisah.
 - `NEXT_PUBLIC_SITE_URL` di Railway diganti pemilik ke `https://barelang.co` (11 Nov 2026). Diperiksa di situs: sitemap, RSS, beranda, dan Tentang memakai barelang.co, tanpa sisa batam.masbash.id. `SITE_PRATINJAU=1` tetap, jadi situs masih tertutup dari mesin pencari.
 - **Pemeriksaan:** build berhasil dengan cek bahasa dan cek keluaran, tipe dan lint bersih, e2e `situs` 75 lulus (1 dilewati).
 

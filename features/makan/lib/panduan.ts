@@ -2,7 +2,7 @@
 // daftar hitungan hanya memilih dari jam, harga, dan label yang sudah ada di data.
 import { places } from "./data";
 import { bukaLarut, bukaPagi, hargaTertinggi } from "./format";
-import { grafisHidangan } from "./hidangan";
+import { grafisHidanganKecil } from "./hidangan";
 import { BATAS_MURAH } from "./saring";
 import { trails, trailDuration, trailStops, trailSubtitle, trailTitle } from "./trails";
 import type { Lang, PlaceWithGeo } from "./types";
@@ -35,7 +35,7 @@ const hitungan = (
   judul: (l) => judul[l],
   dek: (l) => dek[l],
   durasi: () => "",
-  grafis: grafisHidangan(kategoriGrafis),
+  grafis: grafisHidanganKecil(kategoriGrafis),
   berurut: false,
   tempat: places.filter(saring),
 });
@@ -47,7 +47,7 @@ export const panduan: Panduan[] = [
       judul: (l) => trailTitle(l, t),
       dek: (l) => trailSubtitle(l, t),
       durasi: (l) => trailDuration(l, t),
-      grafis: GRAFIS_HIDANGAN[t.id] ? grafisHidangan(GRAFIS_HIDANGAN[t.id]) : `/grafis/panduan/${t.id}.webp`,
+      grafis: GRAFIS_HIDANGAN[t.id] ? grafisHidanganKecil(GRAFIS_HIDANGAN[t.id]) : `/grafis/panduan/kecil/${t.id}.webp`,
       berurut: true,
       tempat: trailStops(t),
     }),

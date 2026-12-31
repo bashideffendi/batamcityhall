@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AkunResmi from "@/components/site/AkunResmi";
 import { KIRIMAN_AKTIF } from "@/lib/site";
 import Link from "next/link";
 
@@ -26,11 +27,16 @@ export default function Tentang() {
           <Link href="/standar-redaksi">Standar Redaksi</Link>. Perbaikan atas fakta penting dicatat di{" "}
           <Link href="/log-koreksi">Log Koreksi</Link>.
         </p>
-        {KIRIMAN_AKTIF && (
-          <p>
-            Ada data yang keliru? <Link href="/koreksi">Kirim Koreksi</Link>.
-          </p>
-        )}
+        <h2 id="kontak">Kontak</h2>
+        <p>
+          Pertanyaan, kabar, hak jawab, dan koreksi dikirim lewat pesan ke <AkunResmi />.
+          {KIRIMAN_AKTIF && (
+            <>
+              {" "}
+              Data tempat yang keliru juga bisa dilaporkan lewat <Link href="/koreksi">Kirim Koreksi</Link>.
+            </>
+          )}
+        </p>
       </div>
     </div>
   );

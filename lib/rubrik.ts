@@ -1,4 +1,5 @@
-// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sepuluh rubrik di dalam Liputan, dan Opini.
+// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sepuluh rubrik di dalam Liputan, dan Opini. Yang belum punya
+// tulisan tidak tampil di menu dan pencarian (pemilik menyerahkan pilihannya, 1 Jan 2027), lihat RUBRIK_TAMPIL.
 // Infografik punya data sendiri. Sejarah Batam, Kampung Tua, Nama Jalan, dan Budaya Melayu di baris info kota isinya tetap dan bukan rubrik.
 // Tanpa impor lain, supaya menu dan dashboard bisa memakainya.
 
@@ -45,6 +46,15 @@ export const RUBRIK: Rubrik[] = [
   ...LIPUTAN,
   { id: "opini", nama: "Opini", ket: "Pendapat dan esai, atas nama penulisnya", kelompok: "opini", href: "/opini" },
 ];
+
+/**
+ * Nama rubrik yang sudah punya tulisan, dihitung next.config.ts saat build. Kosong berarti semua dianggap punya (tes, dan
+ * laptop dengan tulisan contoh). Rubrik yang tulisan pertamanya terbit lewat dashboard masuk menu di build berikutnya;
+ * halamannya sendiri langsung berisi.
+ */
+const TERISI = process.env.NEXT_PUBLIC_RUBRIK_TERISI?.split("|");
+export const punyaTulisan = (r: Rubrik) => !TERISI || TERISI.includes(r.nama);
+export const RUBRIK_TAMPIL = RUBRIK.filter(punyaTulisan);
 
 export const NAMA_RUBRIK = RUBRIK.map((r) => r.nama);
 

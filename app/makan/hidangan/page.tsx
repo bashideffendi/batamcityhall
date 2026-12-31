@@ -4,7 +4,7 @@ import { categoryCounts, places } from "@/features/makan/lib/data";
 
 export const metadata: Metadata = {
   title: "Hidangan",
-  description: "17 hidangan di Batam: gonggong, sup ikan, mi tarempa, kopitiam, dan lainnya.",
+  description: `${Object.keys(categoryCounts).length} jenis hidangan di Batam, dari gonggong, sup ikan, dan mi tarempa sampai nasi ayam Hainan, dengan ${places.length} tempat makannya.`,
 };
 
 export default function Halaman() {

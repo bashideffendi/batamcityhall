@@ -1,12 +1,18 @@
 import Link from "next/link";
+import AkunResmi from "@/components/site/AkunResmi";
 import TautanKirim from "@/components/site/TautanKirim";
+import TombolBagikan from "@/components/site/TombolBagikan";
+import { sampulBacaan } from "./sampul-bacaan";
 import { KIRIMAN_AKTIF } from "@/lib/site";
 import type { BacaJuga } from "./data";
 
-/** Penutup tulisan dan infografik: rujukan, cara melaporkan kekeliruan, lalu bacaan lain. */
-export default function KakiTulisan({ rujukan, bacaan }: { rujukan?: string[]; bacaan: BacaJuga[] }) {
+/** Penutup tulisan dan infografik: tombol Bagikan, rujukan, cara melaporkan kekeliruan, lalu bacaan lain. */
+export default function KakiTulisan({ judul, rujukan, bacaan }: { judul: string; rujukan?: string[]; bacaan: BacaJuga[] }) {
   return (
     <footer className="bch-tulisan-kaki">
+      <p className="bch-tulisan-bagikan">
+        <TombolBagikan judul={judul} />
+      </p>
       {/* Rujukan berupa teks tanpa tautan (PEDOMAN 2.9). */}
       {rujukan && rujukan.length > 0 && (
         <section className="bch-rujukan" aria-labelledby="rujukan">
@@ -24,10 +30,11 @@ export default function KakiTulisan({ rujukan, bacaan }: { rujukan?: string[]; b
           <>
             <TautanKirim href="/koreksi" prefetch={false}>
               Kirim Koreksi
-            </TautanKirim>
-            .{" "}
+            </TautanKirim>{" "}
+            atau kirim{" "}
           </>
         )}
+        {!KIRIMAN_AKTIF && "Kirim "}pesan ke <AkunResmi />.{" "}
         Perbaikan dicatat di{" "}
         <Link href="/log-koreksi" prefetch={false}>
           Log Koreksi
@@ -42,14 +49,23 @@ export default function KakiTulisan({ rujukan, bacaan }: { rujukan?: string[]; b
         <nav className="bch-baca-juga" aria-labelledby="baca-juga">
           <h2 id="baca-juga">Baca Juga</h2>
           <ul>
-            {bacaan.map((b) => (
-              <li key={b.href}>
-                <Link href={b.href} prefetch={false}>
-                  <span className="jenis">{b.jenis}</span>
-                  <span className="judul">{b.judul}</span>
-                </Link>
-              </li>
-            ))}
+            {bacaan.map((b) => {
+              const sampul = sampulBacaan(b);
+              return (
+                <li key={b.href}>
+                  <Link href={b.href} prefetch={false}>
+                    <span className="gambar" data-ikon={sampul.ikon || undefined}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- salinan kecilnya sudah disiapkan */}
+                      <img src={sampul.src} alt="" width={384} height={256} loading="lazy" decoding="async" />
+                    </span>
+                    <span className="teks">
+                      <span className="jenis">{b.jenis}</span>
+                      <span className="judul">{b.judul}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       )}

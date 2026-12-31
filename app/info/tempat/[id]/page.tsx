@@ -34,7 +34,7 @@ import {
 import HujanKecamatan from "@/features/direktori/HujanKecamatan";
 import { DaftarLencana } from "@/features/direktori/KartuTempat";
 import PetaKategori from "@/features/direktori/PetaKategori";
-import TombolBagikan from "@/features/direktori/TombolBagikan";
+import TombolBagikan from "@/components/site/TombolBagikan";
 import { idKartuKampung } from "@/features/kampung-tua/data";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
 import { haversineKm } from "@/features/makan/lib/data";
@@ -50,7 +50,14 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = tempatPerId.get((await params).id);
   if (!p) return {};
-  const description = `${[labelSub(p.subkategori), lokasiTeks(p)].filter(Boolean).join(", ")}.`;
+  const alamat = alamatPublik(p);
+  const description = [
+    `${[labelSub(p.subkategori), lokasiTeks(p)].filter(Boolean).join(", ")}.`,
+    alamat && `Alamat: ${alamat.replace(/\.$/, "")}.`,
+    punyaTitik(p) ? "Titiknya di peta dan petunjuk arah." : "Petunjuk arah dan tempat sejenis di Batam.",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const lokasi = p.atribut.lokasi_luar_batam === true || /\bbatam\b/i.test(p.nama) ? [] : [p.kecamatan, "Batam"];
   return {
     title: [p.nama, ...lokasi].filter(Boolean).join(", "),

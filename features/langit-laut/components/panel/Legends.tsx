@@ -12,7 +12,7 @@ const TITIK_SKALA: { m: number; label: string }[] = [
   { m: 1.25, label: "1,25" },
   { m: 2.5, label: "2,5" },
   { m: 4, label: "4" },
-  { m: 6, label: "6" },
+  { m: 6, label: "6 m" },
 ];
 
 /** Ketebalan warna tanpa mengubah kelas intensitas. */
@@ -81,7 +81,6 @@ export function LegendaGelombang() {
             {t.label}
           </span>
         ))}
-        <span className="meter">meter</span>
       </div>
     </div>
   );

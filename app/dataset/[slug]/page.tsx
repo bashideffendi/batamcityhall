@@ -29,7 +29,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const d = cariDataset((await params).slug);
-  return d ? { title: d.judul, description: `${ringkasJenis(d)}. Penyedia: ${d.penyedia}.` } : {};
+  return d ? { title: d.judul, description: `${d.judul}. ${ringkasJenis(d)}, dengan pratinjau isinya. Penyedia: ${d.penyedia}.` } : {};
 }
 
 const berisi = (x: [string, string | null | undefined]): x is [string, string] => Boolean(x[1]);

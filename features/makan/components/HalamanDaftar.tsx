@@ -50,9 +50,22 @@ const useLayarLebar = () =>
     () => false,
   );
 
+/** Daftar panjang dibuka bertahap. Sisa yang sedikit langsung ditampilkan supaya tombolnya tidak muncul untuk dua tempat. */
+const LANGKAH = 24;
+const SISA_KECIL = 8;
+
 function DaftarHasil({ adaPeta }: { adaPeta: boolean }) {
   const { results, selectedId } = useFilters();
+  const { t } = useI18n();
   const wadah = useRef<HTMLUListElement>(null);
+  const [batas, setBatas] = useState(LANGKAH);
+  // Tempat yang pinnya diketuk selalu ikut terbuka.
+  const dipilih = selectedId ? results.findIndex((p) => p.id === selectedId) + 1 : 0;
+  const sampai = Math.max(batas, dipilih);
+  const tampil = results.length - sampai <= SISA_KECIL ? results : results.slice(0, sampai);
+  // Angka di tombol sama dengan jumlah yang ditambahkannya, termasuk sisa kecil yang ikut dibuka.
+  const sisa = results.length - tampil.length;
+  const tambahan = sisa - LANGKAH <= SISA_KECIL ? sisa : LANGKAH;
 
   // Pin yang diketuk di peta ikut terlihat di daftar.
   useEffect(() => {
@@ -62,13 +75,20 @@ function DaftarHasil({ adaPeta }: { adaPeta: boolean }) {
 
   if (results.length === 0) return <PesanKosong />;
   return (
-    <ul ref={wadah} className="mk-daftar">
-      {results.map((p) => (
-        <li key={p.id} data-id={p.id}>
-          <BarisTempat place={p} Judul="h2" adaPeta={adaPeta} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul ref={wadah} className="mk-daftar">
+        {tampil.map((p) => (
+          <li key={p.id} data-id={p.id}>
+            <BarisTempat place={p} Judul="h2" adaPeta={adaPeta} />
+          </li>
+        ))}
+      </ul>
+      {sisa > 0 && (
+        <button type="button" className="bch-btn mk-lagi" data-variant="ghost" onClick={() => setBatas(tampil.length + LANGKAH)}>
+          {t("show_more", { n: tambahan })}
+        </button>
+      )}
+    </>
   );
 }
 

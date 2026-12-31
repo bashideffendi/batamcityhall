@@ -11,7 +11,7 @@
 }
 .bk h2 {
   margin: 0;
-  font: 800 1.875rem / 1.16 var(--bch-font-display);
+  font: 800 var(--fs-h2) / 1.16 var(--bch-font-display);
   letter-spacing: -0.025em;
 }
 .bk-buka {
@@ -542,7 +542,7 @@
   content: "−";
 }
 .bk-lipatan summary h2 {
-  font: 800 22px/1.2 var(--bch-font-sans);
+  font: 800 var(--fs-h3) / 1.2 var(--bch-font-sans);
   letter-spacing: 0;
 }
 .bk-lipatan summary:hover h2 {
@@ -576,12 +576,6 @@
 }
 
 @media (max-width: 1023px) and (min-width: 801px) {
-  .bk h2 {
-    font-size: 1.625rem;
-  }
-  .bk-lipatan summary h2 {
-    font-size: 20px;
-  }
   .bk-jembatan h3 {
     font-size: 14px;
   }
@@ -590,9 +584,6 @@
   }
 }
 @media (max-width: 800px) {
-  .bk h2 {
-    font-size: 1.5625rem;
-  }
   .bk-buka,
   .bk-teks {
     font-size: 18px;
@@ -654,9 +645,6 @@
     flex-wrap: wrap;
     position: relative;
     padding-right: 32px;
-  }
-  .bk-lipatan summary h2 {
-    font-size: 19px;
   }
   .bk-lipatan summary span {
     flex-basis: 100%;

@@ -17,5 +17,12 @@ const Widget = dynamic(() => import("./FeriTerakhir"), {
 });
 
 export default function FeriTerakhirMuat(props: ComponentProps<typeof FeriTerakhir>) {
-  return <Widget {...props} />;
+  // Di halaman tempat makan bagiannya pendek; di halaman Feri dan Transportasi tingginya lebih dari satu layar.
+  return props.terminal ? (
+    <Widget {...props} />
+  ) : (
+    <div className="jl-feri-tahan">
+      <Widget {...props} />
+    </div>
+  );
 }

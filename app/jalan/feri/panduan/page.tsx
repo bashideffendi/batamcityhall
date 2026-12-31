@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Panduan Naik Feri dari Batam", descr
 // Ditulis ulang dari data/feri/info_praktis.md, tanpa bagian yang ditujukan untuk penyusun.
 export default function Panduan() {
   return (
-    <div className="bch-page">
+    <div className="bch-page bch-baca">
       <JsonLd
         data={grafLd(
           artikel({ judul: "Panduan Menyeberang", ringkasan: LEDE, alamat: "/jalan/feri/panduan", penulis: `Redaksi ${SITE_NAME}` }),

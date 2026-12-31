@@ -155,6 +155,16 @@ describe("pencarian situs", () => {
     expect(cari("ayam mi")).toEqual(["Ayam Minang"]);
   });
 
+  it("kata harus mengawali sebuah kata: nasi bukan Internasional", () => {
+    const d = [{ n: "Bandara Internasional" }, { n: "Nasi Padang Sederhana" }, { n: "Warung Nasi" }, { n: "RM (Nasi) Kapau" }];
+    const cari = (q: string) => cariDi(d, q, (x) => [x.n]).map((x) => x.n);
+    expect(cari("nasi")).toEqual(["Nasi Padang Sederhana", "Warung Nasi", "RM (Nasi) Kapau"]);
+    expect(cari("inter")).toEqual(["Bandara Internasional"]);
+    // Tanda baca di kata yang dicari tidak merusak pencarian.
+    expect(cari("(nasi")).toEqual(["RM (Nasi) Kapau"]);
+    expect(cari("a.b*")).toEqual([]);
+  });
+
   it("baris hasil menyebut menu yang membuatnya ditemukan", () => {
     const menu = ["Mi Lendir", "Nasi Kari", "Kopi Tarik"];
     expect(menuCocok("mie lendir", "Kedai Kopi Harum Manis", menu)).toBe("Mi Lendir");

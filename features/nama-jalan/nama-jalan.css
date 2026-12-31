@@ -14,6 +14,48 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   }
 }
+/* Kelompok tokoh dan tabel nama tempat bisa dilipat. */
+.nj-lipatan {
+  margin-top: var(--bch-space-4);
+  border-top: 2px solid var(--bch-rule-strong);
+}
+.nj-lipatan details {
+  padding-bottom: 0;
+  border-bottom: var(--bch-stroke-base) solid var(--bch-rule);
+}
+.nj-lipatan details[open] {
+  padding-bottom: var(--bch-space-5);
+}
+.nj-lipatan summary {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: var(--bch-space-3) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.nj-lipatan summary::-webkit-details-marker {
+  display: none;
+}
+.nj-lipatan summary h3 {
+  margin: 0;
+}
+.nj-lipatan summary span {
+  color: var(--c-ink-2);
+  font-size: var(--fs-small);
+}
+.nj-lipatan summary::after {
+  content: "+";
+  margin-left: auto;
+  font: 700 24px/1 var(--bch-font-sans);
+}
+.nj-lipatan details[open] > summary::after {
+  content: "−";
+}
+.nj-lipatan summary:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 /* Pembeda sejarah dan hikayat: bentuk garis dan kata, bukan warna saja. */
 .nj-kartu[data-hikayat="true"] {
   border-style: dashed;

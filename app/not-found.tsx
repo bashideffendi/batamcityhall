@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Halaman Tidak Ditemukan" };
 
 export default function NotFound() {
   return (
-    <div className="bch-page">
+    <div className="bch-page bch-baca">
       <p className="bch-kicker m-0">404</p>
       <h1 className="mt-2">Halaman Tidak Ditemukan</h1>
       <p className="bch-lede">Halaman ini tidak ada atau sudah pindah. Coba cari, atau mulai dari salah satu halaman ini.</p>

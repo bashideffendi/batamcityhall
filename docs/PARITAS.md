@@ -128,6 +128,7 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Rute baru Koridor 4 Trans Batam dan beritanya di `/jurnal/koridor-4-trans-batam-tanjung-uncang` — unit dan e2e, tayang 31 Des 2026
 - Rancang ulang "Editorial Clean" (29 Des 2026): susunan beranda dan menu berubah, tidak ada halaman atau alamat yang hilang; Makan Sekarang tambahan — unit dan e2e, tayang 29 Des 2026
 - Rancang ulang F6 sampai F10 (29 Des 2026): topik di Dari Media Lain, Rujukan dan Baca Juga di tulisan, tabel angka infografik, gambar bagikan; semuanya tambahan, tidak ada alamat atau fitur yang hilang — unit dan e2e, tayang 29 Des 2026
+- Audit situs (1 Jan 2027): daftar tempat makan tampil 24 per 24 dengan tombol Tampilkan, saringan dan peta tetap memuat semuanya; tidak ada alamat atau fitur lama yang hilang.
 - Ubin berwarna di beranda (29 Des 2026): hanya tampilan, tidak ada alamat atau fitur yang berubah — unit dan e2e
 - Tahap 1 perbaikan tampilan (29 Des 2026): kotak cari di beranda, kepala satu baris, acara mulai dari hari ini, tema peta ikut situs; tidak ada alamat yang berubah — unit dan e2e, tayang 29 Des 2026
 - Tampilan media (30 Des 2026): susunan, menu, dan gambar berubah di semua halaman; alamat dan fitur tetap. Tabel feri, teks lengkap peringatan, dan rincian rute dilipat, tidak dihapus. Judul media lain pindah dari beranda ke /berita — unit dan e2e, sudah tayang

@@ -2,7 +2,7 @@ import { kaidahJudul } from "@/lib/judul";
 import JsonLd from "@/components/site/JsonLd";
 import PembukaHalaman from "@/components/site/PembukaHalaman";
 import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
-import { salinanKecil } from "@/lib/gambar-kecil";
+import { salinanMini } from "@/lib/gambar-kecil";
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -45,7 +45,7 @@ function Baca({ slug, label }: { slug: string; label: string }) {
     <Link className="bk-baca" href={`/jurnal/${slug}`} prefetch={false}>
       {t.gambar && (
         // eslint-disable-next-line @next/next/no-img-element -- salinan kecilnya sudah disiapkan
-        <img src={salinanKecil(t.gambar) ?? t.gambar} alt="" width={104} height={69} loading="lazy" decoding="async" />
+        <img src={salinanMini(t.gambar) ?? t.gambar} alt="" width={104} height={69} loading="lazy" decoding="async" />
       )}
       <span>
         <small>{label}</small>

@@ -1,4 +1,6 @@
 import { expect, type Page } from "@playwright/test";
+import tulisanRepo from "../../data/jurnal/tulisan.json" with { type: "json" };
+import { LIPUTAN } from "../../lib/rubrik";
 import { BUTUH_SANDI, masukLewatForm, SANDI, test } from "./bantu";
 
 // Tes untuk rombak situs, November 2026: menu, pencarian, Food Court, Jurnal, Kartu Pos,
@@ -24,7 +26,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"];
-const RUBRIK = ["Berita", "Liputan", "Opini", "Infografik", "Dataset"];
+// Rubrik yang belum punya tulisan tidak tampil di menu (lib/rubrik.ts).
+const TERISI = new Set((tulisanRepo as { rubrik: string }[]).map((t) => t.rubrik));
+const RUBRIK = ["Berita", "Liputan", ...(TERISI.has("Opini") ? ["Opini"] : []), "Infografik", "Dataset"];
+const LIPUTAN_TERISI = LIPUTAN.map((r) => r.nama).filter((n) => TERISI.has(n));
 const teksBersih = (d: string[]) => d.map((t) => t.trim());
 
 /** Poster di deretan infografik tampil utuh: bandingannya sama dengan berkasnya, dan yang sebaris sama tinggi. */
@@ -120,7 +125,7 @@ test.describe("menu", () => {
     }
   });
 
-  test("layar lebar: dropdown Liputan berisi sepuluh rubrik dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
+  test("layar lebar: dropdown Liputan berisi rubrik yang punya tulisan, dan tulisan rubrik yang ditunjuk", async ({ page }, info) => {
     test.skip(info.project.name === "hp", "di ponsel Liputan membuka halamannya");
     const kartu = { href: "/jurnal/tulisan-uji", judul: "Judul Uji Kuliner", gambar: "/grafis/kecil/cerita-nongsa.webp" };
     await page.route("**/api/menu", (r) => r.fulfill({ json: { kuliner: [kartu] } }));
@@ -130,18 +135,8 @@ test.describe("menu", () => {
     await tombol.click();
     const panel = page.locator(".bch-menu-panel");
     await expect(panel).toBeVisible();
-    expect(teksBersih(await panel.locator(".rubrik a").allTextContents())).toEqual([
-      "Batam Arus Bawah",
-      "Sejarah",
-      "Asal-Usul",
-      "Ekonomi & Bisnis",
-      "Teknologi",
-      "Otomotif",
-      "Olahraga",
-      "Kuliner",
-      "Seni & Budaya",
-      "Musik & Film",
-    ]);
+    expect(LIPUTAN_TERISI.length).toBeGreaterThan(4);
+    expect(teksBersih(await panel.locator(".rubrik a").allTextContents())).toEqual(LIPUTAN_TERISI);
     await expect(panel).toContainText("Belum ada tulisan.");
     await panel.getByRole("link", { name: "Kuliner" }).hover();
     await expect(panel.getByRole("link", { name: "Judul Uji Kuliner" })).toHaveAttribute("href", "/jurnal/tulisan-uji");
@@ -155,8 +150,8 @@ test.describe("menu", () => {
     await page.mouse.click(20, 700);
     await expect(panel).toBeHidden();
     await tombol.click();
-    await panel.getByRole("link", { name: "Otomotif" }).click();
-    await expect(page).toHaveURL(/\/liputan\/otomotif$/);
+    await panel.getByRole("link", { name: "Teknologi" }).click();
+    await expect(page).toHaveURL(/\/liputan\/teknologi$/);
     await expect(panel).toBeHidden();
   });
 
@@ -167,7 +162,7 @@ test.describe("menu", () => {
     await page.locator(".bch-menu").getByRole("link", { name: "Liputan", exact: true }).click();
     await expect(page).toHaveURL(/\/liputan$/);
     await expect(page.locator(".bch-menu-panel:visible")).toHaveCount(0);
-    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(11);
+    await expect(page.locator('nav.bch-submenu[aria-label="Liputan"] a')).toHaveCount(LIPUTAN_TERISI.length + 1);
   });
 
   test("rubrik yang belum punya tulisan tetap terbuka, dengan keterangan dan tanpa indeks", async ({ page }) => {
@@ -253,7 +248,7 @@ test.describe("menu", () => {
 test.describe("kotak cari di beranda", () => {
   test("kotak cari ada di Jelajahi Batam dan membuka hasilnya", async ({ page }) => {
     await page.goto("/");
-    const kotak = page.locator('section[aria-labelledby="mx-jelajahi"]').getByRole("searchbox", { name: "Cari tempat, makanan, atau layanan" });
+    const kotak = page.locator('section[aria-labelledby="mx-jelajahi"]').getByRole("searchbox", { name: "Cari tulisan, tempat, atau makanan" });
     await expect(kotak).toBeVisible();
     await kotak.fill("masjid agung");
     await kotak.press("Enter");
@@ -264,7 +259,7 @@ test.describe("kotak cari di beranda", () => {
 
   test("tombol Cari juga bekerja, dan tanpa JavaScript formulirnya menuju /cari", async ({ page, browser }) => {
     await page.goto("/");
-    await page.getByRole("searchbox", { name: "Cari tempat, makanan, atau layanan" }).fill("feri");
+    await page.getByRole("searchbox", { name: "Cari tulisan, tempat, atau makanan" }).fill("feri");
     await page.locator(".mx-cari").getByRole("button", { name: "Cari" }).click();
     await expect(page).toHaveURL(/\/cari\?q=feri$/);
     const tanpaJs = await browser.newContext({ javaScriptEnabled: false });
@@ -316,6 +311,36 @@ test.describe("pencarian /cari", () => {
   test('"food court" menemukan halamannya', async ({ page }) => {
     const hasil = await cari(page, "food court");
     await expect(hasil.locator('a[href="/makan/food-court"]')).toBeVisible();
+  });
+
+  test("tulisan, infografik, dan halaman di dalam bagian ikut ditemukan", async ({ page }) => {
+    const ada: [kata: string, alamat: string][] = [
+      ["haiku", "/jurnal/klub-haiku-rempang"],
+      ["roti kirai", "/infografik/dari-adonan-encer-menjadi-roti-kirai"],
+      ["koridor 7", "/jalan/trans-batam/k7"],
+      ["jadwal feri", "/jalan/feri"],
+      ["paspor", "/jalan/feri/panduan"],
+    ];
+    for (const [kata, alamat] of ada) {
+      const hasil = await cari(page, kata);
+      await expect(hasil.locator(`a[href="${alamat}"]`), kata).toBeVisible({ timeout: 15_000 });
+    }
+  });
+
+  test('"nasi" tidak menemukan kata yang hanya memuatnya di tengah, dan sisa hasil bisa ditampilkan', async ({ page }) => {
+    const hasil = await cari(page, "nasi");
+    const tempat = hasil.locator('section[aria-label="Tempat"]');
+    await expect(tempat.locator("li")).toHaveCount(30, { timeout: 15_000 });
+    await tempat.getByRole("button", { name: "Tampilkan Lainnya" }).click();
+    await expect.poll(() => tempat.locator("li").count()).toBeGreaterThan(30);
+    expect((await tempat.locator("li").allTextContents()).filter((t) => /internasional/i.test(t) && !/\bnasi/i.test(t))).toEqual([]);
+  });
+
+  test("tanpa kata, contoh pencarian tampil dan bisa ditekan", async ({ page }) => {
+    await page.goto("/cari");
+    await page.getByRole("button", { name: "Koridor 7" }).click();
+    await expect(page).toHaveURL(/\/cari\?q=Koridor\+7$/);
+    await expect(page.locator('.bch-cari-hasil a[href="/jalan/trans-batam/k7"]')).toBeVisible({ timeout: 15_000 });
   });
 
   test("kata yang tidak ada tidak menghasilkan tautan palsu", async ({ page }) => {

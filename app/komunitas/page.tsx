@@ -4,14 +4,14 @@ import Link from "next/link";
 import PembukaBagian from "@/components/site/PembukaBagian";
 import { IkonInstagram } from "@/components/site/TautanInstagram";
 import { daftarKomunitas } from "@/features/konten/baca";
-import { bagianDari, KIRIMAN_AKTIF } from "@/lib/site";
+import { KIRIMAN_AKTIF } from "@/lib/site";
 import "@/features/komunitas/komunitas.css";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Komunitas di Batam",
-  description: bagianDari("komunitas").lede,
+  description: "Komunitas di Batam, dari permainan papan, buku, jazz, dan skateboard sampai film dan teater, dengan akun Instagram masing-masing.",
 };
 
 export default async function HalamanKomunitas() {

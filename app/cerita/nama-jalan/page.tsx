@@ -16,6 +16,7 @@ import {
   TOKOH,
 } from "@/features/nama-jalan/data";
 import DiagramRelasi from "@/features/nama-jalan/DiagramRelasi";
+import BukaLipatan from "@/features/sejarah/BukaLipatan";
 import PetaNamaJalan from "@/features/nama-jalan/PetaNamaJalan";
 import "@/features/kampung-tua/kampung-tua.css";
 import "@/features/nama-jalan/nama-jalan.css";
@@ -39,7 +40,7 @@ export default function NamaJalan() {
       <nav className="bch-sub-nav" aria-label="Bagian halaman">
         <a href="#peta">Peta</a>
         <a href="#tokoh">Tokoh</a>
-        <a href="#penamaan">Daftar Nama Tempat</a>
+        <a href="#daftar-nama">Daftar Nama Tempat</a>
         <a href="#relasi">Silsilah</a>
         <a href="#penetapan">Penamaan Resmi</a>
         <a href="#bacaan">Bacaan</a>
@@ -65,7 +66,13 @@ export default function NamaJalan() {
         <p className="bch-measure">
           Daftar ruas jalan berasal dari rilis Dishub 2011. Sebagian nama mungkin sudah berganti.
         </p>
-        <div className="bch-table-wrap mt-3">
+        <div className="nj-lipatan">
+        <details id="daftar-nama">
+          <summary>
+            <h3>Lihat Daftarnya</h3>
+            <span>{PENAMAAN.length} nama</span>
+          </summary>
+        <div className="bch-table-wrap">
           <table className="bch-table bch-tabel-tumpuk bch-tabel-padat" data-tabel-penamaan>
             <thead>
               <tr>
@@ -101,6 +108,8 @@ export default function NamaJalan() {
               ))}
             </tbody>
           </table>
+        </div>
+        </details>
         </div>
       </section>
 
@@ -150,6 +159,7 @@ export default function NamaJalan() {
           </p>
         )}
       </section>
+      <BukaLipatan />
     </div>
   );
 }

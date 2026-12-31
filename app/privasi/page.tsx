@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import AkunResmi from "@/components/site/AkunResmi";
 import { modeKiriman } from "@/features/tukang/mode";
 
 export const metadata: Metadata = {
@@ -14,12 +15,28 @@ const KEADAAN = {
   mati: "Formulir kiriman belum aktif. Saat ini kami belum menyimpan kiriman apa pun.",
 } as const;
 
+/** Selama formulir belum aktif, permintaan hanya bisa lewat akun resmi. */
+function CaraMeminta({ mode }: { mode: keyof typeof KEADAAN }) {
+  if (mode === "mati")
+    return (
+      <>
+        pesan ke <AkunResmi />
+      </>
+    );
+  return (
+    <>
+      <Link href="/koreksi?jenis=hapus_data">halaman koreksi</Link> atau pesan ke <AkunResmi />
+    </>
+  );
+}
+
 export default async function Privasi() {
   await connection();
+  const mode = modeKiriman();
   return (
     <div className="bch-page bch-baca">
       <h1>Kebijakan Privasi</h1>
-      <p className="bch-note">{KEADAAN[modeKiriman()]}</p>
+      <p className="bch-note">{KEADAAN[mode]}</p>
       <div className="bch-prose">
         <h2>Berlaku untuk Semua Pengunjung</h2>
         <ul>
@@ -87,15 +104,14 @@ export default async function Privasi() {
           <li>Yang disimpan hanya alamat email dan tanggal berlangganan.</li>
           <li>Email hanya dipakai untuk mengirim newsletter Barelang.co. Tidak dijual dan tidak dibagikan.</li>
           <li>
-            Untuk berhenti, balas newsletternya atau kirim permintaan lewat{" "}
-            <Link href="/koreksi?jenis=hapus_data">halaman koreksi</Link>, dan alamatmu dihapus.
+            Untuk berhenti, balas newsletternya atau kirim permintaan lewat <CaraMeminta mode={mode} />, dan alamatmu
+            dihapus.
           </li>
         </ul>
 
         <h2>Menghapus atau Mengoreksi Data</h2>
         <p>
-          Kirim permintaan lewat <Link href="/koreksi?jenis=hapus_data">halaman koreksi</Link> dan tulis kontak yang
-          dulu kamu pakai supaya kami dapat memastikan data itu milikmu. Bila memakai lebih dari satu kontak, kirim satu
+          Kirim permintaan lewat <CaraMeminta mode={mode} /> dan tulis kontak yang dulu kamu pakai supaya kami dapat memastikan data itu milikmu. Bila memakai lebih dari satu kontak, kirim satu
           permintaan untuk tiap kontak. Moderator mengerjakannya secara manual sehingga permintaan tidak langsung
           selesai.
         </p>
