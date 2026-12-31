@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ConditionsResponse, ForecastResponse, PeringatanResponse } from "@/features/langit-laut/lib/api-types";
 import {
@@ -17,7 +16,7 @@ import { saveData } from "@/features/langit-laut/lib/client";
 import { SUMBER_GELOMBANG, type SumberGelombang } from "@/features/langit-laut/lib/copernicus";
 import { ikonHujan, latarCuaca } from "@/features/langit-laut/lib/ikon-cuaca";
 import { readInitialState } from "@/features/langit-laut/lib/initial-state";
-import { aktifPada, kalimatPeringatan } from "@/features/langit-laut/lib/peringatan-cuaca";
+import { aktifPada, kalimatPeringatan, ringkasPeringatan } from "@/features/langit-laut/lib/peringatan-cuaca";
 import { currentSlot } from "@/features/langit-laut/lib/perairan";
 import { PREF, bmkgBaruGagal, catatBmkgGagal, readPref, readRainOpacity, writePref } from "@/features/langit-laut/lib/prefs";
 import { VIEW_KEYS, defaultViewFor, type Mode, type ViewKey } from "@/features/langit-laut/lib/radar";
@@ -47,6 +46,7 @@ import { useSiteTheme } from "@/components/site/useSiteTheme";
 import CctvLayer from "./CctvLayer";
 import CctvPlayer from "./CctvPlayer";
 import { IconWarn } from "./icons";
+import { PitaPeringatan } from "./PitaPeringatan";
 import IosInstallHint from "./IosInstallHint";
 import KecamatanLayer, { TempatLayer } from "./KecamatanLayer";
 import LandMask from "./LandMask";
@@ -348,7 +348,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
   // Peringatan dini: poligon selalu digambar; kalimat di panel mengikuti cakupan yang dipilih.
   const cuacaAktif = useMemo(() => aktifPada(cuaca.data?.peringatan, now), [cuaca.data, now]);
   const cuacaSorot = scope === "batam" ? cuacaAktif.find((p) => p.batam.length > 0) : cuacaAktif[0];
-  const cuacaKalimat = cuacaSorot ? `Peringatan dini: ${kalimatPeringatan(cuacaSorot, now)}` : "";
+  const cuacaKalimat = cuacaSorot ? kalimatPeringatan(cuacaSorot, now) : "";
   const statRadar = statusRadar(rv.latestAge);
   const nadaRadar = statRadar === "Langsung" ? "ok" : statRadar === "Tertunda" ? "caution" : "danger";
   const jamRadar = rv.current?.time ?? "";
@@ -358,7 +358,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
 
   // Pembaca layar: hanya keadaan terbaru (bukan tiap frame animasi atau geseran).
   const liveText =
-    mode === "hujan" ? [cuacaKalimat, rain.live].filter(Boolean).join(" ") : mode === "ombak" ? ombak.live : "";
+    mode === "hujan" ? [cuacaKalimat && `Peringatan dini: ${cuacaKalimat}`, rain.live].filter(Boolean).join(" ") : mode === "ombak" ? ombak.live : "";
 
   const onShare = () => {
     const q = applyStateParams(new URLSearchParams(), mode, view, activeCam).toString();
@@ -451,13 +451,10 @@ export default function RadarMap({ mode }: { mode: Mode }) {
           {kartu}
           {mode === "hujan" && <p className="cu-asal">Sumber: Meteorological Service Singapore</p>}
           {mode === "cctv" && <p className="cu-asal">Sumber: Matanya Batam</p>}
-          {mode === "hujan" && cuacaKalimat && (
-            <p className="cu-peringatan" data-peringatan-cuaca>
-              <Link href="/cuaca/peringatan" prefetch={false}>
-                <IconWarn />
-                <span>{cuacaKalimat}</span>
-              </Link>
-            </p>
+          {mode === "hujan" && cuacaSorot && (
+            <div data-peringatan-cuaca>
+              <PitaPeringatan ringkas={ringkasPeringatan(cuacaSorot, now)} />
+            </div>
           )}
           {peringatanGelombang && (
             <p className="cu-peringatan" data-peringatan-gelombang>

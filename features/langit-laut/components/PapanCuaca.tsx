@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import IkonKomik from "@/components/site/IkonKomik";
 import PetaHariIni from "@/features/hari-ini/PetaHariIni";
 import { useRadarKini } from "@/features/hari-ini/useRadarKini";
@@ -19,7 +18,7 @@ import { currentSlot } from "@/features/langit-laut/lib/perairan";
 import { statusUntukBatam } from "@/features/langit-laut/lib/peringatan-cuaca";
 import { arahLengkap, fmtM, forecastStrip, kalimatHujan, ktToKmh, rainLevel, statusRadar, titleCase } from "@/features/langit-laut/lib/status";
 import { kategoriUdara, type UdaraResponse } from "@/features/langit-laut/lib/udara";
-import { IconWarn } from "./icons";
+import { PitaPeringatan } from "./PitaPeringatan";
 import StripPrakiraan from "./panel/StripPrakiraan";
 import UbinAngka, { type Ubin } from "./panel/UbinAngka";
 
@@ -93,12 +92,7 @@ export default function PapanCuaca() {
 
   return (
     <div className="pc-halaman">
-      {status.jenis === "aktif" && (
-        <Link className="pc-pita" href="/cuaca/peringatan" prefetch={false}>
-          <IconWarn />
-          <span>Peringatan dini: {status.teks}</span>
-        </Link>
-      )}
+      {status.jenis === "aktif" && <PitaPeringatan ringkas={status.ringkas} />}
       <div className="pc-atas">
         <section className="pc-utama" data-latar={kini?.latar ?? "netral"} data-saat-ini aria-label="Keadaan Sekarang">
           <IkonKomik nama={kini?.ikon ?? "berawan"} ukuran={240} className="pc-utama-ikon" />

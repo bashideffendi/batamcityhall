@@ -10,6 +10,10 @@ Permintaan pemilik. Ditayangkan 31 Desember 2026.
 - Halaman koridor memuat sepuluh titik yang diumumkan dan ujung Sekupang, dengan catatan bahwa halte lain dan jam rute baru belum diumumkan. Jumlah halte lama (69) dan tautan ke Pelabuhan Sagulung dihapus.
 - Peta Bus dan garis draf di Jelajahi Peta memakai jalan baru lewat Jl. Brigjen Katamso.
 
+## 2026-12-31 · Kotak Peringatan Dini dirapikan
+
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Kalimat panjangnya dipecah: "Peringatan Dini" dan jam berlakunya di baris atas, jenis bahaya paling besar, lalu kecamatannya. Berlaku di Radar Hujan, Cuaca, dan beranda. Seluruh kotak tetap menuju halaman Peringatan Dini. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 42.
+
 ## 2026-12-31 · Situs terbuka untuk Google
 
 Permintaan pemilik.
