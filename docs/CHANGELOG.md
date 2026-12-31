@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Citra radar tidak lagi gagal sesaat sesudah situs diperbarui
 
-Sesudah penayangan 31 Desember 2026, sebagian citra radar dijawab 502 selama server baru menyala. Permintaan perbaikan dari pemilik.
+Sesudah penayangan 31 Desember 2026, sebagian citra radar dijawab 502 selama server baru menyala. Permintaan perbaikan dari pemilik, ditayangkan pada hari yang sama.
 
 - Server menunggu unduhan citra yang sedang berjalan sebelum mulai menghaluskan, paling lama tiga detik per citra (`app/api/radar-citra/[ts]/route.ts`). Sebelumnya penghalusan menahan unduhan lain sampai kehabisan waktu. Pada tiruan server lambat, citra yang berhasil naik dari 8—9 menjadi 30 dari 30.
 - Halaman mencoba lagi sendiri citra yang gagal sesudah 5 dan 15 detik, tidak menunggu pembaruan dua menit berikutnya.
