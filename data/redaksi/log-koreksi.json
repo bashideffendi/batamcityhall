@@ -1,6 +1,12 @@
 [
   {
     "tanggal": "2026-12-31",
+    "halaman": "/cerita/kampung-tua",
+    "judul": "Kampung Tua",
+    "uraian": "Titik di peta sebelumnya perkiraan kasar, dan 14 di antaranya jatuh di laut. Sekarang tiap titik memakai letak kampung, masjid, atau kantor lurah yang tercatat di peta, dan masih berlabel perkiraan. Pasir Panjang dan Sungai Raya tidak lagi diberi titik karena letaknya belum ditemukan di sumber mana pun."
+  },
+  {
+    "tanggal": "2026-12-31",
     "halaman": "/dataset",
     "judul": "Dataset",
     "uraian": "Jumlah dataset sebelumnya ditulis 938, padahal 147 di antaranya salinan yang judul dan isinya sama persis. Sekarang tiap dataset tampil sekali, jadi jumlahnya 791. Sebanyak 77 dataset yang masuk tema yang keliru juga dipindahkan, misalnya produksi padi yang tadinya ada di Kesehatan."

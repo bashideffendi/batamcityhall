@@ -1,6 +1,12 @@
 "use client";
 
-import { Map as MapLibre, Marker, type ErrorEvent } from "maplibre-gl";
+import {
+  Map as MapLibre,
+  Marker,
+  type ErrorEvent,
+  type ExpressionSpecification,
+  type StyleSpecification,
+} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { IkonLingkaran, svgPenanda } from "@/components/map/icons";
 import { WARNA } from "@/features/peta/gambar-penanda";
@@ -9,7 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
 import { pasangGlobalPeta, webglAda } from "@/features/peta/global";
 import ItikBerbaris from "@/features/peta/ItikBerbaris";
-import { baseStyle, MAP_BOUNDS, SOURCE_ID, } from "@/features/peta/style";
+import { baseStyle, MAP_BOUNDS, type MapTheme, SOURCE_ID } from "@/features/peta/style";
 import { usePandangan } from "@/features/peta/usePandangan";
 import { readTheme } from "@/lib/theme";
 import type { LapisanId, PenandaKampung } from "./data";
@@ -30,6 +36,28 @@ const TEKS_PETA = {
   "CooperativeGesturesHandler.MacHelpText": "Tekan ⌘ sambil menggulir untuk memperbesar peta",
   "CooperativeGesturesHandler.MobileHelpText": "Geser dengan dua jari untuk menggerakkan peta",
 };
+
+/** Peta dasar juga menulis nama sebagian kampung tepat di titiknya. Namanya diturunkan supaya tidak tertutup penanda. */
+function gayaKampung(theme: MapTheme): StyleSpecification {
+  const gaya = baseStyle(theme, window.location.origin);
+  const kampung = ["==", ["slice", ["coalesce", ["get", "name"], ""], 0, 7], "Kampung"];
+  const turun = (em: number) => ["case", kampung, ["literal", [0, em]], ["literal", [0, 0]]];
+  return {
+    ...gaya,
+    layers: gaya.layers.map((l) =>
+      l.id === "places_subplace" && l.type === "symbol"
+        ? {
+            ...l,
+            layout: {
+              ...l.layout,
+              "text-anchor": ["case", kampung, "top", "center"] as unknown as ExpressionSpecification,
+              "text-offset": ["step", ["zoom"], turun(1.2), ZOOM_TANDA_PENUH, turun(2)] as unknown as ExpressionSpecification,
+            },
+          }
+        : l,
+    ),
+  };
+}
 
 /** Tombol penanda gaya A: ikon kampung; garis putus-putus bila lokasinya perkiraan (PEDOMAN 5.4). */
 const ZOOM_TANDA_PENUH = 12;
@@ -65,7 +93,7 @@ export default function PetaKampungTua({ penanda, lapisan }: { penanda: PenandaK
     pasangGlobalPeta();
     const m = new MapLibre({
       container: el,
-      style: baseStyle(readTheme(), window.location.origin),
+      style: gayaKampung(readTheme()),
       bounds: TAMPILAN_DARATAN,
       fitBoundsOptions: { padding: 24 },
       maxBounds: MAP_BOUNDS,
@@ -104,7 +132,7 @@ export default function PetaKampungTua({ penanda, lapisan }: { penanda: PenandaK
   }, []);
 
   useEffect(() => {
-    map?.setStyle(baseStyle(theme, window.location.origin));
+    map?.setStyle(gayaKampung(theme));
   }, [map, theme]);
 
   const tampil = useMemo(() => penanda.filter((p) => aktif.has(p.lapisan)), [penanda, aktif]);

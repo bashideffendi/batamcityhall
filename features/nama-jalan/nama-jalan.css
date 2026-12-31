@@ -22,6 +22,126 @@
   font-size: var(--bch-text-body);
 }
 
+/* Peta jalan. Warna tiap jalan dari data/tokoh/jalan.json (--t terang, --g gelap), sama dengan garisnya di peta. */
+.nj-peta {
+  height: min(70dvh, 42rem);
+  margin-top: var(--bch-space-4);
+  border: var(--bch-stroke-base) solid var(--bch-rule);
+  scroll-margin-top: var(--bch-space-3);
+}
+.nj-kanvas {
+  position: absolute;
+  inset: 0;
+}
+.nj-warna {
+  flex: none;
+  width: 22px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--t);
+}
+:root[data-theme="dark"] .nj-warna {
+  background: var(--g);
+}
+@media (min-width: 641px) {
+  .nj-kartu-jalan {
+    width: min(20rem, calc(100% - 2rem));
+  }
+}
+/* Pulau Batam lebih lebar daripada tinggi: di ponsel petanya hampir persegi supaya tidak berisi laut kosong. */
+@media (max-width: 640px) {
+  .nj-peta {
+    height: 27rem;
+  }
+  /* Pojok kiri atas selalu laut; di kanan bawah tombolnya menutupi nama jalan dan tertutup kartu. */
+  .nj-peta .peta-zoom {
+    top: var(--bch-space-3);
+    right: auto;
+    bottom: auto;
+    left: var(--bch-space-3);
+  }
+}
+.nj-kartu-jalan .peta-kartu-tutup {
+  float: right;
+}
+.nj-kartu-jalan h3 {
+  margin: 0;
+  font-size: var(--bch-text-h3);
+  line-height: 1.25;
+}
+.nj-kartu-jalan h3 .nj-warna {
+  display: block;
+  width: 44px;
+  margin-bottom: var(--bch-space-2);
+}
+.nj-kartu-tokoh {
+  margin: var(--bch-space-2) 0 0;
+  font-weight: 600;
+}
+.nj-kartu-ringkas {
+  margin: var(--bch-space-1) 0 var(--bch-space-2);
+}
+/* 34 jalan dan tombol Semua Jalan selalu memenuhi baris: 2, 3, 4, atau 5 kolom tanpa petak kosong. */
+.nj-jalan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bch-space-2);
+  margin: var(--bch-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nj-jalan-semua {
+  grid-column: span 2;
+}
+.nj-jalan button {
+  display: flex;
+  align-items: center;
+  gap: var(--bch-space-2);
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: var(--bch-space-1) var(--bch-space-3);
+  border: 1px solid var(--bch-rule);
+  border-radius: var(--bch-radius-1);
+  background: none;
+  color: var(--bch-ink);
+  font: inherit;
+  font-size: var(--bch-text-small);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.nj-jalan-semua button {
+  justify-content: center;
+}
+.nj-jalan button:hover {
+  border-color: var(--bch-ink);
+}
+.nj-jalan button[aria-pressed="true"] {
+  border-color: var(--bch-ink);
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+}
+@media (min-width: 640px) {
+  .nj-jalan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .nj-jalan {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .nj-jalan {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .nj-jalan-semua {
+    grid-column: auto;
+  }
+}
+
 /* Diagram */
 .nj-graf-kisi {
   display: grid;

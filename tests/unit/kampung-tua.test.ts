@@ -96,18 +96,50 @@ describe("kartu kampung", () => {
 });
 
 describe("penanda peta", () => {
-  it("kampung tanpa koordinat tidak dirender, enam entri", () => {
+  it("kampung tanpa koordinat tidak dirender, empat entri", () => {
     const tanpa = KAMPUNG.filter((k) => !titikKampung(k)).map((k) => k.id);
     expect(tanpa.sort()).toEqual([
-      "kt-air-raja",
       "kt-seranggong",
-      "rg-air-lingka",
-      "rg-kampung-baru",
-      "rg-sijantung",
+      "rg-pasir-panjang",
+      "rg-sungai-raya",
       "rg-tanjung-pengapit",
     ]);
-    expect(daftarPenanda()).toHaveLength(50);
-    expect(labelLokasi(kampungPerId.get("kt-air-raja")!)).toBeNull();
+    expect(daftarPenanda()).toHaveLength(52);
+    expect(labelLokasi(kampungPerId.get("kt-seranggong")!)).toBeNull();
+  });
+
+  // Sampai 31 Des 2026 ada 14 titik di laut. Kampung pesisir boleh sedikit di luar batas kecamatan yang disederhanakan.
+  it("tidak ada kampung di laut", () => {
+    const { features } = JSON.parse(readFileSync("data/wilayah/kecamatan-kepri.geojson", "utf8")) as {
+      features: { geometry: { type: string; coordinates: number[][][] | number[][][][] } }[];
+    };
+    const cincin = features.flatMap((f) =>
+      f.geometry.type === "Polygon" ? [(f.geometry.coordinates as number[][][])[0]] : (f.geometry.coordinates as number[][][][]).map((p) => p[0]),
+    );
+    const didalam = (x: number, y: number, r: number[][]) => {
+      let ya = false;
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const [xi, yi] = r[i];
+        const [xj, yj] = r[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ya = !ya;
+      }
+      return ya;
+    };
+    const jarak = (x: number, y: number, r: number[][]) => {
+      let d = Infinity;
+      for (let i = 1; i < r.length; i++) {
+        const [ax, ay] = r[i - 1];
+        const [bx, by] = r[i];
+        const p = (bx - ax) ** 2 + (by - ay) ** 2;
+        const t = p ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / p)) : 0;
+        d = Math.min(d, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
+      }
+      return d * 111_320;
+    };
+    for (const p of daftarPenanda()) {
+      const m = cincin.some((r) => didalam(p.lng, p.lat, r)) ? 0 : Math.min(...cincin.map((r) => jarak(p.lng, p.lat, r)));
+      expect(m, `${p.id} ${Math.round(m)} m dari darat`).toBeLessThan(300);
+    }
   });
 
   it("semua koordinat masih perkiraan dan tidak diaku terverifikasi", () => {

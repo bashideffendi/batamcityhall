@@ -2,6 +2,7 @@
 // tokoh.json dan penamaan.json memuat catatan penyusun: yang tampil ke warga lewat fungsi di sini.
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import jalanRaw from "@/data/tokoh/jalan.json";
 import penamaanRaw from "@/data/tokoh/penamaan.json";
 import relasiRaw from "@/data/tokoh/relasi.json";
 import tokohRaw from "@/data/tokoh/tokoh.json";
@@ -351,6 +352,33 @@ export const PENAMAAN: Penamaan[] = penamaanRaw.map((p) => {
     tempat: tempat ? { id: tempat.id, nama: tempat.nama, lat: tempat.lat } : null,
   };
 });
+
+/** Jalan yang garisnya ada di OpenStreetMap, untuk peta. Garisnya sendiri dimuat bersama petanya di browser. */
+export type JalanPeta = {
+  id: string;
+  nama: string;
+  terang: string;
+  gelap: string;
+  tokohId: string;
+  tokohNama: string;
+  ringkasan: string;
+};
+
+export const JALAN_PETA: JalanPeta[] = jalanRaw.jalan
+  .map(({ id, terang, gelap }) => {
+    const p = PENAMAAN.find((x) => x.id === id);
+    if (!p) throw new Error(`jalan.json: ${id} tidak ada di penamaan.json`);
+    return {
+      id,
+      nama: p.nama.replace(/^Jl\. /, ""),
+      terang,
+      gelap,
+      tokohId: p.tokohId,
+      tokohNama: p.tokohNama,
+      ringkasan: tokohPerId.get(p.tokohId)?.ringkasan ?? "",
+    };
+  })
+  .sort((a, b) => a.nama.localeCompare(b.nama, "id"));
 
 export const penamaanTokoh = (id: string) => PENAMAAN.filter((p) => p.tokohId === id);
 

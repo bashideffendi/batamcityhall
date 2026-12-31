@@ -41,16 +41,16 @@ test.describe("Kampung Tua", () => {
     await page.goto("/cerita/kampung-tua");
     const peta = page.locator('.peta[data-peta="kampung-tua"]');
     await expect(peta).toHaveAttribute("data-status", "siap", { timeout: 60_000 });
-    await expect(peta).toHaveAttribute("data-penanda-tampil", "35");
-    await expect(peta.locator(".kt-penanda")).toHaveCount(35);
-    await expect(peta.locator('.kt-penanda[data-jenis="perkiraan"] svg')).toHaveCount(35);
+    await expect(peta).toHaveAttribute("data-penanda-tampil", "36");
+    await expect(peta.locator(".kt-penanda")).toHaveCount(36);
+    await expect(peta.locator('.kt-penanda[data-jenis="perkiraan"] svg')).toHaveCount(36);
 
     await page.getByRole("checkbox", { name: /Rempang dan Galang/ }).check();
-    await expect(peta).toHaveAttribute("data-penanda-tampil", "47");
+    await expect(peta).toHaveAttribute("data-penanda-tampil", "49");
     await page.getByRole("checkbox", { name: /Situs dan Kampung Lama/ }).check();
-    await expect(peta).toHaveAttribute("data-penanda-tampil", "50");
+    await expect(peta).toHaveAttribute("data-penanda-tampil", "52");
     await page.getByRole("checkbox", { name: /Daratan Batam/ }).uncheck();
-    await expect(peta).toHaveAttribute("data-penanda-tampil", "15");
+    await expect(peta).toHaveAttribute("data-penanda-tampil", "16");
     await expect(peta.locator('.kt-penanda[data-kampung="kt-jabi"]')).toHaveCount(0);
 
     const penanda = peta.locator('.kt-penanda[data-kampung="rg-sembulang"]');
@@ -255,6 +255,41 @@ test.describe("Siapa di Balik Nama Jalan", () => {
     await expect(page.getByText("Kami belum punya sumber biografi")).toHaveCount(0);
     await expect(page.getByText("Sumber belum tercatat.")).toHaveCount(0);
     await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
+  });
+
+  test("peta jalan: pilih dari daftar, kartu menaut ke tokohnya, lalu kembali ke semua jalan", async ({ page }) => {
+    await page.goto("/cerita/nama-jalan");
+    const peta = page.locator('[data-peta="nama-jalan"]');
+    await expect(peta).toHaveAttribute("data-status", "siap", { timeout: 60_000 });
+    await expect(peta).toHaveAttribute("data-garis", "34");
+    await expect(page.locator("[data-daftar-jalan] [data-jalan]")).toHaveCount(34);
+    const semua = page.getByRole("button", { name: "Semua Jalan" });
+    await expect(semua).toHaveAttribute("aria-pressed", "true");
+
+    await page.locator('[data-jalan="p31"]').click();
+    await expect(page.locator('[data-jalan="p31"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(semua).toHaveAttribute("aria-pressed", "false");
+    const kartu = page.getByRole("complementary", { name: "Jalan Hang Tuah" });
+    await expect(kartu).toBeInViewport();
+    await expect(kartu.getByRole("link", { name: "Baca Kisahnya" })).toHaveAttribute("href", "/cerita/nama-jalan/hang_tuah");
+    expect((await new AxeBuilder({ page }).include("#peta").analyze()).violations.map((v) => v.id)).toEqual([]);
+
+    await page.getByRole("button", { name: "Tutup kartu" }).focus();
+    await page.keyboard.press("Escape");
+    await expect(kartu).toHaveCount(0);
+    await expect(semua).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("daftar jalan tidak menyisakan petak kosong", async ({ page }) => {
+    for (const lebar of [360, 700, 1000, 1280]) {
+      await page.setViewportSize({ width: lebar, height: 800 });
+      await page.goto("/cerita/nama-jalan");
+      const sisa = await page.locator("[data-daftar-jalan]").evaluate((ul) => {
+        const akhir = ul.lastElementChild!.getBoundingClientRect();
+        return Math.round(ul.getBoundingClientRect().right - akhir.right);
+      });
+      expect(sisa, `${lebar} px`).toBeLessThanOrEqual(1);
+    }
   });
 
   test("simpul diagram bisa dicapai keyboard", async ({ page }) => {

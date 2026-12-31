@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-31 · Peta nama jalan dan titik kampung tua
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 40 dan 41.
+
+- `/cerita/nama-jalan` dibuka dengan Peta Jalan: 34 jalan bernama tokoh, masing-masing satu warna, dengan daftar jalan sewarna di bawahnya. Memilih jalan mendekatkan peta dan membuka kartu tokohnya. Garisnya dari OpenStreetMap (`tools/nama_jalan/ambil_jalan.py`, `data/tokoh/jalan.json`).
+- Tujuh jalan belum ada garisnya di OpenStreetMap dan tetap di Daftar Nama Tempat: Temenggung Abdul Jamal, Raja Maimunah, Laksamana, Raja Ali Kelana, Hang Lekir, Dang Anom, dan Batin Bidin.
+- Titik 53 kampung tua dicocokkan ulang dengan nama tempat di OpenStreetMap, data Google Maps milik pemilik, dan data Rumah di Atas Air. Sebelumnya 14 titik jatuh di laut. Statusnya tetap Lokasi perkiraan.
+- Air Raja, Sijantung, Air Lingka, dan Kampung Baru kini ada di peta. Pasir Panjang dan Sungai Raya dilepas karena tidak ada sumber yang menunjukkan letaknya. Seranggong dan Tanjung Pengapit tetap tanpa titik.
+- Titik Pulau Rempang dan hunian relokasi Tanjung Banon juga dipindahkan dari laut ke darat.
+- Nama kampung di peta dasar diturunkan sedikit supaya tidak tertutup penanda.
+- Tes baru: tidak ada titik kampung di laut, garis jalan tidak mengambil jalan senama di Bintan, nama jalan terbaca di dua tema, dan daftar jalan selalu penuh satu baris.
+
 ## 2026-12-31 · Things to Do disusun ulang
 
 Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 39.

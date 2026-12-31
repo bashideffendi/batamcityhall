@@ -9,12 +9,14 @@ import {
   CATATAN_HIKAYAT,
   GARIS_TANPA_KARTU,
   GRUP_STATUS,
+  JALAN_PETA,
   KELOMPOK,
   PENAMAAN,
   PENAMAAN_RESMI,
   TOKOH,
 } from "@/features/nama-jalan/data";
 import DiagramRelasi from "@/features/nama-jalan/DiagramRelasi";
+import PetaNamaJalan from "@/features/nama-jalan/PetaNamaJalan";
 import "@/features/kampung-tua/kampung-tua.css";
 import "@/features/nama-jalan/nama-jalan.css";
 
@@ -35,12 +37,18 @@ export default function NamaJalan() {
         Ada {TOKOH.length} tokoh dan {PENAMAAN.length} nama tempat. Bertanda bintang garis berarti tokoh hikayat.
       </p>
       <nav className="bch-sub-nav" aria-label="Bagian halaman">
+        <a href="#peta">Peta</a>
         <a href="#tokoh">Tokoh</a>
         <a href="#penamaan">Daftar Nama Tempat</a>
         <a href="#relasi">Silsilah</a>
         <a href="#penetapan">Penamaan Resmi</a>
         <a href="#bacaan">Bacaan</a>
       </nav>
+
+      <section id="peta" className="nj-bagian bch-seksi-rapat" aria-labelledby="judul-peta">
+        <h2 id="judul-peta" className="bch-judul-seksi">Peta Jalan</h2>
+        <PetaNamaJalan jalan={JALAN_PETA} />
+      </section>
 
       <section id="tokoh" className="nj-bagian bch-seksi-rapat" aria-labelledby="judul-tokoh">
         <h2 id="judul-tokoh" className="bch-judul-seksi">Tokoh</h2>

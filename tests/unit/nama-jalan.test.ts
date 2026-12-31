@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import jalanRaw from "@/data/tokoh/jalan.json";
 import penamaanRaw from "@/data/tokoh/penamaan.json";
 import relasiRaw from "@/data/tokoh/relasi.json";
 import tokohRaw from "@/data/tokoh/tokoh.json";
@@ -7,6 +8,7 @@ import { TEMPAT } from "@/features/direktori/data";
 import {
   barisTokoh,
   CATATAN_HIKAYAT,
+  JALAN_PETA,
   penamaanTokoh,
   PENAMAAN,
   RELASI,
@@ -17,6 +19,8 @@ import {
   uraiProfil,
 } from "@/features/nama-jalan/data";
 import { GUGUS, H, LEBAR, W } from "@/features/nama-jalan/DiagramRelasi";
+import { gayaNamaJalan, kotakJalan, LAYER_KLIK, warnaNama } from "@/features/nama-jalan/peta-lapisan";
+import { baseStyle, MAP_BOUNDS, PALET } from "@/features/peta/style";
 
 // Kalimat yang ditujukan ke penyusun kartu. Tidak boleh sampai ke warga.
 const CATATAN_PENYUSUN =
@@ -156,6 +160,66 @@ describe("penamaan", () => {
 
   it("penamaanTokoh mengumpulkan semua nama", () => {
     expect(penamaanTokoh("engku_putri").map((p) => p.id)).toEqual(["p11", "p12", "p13", "pt02"]);
+  });
+});
+
+describe("peta jalan", () => {
+  const luminans = (hex: string) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const kontras = (a: string, b: string) => {
+    const [x, y] = [luminans(a), luminans(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+
+  it("34 jalan, semuanya jenis jalan yang ada di daftar", () => {
+    expect(JALAN_PETA).toHaveLength(34);
+    expect(new Set(JALAN_PETA.map((j) => j.id)).size).toBe(34);
+    for (const j of JALAN_PETA) {
+      expect(PENAMAAN.find((p) => p.id === j.id)?.jenis, j.id).toBe("Jalan");
+      expect(j.nama, j.id).not.toMatch(/^(Jl|Jalan)\b/);
+      expect(j.ringkasan, j.id).not.toBe("");
+      expect(tokohPerId.has(j.tokohId), j.id).toBe(true);
+    }
+  });
+
+  it("tiap jalan punya warna sendiri di dua tema", () => {
+    expect(new Set(JALAN_PETA.map((j) => j.terang)).size).toBe(34);
+    expect(new Set(JALAN_PETA.map((j) => j.gelap)).size).toBe(34);
+  });
+
+  it("garisnya di Batam, Rempang, atau Galang, bukan jalan senama di Bintan", () => {
+    const [[barat, selatan], [timur, utara]] = MAP_BOUNDS as [[number, number], [number, number]];
+    for (const j of jalanRaw.jalan) {
+      const [[x1, y1], [x2, y2]] = kotakJalan(j);
+      expect(x1 > barat && x2 < timur && y1 > selatan && y2 < utara, j.id).toBe(true);
+      expect(x2 > 104.19 && y2 > 0.98, j.id).toBe(false);
+    }
+  });
+
+  it("nama jalan terbaca di dua tema", () => {
+    for (const j of jalanRaw.jalan) {
+      expect(kontras(warnaNama(j, "light"), PALET.light.land), `${j.id} terang`).toBeGreaterThanOrEqual(4.5);
+      expect(kontras(warnaNama(j, "dark"), PALET.dark.land), `${j.id} gelap`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("nama jalan dan kawasan bawaan tidak ikut tampil", () => {
+    const gaya = gayaNamaJalan(baseStyle("light", "https://contoh.test"), {
+      theme: "light",
+      jalan: jalanRaw.jalan,
+      nama: new Map(JALAN_PETA.map((j) => [j.id, j.nama])),
+      pilih: "p31",
+    });
+    const id = gaya.layers.map((l) => l.id);
+    expect(id.filter((x) => /^(roads_labels|places_)/.test(x))).toEqual([]);
+    expect(new Set(id).size).toBe(id.length);
+    expect(id.at(-1)).toMatch(/^nj-/);
+    expect(id).toContain(LAYER_KLIK);
+    expect(Object.keys(gaya.sources)).toEqual(expect.arrayContaining(["nj-garis", "nj-nama"]));
   });
 });
 
