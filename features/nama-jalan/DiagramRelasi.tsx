@@ -211,7 +211,7 @@ export default function DiagramRelasi() {
           <Graf key={g.id} g={g} />
         ))}
       </div>
-      <h3 id="relasi-teks">Hubungan yang Sama dalam Teks</h3>
+      <h3 id="relasi-teks" className="mt-8">Hubungan yang Sama dalam Teks</h3>
       <ol className="nj-relasi" data-relasi-teks>
         {RELASI.map((r) => (
           <li key={r.id}>
