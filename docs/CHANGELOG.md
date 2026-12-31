@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 · Sumber kamera di halaman CCTV
+
+Permintaan pemilik. Belum ditayangkan. Halaman CCTV menulis "Sumber: Matanya Batam" di bawah kartu jawaban, sama seperti di Radar Hujan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
+
 ## 2026-12-31 · Peta nama jalan dan titik kampung tua
 
 Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 40 dan 41.

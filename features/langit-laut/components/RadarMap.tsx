@@ -450,6 +450,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
           <h1 className="sr-only">{JUDUL[mode]}</h1>
           {kartu}
           {mode === "hujan" && <p className="cu-asal">Sumber: Meteorological Service Singapore</p>}
+          {mode === "cctv" && <p className="cu-asal">Sumber: Matanya Batam</p>}
           {mode === "hujan" && cuacaKalimat && (
             <p className="cu-peringatan" data-peringatan-cuaca>
               <Link href="/cuaca/peringatan" prefetch={false}>

@@ -275,6 +275,7 @@ test.describe("Cuaca dan CCTV", () => {
     await petaSiap(page);
     const tombol = page.locator(".cam-marker .cam-hit");
     await expect(tombol.first()).toBeAttached();
+    await expect(page.getByText("Sumber: Matanya Batam", { exact: true })).toBeVisible();
     // Titik tidak pernah digabung: tidak ada penanda berangka, dan tiap kamera satu titik.
     await expect(page.locator(".cam-cluster")).toHaveCount(0);
     await expect(tombol).toHaveCount(28);
