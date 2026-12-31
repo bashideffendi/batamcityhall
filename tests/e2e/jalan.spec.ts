@@ -118,7 +118,7 @@ test.describe("Trans Batam", () => {
     await page.goto("/jalan/trans-batam/k4");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Koridor 4: Tanjung Uncang—Sekupang");
     const fakta = page.locator(".bch-daftar").first();
-    await expect(fakta).toContainText("berlaku mulai Januari 2027");
+    await expect(fakta).toContainText("berlaku mulai 1 Januari 2027");
     await expect(fakta).toContainText("Bus Feeder Trans Batam");
     await expect(fakta).not.toContainText("Jumlah Halte");
     const daftar = page.locator('.jl-strip-daftar[data-arah="K4_ke_sekupang"] > li');

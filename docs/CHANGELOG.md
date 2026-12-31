@@ -26,7 +26,7 @@ Permintaan pemilik. Ditayangkan 31 Desember 2026.
 
 - Berita pertama di rubrik Berita: `/jurnal/koridor-4-trans-batam-tanjung-uncang`, dengan peta rute bergaya komik di dalam tulisannya. Petanya tidak masuk halaman Infografik karena ini berita cepat (keputusan pemilik).
 - Tulisan di repo sekarang bisa memuat gambar di dalam isi (`{"gambar": {...}}` di `data/jurnal/tulisan.json`), dengan teks alternatif, keterangan, dan kredit.
-- Koridor 4 mengikuti pengumuman Trans Batam 31 Desember 2026: mulai Januari 2027 rutenya Tanjung Uncang—Sekupang, sebelumnya Sagulung—Sekupang. Untuk warga Sagulung, Trans Batam menyebut layanan tetap tersedia lewat bus feeder.
+- Koridor 4 mengikuti pengumuman Trans Batam 31 Desember 2026: mulai 1 Januari 2027 rutenya Tanjung Uncang—Sekupang, sebelumnya Sagulung—Sekupang. Untuk warga Sagulung, Trans Batam menyebut layanan tetap tersedia lewat bus feeder.
 - Halaman koridor memuat sepuluh titik yang diumumkan dan ujung Sekupang, dengan catatan bahwa halte lain dan jam rute baru belum diumumkan. Jumlah halte lama (69) dan tautan ke Pelabuhan Sagulung dihapus.
 - Peta Bus dan garis draf di Jelajahi Peta memakai jalan baru lewat Jl. Brigjen Katamso.
 
