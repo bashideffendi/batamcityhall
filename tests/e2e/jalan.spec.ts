@@ -114,6 +114,21 @@ test.describe("Trans Batam", () => {
     await expect(page.locator(".bch-page")).not.toContainText(/butuh line-offset|patterns per arah|Status data/);
   });
 
+  test("K4: rute baru Tanjung Uncang ke Sekupang, dengan catatan dan titik yang diumumkan", async ({ page }) => {
+    await page.goto("/jalan/trans-batam/k4");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Koridor 4: Tanjung Uncang—Sekupang");
+    const fakta = page.locator(".bch-daftar").first();
+    await expect(fakta).toContainText("berlaku mulai Januari 2027");
+    await expect(fakta).toContainText("Bus Feeder Trans Batam");
+    await expect(fakta).not.toContainText("Jumlah Halte");
+    const daftar = page.locator('.jl-strip-daftar[data-arah="K4_ke_sekupang"] > li');
+    await expect(daftar).toHaveCount(11);
+    await expect(daftar.first()).toContainText("Rusun Batamec");
+    await expect(daftar.last()).toContainText("Transferpoint Sekupang");
+    await expect(page.locator(".jl-strip-catatan")).toContainText("belum diumumkan");
+    await expect(page.locator(".bch-page")).not.toContainText(/Pelabuhan Sagulung|Latrade/);
+  });
+
   test("K8: urutan lengkap dari Punggur sampai Jodoh, tanpa celah", async ({ page }) => {
     await page.goto("/jalan/trans-batam/k8");
     const daftar = page.locator('.jl-strip-daftar[data-arah="K8_ke_jodoh"] > li');

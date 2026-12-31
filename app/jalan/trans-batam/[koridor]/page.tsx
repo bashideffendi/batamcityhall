@@ -10,6 +10,7 @@ import StripMap from "@/features/jalan/StripMap";
 import {
   arahStrip,
   CATATAN_DAFTAR_HALTE,
+  CATATAN_DAFTAR_KORIDOR,
   CATATAN_KORIDOR,
   gayaKoridor,
   INFO,
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ koridor: 
   if (!k) return {};
   const judul = `Koridor ${nomorKoridor(k)}: ${k.nama}`;
   return {
-    title: judul,
+    title: `Trans Batam ${judul}`,
     description:
       k.status === "rencana"
         ? `Trans Batam ${judul}: direncanakan dan belum beroperasi.`
@@ -228,7 +229,7 @@ export default async function HalamanKoridor({ params }: { params: Promise<{ kor
       </div>
 
       <p className="jl-catatan-kecil mt-7">
-        {CATATAN_DAFTAR_HALTE}{" "}
+        {CATATAN_DAFTAR_KORIDOR[k.id] ?? CATATAN_DAFTAR_HALTE}{" "}
         <TautanKirim href="/koreksi" prefetch={false}>
           Kirim Koreksi
         </TautanKirim>

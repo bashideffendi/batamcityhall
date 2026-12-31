@@ -4,6 +4,9 @@
 // Fadhillah (akurat per 24 Oktober 2024, lisensi CC BY 4.0; halte itu bersumber_url s.id/TransitMapBTM). Bila
 // keduanya berbeda, data November 2026 yang dipakai, misalnya K7 yang lewat bandara.
 //
+// Koridor 4 mengikuti pengumuman Trans Batam 31 Desember 2026 (Tanjung Uncang—Sekupang, mulai Januari 2027). Hanya
+// titik yang diumumkan yang digambar; di ruas bersama koridor lain, `hanya` membatasi haltenya.
+//
 // Tata letak dan bentuk pulau mengikuti Peta Bus Batam yang sama, atas permintaan pemilik. Posisi x,y adalah
 // posisi diagram, bukan koordinat halte.
 
@@ -15,20 +18,21 @@ export const KANVAS = { skala: 1.5, gx: 50, gy: -95 };
 /** Pemecah baris label yang panjang ("|" = baris baru). Nama halte tidak diubah. */
 export const PECAH: Record<string, string> = {
   "masjid-agung-sultan-riayat-syah": "Masjid|Agung|Sultan|Riayat|Syah",
-  "tanjung-uncang-tp": "TP|Tanjung|Uncang",
   "kantor-camat-batam-kota": "Kantor Camat|Batam Kota",
 };
 
 export const SIMPUL: Record<string, DefSimpul> = {
   // Sekupang, Tiban, Batu Aji
   SKP: { x: 105, y: 600, halte: "tp-sekupang", pos: "nw", teks: "Sekupang", ikon: "pelabuhan", utama: true },
+  PLP: { x: 120, y: 615 },
+  RSB: { x: 135, y: 600 },
   JK4: { x: 185, y: 680, halte: "sei-harapan", pos: "sw" },
   JKT: { x: 200, y: 695 },
   UIBC: { x: 460, y: 695 },
   UIB: { x: 460, y: 650, halte: "uib", pos: "w" },
   BSC: { x: 283, y: 990, halte: "basecamp", pos: "e" },
-  HDY: { x: 20, y: 990, halte: "hidayatullah", pos: "n", teks: "Hidaya-|tullah", utama: true },
-  SGL: { x: 20, y: 1065, halte: "pelabuhan-sagulung", pos: "e", teks: "Pelabuhan|Sagulung", ikon: "pelabuhan", utama: true },
+  HDY: { x: 20, y: 990, halte: "hidayatullah", pos: "s", teks: "Hidaya-|tullah", utama: true, lewat: ["K4"] },
+  BTC: { x: 20, y: 880, halte: "rusun-batamec", pos: "n", teks: "Rusun|Batamec", utama: true },
   TMB: { x: 547, y: 1033, halte: "simpang-tembesi", pos: "se" },
   // Nagoya, Jodoh, Batu Ampar
   NGY: { x: 460, y: 455, halte: "nagoya-hill", pos: "ne" },
@@ -68,12 +72,17 @@ export const SIMPUL: Record<string, DefSimpul> = {
 
 export const RUAS: DefRuas[] = [
   // Sekupang
+  { dari: "SKP", ke: "PLP", halte: [], label: "w", geser: -0.5 },
   {
-    dari: "SKP",
+    dari: "PLP",
     ke: "JK4",
     halte: ["taman-palapa", "telkom-sekupang", "shangrila", "lampu-merah-patam-lestari", "pci", "kartini"],
+    hanya: { K4: [] },
     label: "w",
   },
+  // K4 lewat RS BP Batam sebelum Sekupang
+  { dari: "PLP", ke: "RSB", halte: ["rsbp"], label: "e" },
+  { dari: "RSB", ke: "SKP", halte: [], label: "n" },
   { dari: "JK4", ke: "JKT", halte: [], label: "w" },
   {
     dari: "JKT",
@@ -103,27 +112,9 @@ export const RUAS: DefRuas[] = [
       [183, 854],
       [283, 954],
     ],
-    halte: [
-      "sunbread",
-      "sdn-008",
-      "sman-24",
-      "baitul-hikmah",
-      "tanjung-riau",
-      "subdit-agribisnis",
-      "jambu-marina",
-      "harris-resort",
-      "marina-waterfront",
-      "balai-pelatihan-kesehatan",
-      "pratama-residence",
-      "mitra-marina-mas",
-      "jupiter",
-      "permata-laguna",
-      "prima-garden",
-      "d-merlion-hotel",
-      "smpn-47",
-    ],
-    perPotongan: [1, 3, 2, 0, 1, 3, 6, 1],
-    label: ["e", "n", "s", "n", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "w", "e"],
+    halte: ["tanjung-riau", "marina"],
+    perPotongan: [0, 0, 1, 0, 0, 1, 0, 0],
+    label: "w",
   },
   {
     dari: "BSC",
@@ -134,13 +125,16 @@ export const RUAS: DefRuas[] = [
       "jpo-pjb",
       "mts",
       "fanindo+top-100-regency",
-      "tanjung-uncang-tp+tunas-b",
+      "tunas-b",
       "masjid-agung-sultan-riayat-syah+tunas",
     ],
+    hanya: { K4: ["fanindo"] },
+    urutan: ["K4", "K2"],
     rentang: [0, 0.95],
-    label: ["n", "s", "n", "s", "n", "n", "n"],
+    label: ["n", "s", "n", "s", "n", "n", "s"],
   },
-  { dari: "HDY", ke: "SGL", halte: ["latrade"], label: "e" },
+  // K4 lewat Jl. Brigjen Katamso
+  { dari: "HDY", ke: "BTC", halte: ["perum-pluto", "perum-central-raya", "perum-putra-jaya"], label: "e" },
   // K2 Batu Aji
   {
     dari: "TMB",
@@ -377,12 +371,12 @@ export const RUAS: DefRuas[] = [
 
 export const JALUR: Record<string, string[][]> = {
   K1: [
-    ["SKP", "JK4", "JKT", "UIBC", "UIB", "CSB", "RAF", "KWS", "MDN", "KDN", "X2", "X4", "BC"],
+    ["SKP", "PLP", "JK4", "JKT", "UIBC", "UIB", "CSB", "RAF", "KWS", "MDN", "KDN", "X2", "X4", "BC"],
     ["BC", "KDN", "KWS"],
   ],
   K2: [["BC", "KDN", "X2", "MSJ", "KPR", "PNB", "TMB", "BSC", "HDY"]],
-  K3: [["SKP", "JK4", "JKT", "UIBC", "UIB", "NGY", "JDH", "TGU"]],
-  K4: [["SGL", "HDY", "BSC", "JK4", "SKP"]],
+  K3: [["SKP", "PLP", "JK4", "JKT", "UIBC", "UIB", "NGY", "JDH", "TGU"]],
+  K4: [["BTC", "HDY", "BSC", "JK4", "PLP", "RSB", "SKP"]],
   K5: [
     ["TGU", "JDH", "HBY", "GRM", "RAF", "KWS", "MDN", "KDN", "X2", "X4", "BC"],
     ["BC", "KDN"],

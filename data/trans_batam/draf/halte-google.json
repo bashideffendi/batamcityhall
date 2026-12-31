@@ -3504,6 +3504,56 @@
     ],
     "sumber": "google"
    }
+  ],
+  "perum-putra-jaya": [
+   {
+    "nama": "Fathan 3D Cafe, Perumahan Putra Jaya (tepi Jl. Brigjen Katamso, bukan penanda halte)",
+    "xy": [
+     103.904076,
+     1.081305
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "perum-central-raya": [
+   {
+    "nama": "Toko Bintang, Ruko Central Raya, Jl. Brigjen Katamso (bukan penanda halte)",
+    "xy": [
+     103.917254,
+     1.062629
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "perum-pluto": [
+   {
+    "nama": "BPR LSE Manggala, Komplek Ruko Pluto, Jl. Brigjen Katamso (bukan penanda halte)",
+    "xy": [
+     103.920367,
+     1.057291
+    ],
+    "sumber": "perkiraan"
+   }
+  ],
+  "marina": [
+   {
+    "nama": "Marina Waterfront A (halte rute lama; pengumuman hanya menyebut Marina)",
+    "xy": [
+     103.933454,
+     1.077981
+    ],
+    "sumber": "google"
+   }
+  ],
+  "rusun-batamec": [
+   {
+    "nama": "tepi Jl. Brigjen Katamso terdekat dari Rumah Susun Batamec Pemko Batam (gedung di 1.0838707, 103.9025887, sekitar 200 m dari jalan; bukan penanda halte)",
+    "xy": [
+     103.90433,
+     1.08358
+    ],
+    "sumber": "perkiraan"
+   }
   ]
  }
 }

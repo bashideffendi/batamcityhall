@@ -100,6 +100,24 @@ describe("lapisan rute Trans Batam", () => {
     }
   });
 
+  it("Koridor 4 memakai rute Januari 2027: titiknya hanya yang diumumkan, tanpa ruas Sagulung", () => {
+    const resmi = new Set(
+      POLA.find((p) => p.id === "K4_ke_sekupang")!.halte.flatMap((h) => (h.jenis === "halte" ? [h.halte_id] : [])),
+    );
+    for (const pola of ["K4_ke_sekupang", "K4_ke_sekupang__balik"]) {
+      const titik = halte.filter((f) => f.properties.pola === pola);
+      for (const f of titik) expect(resmi.has(f.properties.kelompok as string), String(f.properties.nama)).toBe(true);
+      const ujung = titik.filter((f) => f.properties.ujung).map((f) => f.properties.kelompok);
+      expect(ujung.sort()).toEqual(["rusun-batamec", "tp-sekupang"]);
+      // Pelabuhan Sagulung ada di lintang 1,027; rute baru tidak turun sampai ke sana.
+      const garis = rute.filter((f) => f.properties.pola === pola);
+      const lintang = garis.flatMap((f) => (f.geometry.coordinates as number[][]).map((p) => p[1]));
+      expect(Math.min(...lintang)).toBeGreaterThan(1.04);
+      // Letak halte di Jl. Brigjen Katamso masih perkiraan, jadi ruasnya belum pasti.
+      expect(garis.some((f) => f.properties.pasti === false)).toBe(true);
+    }
+  });
+
   it("urutan halte sama dengan halaman Trans Batam", () => {
     expect(urutan.koridor.map((k) => k.id)).toEqual(KORIDOR.map((k) => k.id));
     for (const k of urutan.koridor) {

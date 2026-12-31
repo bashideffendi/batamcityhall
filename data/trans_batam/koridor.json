@@ -52,7 +52,7 @@
         "hex": "#1F7A74"
       },
       {
-        "elemen": "K4 Sagulung–Sekupang",
+        "elemen": "K4 T. Uncang–Sekupang",
         "nama": "Emas tua (riso flat gold, digelapkan)",
         "hex": "#9A7533"
       },
@@ -199,33 +199,37 @@
     },
     {
       "id": "K4",
-      "nama": "Sagulung—Sekupang",
+      "nama": "Tanjung Uncang—Sekupang",
       "warna": "#9A7533",
       "status": "aktif",
       "jam": "06:00-18:00",
       "headway_menit": null,
       "hari": "setiap hari",
-      "jumlah_halte_sumber": 69,
       "sumber_url": [
+        "https://www.threads.com/@transbatam/post/DhmUQtpn13P",
+        "https://batam.tribunnews.com/kota-batam/703499/mulai-2027-rute-koridor-4-trans-batam-berubah-menjadi-tanjung-uncang-sekupang",
         "https://kepri.pikiran-rakyat.com/kepri/pr-2689989631/jadwal-dan-tarif-tiket-trans-batam-rute-sagulung-sekupang-februari-2026?page=all"
       ],
       "dari_tabel": {
         "no": "K4",
-        "rute": "Sagulung–Sekupang",
-        "terminal_a_ke_b": "Pelabuhan Sagulung → TP Sekupang",
-        "jalan_kawasan_utama": "Fanindo, Basecamp, Marina, Tanjung Riau, Sei Harapan",
+        "rute": "Tanjung Uncang–Sekupang",
+        "terminal_a_ke_b": "Rusun Batamec → TP Sekupang",
+        "jalan_kawasan_utama": "Perum Putra Jaya, Perum Central Raya, Perum Pluto, Pasar Fanindo, Simpang Basecamp, Marina, Tanjung Riau, Sei Harapan, RS BP Batam",
         "jam_operasi": "06.00–18.00",
         "headway": "perlu_diisi",
         "hari": "Setiap hari",
-        "jml_halte_sumber": "69",
-        "status_data": "Jam terverifikasi"
+        "jml_halte_sumber": "perlu_diisi",
+        "status_data": "Rute dari pengumuman Trans Batam 31 Desember 2026 dan TribunBatam 30 Desember 2026; jam dari rute lama Sagulung–Sekupang"
       },
       "warna_palet": {
-        "elemen": "K4 Sagulung–Sekupang",
+        "elemen": "K4 T. Uncang–Sekupang",
         "nama": "Emas tua (riso flat gold, digelapkan)",
         "hex": "#9A7533"
       },
-      "catatan_laporan": []
+      "catatan_laporan": [
+        "Mulai Januari 2027 rute K4 berubah dari Sagulung–Sekupang menjadi Tanjung Uncang–Sekupang (pengumuman @transbatam di Threads, 31 Desember 2026). Warga Sagulung dilayani Bus Feeder Trans Batam. Rute lama tercatat 69 halte (Kepri Post, Februari 2026); jumlah halte dan jam rute baru belum diumumkan.",
+        "Sumber kedua: TribunBatam, 30 Desember 2026 (batam.tribunnews.com, kota-batam/703499). Sepuluh titik yang sama; tarif tetap Rp5.000 umum dan Rp2.500 pelajar; khusus 1 Januari 2027 Trans Batam mulai pukul 07.00 WIB."
+      ]
     },
     {
       "id": "K5",
