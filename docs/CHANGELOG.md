@@ -2,7 +2,7 @@
 
 ## 2026-12-31 · Koridor 7 Trans Batam masuk Botania 1
 
-Permintaan pemilik. Belum ditayangkan.
+Permintaan pemilik. Ditayangkan 31 Desember 2026.
 
 - Koridor 7 mengikuti pengumuman Trans Batam 31 Desember 2026: mulai 1 Januari 2027 busnya masuk Botania 1 pergi dan pulang. Sembilan titik baru di halaman koridor: SMPN 8 Sambau, Simpang Batu Besar, SMA 3, Botania 1, SDN 006 Batam Kota, Taras, KBC, Kaliban Batam Centre, dan Samsat Batam Centre.
 - Garis rute di Peta Bus dan Jelajahi Peta lewat Jl. Tengku Sulung di kedua arah. Letak SMA 3, Botania 1, SDN 006, Taras, KBC, Kaliban, dan Samsat masih perkiraan di tepi jalan.
@@ -11,11 +11,11 @@ Permintaan pemilik. Belum ditayangkan.
 
 ## 2026-12-31 · Logo baru dengan simbol
 
-Permintaan pemilik. Belum ditayangkan. Simbol Pasang Surut sekarang berdiri di depan tulisan BARELANG di kepala dan kaki situs, serta di kartu yang muncul saat tautan dibagikan. Ikon tab dan ikon aplikasi memakai simbol yang sama, hitam di atas putih. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 45.
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Simbol Pasang Surut sekarang berdiri di depan tulisan BARELANG di kepala dan kaki situs, serta di kartu yang muncul saat tautan dibagikan. Ikon tab dan ikon aplikasi memakai simbol yang sama, hitam di atas putih. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 45.
 
 ## 2026-12-31 · Budaya Melayu per kategori dan berilustrasi
 
-Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 44.
+Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 44.
 
 - `/cerita/budaya` dipecah menjadi delapan kategori: adat dan upacara, permainan rakyat, tari dan teater, musik, sastra, busana, makanan, serta rumah dan perahu. Tombol di atas menyaring satu kategori dan tersimpan di alamat.
 - Isinya 25 entri, sebelumnya 15. Yang baru: gasing, jong, sampan layar, zikir bermadah, musik dangkong, teluk belanga, tanjak, sambal gamat, lendot, Rumah Limas Potong, dan sampan kajang. Pernikahan Melayu dan Tari Jogi memuat urutannya, Gurindam Dua Belas dan pantun memuat baitnya.
@@ -25,7 +25,7 @@ Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemili
 
 ## 2026-12-31 · Lebih mudah ditemukan di mesin pencari
 
-Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 43.
+Permintaan pemilik. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 43.
 
 - Judul halaman untuk mesin pencari sekarang menyebut Batam. Tulisan di menu dan di halaman tetap.
 - Judul utama beranda untuk mesin pencari menjadi nama situs dan taglinenya. Tampilannya tidak berubah.
