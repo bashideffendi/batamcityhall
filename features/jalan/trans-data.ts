@@ -221,7 +221,7 @@ export const JEDA_JUMAT: Record<string, string> = {
 };
 
 export const CATATAN_KORIDOR: Record<string, string> = {
-  K4: "Rute ini berlaku mulai Januari 2027, sebelumnya Sagulung—Sekupang. Warga Sagulung dilayani Bus Feeder Trans Batam. Jam di atas dari rute lama; jam rute baru belum diumumkan.",
+  K4: "Rute ini berlaku mulai Januari 2027, sebelumnya Sagulung—Sekupang. Untuk warga Sagulung, Trans Batam menyebut layanan tetap tersedia lewat Bus Feeder Trans Batam; rute dan jadwalnya belum diumumkan. Jam di atas dari rute lama; jam rute baru belum diumumkan.",
   K7: "Lewat bandara sejak 2 Juli 2026. Halte bandara ada di area pintu kedatangan. Bandara ke Batam Centre sekitar 30 menit. Armada lima bus dan satu cadangan. Posisi bus ada di aplikasi SIP TB dan Mitra Darat.",
   K9: "Keberangkatan pertama dari Nongsa pukul 06.00 WIB dan dari Punggur pukul 06.40 WIB.",
 };

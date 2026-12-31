@@ -1,5 +1,54 @@
 [
   {
+    "slug": "koridor-4-trans-batam-tanjung-uncang",
+    "judul": "Koridor 4 Trans Batam Kembali ke Tanjung Uncang Mulai Januari 2027",
+    "penulis": "Redaksi Barelang.co",
+    "tanggal": "2026-12-31",
+    "rubrik": "Berita",
+    "topik": "Transportasi",
+    "ringkasan": "Rute Sagulung—Sekupang diganti Tanjung Uncang—Sekupang. Sepuluh titik pemberhentian sudah diumumkan, tanggal mulai dan jamnya belum.",
+    "gambar": "/grafis/cerita-koridor-4.webp",
+    "ketGambar": "Ilustrasi: Istimewa",
+    "altGambar": "Peta bergaya komik dengan bus biru dan rute Koridor 4 dari Tanjung Uncang ke Sekupang.",
+    "isi": [
+      "Koridor 4 Trans Batam berubah dari Sagulung—Sekupang menjadi Tanjung Uncang—Sekupang mulai Januari 2027. Trans Batam mengumumkannya dalam unggahan di akun Threads resminya, Kamis, 31 Desember 2026.",
+      "Pengumuman itu menyebut sepuluh titik pemberhentian. Urutannya Rusun Batamec, Perum Putra Jaya, Perum Central Raya, Perum Pluto, Pasar Fanindo, Simpang Basecamp, Marina, Tanjung Riau, Sei Harapan, dan RS BP Batam.",
+      "Empat titik pertama belum ada di daftar halte Koridor 4 kami. Enam titik berikutnya, dari Pasar Fanindo sampai RS BP Batam, sudah dilewati rute lama.",
+      {
+        "gambar": {
+          "src": "/grafis/peta-koridor-4.webp",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Peta rute baru Koridor 4 dari Rusun Batamec di Tanjung Uncang, lewat Pasar Fanindo, Marina, dan Sei Harapan, sampai Sekupang. Jalur Tanjung Uncang ke Pasar Fanindo ditandai sebagai jalur baru.",
+          "ket": "Rute Koridor 4 mulai Januari 2027. Letak titik 1 sampai 4 perkiraan di tepi jalan.",
+          "kredit": "Peta: Barelang.co, data OpenStreetMap"
+        }
+      },
+      "Untuk warga Sagulung, Trans Batam menulis layanan “tetap tersedia” melalui bus pengumpan atau feeder. Rute, jadwal, dan tanggal mulai feeder itu tidak disebut. Pada September 2026, Dinas Perhubungan Batam masih menargetkan feeder berjalan pertengahan 2027, seperti dilaporkan Ulasan.co.",
+      "Tanjung Uncang pernah menjadi pangkal Koridor 4. Titik berangkatnya dipindah ke Pelabuhan Sagulung sejak Oktober 2017, menurut pengumuman Dinas Perhubungan Batam pada 1 Maret 2018.",
+      "Tarifnya sejauh ini tetap, yaitu Rp5.000 untuk umum dan Rp2.500 untuk pelajar, tulis Tribun Batam. Media itu juga melaporkan seluruh layanan Trans Batam baru mulai pukul 07.00 WIB pada Jumat, 1 Januari 2027.",
+      "Tanggal mulai rute baru, jam keberangkatan, dan nasib halte lama di Sagulung belum diumumkan. Letak halte di empat titik pertama juga belum disebut, jadi di peta kami letaknya perkiraan di tepi jalan."
+    ],
+    "rujukan": [
+      "Unggahan Trans Batam di Threads, 31 Desember 2026",
+      "Tribun Batam, “Mulai 2027 Rute Koridor 4 Trans Batam Berubah Menjadi Tanjung Uncang-Sekupang”, 30 Desember 2026",
+      "Ulasan.co, laporan tentang lajur khusus dan feeder Trans Batam, 8 September 2026",
+      "Dinas Perhubungan Kota Batam, “Perubahan Rute Bis Transbatam Koridor 4”, 1 Maret 2018"
+    ],
+    "terkait": [
+      {
+        "judul": "Rute Koridor 4 Trans Batam",
+        "href": "/jalan/trans-batam/k4",
+        "jenis": "Transportasi"
+      },
+      {
+        "judul": "Trans Batam",
+        "href": "/jalan/trans-batam",
+        "jenis": "Transportasi"
+      }
+    ]
+  },
+  {
     "slug": "resep-roti-kirai",
     "judul": "Resep Roti Kirai, Roti Jala Melayu untuk Kari atau Durian",
     "penulis": "Redaksi Barelang.co",
