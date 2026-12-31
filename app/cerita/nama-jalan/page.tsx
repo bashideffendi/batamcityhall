@@ -23,7 +23,7 @@ import "@/features/nama-jalan/nama-jalan.css";
 const LEDE = "Nama tokoh-tokoh ini dipakai untuk jalan, jembatan, dan gedung di Batam.";
 
 export const metadata: Metadata = {
-  title: "Siapa di Balik Nama Jalan",
+  title: "Siapa di Balik Nama Jalan di Batam",
   description: LEDE,
 };
 

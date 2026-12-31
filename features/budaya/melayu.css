@@ -1,0 +1,406 @@
+/* Halaman Budaya Melayu (contoh disetujui pemilik 31 Des 2026): tombol kategori, lalu satu bagian per kategori dengan
+   susunan yang berganti-ganti. Semua ilustrasi 3:2 berlatar warna rata. */
+.bm-pil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--section-gap);
+}
+.bm-pil[hidden],
+.bm section[hidden],
+.bm > div[hidden] {
+  display: none !important;
+}
+.bm-pil button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: 700 0.9375rem/1 var(--bch-font-display);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bm-pil button:hover {
+  border-color: var(--c-ink);
+}
+.bm-pil button[aria-pressed="true"] {
+  border-color: #000;
+  background: var(--aksen);
+  color: #000;
+}
+.bm section + section,
+.bm section + div > section {
+  margin-top: var(--section-gap);
+}
+.bm figure {
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-md);
+}
+.bm img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bm article,
+.bm li[data-tradisi] {
+  scroll-margin-top: 24px;
+}
+.bm h3 {
+  margin: 0;
+  font: 800 1.375rem/1.2 var(--bch-font-display);
+  letter-spacing: -0.01em;
+}
+.bm :is(article, li) p {
+  max-width: none;
+  margin: 6px 0 0;
+  line-height: 1.55;
+}
+.bm-acara {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Satu kartu besar dan tiga baris ---------- */
+.bm-adat {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--sp-5);
+}
+.bm-adat[data-balik] {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.bm-adat[data-balik] .bm-utama {
+  order: 2;
+}
+.bm-utama {
+  display: flex;
+  flex-direction: column;
+}
+.bm-utama figure {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: var(--sp-4);
+}
+.bm-utama img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 0;
+}
+.bm :is(.bm-utama, .bm-pita) h3 {
+  font-size: 1.875rem;
+}
+.bm-tiga {
+  display: grid;
+  gap: var(--sp-5);
+}
+.bm-baris {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.bm-baris figure {
+  aspect-ratio: 3 / 2;
+}
+
+/* ---------- Pita selebar halaman ---------- */
+.bm-pita {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--c-paper-2);
+}
+.bm-pita[data-balik] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.bm-pita[data-balik] figure {
+  order: 2;
+}
+.bm * + .bm-pita,
+.bm .bm-pita + * {
+  margin-top: 40px;
+}
+.bm-pita figure {
+  position: relative;
+  min-height: 348px;
+  border-radius: 0;
+}
+.bm-pita img {
+  position: absolute;
+  inset: 0;
+}
+.bm-pita > div {
+  align-self: center;
+  padding: 28px 36px;
+}
+.bm-langkah {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-5);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bm-langkah li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 1.0625rem/1.25 var(--bch-font-display);
+}
+.bm-langkah b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #000;
+  border-radius: 50%;
+  background: var(--aksen);
+  color: #000;
+  font: 800 1rem/1 var(--bch-font-display);
+}
+
+/* ---------- Kartu besar berjajar ---------- */
+.bm-dua {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.bm-dua[data-kolom="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bm-dua figure {
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--sp-4);
+}
+.bm-fakta {
+  margin: 14px 0 0;
+}
+.bm-fakta > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  padding: 9px 0;
+  border-top: 1px solid var(--c-line);
+  line-height: 1.45;
+}
+.bm-fakta dt {
+  font: 800 0.9375rem/1.55 var(--bch-font-display);
+}
+.bm-fakta dd {
+  margin: 0;
+}
+
+/* ---------- Gurindam dan pantun ---------- */
+.bm :is(.bm-bait, .bm-pantun) span {
+  display: block;
+}
+.bm-bait {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-5);
+  margin-top: var(--sp-5);
+}
+.bm .bm-bait p {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--aksen);
+  line-height: 1.45;
+}
+.bm-pantun {
+  margin: var(--sp-5) 0 0;
+}
+.bm-pantun > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: center;
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--c-line);
+}
+.bm-pantun dt {
+  font: 800 0.9375rem/1.55 var(--bch-font-display);
+}
+.bm-pantun dd {
+  margin: 0;
+}
+.bm .bm-pantun p {
+  margin: 0;
+  font: 700 1.25rem/1.4 var(--bch-font-display);
+}
+
+/* ---------- Busana ---------- */
+.bm-busana {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.bm-busana figure {
+  width: 100%;
+  max-height: 620px;
+  aspect-ratio: 830 / 1000;
+}
+.bm-busana img {
+  object-position: 50% 20%;
+}
+.bm-busana ul {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bm-busana li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--c-line);
+}
+.bm-busana li:first-child {
+  border-top: 0;
+}
+.bm-busana h3 {
+  font-size: 1.625rem;
+}
+.bm-busana p {
+  font-size: 1.0625rem;
+}
+
+/* ---------- Tahun penetapan ---------- */
+.bm-warisan ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  column-gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bm-warisan li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--c-line);
+}
+.bm-warisan b {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--aksen);
+  color: #000;
+  font: 800 0.9375rem/1 var(--bch-font-display);
+}
+.bm-warisan span {
+  font: 700 1.0625rem/1.25 var(--bch-font-display);
+}
+.bm-warisan small {
+  color: var(--c-ink-2);
+  font-size: 0.9375rem;
+}
+.bm-warisan p {
+  max-width: none;
+  margin: var(--sp-4) 0 0;
+  color: var(--c-ink-2);
+}
+
+@media (max-width: 760px) {
+  .bm-pil {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--bch-gutter));
+    margin-bottom: var(--sp-5);
+    padding-inline: var(--bch-gutter);
+    scrollbar-width: none;
+  }
+  .bm-pil button {
+    flex: none;
+  }
+  .bm :is(.bm-adat, .bm-pita, .bm-dua, .bm-busana, .bm-bait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bm :is(.bm-utama, .bm-pita figure) {
+    order: 0;
+  }
+  .bm-utama figure {
+    flex: none;
+    aspect-ratio: 3 / 2;
+  }
+  .bm :is(.bm-utama, .bm-pita) h3 {
+    font-size: 1.5rem;
+  }
+  .bm-baris {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .bm-baris figure {
+    aspect-ratio: 1;
+  }
+  .bm-baris h3 {
+    font-size: 1.1875rem;
+  }
+  .bm-baris p {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .bm-pita figure {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+  .bm-pita > div {
+    padding: 20px;
+  }
+  .bm-langkah {
+    gap: 14px 12px;
+    margin-top: 18px;
+  }
+  .bm-langkah li {
+    gap: 10px;
+    font-size: 1rem;
+  }
+  .bm-langkah b {
+    width: 34px;
+    height: 34px;
+  }
+  .bm-dua {
+    gap: 32px;
+  }
+  .bm :is(.bm-fakta, .bm-pantun) > div {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .bm .bm-pantun p {
+    font-size: 1.0625rem;
+  }
+  .bm-busana {
+    gap: var(--sp-2);
+  }
+  .bm-busana figure {
+    aspect-ratio: 1;
+  }
+  .bm-busana h3 {
+    font-size: 1.1875rem;
+  }
+  .bm-warisan ul {
+    display: block;
+  }
+  .bm-warisan li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 14px;
+    padding: 10px 0;
+  }
+  .bm-warisan b {
+    grid-row: span 2;
+  }
+}

@@ -18,6 +18,7 @@ import {
   kontakPublik,
   kunciTampil,
   labelSub,
+  layakDicari,
   lokasiTeks,
   namaKategori,
   punyaHalaman,
@@ -37,6 +38,7 @@ import TombolBagikan from "@/features/direktori/TombolBagikan";
 import { idKartuKampung } from "@/features/kampung-tua/data";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
 import { haversineKm } from "@/features/makan/lib/data";
+import { ROBOTS_KOSONG } from "@/lib/site";
 
 // Tempat dari data terbuka (ribuan) tidak dibangun saat build: halamannya dibuat saat pertama dibuka lalu disimpan.
 export function generateStaticParams() {
@@ -49,7 +51,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = tempatPerId.get((await params).id);
   if (!p) return {};
   const description = `${[labelSub(p.subkategori), lokasiTeks(p)].filter(Boolean).join(", ")}.`;
-  return { title: p.nama, description, openGraph: bagikan(p.nama, description, false) };
+  const lokasi = p.atribut.lokasi_luar_batam === true || /\bbatam\b/i.test(p.nama) ? [] : [p.kecamatan, "Batam"];
+  return {
+    title: [p.nama, ...lokasi].filter(Boolean).join(", "),
+    description,
+    openGraph: bagikan(p.nama, description, false),
+    ...(layakDicari(p) ? {} : { robots: ROBOTS_KOSONG }),
+  };
 }
 
 const BATAS_KAMERA_KM = 1;

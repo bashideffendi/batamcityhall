@@ -6,7 +6,7 @@ import { kartuInfografik } from "@/features/jurnal/susunan";
 import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 
 export const metadata: Metadata = {
-  title: "Infografik",
+  title: "Infografik tentang Batam",
   description: "Data Batam dalam satu gambar.",
 };
 

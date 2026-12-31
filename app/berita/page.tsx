@@ -6,7 +6,7 @@ import { semuaInfografik, tulisanKelompok } from "@/features/konten/baca";
 import "@/features/berita/berita.css";
 
 export const metadata: Metadata = {
-  title: "Berita",
+  title: "Berita Batam Hari Ini",
   description: "Berita Batam dari Barelang.co dan judul terbaru dari media lokal, dikelompokkan per topik.",
 };
 

@@ -25,6 +25,7 @@ import {
 } from "@/features/direktori/data";
 import KartuTempat from "@/features/direktori/KartuTempat";
 import PetaKategori from "@/features/direktori/PetaKategori";
+import { diBatam } from "@/lib/judul";
 
 export function generateStaticParams() {
   return [...DAFTAR_KATEGORI.map((k) => slugKategori(k.kategori)), ...SLUG_KATEGORI_LAMA].map((kategori) => ({
@@ -36,7 +37,7 @@ type Props = { params: Promise<{ kategori: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const k = kategoriDariSlug((await params).kategori);
-  return k ? { title: kaidahJudul(k.nama), description: ledeKategori(k, tempatDiKategori(k.kategori).length) } : {};
+  return k ? { title: diBatam(kaidahJudul(k.nama)), description: ledeKategori(k, tempatDiKategori(k.kategori).length) } : {};
 }
 
 const DAFTAR_OSM = poi.daftar as Record<string, unknown[]>;

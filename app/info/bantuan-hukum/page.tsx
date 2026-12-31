@@ -5,7 +5,7 @@ import { TEMPAT, type Place } from "@/features/direktori/data";
 import KartuTempat from "@/features/direktori/KartuTempat";
 
 export const metadata: Metadata = {
-  title: "Bantuan Hukum",
+  title: "Bantuan Hukum di Batam",
   description: "Pos bantuan hukum di pengadilan, lembaga bantuan hukum, organisasi advokat, PPAT, dan notaris di Batam.",
 };
 

@@ -8,7 +8,7 @@ import GambarDiagram from "@/features/dataset/GambarDiagram";
 import "@/features/dataset/dataset.css";
 
 export const metadata: Metadata = {
-  title: "Dataset",
+  title: "Dataset Kota Batam",
   description: `${DATASET.length} dataset tentang Kota Batam dari lima portal data, dikumpulkan di satu tempat.`,
 };
 

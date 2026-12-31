@@ -49,6 +49,9 @@
     "features/langit-laut/lib/peringatan-cuaca.ts": [
       "dan-simbol"
     ],
+    "lib/data-terstruktur.ts": [
+      "jam-titik-dua"
+    ],
     "features/konten/jurnal.ts": [
       "jam-titik-dua"
     ],

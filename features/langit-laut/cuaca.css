@@ -423,7 +423,8 @@ main .cu-jawab p {
   padding: 0;
   list-style: none;
 }
-.cu-kec button {
+.cu-kec button,
+.cu-kec-tunggu {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   align-items: center;
@@ -439,6 +440,9 @@ main .cu-jawab p {
   font-size: 0.8125rem;
   line-height: 1.3;
   text-align: start;
+  box-sizing: border-box;
+}
+.cu-kec button {
   cursor: pointer;
 }
 .cu-kec b {

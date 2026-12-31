@@ -7,7 +7,7 @@ import nasional from "@/data/darurat/nomor_darurat_09.json";
 import { cariTempat, punyaHalaman } from "@/features/direktori/data";
 
 export const metadata: Metadata = {
-  title: "Nomor Darurat",
+  title: "Nomor Darurat Batam",
   description: "Nomor darurat di Batam: 112, polisi 110, pemadam kebakaran 113, SAR 115, dan ambulans 119.",
 };
 

@@ -10,6 +10,7 @@ import {
   kaidahJudul,
   kategoriDariSlug,
   labelSub,
+  MIN_SUB_DICARI,
   SLUG_KATEGORI_LAMA,
   slugBaru,
   slugKategori,
@@ -21,6 +22,8 @@ import {
   tempatDiKategori,
 } from "@/features/direktori/data";
 import KartuTempat from "@/features/direktori/KartuTempat";
+import { diBatam } from "@/lib/judul";
+import { ROBOTS_KOSONG } from "@/lib/site";
 
 export function generateStaticParams() {
   const baru = DAFTAR_KATEGORI.flatMap((k) => {
@@ -56,7 +59,13 @@ function cari(kategori: string, sub: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kategori, sub } = await params;
   const h = cari(kategori, sub);
-  return h ? { title: `${kaidahJudul(h.nama)} · ${kaidahJudul(h.k.nama)}` } : {};
+  if (!h) return {};
+  const nama = kaidahJudul(h.nama);
+  return {
+    title: diBatam(nama),
+    description: `Daftar ${h.tempat.length} tempat di kategori ${nama} di Batam, dengan alamat dan petunjuk arah.`,
+    ...(h.tempat.length < MIN_SUB_DICARI ? { robots: ROBOTS_KOSONG } : {}),
+  };
 }
 
 export default async function Subkategori({ params }: Props) {

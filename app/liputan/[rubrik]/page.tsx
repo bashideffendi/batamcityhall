@@ -22,7 +22,7 @@ async function muat(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { r, tulisan } = await muat(params);
-  return { title: r.nama, description: `${r.ket}.`, ...(tulisan.length ? {} : { robots: ROBOTS_KOSONG }) };
+  return { title: `${r.nama} · Liputan Batam`, description: `${r.ket}.`, ...(tulisan.length ? {} : { robots: ROBOTS_KOSONG }) };
 }
 
 export default async function RubrikLiputan({ params }: Props) {

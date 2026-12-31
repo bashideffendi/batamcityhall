@@ -134,3 +134,5 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Things to Do (31 Des 2026): susunan baru dengan konser dan kartu tanggal; ke-34 acara sepanjang tahun tetap ada, saringan status dan tampilan Per Bulan dihapus — unit dan e2e, tayang 31 Des 2026
 - Nama Jalan (31 Des 2026): Peta Jalan ditambahkan di atas daftar tokoh; tokoh, tabel, silsilah, dan bacaan tetap — unit dan e2e, tayang 31 Des 2026
 - Kampung Tua (31 Des 2026): titik dipindah ke tempat bernama; daftar dan kartunya tetap — unit dan e2e, tayang 31 Des 2026
+- Mesin pencari (31 Des 2026): judul halaman, sitemap, dan data terstruktur; tidak ada alamat atau tampilan yang berubah — unit dan e2e, belum tayang
+- Budaya Melayu (31 Des 2026): dipecah delapan kategori; jangkar `#tr-001` sampai `#tr-014` tetap, `#tr-015` (kuliner tradisi) dan label status dihapus — unit dan e2e, belum tayang

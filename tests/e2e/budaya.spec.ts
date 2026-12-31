@@ -45,6 +45,9 @@ test.describe("tanpa JavaScript", () => {
     await page.goto("/cerita/kamus");
     await expect(page.locator("[data-kata]")).toHaveCount(kamus.length);
     await expect(page.getByLabel("Cari Kata, Arti, atau Contoh")).toBeHidden();
+    await page.goto("/cerita/budaya");
+    await expect(page.locator("[data-tradisi]")).toHaveCount(tradisi.length);
+    await expect(page.locator(".bm-pil")).toBeHidden();
     await page.goto("/things-to-do");
     for (const a of TAHUNAN) await expect(page.locator(`[data-bulan] [data-acara="${a.id}"]`)).toBeVisible();
     await expect(page.locator(".ttd-saring")).toBeHidden();
@@ -197,11 +200,40 @@ test.describe("budaya", () => {
     await page.goto("/cerita/budaya");
     const teks = await page.locator("main").innerText();
     expect(teks).not.toMatch(/Rekomendasi konten|Buat seri|[⚠✅❌⌛]/);
-    expect(teks.replace("bukan asli Batam", "")).not.toMatch(/asli Batam/);
-    await expect(page.locator('[data-tradisi="tr-001"]')).toContainText("Tercatat");
-    await expect(page.locator('[data-tradisi="tr-014"]')).toContainText("Belum Terverifikasi");
+    expect(teks).not.toMatch(/asli Batam|Belum Terverifikasi/);
     expect(teks).not.toMatch(/Sumber:|Belum ada sumber tertulis|Perlu sumber/);
     await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
+  });
+
+  test("tombol kategori menyaring bagian, tersimpan di alamat, dan Semua mengembalikannya", async ({ page }) => {
+    await page.goto("/cerita/budaya");
+    const bagian = page.locator("main section[data-kategori]");
+    await expect(bagian).toHaveCount(8);
+    const tombol = page.getByRole("group", { name: "Kategori" });
+    await tombol.getByRole("button", { name: "Permainan Rakyat" }).click();
+    await expect(page).toHaveURL(/kategori=permainan/);
+    await expect(page.locator('section[data-kategori="permainan"]')).toBeVisible();
+    await expect(page.locator('section[data-kategori="adat"]')).toBeHidden();
+    await expect(page.getByRole("heading", { name: "Diakui sebagai Warisan Budaya" })).toBeHidden();
+    await page.reload();
+    await expect(page.locator('section[data-kategori="adat"]')).toBeHidden();
+    await tombol.getByRole("button", { name: "Semua" }).click();
+    for (const b of await bagian.all()) await expect(b).toBeVisible();
+  });
+
+  test("semua ilustrasi termuat dan tingginya sejajar dengan isinya", async ({ page }, info) => {
+    await page.goto("/cerita/budaya");
+    const gambar = page.locator(".bm img");
+    for (const g of await gambar.all()) {
+      await g.scrollIntoViewIfNeeded();
+      await expect.poll(() => g.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    }
+    if (info.project.name === "hp") return;
+    // Di laptop kolom kiri dan kanan berakhir sama tinggi, jadi tidak ada ruang kosong di bawah salah satunya.
+    for (const k of await page.locator(".bm-adat, .bm-busana").all()) {
+      const bawah = await k.evaluate((e) => [...e.children].map((c) => c.getBoundingClientRect().bottom));
+      expect(Math.abs(bawah[0] - bawah[1])).toBeLessThanOrEqual(2);
+    }
   });
 });
 
@@ -273,12 +305,7 @@ test.describe("aksesibilitas", () => {
   });
 });
 
-test.describe("Budaya Melayu berbaris", () => {
-  test("budaya Melayu berbaris", async ({ page }) => {
-    await page.goto("/cerita/budaya");
-    expect(await page.locator(".bud-baris").count()).toBe(tradisi.length);
-  });
-
+test.describe("kamus", () => {
   test("kamus ringkas: tanpa label Arti dan Contoh", async ({ page }) => {
     await page.goto("/cerita/kamus");
     const entri = page.locator('[data-kata="k-003"]');

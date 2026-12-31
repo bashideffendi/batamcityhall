@@ -6,7 +6,7 @@ import { tanggalTulisan } from "@/features/jurnal/data";
 import "@/features/budaya/budaya.css";
 
 export const metadata: Metadata = {
-  title: "Info Loker",
+  title: "Info Loker Batam",
   description: "Lowongan kerja di Batam, dengan tanggal posting dan batas lamaran.",
 };
 

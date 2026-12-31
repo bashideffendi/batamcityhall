@@ -5,6 +5,7 @@ import acara from "@/data/budaya/acara.json";
 import kamus from "@/data/budaya/kamus.json";
 import komunitas from "@/data/komunitas/daftar.json";
 import tradisi from "@/data/budaya/tradisi_melayu.json";
+import warisan from "@/data/budaya/warisan_takbenda.json";
 import { buatPencariKata, hurufDari } from "@/features/budaya/cari";
 import {
   belumDiperiksaPenutur,
@@ -12,7 +13,8 @@ import {
   daftarTradisi,
   ISTILAH_ETNIS_LAMA,
   adaKonteksKata,
-  PENGANTAR_BUDAYA,
+  daftarWarisan,
+  KATEGORI_BUDAYA,
 } from "@/features/budaya/data";
 import { KELOMPOK_KATA } from "@/features/budaya/label";
 
@@ -110,32 +112,40 @@ describe("budaya Melayu", () => {
     idSama(daftar, tradisi);
   });
 
-  it("file md dan json memuat tradisi yang sama, pengantar diambil dari md", () => {
-    const md = baca("data/budaya/budaya_melayu.md");
-    const baris = md.split("\n").filter((b) => b.startsWith("| **"));
-    expect(baris).toHaveLength(tradisi.length);
-    for (const t of tradisi) expect(md).toContain(`**${t.nama}**`);
-    expect(md).toContain(PENGANTAR_BUDAYA.tuanRumah);
-    expect(md).toContain(PENGANTAR_BUDAYA.panggung);
+  it("tiap entri berkategori, punya sumber di data, dan sumbernya tidak ikut ke halaman", () => {
+    const kategori: string[] = KATEGORI_BUDAYA.map((k) => k.slug);
+    for (const x of tradisi) {
+      expect(kategori, x.nama).toContain(x.kategori);
+      expect(x.sumber_url.length, x.nama).toBeGreaterThan(0);
+      for (const u of x.sumber_url) expect(u, x.nama).toMatch(/^https:\/\//);
+    }
+    for (const k of kategori) expect(tradisi.some((x) => x.kategori === k), k).toBe(true);
+    expect(JSON.stringify([daftar, daftarWarisan()])).not.toMatch(/https?:|\.go\.id/);
+  });
+
+  it("tiap gambar ada dalam dua ukuran dan punya keterangan", () => {
+    for (const t of daftar) {
+      if (!t.gambar) continue;
+      expect(t.alt, t.nama).toBeTruthy();
+      for (const a of ["", "-kecil"]) expect(existsSync(join(process.cwd(), "public/grafis/budaya", `${t.gambar}${a}.webp`)), t.gambar).toBe(true);
+    }
+  });
+
+  it("semua entri dipasang di halaman, masing-masing sekali", () => {
+    const isi = baca("app/cerita/budaya/page.tsx").split("const ISI")[1];
+    for (const t of daftar) expect(isi, t.nama).toContain(`"${t.id}"`);
+  });
+
+  it("warisan takbenda urut tahun dan bersumber", () => {
+    const tahun = warisan.map((w) => w.tahun);
+    expect(tahun).toEqual([...tahun].sort((x, y) => x - y));
+    for (const w of warisan) expect(w.sumber_url.length, w.nama).toBeGreaterThan("unesco" in w ? 1 : 0);
   });
 
   it("instruksi penyusun tidak ikut tampil", () => {
     const teks = JSON.stringify(daftar);
     expect(teks).not.toMatch(IKON);
     expect(teks).not.toMatch(INSTRUKSI);
-    const halaman = baca("app/cerita/budaya/page.tsx");
-    expect(halaman).not.toMatch(/Rekomendasi konten/);
-  });
-
-  it("tradisi tanpa sumber tetap tampil dengan label belum terverifikasi, tanpa tautan", () => {
-    for (const t of daftar) {
-      const mentah = tradisi.find((x) => x.id === t.id)!;
-      expect(["Tercatat", "Belum Terverifikasi"], t.id).toContain(t.status.teks);
-      if (!mentah.sumber_url.length) expect(t.status.teks).toBe("Belum Terverifikasi");
-    }
-    expect(daftar.find((t) => t.id === "tr-007")?.status.teks).toBe("Belum Terverifikasi");
-    expect(daftar.find((t) => t.id === "tr-001")?.status.teks).toBe("Tercatat");
-    expect(JSON.stringify(daftar)).not.toMatch(/https?:|\.go\.id/);
   });
 
   it("tidak mengklaim asli Batam", () => {

@@ -20,7 +20,7 @@ import "@/features/kampung-tua/kampung-tua.css";
 const LEDE = "Kampung tua adalah permukiman yang sudah ada sebelum Batam dibangun sebagai kawasan industri.";
 
 export const metadata: Metadata = {
-  title: "Kampung Tua",
+  title: "Kampung Tua di Batam",
   description: LEDE,
 };
 

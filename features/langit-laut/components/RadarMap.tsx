@@ -48,6 +48,7 @@ import CctvLayer from "./CctvLayer";
 import CctvPlayer from "./CctvPlayer";
 import { IconWarn } from "./icons";
 import IosInstallHint from "./IosInstallHint";
+import { AsalPeta, JudulPeta, KET_KAMERA } from "./KerangkaPeta";
 import KecamatanLayer, { TempatLayer } from "./KecamatanLayer";
 import LandMask from "./LandMask";
 import MapController, { type Fokus, type Padding } from "./MapController";
@@ -58,7 +59,7 @@ import RadarLayer from "./RadarLayer";
 import CamDirectory from "./panel/CamDirectory";
 import KondisiSaatIni from "./panel/Conditions";
 import { Cakupan, ChipLapisan, PilihanSumber, Transport } from "./panel/Controls";
-import { HujanPerKecamatan, PerairanInfo } from "./panel/DetailSections";
+import { HujanPerKecamatan, KecamatanMemuat, PerairanInfo } from "./panel/DetailSections";
 import { KategoriGelombang, LegendaGelombang, LegendaHujan, LegendaKamera, RainOpacity } from "./panel/Legends";
 import { KartuJawaban } from "./panel/Status";
 import StripPrakiraan from "./panel/StripPrakiraan";
@@ -438,7 +439,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
         onRetry={ombak.retry ? () => ofs.load(true) : undefined}
       />
     ) : (
-      <KartuJawaban ikon="cctv" latar="kamera" kalimat={cctv.headline} baris="Ketuk titik di peta atau pilih dari daftar">
+      <KartuJawaban ikon="cctv" latar="kamera" kalimat={cctv.headline} baris={KET_KAMERA}>
         {kameraMati.size > 0 && <p className="cu-masalah">{cctv.context}</p>}
       </KartuJawaban>
     );
@@ -447,10 +448,9 @@ export default function RadarMap({ mode }: { mode: Mode }) {
     <div className="app-root cu-halaman" data-mode={mode}>
       <div className="cu-kerja" inert={modalOpen}>
         <div className="cu-jawab">
-          <h1 className="sr-only">{JUDUL[mode]}</h1>
+          <JudulPeta mode={mode} />
           {kartu}
-          {mode === "hujan" && <p className="cu-asal">Sumber: Meteorological Service Singapore</p>}
-          {mode === "cctv" && <p className="cu-asal">Sumber: Matanya Batam</p>}
+          <AsalPeta mode={mode} />
           {mode === "hujan" && cuacaKalimat && (
             <p className="cu-peringatan" data-peringatan-cuaca>
               <Link href="/cuaca/peringatan" prefetch={false}>
@@ -539,6 +539,7 @@ export default function RadarMap({ mode }: { mode: Mode }) {
               onWilayah={pilihWilayah}
             />
           )}
+          {mode === "hujan" && radar.status === "loading" && radar.frames.length === 0 && <KecamatanMemuat />}
           {mode === "hujan" && radar.frames.length > 0 && (
             <HujanPerKecamatan echo={radar.echo} scope={scope} pilih={kec} onPilih={pilihKec} />
           )}

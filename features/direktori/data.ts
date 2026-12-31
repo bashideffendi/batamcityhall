@@ -603,6 +603,15 @@ export const punyaHalaman = (p: Place) =>
   atributPublik(p).length > 0 ||
   !!catatanPublik(p);
 
+/**
+ * Tempat yang didaftarkan ke mesin pencari (PEDOMAN butir 42). Halaman dari data terbuka hanya berisi nama dan alamat, dan
+ * kartu kampung tua sudah punya halaman lengkap di /cerita/kampung-tua. Keduanya tetap bisa dibuka dan dicari di situs.
+ */
+export const layakDicari = (p: Place) => punyaHalaman(p) && !adalahTerbuka(p) && !kartuMinimal(p);
+
+/** Daftar subkategori yang isinya kurang dari ini belum berguna sebagai hasil pencarian. */
+export const MIN_SUB_DICARI = 10;
+
 export const barisDaftar = (p: Pick<Place, "nama">) => `/info/direktori?q=${encodeURIComponent(p.nama)}`;
 
 /** Koordinat perkiraan tidak dipakai untuk mengarahkan orang: yang belum pasti dicari menurut namanya. */

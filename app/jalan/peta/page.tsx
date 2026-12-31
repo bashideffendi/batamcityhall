@@ -9,7 +9,7 @@ import { muatRuteGeo } from "@/features/jalan/rute-geo";
 import { HUB_TANPA_TITIK, titikTransDiPeta } from "@/features/jalan/trans-data";
 
 export const metadata: Metadata = {
-  title: "Peta Transportasi",
+  title: "Peta Transportasi Batam",
   description: "Peta koridor bus Trans Batam, terminal feri, dan pelabuhan rakyat di Batam.",
 };
 

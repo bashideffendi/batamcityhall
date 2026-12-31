@@ -5,7 +5,7 @@ import { BARIS_POMPONG, PELANTAR_KOSONG, POMPONG_TANPA_ASAL } from "@/features/j
 import { kapital } from "@/features/jalan/feri-terakhir";
 
 export const metadata: Metadata = {
-  title: "Pompong",
+  title: "Pompong ke Pulau Sekitar Batam",
   description: "Perahu kayu bermesin ke pulau sekitar Batam, tarifnya ditentukan pemilik dan dapat ditawar.",
 };
 

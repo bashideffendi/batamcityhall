@@ -4,7 +4,7 @@ import PembukaBagian from "@/components/site/PembukaBagian";
 import FeriTerakhirMuat from "@/features/jalan/FeriTerakhirMuat";
 
 export const metadata: Metadata = {
-  title: "Transportasi",
+  title: "Transportasi Batam: Bus, Feri, dan Pompong",
   description: "Bus Trans Batam, feri ke Singapura dan Malaysia, dan pompong antarpulau.",
 };
 

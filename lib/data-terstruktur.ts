@@ -1,6 +1,6 @@
 // Data terstruktur schema.org (JSON-LD) untuk mesin pencari dan asisten AI. Hanya alamat internal situs. Tidak ada
 // data pajak, nomor telepon, rating pihak lain, atau koordinat perkiraan.
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
+import { SITE_LOGO, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
 
 export const urlPenuh = (alamat: string) => new URL(alamat, SITE_URL).toString();
 export const ID_ORGANISASI = urlPenuh("/#organisasi");
@@ -33,6 +33,7 @@ export function situsWeb(): Simpul {
     "@type": "WebSite",
     "@id": ID_SITUS,
     name: SITE_NAME,
+    alternateName: SITE_LOGO,
     url: urlPenuh("/"),
     inLanguage: "id-ID",
     publisher: { "@id": ID_ORGANISASI },
@@ -127,16 +128,44 @@ export function tempatMakan(p: TempatMakanLd, jenisMakanan?: string): Simpul {
     name: p.name,
     url: urlPenuh(`/makan/tempat/${p.id}`),
     ...(p.desc_id ? { description: p.desc_id } : {}),
-    address: {
-      "@type": "PostalAddress",
-      ...(p.address.trim() ? { streetAddress: p.address.trim() } : {}),
-      addressLocality: "Batam",
-      addressRegion: "Kepulauan Riau",
-      addressCountry: "ID",
-    },
+    address: { ...ALAMAT_BATAM, ...(p.address.trim() ? { streetAddress: p.address.trim() } : {}) },
     ...(titikPasti ? { geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lng } } : {}),
     ...(jenisMakanan ? { servesCuisine: jenisMakanan } : {}),
     ...(p.price_tier ? { priceRange: p.price_tier } : {}),
+  };
+}
+
+const ALAMAT_BATAM = {
+  "@type": "PostalAddress",
+  addressLocality: "Batam",
+  addressRegion: "Kepulauan Riau",
+  addressCountry: "ID",
+};
+
+/** Acara bertanggal pasti. Jam hanya ikut bila datanya menulis jam mulai dalam WIB. */
+export function acara(a: {
+  id: string;
+  nama: string;
+  mulai: string;
+  selesai?: string | null;
+  jam?: string | null;
+  lokasi?: string | null;
+  penyelenggara?: string | null;
+  keterangan?: string | null;
+  batal?: boolean;
+}): Simpul {
+  const jam = a.jam?.match(/^(\d{2})\.(\d{2})\b.*WIB$/);
+  return {
+    "@type": "Event",
+    name: a.nama,
+    ...(a.keterangan ? { description: a.keterangan } : {}),
+    startDate: jam ? `${a.mulai}T${jam[1]}:${jam[2]}:00+07:00` : a.mulai,
+    ...(a.selesai ? { endDate: a.selesai } : {}),
+    eventStatus: `https://schema.org/${a.batal ? "EventCancelled" : "EventScheduled"}`,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: a.lokasi ?? "Batam", address: ALAMAT_BATAM },
+    ...(a.penyelenggara ? { organizer: { "@type": "Organization", name: a.penyelenggara } } : {}),
+    url: urlPenuh("/things-to-do"),
   };
 }
 

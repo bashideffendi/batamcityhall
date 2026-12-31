@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026-12-31 · Budaya Melayu per kategori dan berilustrasi
+
+Permintaan pemilik, disetujui dari contoh gambar, dengan bahan riset dari pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 43.
+
+- `/cerita/budaya` dipecah menjadi delapan kategori: adat dan upacara, permainan rakyat, tari dan teater, musik, sastra, busana, makanan, serta rumah dan perahu. Tombol di atas menyaring satu kategori dan tersimpan di alamat.
+- Isinya 25 entri, sebelumnya 15. Yang baru: gasing, jong, sampan layar, zikir bermadah, musik dangkong, teluk belanga, tanjak, sambal gamat, lendot, Rumah Limas Potong, dan sampan kajang. Pernikahan Melayu dan Tari Jogi memuat urutannya, Gurindam Dua Belas dan pantun memuat baitnya.
+- 23 ilustrasi baru. Gambar dibuat oleh AI (Codex) dan disimpan dalam dua ukuran (`tools/grafis/budaya.py`).
+- Bagian penutup memuat dua belas unsur yang sudah ditetapkan sebagai Warisan Budaya Takbenda Indonesia, dengan tahun dan wilayahnya.
+- Label "Tercatat" dan "Belum Terverifikasi" dihapus karena semua entri sekarang punya sumber. "Kuliner tradisi" yang tanpa sumber diganti dua makanan yang tercatat.
+
+## 2026-12-31 · Lebih mudah ditemukan di mesin pencari
+
+Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 42.
+
+- Judul halaman untuk mesin pencari sekarang menyebut Batam. Tulisan di menu dan di halaman tetap.
+- Judul utama beranda untuk mesin pencari menjadi nama situs dan taglinenya. Tampilannya tidak berubah.
+- Radar Hujan, Tinggi Gelombang, dan CCTV langsung berisi tulisan sebelum petanya termuat.
+- `sitemap.xml` hanya memuat halaman yang isinya cukup. Halaman Cari dan Simpanan tidak didaftarkan.
+- Acara bertanggal di Things to Do diberi data terstruktur, jadi mesin pencari bisa menampilkan tanggal dan tempatnya.
+
 ## 2026-12-31 · Sumber kamera di halaman CCTV
 
 Permintaan pemilik. Ditayangkan 31 Desember 2026. Halaman CCTV menulis "Sumber: Matanya Batam" di bawah kartu jawaban, sama seperti di Radar Hujan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.

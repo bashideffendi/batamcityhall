@@ -3,7 +3,7 @@ import PapanCuaca from "@/features/langit-laut/components/PapanCuaca";
 import "@/features/langit-laut/papan.css";
 
 export const metadata: Metadata = {
-  title: "Cuaca",
+  title: "Cuaca Batam Hari Ini",
   description:
     "Radar hujan, tinggi gelombang, peringatan dini, kualitas udara, dan gempa untuk Batam dan perairan sekitarnya.",
 };

@@ -5,7 +5,7 @@ import { TEMPAT } from "@/features/direktori/data";
 import KartuTempat from "@/features/direktori/KartuTempat";
 
 export const metadata: Metadata = {
-  title: "Jasa Dokumen dan Usaha",
+  title: "Jasa Dokumen dan Usaha di Batam",
   description: "Konsultan pajak, penilai properti, dan layanan izin usaha di Batam.",
 };
 

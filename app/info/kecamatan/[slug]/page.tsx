@@ -23,7 +23,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const k = kecamatanDariSlug((await params).slug);
   return k
-    ? { title: `Kecamatan ${k}`, description: `Kantor kecamatan, puskesmas, polsek, dan KUA di Kecamatan ${k}.` }
+    ? { title: `Kecamatan ${k}, Batam`, description: `Kantor kecamatan, puskesmas, polsek, dan KUA di Kecamatan ${k}.` }
     : {};
 }
 

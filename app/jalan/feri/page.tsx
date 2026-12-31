@@ -7,7 +7,7 @@ import { teksTanggal } from "@/features/jalan/feri-terakhir";
 import KartuRuteFeri from "@/features/jalan/KartuRuteFeri";
 
 export const metadata: Metadata = {
-  title: "Feri",
+  title: "Jadwal Feri Batam ke Singapura dan Johor",
   description: "Jadwal feri dari Batam ke Singapura, Johor, dan pulau sekitar, memakai waktu setempat pelabuhan asal.",
 };
 

@@ -9,7 +9,7 @@ import Penjelajah from "@/features/direktori/Penjelajah";
 import { KECAMATAN } from "@/lib/data/schema";
 
 export const metadata: Metadata = {
-  title: "Direktori",
+  title: "Direktori Tempat di Batam",
   description: "Daftar tempat di Batam menurut keperluan, tanpa bayaran untuk masuk daftar.",
 };
 

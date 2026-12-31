@@ -1,9 +1,11 @@
 [
   {
     "id": "tr-001",
-    "nama": "Tepuk tepung tawar",
-    "penjelasan": "Prosesi adat untuk memberi berkah, keselamatan, dan \"menghapus sial, majal dan duka nestapa\". Bahannya antara lain beras kunyit, beras basuh, air tepung tawar, bertih, dan perenjis. WBTb Indonesia 2018 (Kepri).",
-    "status": "Tercatat",
+    "nama": "Tepuk Tepung Tawar",
+    "kategori": "adat",
+    "penjelasan": "Prosesi adat untuk memberi berkah dan keselamatan. Bahannya beras kunyit, beras basuh, air tepung tawar, bertih, dan perenjis.",
+    "gambar": "tepung-tawar",
+    "alt": "Seorang tetua menepukkan tepung tawar ke tangan pengantin yang duduk bersila",
     "sumber_url": [
       "https://repositori.kemendikdasmen.go.id/17250/1/WBTB%20final%20COVER.pdf"
     ]
@@ -11,115 +13,415 @@
   {
     "id": "tr-002",
     "nama": "Mandi Safar",
-    "penjelasan": "Tolak bala setiap Rabu terakhir bulan Safar di Kampung Tua Terih. Tahapannya: besapa (doa selamat), berbedak langi (tepung beras, kunyit, dan limau purut), mandi di laut, lalu mandi tolak bala. Diajukan ke tingkat nasional bersama Dzikir Bermata. Pengajuan 2024 ditolak di tingkat provinsi; status 2025 belum terkonfirmasi.",
-    "status": "Tercatat, sebagian belum terkonfirmasi",
+    "kategori": "adat",
+    "penjelasan": "Mandi tolak bala di laut, setiap Rabu terakhir bulan Safar, di Kampung Tua Terih.",
+    "gambar": "mandi-safar",
+    "alt": "Anak-anak berkain batik disiram air laut dalam mandi Safar",
     "sumber_url": [
       "https://gokepri.com/mandi-safar-dan-dzikir-bermata-di-batam-diajukan-sebagai-wbtb-nasional/"
     ]
   },
   {
-    "id": "tr-003",
-    "nama": "Pantun",
-    "penjelasan": "Puisi Melayu berima a-b-a-b. Masuk daftar UNESCO 2020 lewat nominasi bersama Indonesia–Malaysia, lalu diperluas dengan Brunei Darussalam pada sidang ke-20 Komite UNESCO. Pantun Melayu juga WBTb nasional asal Kepri (2014).",
-    "status": "Tercatat",
-    "sumber_url": [
-      "https://ich.unesco.org/en/decisions/20.COM/7.B.49"
-    ]
-  },
-  {
-    "id": "tr-004",
-    "nama": "Gurindam Dua Belas",
-    "penjelasan": "Karya Raja Ali Haji di Pulau Penyengat, 12 pasal, digubah 23 Rajab 1263 H. WBTb 2013. Karya-karya Raja Ali Haji jadi IKON nasional Perpusnas pada Desember 2025. Namanya dipakai untuk Museum Batam Raja Ali Haji.",
-    "status": "Tercatat",
-    "sumber_url": [
-      "https://budaya-data.kemdikbud.go.id/wbtb/objek/AA000187"
-    ]
-  },
-  {
-    "id": "tr-005",
-    "nama": "Makyong",
-    "penjelasan": "Teater tradisional yang memadukan tari, musik, lakon, dan topeng. WBTb Kepri 2013; tampil di KSM 2025.",
-    "status": "Tercatat",
-    "sumber_url": [
-      "https://batam.go.id/kenduri-seni-melayu-2025-merayakan-identitas-budaya-melayu-di-batam-dengan-semarak/"
-    ]
-  },
-  {
-    "id": "tr-006",
-    "nama": "Joget dangkong",
-    "penjelasan": "Tari pergaulan Melayu pesisir dengan iringan biola, gendang, dan gong. Asalnya dikaitkan dengan Moro, Karimun. WBTb sejak 2015.",
-    "status": "Tercatat",
-    "sumber_url": [
-      "https://mediaindonesia.com/weekend/523347/joget-dangkong-dan-mak-dara"
-    ]
-  },
-  {
-    "id": "tr-007",
-    "nama": "Tari Jogi",
-    "penjelasan": "Disebut sebagai WBTb Kota Batam; tampil di KSM 2026.",
-    "status": "Tercatat, sejarahnya belum pasti",
-    "sumber_url": [
-      "https://m.antaranews.com/amp/berita/5635085/kenduri-seni-melayu-batam-libatkan-empat-negara-angkat-wisata-budaya"
-    ]
-  },
-  {
     "id": "tr-008",
     "nama": "Makan Berhidang",
-    "penjelasan": "Makan bersama ala Melayu, duduk bersila berkelompok. Digelar di Gedung LAM Kota Batam, 21 Okt 2025.",
-    "status": "Tercatat",
+    "kategori": "adat",
+    "penjelasan": "Duduk bersila mengelilingi satu talam besar, lalu makan dengan tangan dari hidangan yang sama.",
+    "gambar": "makan-berhidang",
+    "alt": "Empat orang duduk bersila mengelilingi satu talam hidangan",
     "sumber_url": [
       "https://disbudpar.batam.go.id/2025/10/23/"
     ]
   },
   {
     "id": "tr-009",
-    "nama": "Lampu colok / tujuh likur",
-    "penjelasan": "Lampu dari sumbu, minyak tanah, dan kaleng bekas, dipasang pada malam-malam akhir Ramadan.",
-    "status": "Tercatat",
+    "nama": "Lampu Colok",
+    "kategori": "adat",
+    "penjelasan": "Lampu kaleng bekas berisi minyak tanah, dipasang di tepi jalan pada malam-malam akhir Ramadan.",
+    "gambar": "lampu-colok",
+    "alt": "Remaja menyalakan deretan lampu dari kaleng bekas di rangka kayu",
     "sumber_url": [
       "https://www.liputan6.com/islami/read/5267095/jelang-lebaran-idul-fitri-ada-festival-lampu-colok-di-batam"
     ]
   },
   {
-    "id": "tr-010",
-    "nama": "Zapin",
-    "penjelasan": "Tari Melayu bernapas Islam dengan iringan gambus dan marwas; selalu ada di panggung KSM.",
-    "status": "Belum terverifikasi",
-    "sumber_url": []
+    "id": "tr-014",
+    "nama": "Pernikahan Melayu",
+    "kategori": "adat",
+    "penjelasan": "Sepuluh tahap menurut adat Melayu Kepulauan Riau.",
+    "gambar": "bersanding",
+    "alt": "Sepasang pengantin Melayu duduk bersanding di pelaminan",
+    "langkah": [
+      "Merisik",
+      "Meminang",
+      "Mengantar Tanda",
+      "Mengantar Belanja",
+      "Menggantung",
+      "Berandam",
+      "Berinai Kecil",
+      "Akad Nikah",
+      "Berinai Besar dan Tepuk Tepung Tawar",
+      "Bersanding"
+    ],
+    "sumber_url": [
+      "https://jurnal.umsb.ac.id/index.php/menarailmu/article/download/925/808"
+    ]
   },
   {
-    "id": "tr-011",
-    "nama": "Berzanji",
-    "penjelasan": "Pembacaan kitab maulid karya al-Barzanji saat Maulid, akikah, dan pernikahan.",
-    "status": "Belum terverifikasi",
-    "sumber_url": []
+    "id": "tr-016",
+    "nama": "Gasing",
+    "kategori": "permainan",
+    "penjelasan": "Dimainkan anak-anak sampai orang dewasa. Di Batam, gasing diputar langsung di tanah. Yang berhenti lebih dulu dipangkah gasing lain.",
+    "gambar": "gasing",
+    "alt": "Dua orang bermain gasing di tanah lapang",
+    "fakta": [
+      [
+        "Bahan",
+        "Kayu stigi, asam, atau lebam"
+      ],
+      [
+        "Tali",
+        "Nilon sekitar satu meter, dulu kulit kayu bebaru"
+      ],
+      [
+        "Tempat",
+        "Lapangan Gasing, Belakang Padang"
+      ]
+    ],
+    "sumber_url": [
+      "https://disbudpar.batam.go.id/2020/08/04/mengenal-permainan-gasing-warisan-budaya-tak-benda-dari-bumi-melayu/"
+    ]
+  },
+  {
+    "id": "tr-017",
+    "nama": "Jong",
+    "kategori": "permainan",
+    "penjelasan": "Perahu layar kecil tanpa awak. Dilepas dari pantai, lalu berlomba hanya dengan tenaga angin.",
+    "gambar": "jong",
+    "alt": "Perahu layar kecil bernama jong dilepas seorang pemainnya di laut dangkal",
+    "fakta": [
+      [
+        "Lomba",
+        "Kapolda Kepri Cup, Juni 2025"
+      ],
+      [
+        "Peserta",
+        "135 jong"
+      ],
+      [
+        "Tempat",
+        "Pantai Senja, Batu Besar, Nongsa"
+      ]
+    ],
+    "sumber_url": [
+      "https://www.polrestabarelangbatam.id/berita-read/pembukaan-lomba-perahu-layar-jong-kapolda-kepri-cup-dalam-rangka-hari-ulang-tahun-bhayangkara-ke-79-di-pantai-senja-nongsa",
+      "https://www.antaranews.com/berita/2400949/batam-catatkan-14-warisan-budaya-tak-benda"
+    ]
+  },
+  {
+    "id": "tr-018",
+    "nama": "Sampan Layar",
+    "kategori": "permainan",
+    "penjelasan": "Lomba perahu layar di Belakang Padang yang ikut memeriahkan Hari Kemerdekaan.",
+    "gambar": "sampan-layar",
+    "alt": "Awak sampan layar duduk condong ke luar perahu saat berlomba",
+    "fakta": [
+      [
+        "Kelas",
+        "Kolek 9, Kolek 7, dan Kolek 5"
+      ],
+      [
+        "Peserta",
+        "35 peserta pada Agustus 2025"
+      ],
+      [
+        "Tempat",
+        "Dataran Langlang Laut, Belakang Padang"
+      ]
+    ],
+    "sumber_url": [
+      "https://dispora.batam.go.id/2025/08/13/perlombaan-tradisional-sampan-layar/",
+      "https://www.antaranews.com/berita/2400949/batam-catatkan-14-warisan-budaya-tak-benda",
+      "https://medianesia.id/batam-meriahkan-hut-ke-80-ri-dengan-lomba-sampan-layar-di-belakang-padang/"
+    ]
+  },
+  {
+    "id": "tr-007",
+    "nama": "Tari Jogi",
+    "kategori": "tari",
+    "penjelasan": "Tari dari Pulau Panjang, Kecamatan Bulang, tentang istri yang gembira menyambut suaminya pulang melaut. Geraknya tujuh.",
+    "gambar": "tari-jogi",
+    "alt": "Tiga penari Jogi bergerak seperti bercermin, melihat bahu, dan mencuci baju",
+    "langkah": [
+      "Salam",
+      "Memeriksa Baju",
+      "Bersolek",
+      "Bercermin",
+      "Melihat Bahu",
+      "Mencuci Baju",
+      "Melayang"
+    ],
+    "sumber_url": [
+      "https://www.detik.com/sumut/budaya/d-6958014/mengenal-tari-jogi-batam-yang-masuk-daftar-warisan-budaya-tak-benda",
+      "https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia"
+    ]
+  },
+  {
+    "id": "tr-005",
+    "nama": "Makyong",
+    "kategori": "tari",
+    "penjelasan": "Teater yang memadukan tari, musik, lakon, dan topeng kayu. Dulu rombongannya berperahu dari pulau ke pulau.",
+    "gambar": "makyong",
+    "alt": "Pemain makyong bertopeng duduk di samping pemeran putri",
+    "sumber_url": [
+      "https://batam.go.id/kenduri-seni-melayu-2025-merayakan-identitas-budaya-melayu-di-batam-dengan-semarak/",
+      "https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia"
+    ]
+  },
+  {
+    "id": "tr-006",
+    "nama": "Joget Dangkong",
+    "kategori": "tari",
+    "penjelasan": "Tari pergaulan Melayu pesisir yang diiringi biola, gendang, dan gong.",
+    "gambar": "joget-dangkong",
+    "alt": "Sepasang penari joget dangkong berhadapan tanpa bersentuhan",
+    "sumber_url": [
+      "https://mediaindonesia.com/weekend/523347/joget-dangkong-dan-mak-dara",
+      "https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia"
+    ]
+  },
+  {
+    "id": "tr-010",
+    "nama": "Zapin",
+    "kategori": "tari",
+    "penjelasan": "Tari Melayu bernapas Islam. Selain menjadi hiburan, zapin dipakai untuk mengajarkan nilai moral.",
+    "gambar": "zapin",
+    "alt": "Empat penari zapin melangkah serempak dengan kaki yang sama",
+    "sumber_url": [
+      "https://ojs.unm.ac.id/pakarena/article/view/20677"
+    ]
+  },
+  {
+    "id": "tr-019",
+    "nama": "Zikir Bermadah",
+    "kategori": "musik",
+    "penjelasan": "Kesenian Pulau Lengkang yang dulu bernama Zikir Barat. Tukang karut melantunkan syair, lalu para penampil menjawabnya dalam formasi bertingkat.",
+    "gambar": "zikir-bermadah",
+    "alt": "Dua baris penampil zikir bermadah merentangkan tangan serempak",
+    "sumber_url": [
+      "https://www.antaranews.com/berita/2040342/menonton-zikir-bermadah-di-pulau-lengkang-bermarwah-bagian-2",
+      "https://kepri.antaranews.com/berita/100506/menonton-zikir-bermadah-di-pulau-lengkang-bermarwah-bag-2"
+    ]
+  },
+  {
+    "id": "tr-020",
+    "nama": "Musik Dangkong",
+    "kategori": "musik",
+    "penjelasan": "Dimainkan dengan gendang, biola, dan gong. Namanya dari bunyi dang pada gendang dan kung pada gong.",
+    "gambar": "musik-dangkong",
+    "alt": "Tiga pemusik memainkan gendang, biola, dan gong",
+    "sumber_url": [
+      "https://mediaindonesia.com/weekend/523347/joget-dangkong-dan-mak-dara",
+      "https://www.antaranews.com/berita/2400949/batam-catatkan-14-warisan-budaya-tak-benda"
+    ]
   },
   {
     "id": "tr-012",
     "nama": "Ghazal",
-    "penjelasan": "Musik Melayu berpengaruh India dan Arab (harmonium, gambus, tabla), populer di Johor–Riau.",
-    "status": "Belum terverifikasi",
-    "sumber_url": []
+    "kategori": "musik",
+    "penjelasan": "Syair Melayu yang dinyanyikan dengan iringan gambus, biola, dan akordeon. Dikenal di Pulau Penyengat.",
+    "gambar": "ghazal",
+    "alt": "Pemain gambus, penyanyi, dan pemain akordeon dalam musik ghazal",
+    "sumber_url": [
+      "https://kumparan.com/ruang-kajian/ghazal-pengertian-dan-eksistensi-musik-ghazal-di-pulau-penyengat-riau-26UYJDT1FSQ"
+    ]
+  },
+  {
+    "id": "tr-011",
+    "nama": "Berzanji",
+    "kategori": "musik",
+    "penjelasan": "Pembacaan syair riwayat Nabi Muhammad karya Syekh Ja'far al-Barzanji, terutama saat Maulid.",
+    "gambar": "berzanji",
+    "alt": "Lima orang duduk melingkar membaca kitab berzanji",
+    "sumber_url": [
+      "https://www.detik.com/jatim/berita/d-8096388/bacaan-maulid-barzanji-dan-keutamaannya"
+    ]
+  },
+  {
+    "id": "tr-004",
+    "nama": "Gurindam Dua Belas",
+    "kategori": "sastra",
+    "penjelasan": "Dua belas pasal nasihat karya Raja Ali Haji, selesai ditulis di Pulau Penyengat pada 1847. Ini pasal pertamanya.",
+    "gambar": "gurindam",
+    "alt": "Naskah tua terbuka di atas rehal, dengan masjid Pulau Penyengat di kejauhan",
+    "bait": [
+      [
+        "Barang siapa tiada memegang agama,",
+        "sekali-kali tiada boleh dibilangkan nama."
+      ],
+      [
+        "Barang siapa mengenal yang empat,",
+        "maka ia itulah orang yang ma'rifat."
+      ],
+      [
+        "Barang siapa mengenal Allah,",
+        "suruh dan tegah-Nya tiada ia menyalah."
+      ],
+      [
+        "Barang siapa mengenal diri,",
+        "maka telah mengenal akan Tuhan yang bahari."
+      ],
+      [
+        "Barang siapa mengenal dunia,",
+        "tahulah ia barang yang teperdaya."
+      ],
+      [
+        "Barang siapa mengenal akhirat,",
+        "tahulah ia dunia mudarat."
+      ]
+    ],
+    "sumber_url": [
+      "https://lamriau.id/alih-aksara-gurindam-dua-belas/",
+      "https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia"
+    ]
+  },
+  {
+    "id": "tr-003",
+    "nama": "Pantun",
+    "kategori": "sastra",
+    "penjelasan": "Puisi empat baris berima a-b-a-b. Dua baris pertama sampiran, dua baris berikutnya isi. Pantun lama ini tentang Tun Jana Khatib dalam Sejarah Melayu.",
+    "gambar": "pantun",
+    "alt": "Dua juru bicara keluarga berbalas pantun di depan pintu rumah",
+    "pantun": [
+      "Telur itik dari Senggora,",
+      "pandan terletak dilangkahi;",
+      "darahnya titik di Singapura,",
+      "badannya terlantar di Langkawi."
+    ],
+    "sumber_url": [
+      "https://ich.unesco.org/en/RL/pantun-01613",
+      "https://biblioasia.nlb.gov.sg/vol-5/issue2/jul-2009/pantun-sumber-masyarakat-melayu/",
+      "https://en.wikisource.org/wiki/Malay_Annals/Chapter_9"
+    ]
   },
   {
     "id": "tr-013",
-    "nama": "Baju kurung, teluk belanga, tanjak",
-    "penjelasan": "Baju kurung adalah busana longgar perempuan. Teluk belanga adalah baju laki-laki berkerah bulat dengan kain samping. Tanjak adalah ikat kepala lipat laki-laki.",
-    "status": "Belum terverifikasi",
-    "sumber_url": []
+    "nama": "Baju Kurung",
+    "kategori": "busana",
+    "penjelasan": "Blus longgar sepanjang lutut yang dipakai di atas kain panjang.",
+    "sumber_url": [
+      "https://roots.gov.sg/ich-landing/ich/making-and-wearing-of-baju-kurung"
+    ]
   },
   {
-    "id": "tr-014",
-    "nama": "Pernikahan Melayu",
-    "penjelasan": "Urutan yang umum dikenal: merisik → meminang → antar belanja → berinai → akad nikah → bersanding → tepuk tepung tawar.",
-    "status": "Belum terverifikasi",
-    "sumber_url": []
+    "id": "tr-021",
+    "nama": "Teluk Belanga",
+    "kategori": "busana",
+    "penjelasan": "Baju laki-laki berleher bulat tanpa kerah, dipakai dengan kain samping di pinggang. Yang berkerah tegak dan berkancing lima disebut cekak musang.",
+    "sumber_url": [
+      "https://roots.gov.sg/ich-landing/ich/making-and-wearing-of-baju-kurung"
+    ]
   },
   {
-    "id": "tr-015",
-    "nama": "Kuliner tradisi terkait acara",
-    "penjelasan": "Bubur lambuk dan takjil (Ramadan/BWR), kue Lebaran, hidangan makan berhidang, menu vegetarian Nusantara saat Waisak, dan bazar kuliner khas Melayu di KSM.",
-    "status": "Belum terverifikasi",
-    "sumber_url": []
+    "id": "tr-022",
+    "nama": "Tanjak",
+    "kategori": "busana",
+    "penjelasan": "Ikat kepala laki-laki dari kain yang dilipat.",
+    "sumber_url": [
+      "https://jantungmelayu.co/2017/03/pakailah-tanjak-pada-tempatnya/"
+    ]
+  },
+  {
+    "id": "tr-023",
+    "nama": "Sambal Gamat",
+    "kategori": "makanan",
+    "penjelasan": "Olahan gamat, sebutan Melayu untuk teripang. Pada 2026 sambal ini diakui sebagai Warisan Budaya Takbenda dari Kota Batam.",
+    "gambar": "sambal-gamat",
+    "alt": "Teripang segar di baskom, cabai, bawang, dan jeruk kasturi",
+    "fakta": [
+      [
+        "Bahan Utama",
+        "Teripang"
+      ],
+      [
+        "Asal",
+        "Pulau Lengkang, Batam"
+      ]
+    ],
+    "sumber_url": [
+      "https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026"
+    ]
+  },
+  {
+    "id": "tr-024",
+    "nama": "Lendot",
+    "kategori": "makanan",
+    "penjelasan": "Kuah sagu yang kental dan gurih, dimakan hangat dengan sayur dan hasil laut.",
+    "gambar": "lendot",
+    "alt": "Semangkuk lendot berisi kangkung, udang, dan siput",
+    "fakta": [
+      [
+        "Isi",
+        "Kangkung, daun kesum, udang, atau cumi"
+      ],
+      [
+        "Asal",
+        "Karimun"
+      ]
+    ],
+    "sumber_url": [
+      "https://www.indonesia.travel/id-id/travel-ideas/gastronomy/lendot/",
+      "https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026"
+    ]
+  },
+  {
+    "id": "tr-025",
+    "nama": "Rumah Limas Potong",
+    "kategori": "rumah",
+    "penjelasan": "Rumah panggung kayu milik keluarga Haji Muhammad Sain. Atap limasnya tampak seperti terpotong.",
+    "gambar": "rumah-limas-potong",
+    "alt": "Rumah panggung kayu beratap limas merah di antara pohon kelapa",
+    "fakta": [
+      [
+        "Dibangun",
+        "1 November 1959"
+      ],
+      [
+        "Status",
+        "Cagar budaya sejak 2022"
+      ],
+      [
+        "Tempat",
+        "Kampung Melayu, Batu Besar, Nongsa"
+      ]
+    ],
+    "sumber_url": [
+      "https://disbudpar.batam.go.id/2025/09/30/gotong-royong-bersama-di-nongsa-asppi-kepri-lam-dan-disbudpar-rawat-rumah-limas-potong/"
+    ]
+  },
+  {
+    "id": "tr-026",
+    "nama": "Sampan Kajang",
+    "kategori": "rumah",
+    "penjelasan": "Perahu beratap daun yang menjadi rumah keluarga Orang Laut saat berkelam, yaitu hidup di laut sekitar tiga bulan.",
+    "gambar": "sampan-kajang",
+    "alt": "Satu keluarga Orang Laut di perahu kayu beratap anyaman daun",
+    "fakta": [
+      [
+        "Ukuran",
+        "Sekitar 2 x 6 meter"
+      ],
+      [
+        "Atap",
+        "Anyaman daun nipah atau kelapa"
+      ],
+      [
+        "Tempat",
+        "Pulau Tanjung Sauh dan pulau di sekitarnya"
+      ]
+    ],
+    "sumber_url": [
+      "https://www.mongabay.co.id/2024/01/19/perempuan-suku-laut-batam-jadi-pemulung-di-musim-badai/",
+      "https://www.mongabay.co.id/2024/06/12/nelayan-suku-laut-di-batam-tersingkirkan-pembangunan-penghasilan-menurun-kehilangan-budaya/"
+    ]
   }
 ]

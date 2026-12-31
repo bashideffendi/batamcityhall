@@ -35,7 +35,7 @@ const sans = Plus_Jakarta_Sans({
 });
 
 const DESC =
-  "Panduan harian Kota Batam: cuaca dan laut, tempat makan, transportasi, cerita kota, dan direktori layanan. Tanpa iklan.";
+  "Radar hujan, CCTV, jadwal feri, rute Trans Batam, tempat makan, berita, dan cerita Kota Batam dalam satu tempat.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,7 +43,8 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: ${SITE_TAGLINE}`, template: `%s · ${SITE_NAME}` },
   description: DESC,
   openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, description: DESC },
-  alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: `${SITE_NAME}: Tulisan dan Infografik` }] } },
+  // "./" berarti alamat halaman itu sendiri tanpa kueri, jadi /?tempat=... tetap dihitung sebagai beranda.
+  alternates: { canonical: "./", types: { "application/rss+xml": [{ url: "/rss.xml", title: `${SITE_NAME}: Tulisan dan Infografik` }] } },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
   ...(SITE_PRATINJAU ? { robots: { index: false, follow: false } } : {}),
 };

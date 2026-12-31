@@ -3,7 +3,7 @@ import KartuPos from "@/features/kartu-pos/KartuPos";
 import "@/features/kartu-pos/kartu-pos.css";
 
 export const metadata: Metadata = {
-  title: "Kartu Pos",
+  title: "Kartu Pos Batam",
   description: "Pilih desain kartu pos Batam, tulis pesan, lalu cetak ukuran A6.",
 };
 

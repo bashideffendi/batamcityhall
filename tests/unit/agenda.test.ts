@@ -45,7 +45,7 @@ describe("data agenda bawaan", () => {
 
   it("tautan dari halaman budaya menunjuk acara yang ada", () => {
     const jangkar = AGENDA_REPO.map((a) => jangkarAcara(a.nama));
-    for (const t of daftarTradisi()) if (t.kalender) expect(jangkar).toContain(t.kalender);
+    for (const t of daftarTradisi()) if (t.acara) expect(jangkar).toContain(t.acara);
   });
 });
 

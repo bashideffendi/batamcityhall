@@ -4,7 +4,7 @@ import { berinfografik } from "@/features/jurnal/susunan";
 import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 
 export const metadata: Metadata = {
-  title: "Tulisan Terbaru",
+  title: "Tulisan Terbaru tentang Batam",
   description: "Semua tulisan Barelang.co tentang Batam: berita, liputan, dan opini.",
 };
 

@@ -15,7 +15,7 @@ type Props = { searchParams: Promise<{ jasa?: string; kecamatan?: string }> };
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Tukang Langganan",
+    title: "Tukang Langganan di Batam",
     description:
       "Penjahit, tukang servis, dan jasa lain yang direkomendasikan warga Batam. Tidak ada yang membayar untuk masuk daftar ini.",
     // Data fiktif mode contoh tidak boleh terindeks.

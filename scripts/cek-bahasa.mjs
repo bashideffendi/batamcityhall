@@ -217,6 +217,7 @@ const DATA_TAMPIL = [
   "data/budaya/fakta_infografis.json",
   "data/budaya/kamus.json",
   "data/budaya/tradisi_melayu.json",
+  "data/budaya/warisan_takbenda.json",
   "data/darurat/nomor_darurat.json",
   "data/darurat/nomor_darurat_09.json",
   "data/design/microcopy.json",

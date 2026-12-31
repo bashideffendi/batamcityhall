@@ -26,17 +26,18 @@ test.describe("beranda bergaya media", () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto("/");
     const lebih = await page.evaluate(() => {
-      document.querySelector("h1")!.textContent = `Judul ${"panjang".repeat(12)}`;
+      document.querySelector(".mx-judul-utama")!.textContent = `Judul ${"panjang".repeat(12)}`;
       return document.documentElement.scrollWidth - document.documentElement.clientWidth;
     });
     expect(lebih).toBeLessThanOrEqual(0);
   });
 
-  test("tulisan Jurnal terbaru menjadi H1 dan menaut ke tulisannya", async ({ page }) => {
+  test("H1 memuat nama situs, tulisan Jurnal terbaru menaut ke tulisannya", async ({ page }) => {
     await page.goto("/");
     const utama = page.locator(".mx-utama");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(utama.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Barelang.co");
+    await expect(utama.getByRole("heading", { level: 2 })).toBeVisible();
     await expect(utama.locator("a").first()).toHaveAttribute("href", /^\/jurnal\/[a-z0-9-]+$/);
     await expect(utama.locator(".bch-data").first()).toContainText("Redaksi Barelang.co");
   });
@@ -49,7 +50,7 @@ test.describe("beranda bergaya media", () => {
         const lebih = await page.evaluate((panjang) => {
           const kotak = document.querySelector(".mx-utama > a")!;
           if (panjang) {
-            kotak.querySelector("h1")!.textContent = "Luas Batam Dibandingkan Singapura, Tergantung Batam yang Mana yang Dimaksud Orang";
+            kotak.querySelector(".mx-judul-utama")!.textContent = "Luas Batam Dibandingkan Singapura, Tergantung Batam yang Mana yang Dimaksud Orang";
             kotak.querySelector(".mx-ringkas")!.textContent = "Kalimat ringkasan yang panjang. ".repeat(7);
           }
           const [a, t] = [kotak, kotak.querySelector(".teks")!].map((e) => e.getBoundingClientRect());

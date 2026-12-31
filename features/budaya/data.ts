@@ -1,6 +1,6 @@
 import kamus from "@/data/budaya/kamus.json";
 import tradisi from "@/data/budaya/tradisi_melayu.json";
-import { rapiTeks } from "@/features/sejarah/rapi";
+import warisan from "@/data/budaya/warisan_takbenda.json";
 import type { KataPublik, KelompokKata, RagamKata } from "./label";
 
 // Pintu keluar data budaya. File JSON mentah memuat catatan penyusun (`catatan_laporan`, kolom `tabel`), jadi halaman
@@ -105,27 +105,19 @@ export function daftarKata(): KataPublik[] {
 
 // ---------- Budaya Melayu ----------
 
-export const PENGANTAR_BUDAYA = {
-  // Dua kalimat pertama diambil dari budaya_melayu.md, tes mencocokkannya. "Rekomendasi konten" di berkas itu
-  // adalah instruksi penyusun dan tidak ikut tampil.
-  tuanRumah: "Batam memang kota pendatang, tetapi “tuan rumah” budayanya Melayu.",
-  panggung: "Pemko menjadikan festival Melayu (KSM, Kenduri WBTb, Mandi Safar) sebagai panggung utama kota.",
-};
+/** Kategori halaman Budaya Melayu, urutannya sama dengan tombol dan bagian di halaman. */
+export const KATEGORI_BUDAYA = [
+  { slug: "adat", nama: "Adat dan Upacara" },
+  { slug: "permainan", nama: "Permainan Rakyat" },
+  { slug: "tari", nama: "Tari dan Teater" },
+  { slug: "musik", nama: "Musik" },
+  { slug: "sastra", nama: "Sastra" },
+  { slug: "busana", nama: "Busana" },
+  { slug: "makanan", nama: "Makanan" },
+  { slug: "rumah", nama: "Rumah dan Perahu" },
+] as const;
 
-const panjangkanSingkatan = (teks: string) =>
-  teks
-    .replace(/\bHJB\b/g, "Hari Jadi Batam")
-    .replace(/\bKSM\b/g, "Kenduri Seni Melayu")
-    .replace(/\bBWR\b/g, "Batam Wonderfood & Art Ramadhan")
-    .replace(/\bTBUM\b/g, "Trans Barelang Ultra Marathon");
-
-export const pengantarPublik = (teks: string) => panjangkanSingkatan(teks);
-
-/** Satu label per kartu. Tari Jogi: keberadaannya tercatat, sejarahnya belum, jadi labelnya yang lebih hati-hati. */
-function labelStatusTradisi(status: string): { teks: string; nada: "ok" | "caution" } {
-  if (status.startsWith("Tercatat") && !status.includes("sejarahnya")) return { teks: "Tercatat", nada: "ok" };
-  return { teks: "Belum Terverifikasi", nada: "caution" };
-}
+export type KategoriBudaya = (typeof KATEGORI_BUDAYA)[number]["slug"];
 
 const TRADISI_DI_KALENDER: Record<string, string> = {
   "tr-002": "mandi-safar",
@@ -133,20 +125,48 @@ const TRADISI_DI_KALENDER: Record<string, string> = {
   "tr-009": "festival-lampu-colok",
 };
 
-export type TradisiPublik = {
+type TradisiMentah = {
   id: string;
   nama: string;
+  kategori: string;
   penjelasan: string;
-  status: { teks: string; nada: "ok" | "caution" };
-  kalender: string | null;
+  gambar?: string;
+  alt?: string;
+  fakta?: string[][];
+  langkah?: string[];
+  bait?: string[][];
+  pantun?: string[];
+  sumber_url: string[];
 };
 
+export type TradisiPublik = Omit<TradisiMentah, "sumber_url" | "kategori"> & {
+  kategori: KategoriBudaya;
+  /** Jangkar acaranya di Things to Do. */
+  acara: string | null;
+};
+
+/** Alamat sumber tinggal di file data: halaman tidak menampilkannya (pedoman), tes memastikan tiap entri punya. */
 export function daftarTradisi(): TradisiPublik[] {
-  return tradisi.map((t) => ({
+  return (tradisi as TradisiMentah[]).map((t) => ({
     id: t.id,
     nama: t.nama,
-    penjelasan: rapiTeks(panjangkanSingkatan(t.penjelasan)),
-    status: labelStatusTradisi(t.status),
-    kalender: TRADISI_DI_KALENDER[t.id] ?? null,
+    kategori: t.kategori as KategoriBudaya,
+    penjelasan: t.penjelasan,
+    gambar: t.gambar,
+    alt: t.alt,
+    fakta: t.fakta,
+    langkah: t.langkah,
+    bait: t.bait,
+    pantun: t.pantun,
+    acara: TRADISI_DI_KALENDER[t.id] ?? null,
   }));
 }
+
+/** Warisan Budaya Takbenda Indonesia dari Kepulauan Riau yang dibahas di halaman ini, menurut tahun penetapan. */
+export const daftarWarisan = () =>
+  (warisan as { tahun: number; nama: string; wilayah: string; unesco?: number }[]).map(({ tahun, nama, wilayah, unesco }) => ({
+    tahun,
+    nama,
+    wilayah,
+    unesco: unesco ?? null,
+  }));

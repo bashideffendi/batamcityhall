@@ -70,7 +70,7 @@ Status koordinat: 9 terverifikasi · 110 perlu cek ulang · 656 perlu diisi.
 | `feri/` | `terminal.json` (23), `rute.json` (23 + 10 tambahan), `jadwal.json` (47), `info_praktis.md` |
 | `sejarah/` | `garis_waktu.json` (49), `sumber_arsip.json` (11), `data_penduduk.json` (11), `perubahan_fisik.json` (14), `data_wisman.json`, `asal_usul_nama.md`, `bacaan_lanjutan.md` |
 | `tokoh/` | `tokoh.json` (46), `penamaan.json` (61), `relasi.json` (23), `profil_tokoh.md` |
-| `budaya/` | `acara.json` (34), `kamus.json` (65), `komunitas.json` (12), `tradisi_melayu.json` (15), `fakta_infografis.json` (68 angka), `budaya_melayu.md` |
+| `budaya/` | `acara.json` (34), `kamus.json` (65), `komunitas.json` (12), `tradisi_melayu.json` (25), `warisan_takbenda.json` (12), `fakta_infografis.json` (68 angka), `budaya_melayu.md` |
 | `taksonomi/` | `taksonomi.json` (59 kategori), `skema_profesi.json`, `12-sumber_dan_tag_osm.json` |
 | `panduan/` | `urusan_tanah.json`/`.md`, `cara_verifikasi_profesi.md`, `09-rute_pompong.json`, `09-nomor_darurat.json` |
 | `darurat/` | `nomor_darurat.json`, `nomor_darurat_09.json` |

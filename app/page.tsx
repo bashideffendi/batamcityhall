@@ -30,6 +30,7 @@ import { ESAI } from "@/features/sejarah/esai";
 import { grafLd, organisasi, situsWeb } from "@/lib/data-terstruktur";
 import { tanggalSebaris } from "@/features/agenda/susun";
 import { diKelompok, type Kelompok } from "@/lib/rubrik";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import "@/features/hari-ini/beranda.css";
 import "@/features/hari-ini/media.css";
 import "@/features/infografik/infografik.css";
@@ -114,6 +115,9 @@ export default async function Beranda() {
       <SampulBeranda />
       <div id="isi-beranda" tabIndex={-1} className="br-halaman mx mx-atas">
         <JsonLd data={grafLd(organisasi(), situsWeb())} />
+        <h1 className="sr-only">
+          {SITE_NAME}: {SITE_TAGLINE}
+        </h1>
         {utama && (
           <article className="mx-utama">
             <Link href={`/jurnal/${utama.slug}`} prefetch={false}>
@@ -128,7 +132,7 @@ export default async function Beranda() {
               />
               <span className="teks">
                 <LabelRubrik nama={utama.rubrik} />
-                <h1 className="mx-judul-utama">{utama.judul}</h1>
+                <h2 className="mx-judul-utama">{utama.judul}</h2>
                 <span className="mx-ringkas">{utama.ringkasan}</span>
                 <span className="jd-kaki bch-data">
                   <b>{utama.penulis}</b>

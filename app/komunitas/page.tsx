@@ -10,7 +10,7 @@ import "@/features/komunitas/komunitas.css";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Komunitas",
+  title: "Komunitas di Batam",
   description: bagianDari("komunitas").lede,
 };
 

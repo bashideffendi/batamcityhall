@@ -6,8 +6,33 @@ import type { EchoSummary, PerairanResponse } from "@/features/langit-laut/lib/a
 import { ikonHujan } from "@/features/langit-laut/lib/ikon-cuaca";
 import type { RainScope } from "@/features/langit-laut/lib/kecamatan";
 import { kecTable, perairanDetail } from "@/features/langit-laut/lib/status";
+import { KECAMATAN } from "@/lib/data/konstanta";
 import { KunciWilayah } from "./Legends";
 import UbinAngka, { type Ubin } from "./UbinAngka";
+
+const NAMA_KECAMATAN = [...KECAMATAN].sort((a, b) => a.localeCompare(b, "id"));
+
+/** Nama kecamatan Batam selama data radarnya belum datang. Tingginya sama dengan daftar aslinya. */
+export const KecamatanMemuat = () => (
+  <section aria-labelledby="cu-kecamatan-judul">
+    <h2 id="cu-kecamatan-judul" className="cu-sub">
+      Hujan per Kecamatan
+    </h2>
+    <ul className="cu-kec">
+      {NAMA_KECAMATAN.map((n) => (
+        <li key={n}>
+          <div className="cu-kec-tunggu">
+            <IkonKomik nama={ikonHujan(null)} ukuran={34} />
+            <span>
+              <b>{n}</b>
+              Memuat
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 /** Hujan per Kecamatan: ketuk satu kecamatan, peta terbang ke sana dan pilihannya diingat. */
 export function HujanPerKecamatan({

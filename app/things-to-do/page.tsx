@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/site/JsonLd";
 import KisiPintu from "@/components/site/KisiPintu";
 import PembukaBagian from "@/components/site/PembukaBagian";
 import BarisAcara from "@/features/agenda/BarisAcara";
@@ -6,10 +7,11 @@ import Kalender from "@/features/agenda/Kalender";
 import Konser from "@/features/agenda/Konser";
 import { slugKategori, tempatDiKategori } from "@/features/direktori/data";
 import { agendaBelumLewat, hariIniWib, semuaAgenda } from "@/features/konten/baca";
+import { acara, grafLd } from "@/lib/data-terstruktur";
 import "@/features/agenda/agenda.css";
 
 export const metadata: Metadata = {
-  title: "Things to Do",
+  title: "Things to Do di Batam: Konser, Festival, dan Acara",
   description: "Konser, festival, dan acara di Batam sepanjang tahun, dan tempat untuk dikunjungi.",
 };
 
@@ -29,8 +31,10 @@ export default async function ThingsToDo() {
   const agenda = await semuaAgenda();
   const mendatang = agendaBelumLewat(agenda, hariIni);
   const terdekat = mendatang.filter((a) => a.jenis !== "konser");
+  const bertanggal = mendatang.flatMap((a) => (a.mulai ? [acara({ ...a, mulai: a.mulai })] : []));
   return (
     <div className="bch-page">
+      {bertanggal.length > 0 && <JsonLd data={grafLd(...bertanggal)} />}
       <PembukaBagian id="kegiatan" />
 
       <Konser konser={mendatang.filter((a) => a.jenis === "konser")} hariIni={hariIni} />

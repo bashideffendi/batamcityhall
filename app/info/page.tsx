@@ -10,7 +10,7 @@ import { KECAMATAN } from "@/lib/data/schema";
 import { kaidahJudul } from "@/lib/judul";
 
 export const metadata: Metadata = {
-  title: "Layanan Warga",
+  title: "Layanan Warga Batam",
   description: "Nomor darurat, direktori 892 tempat, dan panduan urusan tanah, hukum, dan dokumen di Batam.",
 };
 

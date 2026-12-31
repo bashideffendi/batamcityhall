@@ -3,7 +3,7 @@ import DaftarPeringatan from "@/features/langit-laut/components/DaftarPeringatan
 import "@/features/langit-laut/papan.css";
 
 export const metadata: Metadata = {
-  title: "Peringatan Dini Cuaca",
+  title: "Peringatan Dini Cuaca Batam",
   description: "Peringatan dini cuaca yang berlaku di Kepulauan Riau, dengan kecamatan di Batam yang disebut.",
 };
 

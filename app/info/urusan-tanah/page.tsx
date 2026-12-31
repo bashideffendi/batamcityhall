@@ -6,7 +6,7 @@ import { labelSub, slugSub, tempatPerId } from "@/features/direktori/data";
 import Teks from "@/features/direktori/Teks";
 
 export const metadata: Metadata = {
-  title: "Urusan Tanah dan Rumah",
+  title: "Urusan Tanah dan Rumah di Batam",
   description: "Tempat mengurus tanah dan rumah di Batam: pembayaran UWT, sertifikat, dan jual beli.",
 };
 

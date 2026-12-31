@@ -14,7 +14,7 @@ import {
 } from "@/features/jalan/trans-data";
 
 export const metadata: Metadata = {
-  title: "Trans Batam",
+  title: "Rute Trans Batam: Koridor, Halte, dan Tarif",
   description:
     "Sembilan koridor beroperasi, satu direncanakan. Peta bus, urutan halte, jam operasi, tarif, dan cara bayar Trans Batam.",
 };

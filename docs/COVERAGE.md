@@ -1342,10 +1342,48 @@ Aturan:
     - [x] /cerita/kalender#ev-030 · Kenduri Akhir Tahun & Solidaritas untuk Sumatra 31 Des 2025, Dataran Engku Putri {F5}
   - [-] Sengaja tidak ditampilkan: brief 13 bagian 5 melarang memasukkan Batam Culture Festival dan Gawai ke kalender · Dicari tapi tidak ditemukan sebagai agenda tahunan: Gawai Dayak (hanya PERWAKAB di Cap Go Meh), "Batam Culture Festival", Batam Marathon 42K, triathlon tahunan, festival kuliner di luar BWR; komunitas Minang/Jawa/Flores/Bugis terlihat lewat Pawai Budaya Nusantara; acara internal paguyuban tanpa sumber publik {F5}
 - [x] /cerita/budaya, data/budaya/tradisi_melayu.json · 13 › 2. Budaya Melayu Kepri untuk Warga Batam
-  - [x] /cerita/budaya · Tabel 15 tradisi/unsur: tepuk tepung tawar, Mandi Safar, pantun, Gurindam Dua Belas, makyong, joget dangkong, Tari Jogi, makan berhidang, lampu colok/tujuh likur, zapin, berzanji, ghazal, baju kurung/teluk belanga/tanjak, pernikahan Melayu, kuliner tradisi → kartu per tradisi {F5}
+  - [x] /cerita/budaya · 25 entri dalam delapan kategori (31 Des 2026, menggantikan tabel 15 tradisi), sumbernya per entri di bawah {F5}
+    - [x] /cerita/budaya#tr-001 · Tepuk Tepung Tawar: https://repositori.kemendikdasmen.go.id/17250/1/WBTB%20final%20COVER.pdf
+    - [x] /cerita/budaya#tr-002 · Mandi Safar: https://gokepri.com/mandi-safar-dan-dzikir-bermata-di-batam-diajukan-sebagai-wbtb-nasional/
+    - [x] /cerita/budaya#tr-008 · Makan Berhidang: https://disbudpar.batam.go.id/2025/10/23/
+    - [x] /cerita/budaya#tr-009 · Lampu Colok: https://www.liputan6.com/islami/read/5267095/jelang-lebaran-idul-fitri-ada-festival-lampu-colok-di-batam
+    - [x] /cerita/budaya#tr-014 · Pernikahan Melayu: https://jurnal.umsb.ac.id/index.php/menarailmu/article/download/925/808
+    - [x] /cerita/budaya#tr-016 · Gasing: https://disbudpar.batam.go.id/2020/08/04/mengenal-permainan-gasing-warisan-budaya-tak-benda-dari-bumi-melayu/
+    - [x] /cerita/budaya#tr-017 · Jong: https://www.polrestabarelangbatam.id/berita-read/pembukaan-lomba-perahu-layar-jong-kapolda-kepri-cup-dalam-rangka-hari-ulang-tahun-bhayangkara-ke-79-di-pantai-senja-nongsa, https://www.antaranews.com/berita/2400949/batam-catatkan-14-warisan-budaya-tak-benda
+    - [x] /cerita/budaya#tr-018 · Sampan Layar: https://dispora.batam.go.id/2025/08/13/perlombaan-tradisional-sampan-layar/, https://www.antaranews.com/berita/2400949/batam-catatkan-14-warisan-budaya-tak-benda, https://medianesia.id/batam-meriahkan-hut-ke-80-ri-dengan-lomba-sampan-layar-di-belakang-padang/
+    - [x] /cerita/budaya#tr-007 · Tari Jogi: https://www.detik.com/sumut/budaya/d-6958014/mengenal-tari-jogi-batam-yang-masuk-daftar-warisan-budaya-tak-benda, https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya#tr-005 · Makyong: https://batam.go.id/kenduri-seni-melayu-2025-merayakan-identitas-budaya-melayu-di-batam-dengan-semarak/, https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya#tr-006 · Joget Dangkong: https://mediaindonesia.com/weekend/523347/joget-dangkong-dan-mak-dara, https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya#tr-010 · Zapin: https://ojs.unm.ac.id/pakarena/article/view/20677
+    - [x] /cerita/budaya#tr-019 · Zikir Bermadah: https://www.antaranews.com/berita/2040342/menonton-zikir-bermadah-di-pulau-lengkang-bermarwah-bagian-2, https://kepri.antaranews.com/berita/100506/menonton-zikir-bermadah-di-pulau-lengkang-bermarwah-bag-2
+    - [x] /cerita/budaya#tr-020 · Musik Dangkong: https://mediaindonesia.com/weekend/523347/joget-dangkong-dan-mak-dara, https://www.antaranews.com/berita/2400949/batam-catatkan-14-warisan-budaya-tak-benda
+    - [x] /cerita/budaya#tr-012 · Ghazal: https://kumparan.com/ruang-kajian/ghazal-pengertian-dan-eksistensi-musik-ghazal-di-pulau-penyengat-riau-26UYJDT1FSQ
+    - [x] /cerita/budaya#tr-011 · Berzanji: https://www.detik.com/jatim/berita/d-8096388/bacaan-maulid-barzanji-dan-keutamaannya
+    - [x] /cerita/budaya#tr-004 · Gurindam Dua Belas: https://lamriau.id/alih-aksara-gurindam-dua-belas/, https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya#tr-003 · Pantun: https://ich.unesco.org/en/RL/pantun-01613, https://biblioasia.nlb.gov.sg/vol-5/issue2/jul-2009/pantun-sumber-masyarakat-melayu/, https://en.wikisource.org/wiki/Malay_Annals/Chapter_9
+    - [x] /cerita/budaya#tr-013 · Baju Kurung: https://roots.gov.sg/ich-landing/ich/making-and-wearing-of-baju-kurung
+    - [x] /cerita/budaya#tr-021 · Teluk Belanga: https://roots.gov.sg/ich-landing/ich/making-and-wearing-of-baju-kurung
+    - [x] /cerita/budaya#tr-022 · Tanjak: https://jantungmelayu.co/2017/03/pakailah-tanjak-pada-tempatnya/
+    - [x] /cerita/budaya#tr-023 · Sambal Gamat: https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026
+    - [x] /cerita/budaya#tr-024 · Lendot: https://www.indonesia.travel/id-id/travel-ideas/gastronomy/lendot/, https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026
+    - [x] /cerita/budaya#tr-025 · Rumah Limas Potong: https://disbudpar.batam.go.id/2025/09/30/gotong-royong-bersama-di-nongsa-asppi-kepri-lam-dan-disbudpar-rawat-rumah-limas-potong/
+    - [x] /cerita/budaya#tr-026 · Sampan Kajang: https://www.mongabay.co.id/2024/01/19/perempuan-suku-laut-batam-jadi-pemulung-di-musim-badai/, https://www.mongabay.co.id/2024/06/12/nelayan-suku-laut-di-batam-tersingkirkan-pembangunan-penghasilan-menurun-kehilangan-budaya/
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Makyong 2013: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia, https://www.jawapos.com/nasional/2612040520/teater-mak-yong-resmi-diakui-unesco-milik-bersama-indonesia-dan-malaysia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Gurindam Dua Belas 2013: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Pantun Melayu 2014: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia, https://ich.unesco.org/en/RL/pantun-01613
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Joget Dangkong 2015: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Gasing 2016: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Tepuk Tepung Tawar 2018: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Mandi Safar 2018: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Tari Jogi 2023: https://id.wikipedia.org/wiki/Daftar_Warisan_Budaya_Takbenda_Indonesia
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Sambal Gamat Pulau Lengkang 2026: https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Lendot 2026: https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Zapin Pulau Parit 2026: https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026
+    - [x] /cerita/budaya, bagian Diakui sebagai Warisan Budaya · Baju Kurung Cekak Musang 2026: https://www.antaranews.com/berita/5911851/44-warisan-budaya-kepri-dapat-pengakuan-nasional-sepanjang-2026
+    - [-] tidak dipasang karena sumbernya tidak ditemukan atau tidak sepakat: Dzikir Bermata, isi Bubur Matsura, arti bentuk tanjak, resep sambal gamat, empat nama usulan 2021 yang tidak disebut sumbernya, dan asal Joget Dangkong
   - [x] /cerita/budaya#tr-002 · Detail Mandi Safar: tahap besapa, berbedak langi (tepung beras + kunyit + limau purut), mandi laut, mandi tolak bala; diajukan WBTb nasional bersama Dzikir Bermata, pengajuan 2024 ditolak tingkat provinsi, 2025 ⚠️ {F5}
   - [x] /cerita/budaya#tr-003, #tr-004 · Pantun UNESCO 2020 (Indonesia-Malaysia, diperluas Brunei sidang ke-20); WBTb Kepri 2014. Gurindam Dua Belas: 12 pasal, 23 Rajab 1263 H, WBTb 2013, IKON nasional Perpusnas Des 2025 {F5}
-  - [x] /cerita/budaya: tampil dengan label kata di bagian belum bersumber · Status ⚠️ (perlu sumber LAM/Disbud): zapin, berzanji, ghazal, busana, urutan pernikahan, kuliner tradisi → tampil dengan badge atau ditunda sampai ada sumber {F5}
+  - [x] /cerita/budaya · Zapin, berzanji, ghazal, busana, dan urutan pernikahan sudah bersumber (31 Des 2026); kuliner tradisi diganti Sambal Gamat dan Lendot; label status dihapus {F5}
   - [x] /cerita/budaya · Rekomendasi konten: seri "Kenalan Sama Tuan Rumah" satu tradisi per kartu + tautan warisanbudaya.kemdikbud.go.id; hindari klaim "asli Batam" (joget dangkong Karimun, Gurindam Penyengat) {F5}
 - [x] /cerita/kamus, features/budaya/Kamus.tsx, data/budaya/kamus.json (65 entri) · 13 › 3. Kamus Mini Batam (65 entri)
   - [x] /cerita/kamus · 65 entri: 30 [S] bersumber, 35 [P] pengamatan perlu validasi warga/ahli bahasa → badge pada tiap entri, [P] jangan tampil sebagai fakta final {F5}
@@ -1665,11 +1703,12 @@ Aturan:
 
 - [-] dipakai sebagai referensi: salinan CSV dari data/places/00-data-hotel-user.json; 243 hotel tampil lewat data/places.json di /info/direktori/akomodasi; dijaga scripts/validate-data.ts dan tests/unit/site.test.ts agar tanpa kolom pajak · `data/akomodasi/hotel.csv`
 - [x] /cerita/kalender · `data/budaya/acara.json`
-- [x] /cerita/budaya: pengantar dicocokkan tes, tabelnya sama dengan tradisi_melayu.json, instruksi penyusun disaring · `data/budaya/budaya_melayu.md`
+- [-] konteks, tidak perlu fitur: ringkasan riset lama; halaman sekarang membaca `tradisi_melayu.json` dan `warisan_takbenda.json` · `data/budaya/budaya_melayu.md`
 - [x] /cerita/angka, features/sejarah/angka.ts · `data/budaya/fakta_infografis.json`
 - [x] /cerita/kamus · `data/budaya/kamus.json`
 - [x] /komunitas · `data/komunitas/daftar.json`
 - [x] /cerita/budaya · `data/budaya/tradisi_melayu.json`
+- [x] /cerita/budaya · `data/budaya/warisan_takbenda.json`
 - [x] /info/darurat (app/info/darurat/page.tsx), /darurat mengalihkan ke sana · `data/darurat/nomor_darurat.json`
 - [x] /info/darurat (app/info/darurat/page.tsx) · `data/darurat/nomor_darurat_09.json`
 - [-] aturan berlaku terus, dijaga: dikutip sebagai aturan di features/makan/components/Badges.tsx dan Ikon.tsx (status berupa kata, ikon garis tanpa isi) · `data/design/boleh_jangan.md`

@@ -4,7 +4,7 @@ import { KATEGORI_UDARA, rentangKategori } from "@/features/langit-laut/lib/udar
 import "@/features/langit-laut/papan.css";
 
 export const metadata: Metadata = {
-  title: "Kualitas Udara",
+  title: "Kualitas Udara Batam Hari Ini",
   description: "Indeks kualitas udara (AQI) Batam saat ini dan 24 jam ke depan, dengan arti tiap angka.",
 };
 

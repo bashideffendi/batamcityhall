@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const LEDE = "Siapkan hal berikut sebelum naik feri ke Singapura atau Malaysia.";
 
-export const metadata: Metadata = { title: "Panduan Menyeberang", description: LEDE };
+export const metadata: Metadata = { title: "Panduan Naik Feri dari Batam", description: LEDE };
 
 // Ditulis ulang dari data/feri/info_praktis.md, tanpa bagian yang ditujukan untuk penyusun.
 export default function Panduan() {
