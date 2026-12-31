@@ -1,0 +1,427 @@
+/* Things to Do: konser, acara terdekat, dan kalender sepanjang tahun (PEDOMAN, Tampilan media butir 39). */
+
+/* ---------- Kartu tanggal ---------- */
+.ttd-tanggal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 80px;
+  min-height: 80px;
+  padding: 6px 2px;
+  border-radius: 8px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  text-align: center;
+  font-family: var(--bch-font-display);
+}
+.ttd-tanggal b {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ttd-tanggal b[data-ukuran="sedang"] {
+  font-size: 1.4375rem;
+}
+.ttd-tanggal b[data-ukuran="kecil"] {
+  font-size: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.ttd-tanggal span {
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ttd-tanggal small {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+.ttd-tanggal[data-nada="aksen"] {
+  background: var(--aksen);
+  color: #000;
+}
+.ttd-tanggal[data-nada="batal"] {
+  background: var(--c-line);
+  color: var(--c-ink);
+}
+
+.ttd-tautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Konser: panel hitam di kedua tema ---------- */
+.ttd-konser {
+  padding: var(--sp-5) var(--sp-5) var(--sp-2);
+  border: 1px solid var(--c-garis-hitam);
+  border-radius: 12px;
+  background: var(--c-hitam);
+  color: var(--c-di-hitam);
+}
+.ttd-konser h2 {
+  margin: 0 0 var(--sp-2);
+  color: inherit;
+  font: 800 var(--fs-h1) / 1.1 var(--bch-font-display);
+  letter-spacing: var(--bch-tracking-heading);
+}
+.ttd-konser ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ttd-konser li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) minmax(0, 17rem);
+  gap: var(--sp-2) var(--sp-5);
+  align-items: center;
+  padding-block: var(--sp-4);
+  border-top: 1px solid var(--c-garis-hitam);
+  scroll-margin-top: var(--kepala-h);
+}
+.ttd-konser li:first-child {
+  border-top: 0;
+}
+.ttd-konser .ttd-tanggal {
+  align-self: start;
+  width: 112px;
+  min-height: 112px;
+}
+.ttd-konser .ttd-tanggal b {
+  font-size: 3rem;
+}
+.ttd-konser .ttd-tanggal b[data-ukuran="sedang"] {
+  font-size: 2.125rem;
+}
+.ttd-konser .ttd-tanggal span {
+  font-size: 1.125rem;
+}
+.ttd-konser .ttd-tanggal small {
+  font-size: 0.9375rem;
+}
+.ttd-konser h3 {
+  margin: 0;
+  color: inherit;
+  font: 800 1.5rem/1.2 var(--bch-font-display);
+  letter-spacing: var(--bch-tracking-heading);
+}
+.ttd-konser p {
+  margin: 0;
+}
+.ttd-artis {
+  margin-top: 6px !important;
+  color: var(--aksen);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ttd-artis small {
+  display: block;
+  color: var(--c-di-hitam-2);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+.ttd-menyusul {
+  margin-top: 4px !important;
+  color: var(--c-di-hitam-2);
+  font-size: var(--fs-ui);
+}
+.ttd-info {
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+
+/* ---------- Satu acara ---------- */
+.ttd-acara {
+  scroll-margin-top: calc(var(--kepala-h) + var(--sp-3));
+  border-bottom: var(--hairline);
+}
+.ttd-acara summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+  padding: 14px 24px 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.ttd-acara summary::-webkit-details-marker {
+  display: none;
+}
+.ttd-acara summary::after {
+  position: absolute;
+  top: 12px;
+  right: 2px;
+  color: var(--c-ink-2);
+  content: "+";
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.ttd-acara[open] summary::after {
+  content: "\2212";
+}
+.ttd-acara summary:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ttd-isi {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.ttd-isi strong {
+  display: block;
+  font: 700 1.0625rem/1.3 var(--bch-font-display);
+}
+.ttd-isi > span {
+  display: block;
+  margin-top: 2px;
+}
+.ttd-isi > .ttd-jenis {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--c-ink-2);
+  font-size: 0.8125rem;
+}
+.ttd-rinci {
+  padding: 0 var(--sp-2) var(--sp-3) 96px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.ttd-rinci p {
+  margin: 0 0 6px;
+}
+.ttd-oleh {
+  color: var(--c-ink-2);
+}
+.ttd-acara[data-batal] strong {
+  color: var(--c-ink-2);
+  text-decoration: line-through;
+}
+
+/* ---------- Acara terdekat: baris terakhir selalu penuh ---------- */
+.ttd-terdekat {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1025px) {
+  .ttd-terdekat > li {
+    grid-column: span 2;
+  }
+  .ttd-terdekat > li:nth-last-child(2):nth-child(3n + 1),
+  .ttd-terdekat > li:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+  .ttd-terdekat > li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Kalender ---------- */
+.ttd-saring {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.ttd-saring[hidden] {
+  display: none !important;
+}
+.ttd-saring button {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 10px 0 6px;
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: 700 0.875rem/1.15 var(--bch-font-sans);
+  cursor: pointer;
+}
+.ttd-saring button:first-child {
+  padding-inline: 16px;
+}
+.ttd-saring button:hover {
+  border-color: var(--c-ink);
+}
+.ttd-saring button[aria-pressed="true"] {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+.ttd-ket {
+  margin: 0 0 var(--sp-5);
+  color: var(--c-ink-2);
+  font-size: var(--fs-ui);
+}
+.ttd-kalender {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.ttd-kalender[data-kolom="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ttd-kalender[data-kolom="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ttd-bulan + .ttd-bulan {
+  margin-top: var(--sp-6);
+}
+.ttd-bulan h3 {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  padding-bottom: var(--sp-2);
+  border-bottom: 3px solid var(--c-ink);
+  font: 800 1.5rem/1.2 var(--bch-font-display);
+  letter-spacing: var(--bch-tracking-heading);
+}
+.ttd-bulan[data-ini] h3 {
+  border-color: var(--aksen);
+}
+.ttd-bulan h3 small {
+  color: var(--c-ink-2);
+  font: 500 var(--fs-small) / 1.2 var(--bch-font-sans);
+  letter-spacing: 0;
+}
+.ttd-bulan h3 button {
+  display: none;
+}
+.ttd-bulan ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1024px) {
+  .ttd-konser li {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .ttd-konser .ttd-tanggal {
+    grid-row: 1 / span 2;
+  }
+  .ttd-konser .ttd-info {
+    grid-column: 2;
+  }
+  .ttd-terdekat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ttd-terdekat > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .ttd-kalender:is([data-kolom="3"], [data-kolom="2"]) {
+    display: block;
+    column-count: 2;
+    column-gap: var(--sp-5);
+  }
+  .ttd-kolom {
+    display: contents;
+  }
+  .ttd-bulan,
+  .ttd-bulan + .ttd-bulan {
+    break-inside: avoid;
+    margin: 0 0 var(--sp-6);
+  }
+}
+@media (max-width: 700px) {
+  .ttd-konser {
+    padding: var(--sp-4) var(--sp-4) 0;
+  }
+  .ttd-konser li {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 6px var(--sp-4);
+  }
+  .ttd-konser .ttd-tanggal {
+    width: 80px;
+    min-height: 88px;
+  }
+  .ttd-konser .ttd-tanggal b {
+    font-size: 2.25rem;
+  }
+  .ttd-konser .ttd-tanggal b[data-ukuran="sedang"] {
+    font-size: 1.5rem;
+  }
+  .ttd-konser .ttd-tanggal span {
+    font-size: 1rem;
+  }
+  .ttd-konser .ttd-tanggal small {
+    font-size: 0.8125rem;
+  }
+  .ttd-konser h3 {
+    font-size: 1.25rem;
+  }
+  .ttd-artis {
+    font-size: 1rem;
+  }
+  .ttd-info {
+    font-size: 0.9375rem;
+  }
+  .ttd-terdekat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ttd-kalender:is([data-kolom="3"], [data-kolom="2"]) {
+    column-count: 1;
+  }
+  .ttd-saring {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ttd-saring button,
+  .ttd-saring button:first-child {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 68px;
+    padding: 6px 4px;
+    font-size: 0.8125rem;
+  }
+  /* Bulan yang dilipat: satu baris, seluruhnya bisa diketuk. */
+  .ttd-bulan[data-lipat],
+  .ttd-bulan[data-lipat] + .ttd-bulan[data-lipat] {
+    margin: 0;
+  }
+  .ttd-bulan[data-lipat] h3 {
+    align-items: center;
+    min-height: 52px;
+    padding: 0;
+    border-bottom: var(--hairline);
+    font-size: 1.25rem;
+  }
+  .ttd-bulan[data-lipat] h3 button {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .ttd-bulan[data-lipat] ul {
+    display: none;
+  }
+}

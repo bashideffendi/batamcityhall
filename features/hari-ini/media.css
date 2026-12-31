@@ -169,6 +169,9 @@
   border-top: var(--hairline);
   list-style: none;
 }
+.mx-agenda .mx-terkait {
+  border-top: 0;
+}
 .mx-terkait a {
   display: flex;
   flex-wrap: wrap;

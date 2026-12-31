@@ -1,10 +1,4 @@
-/* Loket 05: kalender, kamus, budaya Melayu, komunitas. Warna hanya dari token --bch-*. */
-
-.bud-kartu {
-  height: 100%;
-  scroll-margin-top: var(--bch-space-7);
-  overflow-wrap: anywhere;
-}
+/* Kamus dan budaya Melayu. Warna hanya dari token --bch-*. */
 .bud-fakta {
   margin: var(--bch-space-3) 0 0;
   display: grid;
@@ -17,31 +11,10 @@
 .bud-fakta dd {
   margin: 0;
 }
-.bud-edisi {
-  display: block;
-}
-.bud-edisi + .bud-edisi {
-  margin-top: var(--bch-space-2);
-}
-.bud-edisi-judul {
-  display: block;
-  font-size: var(--bch-text-small);
-}
 .bud-rinci {
   margin: var(--bch-space-2) 0 0;
   font-size: var(--bch-text-small);
   color: var(--bch-ink-muted);
-}
-.bud-tempat {
-  margin: var(--bch-space-2) 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--bch-space-3);
-}
-.bud-tempat a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
 }
 
 /* ---------- Kontrol ---------- */
@@ -68,102 +41,12 @@
   width: 100%;
   min-height: 44px;
 }
-.bud-pilih-tampilan {
-  display: inline-flex;
-  gap: var(--bch-space-2);
-}
-.bud-tombol {
-  min-height: 44px;
-  padding: 0 var(--bch-space-4);
-  background: transparent;
-  color: var(--bch-ink);
-  border: var(--bch-stroke-base) solid var(--bch-rule-strong);
-  border-radius: var(--bch-radius-1);
-  font: inherit;
-  cursor: pointer;
-}
-.bud-tombol:hover {
-  border-color: var(--bch-accent);
-}
-.bud-tombol[aria-pressed="true"] {
-  background: var(--bch-ink);
-  color: var(--bch-paper);
-  border-color: var(--bch-ink);
-}
 .bud-jumlah {
   margin: var(--bch-space-4) 0 0;
   font-family: var(--bch-font-mono);
   font-variant-numeric: tabular-nums slashed-zero;
   font-size: var(--bch-text-data);
   color: var(--bch-ink-muted);
-}
-
-/* ---------- Tampilan per bulan ---------- */
-.bud-tahun {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
-  gap: var(--bch-space-2);
-  margin-top: var(--bch-space-4);
-}
-.bud-bulan {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  min-height: 44px;
-  padding: var(--bch-space-2) var(--bch-space-3);
-  background: var(--bch-paper);
-  color: var(--bch-ink);
-  border: var(--bch-stroke-base) solid var(--bch-rule);
-  border-radius: var(--bch-radius-1);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.bud-bulan:hover {
-  border-color: var(--bch-accent);
-}
-.bud-bulan[data-kosong] {
-  background: transparent;
-  border-style: dashed;
-}
-.bud-bulan .bch-data {
-  font-size: var(--bch-text-caption);
-  color: var(--bch-ink-muted);
-}
-.bud-bulan[aria-pressed="true"] {
-  background: var(--bch-ink);
-  color: var(--bch-paper);
-  border-color: var(--bch-ink);
-}
-.bud-bulan[aria-pressed="true"] .bch-data {
-  color: var(--bch-paper);
-}
-
-/* ---------- Legenda ---------- */
-.bud-legenda {
-  margin: var(--bch-space-4) 0 0;
-  max-width: var(--bch-measure);
-  display: grid;
-  gap: var(--bch-space-2);
-}
-.bud-legenda div {
-  display: grid;
-  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-  gap: var(--bch-space-3);
-  align-items: baseline;
-}
-.bud-legenda dt {
-  margin: 0;
-}
-.bud-legenda dd {
-  margin: 0;
-}
-@media (max-width: 480px) {
-  .bud-legenda div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--bch-space-1);
-  }
 }
 
 /* ---------- Kamus: entri bergaya kamus cetak, bukan kartu ---------- */
@@ -235,26 +118,8 @@
   font-style: italic;
   color: var(--bch-ink-muted);
 }
-.bud-arti-label {
-  display: block;
-  font-family: var(--bch-font-sans);
-  font-style: normal;
-  font-size: var(--bch-text-caption);
-  color: var(--bch-ink-muted);
-}
 
-/* ---------- Budaya dan komunitas ---------- */
-.bud-nomor {
-  font-family: var(--bch-font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
-}
-.bud-tautan-kaki {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-/* ---------- Daftar berbaris: Acara dan Komunitas ---------- */
+/* ---------- Daftar berbaris ---------- */
 .bud-daftar {
   margin: 0;
   padding: 0;
@@ -297,104 +162,10 @@
 .bud-samping .bud-fakta {
   margin: 0;
 }
-/* Acara: baris ringkas, dengan Rincian yang dibuka bila perlu. */
-.bud-acara {
-  row-gap: var(--sp-2);
-}
-.bud-lokasi a {
-  color: var(--bch-link);
-}
-.bud-acara .bud-tempat {
-  margin: 0;
-  font-size: var(--fs-small);
-}
-.bud-rincian {
-  grid-column: 1 / -1;
-}
-.bud-rincian summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--tap-min);
-  color: var(--bch-link);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.bud-rincian summary::-webkit-details-marker {
-  display: none;
-}
-.bud-rincian summary::after {
-  content: "+";
-  font-weight: 500;
-}
-.bud-rincian[open] summary::after {
-  content: "−";
-}
-.bud-rincian summary:hover {
-  text-decoration: underline;
-}
-.bud-rincian .bud-fakta {
-  margin: 0;
-  font-size: var(--fs-small);
-}
-.bud-rincian .bud-rinci {
-  max-width: 62ch;
-}
-.bud-rincian[open] {
-  padding-bottom: var(--sp-2);
-}
-@media (max-width: 720px) {
-  /* Kategori dan Status berdampingan, supaya acara pertama lebih cepat terlihat. */
-  .bud-kontrol:has(.bud-pilih-tampilan) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .bud-pilih-tampilan {
-    grid-column: 1 / -1;
-  }
-  /* Ponsel: tanggal dan status satu baris, tanpa kata pengantarnya (tetap dibaca pembaca layar). */
-  .bud-acara .bud-samping {
-    flex-flow: row wrap;
-    align-items: baseline;
-    gap: 2px var(--sp-3);
-  }
-  .bud-acara .bud-samping dt {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-.bud-judul-bulan {
-  margin: var(--bch-space-6) 0 var(--bch-space-2);
-  font: 700 1.5rem/1.2 var(--bch-font-display);
-}
 @media (max-width: 720px) {
   .bud-baris {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.bud-baris .bud-baris .bud-tombol {
-  border-radius: var(--bch-radius-pill);
-}
-.bud-bulan {
-  border: 0;
-  border-bottom: 1px solid var(--bch-rule);
-  border-radius: 0;
-  background: none;
-}
-.bud-bulan[aria-pressed="true"] {
-  border-radius: 8px;
-}
-.bud-bulan-tag {
-  margin-left: 0.5em;
-  color: var(--bch-link);
-  font: 500 0.8125rem/1 var(--bch-font-sans);
-  vertical-align: middle;
 }
 
 /* Lompat huruf menempel saat daftar digulir. */

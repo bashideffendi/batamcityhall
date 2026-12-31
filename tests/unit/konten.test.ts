@@ -26,10 +26,22 @@ describe("agenda", () => {
     expect(SkemaAgenda.safeParse({ ...dasar, jenis: "rahasia" }).success).toBe(false);
   });
 
+  it("tanpa tanggal hanya untuk acara sepanjang tahun", () => {
+    const tanpa = { ...dasar, mulai: undefined };
+    expect(SkemaAgenda.safeParse(tanpa).success).toBe(false);
+    expect(SkemaAgenda.safeParse({ ...tanpa, mulai: "" }).success).toBe(false);
+    expect(SkemaAgenda.safeParse({ ...tanpa, tahunan: true, tulisan_tanggal: "27 Ramadan", bulan: 3 }).success).toBe(true);
+    expect(SkemaAgenda.safeParse({ ...tanpa, tahunan: true, selesai: "2026-11-30" }).success).toBe(false);
+    expect(SkemaAgenda.safeParse({ ...tanpa, tahunan: true, bulan: 13 }).success).toBe(false);
+  });
+
   it("acara yang sudah lewat tidak tampil, yang masih berlangsung tampil", () => {
     const a = (id: string, mulai: string, selesai: string | null = null) => ({ ...dasar, id, mulai, selesai }) as BarisAgenda;
-    const hasil = agendaBelumLewat([a("lewat", "2026-11-01"), a("nanti", "2026-12-01"), a("jalan", "2026-11-01", "2026-11-10")], "2026-11-06");
+    const hasil = agendaBelumLewat([a("lewat", "2026-11-01"), a("nanti", "2026-12-01"), a("jalan", "2026-11-01", "2026-11-10"), { ...a("batal", "2026-12-02"), batal: true }, { ...a("tanpa", ""), mulai: null }], "2026-11-06");
     expect(hasil.map((x) => x.id)).toEqual(["jalan", "nanti"]);
+    // Yang sedang berlangsung diurutkan menurut hari terakhirnya, sama dengan yang tertulis di kartunya.
+    const lama = agendaBelumLewat([a("lama", "2026-10-30", "2027-02-28"), a("nanti", "2026-12-01")], "2026-11-06");
+    expect(lama.map((x) => x.id)).toEqual(["nanti", "lama"]);
   });
 });
 

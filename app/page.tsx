@@ -17,8 +17,8 @@ import ModulKata from "@/features/hari-ini/ModulKata";
 import { BATAS_SATU_KOLOM, GAMBAR_DESKTOP } from "@/features/hari-ini/peta-dasar";
 import JajarPoster from "@/features/infografik/JajarPoster";
 import { BarisTulisan, KartuTulisan } from "@/features/jurnal/DaftarTulisan";
-import { tanggalKartu, tanggalTulisan, type Tulisan } from "@/features/jurnal/data";
-import { agendaMendatang, semuaInfografik, semuaTulisan } from "@/features/konten/baca";
+import { tanggalKartu, type Tulisan } from "@/features/jurnal/data";
+import { agendaMendatang, hariIniWib, semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
 import MakanSekarang, { type TempatRingkas } from "@/features/makan/components/MakanSekarang";
 import { areaMap, categoryMap, places } from "@/features/makan/lib/data";
@@ -28,7 +28,7 @@ import { urutkan } from "@/features/makan/lib/saring";
 import PetaMuat from "@/features/peta/PetaMuat";
 import { ESAI } from "@/features/sejarah/esai";
 import { grafLd, organisasi, situsWeb } from "@/lib/data-terstruktur";
-import { kaidahJudul } from "@/lib/judul";
+import { tanggalSebaris } from "@/features/agenda/susun";
 import { diKelompok, type Kelompok } from "@/lib/rubrik";
 import "@/features/hari-ini/beranda.css";
 import "@/features/hari-ini/media.css";
@@ -221,8 +221,8 @@ export default async function Beranda() {
               {agenda.slice(0, 3).map((a) => (
                 <li key={a.id}>
                   <Link href="/things-to-do" prefetch={false}>
-                    {kaidahJudul(a.nama)}
-                    <span className="bch-data">{tanggalTulisan(a.mulai)}</span>
+                    {a.nama}
+                    <span className="bch-data">{tanggalSebaris(a, hariIniWib())}</span>
                   </Link>
                 </li>
               ))}

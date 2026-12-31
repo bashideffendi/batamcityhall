@@ -2,6 +2,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { BasisData, Kueri } from "./basisdata";
+import agenda from "../data/agenda/daftar.json";
 import komunitas from "../data/komunitas/daftar.json";
 
 /** Angka bebas, asal tetap: dua proses yang mulai bersamaan bergantian menyiapkan skema. */
@@ -15,6 +16,14 @@ const ISI_AWAL: Record<string, (q: Kueri) => Promise<unknown>> = {
        select id, nama, kegiatan, instagram, logo, terbit
        from jsonb_to_recordset($1::jsonb) as b(id uuid, nama text, kegiatan text, instagram text, logo text, terbit boolean)`,
       [JSON.stringify(komunitas)],
+    ),
+  "003_agenda_lengkap.sql": (q) =>
+    q(
+      `insert into agenda (id, nama, jenis, mulai, selesai, tulisan_tanggal, bulan, jam, lokasi, artis, penyelenggara, harga, tautan, keterangan, tahunan, batal, terbit)
+       select id, nama, jenis, mulai, selesai, tulisan_tanggal, bulan, jam, lokasi, artis, penyelenggara, harga, tautan, keterangan, tahunan, batal, terbit
+       from jsonb_to_recordset($1::jsonb) as b(id uuid, nama text, jenis text, mulai date, selesai date, tulisan_tanggal text, bulan integer, jam text,
+         lokasi text, artis text, penyelenggara text, harga text, tautan text, keterangan text, tahunan boolean, batal boolean, terbit boolean)`,
+      [JSON.stringify(agenda)],
     ),
 };
 
