@@ -22,12 +22,14 @@ type Props = {
   nomor?: number;
   /** Tanpa menu andalan dan tanpa gambar, untuk daftar pendek di beranda. */
   ringkas?: boolean;
+  /** Bergambar tetapi tanpa menu andalan, untuk daftar dekat feri di beranda. */
+  tanpaMenu?: boolean;
   /** Tombol "tampilkan di peta", hanya bila ada peta di samping daftar. */
   adaPeta?: boolean;
 };
 
 // Baris tempat. Atribut sama di setiap baris, dan yang tidak ada datanya dilewati tanpa lubang.
-export default function BarisTempat({ place, Judul = "h3", nomor, ringkas = false, adaPeta = false }: Props) {
+export default function BarisTempat({ place, Judul = "h3", nomor, ringkas = false, tanpaMenu = false, adaPeta = false }: Props) {
   const { t, lang } = useI18n();
   const { fmt } = useCurrency();
   const saringan = useFiltersOpsional();
@@ -77,7 +79,7 @@ export default function BarisTempat({ place, Judul = "h3", nomor, ringkas = fals
             </>
           )}
         </p>
-        {!ringkas && place.signature && <p className="mk-baris-menu">{place.signature}</p>}
+        {!ringkas && !tanpaMenu && place.signature && <p className="mk-baris-menu">{place.signature}</p>}
         <p className="mk-baris-data">
           <StatusBuka hours={place.hours} />
           {harga && (

@@ -82,12 +82,38 @@ test.describe("kerangka situs", () => {
 
 test.describe("beranda", () => {
   test("indeks 32 kategori pemilik, enam rumpun, dan tautan langsung ke hidangan", async ({ page }) => {
-    await page.goto("/makan");
+    await page.goto("/makan/hidangan");
     await expect(page.locator(".mk-ubin")).toHaveCount(32);
     await expect(page.locator(".mk-rumpun-nama:visible").filter({ hasText: /\S/ })).toHaveCount(6);
     await page.locator(".mk-ubin").filter({ hasText: "Sop Ikan" }).click();
     await page.waitForURL("**/makan/hidangan/sop-ikan");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sop Ikan");
+  });
+
+  test("Mau Makan Apa? hanya memuat hidangan yang ada tempatnya, dan baris terakhirnya penuh", async ({ page }) => {
+    await page.goto("/makan");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("117 tempat makan di Batam");
+    const kisi = page.locator(".mk-kisi");
+    await expect(kisi.getByText("Belum Ada")).toHaveCount(0);
+    const tujuan = (l: ReturnType<typeof page.locator>) =>
+      l.evaluateAll((el) => el.map((e) => `${e.getAttribute("href")} ${e.querySelector(".mk-ubin-n")!.textContent}`).filter((s) => !s.startsWith("/makan/peta")));
+    const diBeranda = await tujuan(kisi.locator("a.mk-ubin"));
+    await expect(page.getByRole("link", { name: /^Semua Hidangan/ })).toHaveAttribute("href", "/makan/hidangan");
+    await expect(kisi.getByRole("link", { name: "Semua Tempat" })).toHaveAttribute("href", "/makan/peta");
+    for (const lebar of [1366, 820, 390]) {
+      await page.setViewportSize({ width: lebar, height: 900 });
+      const sisa = await kisi.evaluate((el) => {
+        const akhir = el.lastElementChild!.getBoundingClientRect();
+        const sebelum = el.lastElementChild!.previousElementSibling!.getBoundingClientRect();
+        const kotak = el.getBoundingClientRect();
+        return { kanan: kotak.right - akhir.right, kiri: akhir.left > sebelum.left ? 0 : akhir.left - kotak.left };
+      });
+      expect(Math.abs(sisa.kanan), `${lebar}`).toBeLessThan(1);
+      expect(Math.abs(sisa.kiri), `${lebar}`).toBeLessThan(1);
+    }
+    // Hidangan dan angkanya sama dengan yang terisi di halaman Hidangan.
+    await page.goto("/makan/hidangan");
+    expect(diBeranda).toEqual(await tujuan(page.locator("a.mk-ubin")));
   });
 
   test("pintu cepat membuka peta dengan saringan aktif", async ({ page }) => {
@@ -102,7 +128,11 @@ test.describe("beranda", () => {
     await page.goto("/makan");
     const modul = page.locator(".mk-feri");
     await expect(modul.getByRole("heading", { name: "Sebelum Feri Pulang" })).toBeVisible();
-    await expect(modul.locator(".mk-baris")).toHaveCount(5);
+    // Genap di setiap terminal, supaya dua kolomnya selalu terisi.
+    for (const nama of ["Nongsapura", "Sekupang", "Batam Centre"]) {
+      await modul.getByRole("button", { name: new RegExp(nama) }).click();
+      expect((await modul.locator(".mk-baris:visible").count()) % 2, nama).toBe(0);
+    }
     const terminal = modul.locator(".mk-terminal").getByRole("button", { name: /Harbour Bay/ });
     await terminal.click();
     await expect(terminal).toHaveAttribute("aria-pressed", "true");
@@ -118,7 +148,7 @@ test.describe("beranda", () => {
     await expect(page.locator(".mk-baris")).toHaveCount(1);
     await expect(page).toHaveURL(/q=golden/);
     await page.getByRole("button", { name: "Hapus pencarian" }).click();
-    await expect(page.locator(".mk-ubin")).toHaveCount(32);
+    await expect(page.locator(".mk-kisi")).toBeVisible();
   });
 
   test("satu tempat acak membuka halaman tempat", async ({ page }) => {

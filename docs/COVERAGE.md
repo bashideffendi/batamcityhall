@@ -24,6 +24,7 @@ Aturan:
 - [x] docs/PARITAS.md, terhadap kode lama lokal karena situs lama mati · hujandibatam: uji paritas visual radar & ombak (situs lama vs baru) lulus
 - [x] /makan (9 route), docs/PARITAS.md semua butir batam-bites lulus kecuali satu sebagian (situs belum punya tombol bahasa, Makan punya tombol sendiri) · batam-bites: semua fitur di daftar paritas berjalan di /makan
 - [x] scripts/konversi-makan.mjs, data/places/17-batam-bites.json · batam-bites: data dipindah ke data/makan/, konversi ke data/places/17-batam-bites.json, kategori `kuliner` ditambahkan
+- [x] features/makan/components/HalamanMakan.tsx, IndeksHidangan.tsx, makan.css · Halaman depan Tempat Makan disusun ulang tanpa petak kosong; hidangan yang belum ada tempatnya hanya di /makan/hidangan (31 Des 2026)
 - [x] features/makan, data/koordinat_perlu_diisi.csv · batam-bites: 117 koordinat perkiraan ditandai perlu_cek_ulang dan masuk CSV koordinat
 - [x] features/direktori/HujanKecamatan.tsx (Berteduh.tsx dihapus atas permintaan pemilik 31 Des 2026) di /info/tempat/[id], /makan/tempat/[slug], /cuaca; features/jalan/FeriTerakhir.tsx di Hari Ini dan /makan/tempat/[slug]; hujan per kecamatan di /mural · HujanKecamatan dan Berteduh jalan; feri terakhir (F4) dan mural belum · Widget silang (hujan per kecamatan di kartu, berteduh terdekat, feri terakhir di detail makan, Hari Ini, mural)
 - [x] KecamatanLayer, atribusi di peta dan Credit · Batas kecamatan BIG dari hujandibatam dipakai ulang (lisensi dicatat)

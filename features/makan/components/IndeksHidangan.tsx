@@ -7,6 +7,18 @@ import { categoryMap } from "../lib/acuan";
 import { grafisHidangan, RUMPUN, slugHidangan } from "../lib/hidangan";
 import { catName, useI18n } from "../lib/i18n";
 
+/** Satu hidangan yang sudah ada tempatnya: gambar, nama, dan jumlah tempat. */
+export function UbinHidangan({ id, n, segera = false }: { id: string; n: number; segera?: boolean }) {
+  const { lang } = useI18n();
+  return (
+    <Link href={`/makan/hidangan/${slugHidangan(id)}`} className="mk-ubin">
+      <Image src={versiIlustrasi(grafisHidangan(id))} alt="" width={480} height={480} loading={segera ? "eager" : "lazy"} unoptimized />
+      <span className="mk-ubin-nama">{catName(lang, categoryMap[id])}</span>
+      <span className="mk-ubin-n">{n}</span>
+    </Link>
+  );
+}
+
 // Indeks hidangan: tiga baris enam ubin, dikelompokkan per rumpun. Angkanya diterima sebagai props, jadi berkas ini
 // tidak mengimpor daftar tempat dan halaman indeks Hidangan tidak mengunduhnya.
 export default function IndeksHidangan({
@@ -30,11 +42,7 @@ export default function IndeksHidangan({
             {r.kategori.map((id) => (
               <li key={id}>
                 {jumlah[id] ? (
-                  <Link href={`/makan/hidangan/${slugHidangan(id)}`} className="mk-ubin">
-                    <Image src={versiIlustrasi(grafisHidangan(id))} alt="" width={480} height={480} loading="lazy" unoptimized />
-                    <span className="mk-ubin-nama">{catName(lang, categoryMap[id])}</span>
-                    <span className="mk-ubin-n">{jumlah[id]}</span>
-                  </Link>
+                  <UbinHidangan id={id} n={jumlah[id]} />
                 ) : (
                   <span className="mk-ubin" data-kosong>
                     <Image src={versiIlustrasi(grafisHidangan(id))} alt="" width={480} height={480} loading="lazy" unoptimized />

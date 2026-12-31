@@ -491,19 +491,198 @@
 }
 
 /* ---------- Beranda Makan ---------- */
-.mk-sampul {
+.mk-pembuka h1 {
+  margin: 0;
+  max-width: none;
+  font: 700 34px / 1.15 var(--bch-font-display);
+  letter-spacing: -0.02em;
+}
+.mk-pembuka h1 b {
+  margin-right: 6px;
+  font-size: 64px;
+  letter-spacing: -0.04em;
+}
+.mk-pembuka .mk-cari {
+  max-width: none;
+  margin-block: var(--sp-5) var(--sp-4);
+}
+.mk-pembuka .mk-chips {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-3);
 }
-.mk-sampul .bch-lede {
-  margin-top: var(--bch-space-3);
+.mk-pembuka .mk-chip {
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 8px;
+  font-size: 0.9375rem;
 }
-@media (max-width: 900px) {
-  .mk-sampul {
+
+/* Mau Makan Apa?: tujuh kolom, lima di tablet, tiga di ponsel. Kotak terakhir mengisi sisa barisnya. */
+.mk-kisi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-5);
+}
+.mk-kisi .mk-ubin-nama {
+  font-size: 1.0625rem;
+}
+.mk-bingung {
+  grid-column: span var(--s7);
+  container-type: inline-size;
+  min-height: 170px;
+}
+.mk-bingung > div {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--sp-5) 28px;
+  border-radius: var(--radius-md);
+  background: var(--bch-paper-2);
+}
+.mk-bingung h3 {
+  margin: 0;
+  font: 800 1.875rem/1.1 var(--bch-font-display);
+  letter-spacing: -0.03em;
+}
+.mk-bingung p {
+  margin: 0 0 var(--sp-2);
+  color: var(--bch-ink-muted);
+}
+.mk-bingung-tombol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.mk-bingung-tombol .bch-btn {
+  justify-content: center;
+  padding-inline: 8px;
+  text-align: center;
+}
+@container (max-width: 330px) {
+  .mk-bingung > div {
+    gap: var(--sp-2);
+    padding: 14px;
+  }
+  .mk-bingung h3 {
+    font-size: 1.25rem;
+  }
+  .mk-bingung p {
+    display: none;
+  }
+  .mk-bingung-tombol {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bch-space-6);
+    gap: var(--sp-2);
+  }
+  .mk-bingung-tombol .bch-btn {
+    font-size: 0.875rem;
+  }
+}
+
+/* Panduan di beranda: satu besar di kiri, empat kecil di kanan, sama tinggi. */
+.mk-panduan-lima {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+.mk-panduan-lima > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 28px var(--sp-5);
+}
+.mk-panduan-lima > div .mk-entri {
+  gap: 10px;
+}
+.mk-panduan-lima > div .mk-entri-judul {
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+.mk-panduan-lima > div .mk-entri-dek {
+  display: none;
+}
+.mk-panduan-lima > .mk-entri .mk-entri-gambar {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  aspect-ratio: auto;
+}
+.mk-panduan-lima > .mk-entri img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 72%;
+  height: 90%;
+}
+.mk-panduan-lima > .mk-entri .mk-entri-judul {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .mk-pembuka .mk-chip {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 1000px) {
+  .mk-kisi {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mk-bingung {
+    grid-column: span var(--s5);
+  }
+  .mk-pembuka .mk-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .mk-pembuka h1 {
+    font-size: 23px;
+  }
+  .mk-pembuka h1 b {
+    font-size: 48px;
+  }
+  .mk-pembuka .mk-cari {
+    margin-block: var(--sp-4) var(--sp-3);
+  }
+  .mk-pembuka .mk-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+  .mk-beranda .mk-kepala {
+    column-gap: var(--sp-2);
+  }
+  .mk-kisi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .mk-kisi .mk-ubin-nama {
+    font-size: 0.9375rem;
+  }
+  .mk-bingung {
+    grid-column: span var(--s3);
+    min-height: 0;
+  }
+  .mk-panduan-lima {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+  .mk-panduan-lima > div {
+    gap: 22px 14px;
+  }
+  .mk-panduan-lima > div .mk-entri-judul {
+    font-size: 1rem;
+  }
+  .mk-panduan-lima > .mk-entri .mk-entri-judul {
+    font-size: 1.5625rem;
+  }
+  .mk-panduan-lima > .mk-entri img {
+    width: 90%;
   }
 }
 
@@ -551,13 +730,6 @@
   font: 400 0.78125rem/1.4 var(--bch-font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--bch-ink-muted);
-}
-.mk-entri[data-utama] .mk-entri-judul {
-  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
-  line-height: 1.1;
-}
-.mk-entri[data-utama] .mk-entri-gambar {
-  aspect-ratio: 16 / 9;
 }
 .mk-entri-kisi {
   display: grid;
@@ -691,29 +863,39 @@
   }
 }
 
-/* Sebelum Feri Pulang */
-.mk-feri {
+/* Sebelum Feri Pulang: empat terminal sejajar, lalu tempat terdekat dalam dua kolom. */
+.mk-feri .mk-terminal {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.mk-feri .mk-terminal button {
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  border: 1.5px solid var(--bch-garis-isian);
+  border-radius: var(--radius-sm);
+  font-size: 1.0625rem;
+}
+.mk-feri .mk-terminal button:hover {
+  border-color: var(--bch-ink);
+}
+.mk-feri .mk-terminal button[aria-pressed="true"] {
+  border-color: var(--bch-ink);
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+  box-shadow: none;
+}
+.mk-feri .mk-daftar {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
 }
-.mk-feri-kiri {
-  padding-top: var(--bch-space-3);
-  border-top: 2px solid var(--bch-rule-strong);
+.mk-feri .mk-daftar li {
+  display: grid;
 }
-.mk-feri-kiri h2 {
-  margin: 0;
-}
-.mk-feri-kiri p {
-  margin: var(--bch-space-2) 0 var(--bch-space-4);
-  color: var(--bch-ink-muted);
-}
-.mk-feri-kanan {
-  border-top: 2px solid var(--bch-rule-strong);
-}
-.mk-feri-semua {
-  margin: var(--bch-space-2) 0 0;
+.mk-feri .mk-baris-gambar {
+  width: 76px;
+  height: 76px;
 }
 .mk-terminal {
   display: grid;
@@ -756,9 +938,20 @@
   font-size: 1.25rem;
 }
 @media (max-width: 800px) {
-  .mk-feri {
+  .mk-feri .mk-terminal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+  .mk-feri .mk-terminal button {
+    min-height: 46px;
+    padding: 0 var(--sp-3);
+    font-size: 0.9375rem;
+  }
+  .mk-feri .mk-daftar {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bch-space-4);
+  }
+  .mk-feri .mk-daftar li:nth-child(n + 5) {
+    display: none;
   }
 }
 
@@ -823,6 +1016,60 @@
   .mk-kawasan {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--bch-space-5);
+  }
+}
+/* Di beranda, daftar kawasan dua kolom direntangkan setinggi petanya. */
+.mk-kawasan-beranda {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  gap: var(--sp-2) 48px;
+}
+.mk-kaki {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.mk-kaki .mk-catatan {
+  margin: 0;
+}
+.mk-kawasan-daftar {
+  display: flex;
+  flex-direction: column;
+}
+.mk-kawasan-daftar .mk-kepala {
+  margin-bottom: 0;
+}
+.mk-kawasan-daftar .mk-tautan-daftar {
+  flex: 1;
+  display: grid;
+  grid-template: repeat(var(--baris), minmax(44px, 1fr)) / repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  column-gap: var(--sp-6);
+}
+.mk-kawasan-daftar li {
+  display: grid;
+}
+.mk-kawasan-daftar .mk-tautan-daftar a {
+  min-height: 0;
+  font-size: 1.0625rem;
+}
+@media (max-width: 800px) {
+  .mk-kawasan-beranda {
+    grid-template: none / minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+  .mk-kawasan-daftar {
+    margin-top: var(--sp-5);
+  }
+  .mk-kawasan-daftar .mk-tautan-daftar {
+    column-gap: 20px;
+  }
+  .mk-kawasan-daftar .mk-tautan-daftar a {
+    gap: 6px;
+    font-size: 0.9375rem;
   }
 }
 .mk-dua-kolom {
