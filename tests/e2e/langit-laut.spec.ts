@@ -390,7 +390,7 @@ test.describe("Cuaca dan CCTV", () => {
     await tiruSumber(page);
     await page.goto(HALAMAN_MODE.hujan);
     await petaSiap(page);
-    await expect(page.getByText("Sumber radar: Meteorological Service Singapore")).toBeVisible();
+    await expect(page.getByText("Sumber: Meteorological Service Singapore", { exact: true })).toBeVisible();
     await expect(page.locator(".cu-panel")).not.toContainText(/Berteduh|kurang akurat|bukan hujan/);
   });
 

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 · Tulisan sumber di Radar Hujan dipersingkat
+
+Permintaan pemilik. Belum ditayangkan. "Sumber radar: Meteorological Service Singapore" menjadi "Sumber: Meteorological Service Singapore". Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
+
 ## 2026-12-31 · Halaman Tempat Makan disusun ulang
 
 Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 38.
