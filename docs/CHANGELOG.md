@@ -7,6 +7,16 @@ Sesudah penayangan 31 Desember 2026, sebagian citra radar dijawab 502 selama ser
 - Server menunggu unduhan citra yang sedang berjalan sebelum mulai menghaluskan, paling lama tiga detik per citra (`app/api/radar-citra/[ts]/route.ts`). Sebelumnya penghalusan menahan unduhan lain sampai kehabisan waktu. Pada tiruan server lambat, citra yang berhasil naik dari 8—9 menjadi 30 dari 30.
 - Halaman mencoba lagi sendiri citra yang gagal sesudah 5 dan 15 detik, tidak menunggu pembaruan dua menit berikutnya.
 
+## 2026-12-31 · Halaman Tempat Makan disusun ulang
+
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 38.
+
+- Paling atas: jumlah tempat, kotak cari selebar halaman, dan enam saringan yang sama lebar. Panduan unggulan pindah ke bagian Panduan.
+- Mau Makan Apa? menjadi satu kisi berisi hidangan yang sudah ada tempatnya saja. Tujuh hidangan yang masih kosong tetap ada di halaman Hidangan. Sisa baris terakhir diisi kotak "Bingung Pilih?" dengan tombol Satu Tempat Acak dan Semua Tempat.
+- Panduan: satu besar dan empat kecil. Sebelum Feri Pulang: empat tombol terminal sejajar dan enam tempat bergambar dalam dua kolom, empat di ponsel.
+- Daftar kawasan dua kolom setinggi petanya. Legendaris dan Jarang Diketahui masing-masing tiga tempat.
+- Tes baru: baris terakhir kisi hidangan penuh di laptop, tablet, dan ponsel, dan jumlah tempat dekat terminal selalu genap.
+
 ## 2026-12-31 · Peta cuaca tanpa gulir di dalam panel
 
 Permintaan pemilik. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.

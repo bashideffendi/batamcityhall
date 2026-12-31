@@ -21,7 +21,6 @@ const DICT = {
   currency: { id: "Perkiraan harga", en: "Price estimate", zh: "价格换算" },
   rupiah_only: { id: "Rp Saja", en: "Rp only", zh: "仅 Rp" },
 
-  home_title: { id: "Tempat Makan", en: "Eat", zh: "美食" },
   home_data: {
     id: "{n} tempat · {h} hidangan · {k} kawasan",
     en: "{n} places · {h} dishes · {k} areas",
@@ -32,9 +31,10 @@ const DICT = {
     en: "No one pays to be on this list.",
     zh: "没有任何店铺付费入选。",
   },
-  cover_kicker: { id: "Panduan Pilihan", en: "Featured guide", zh: "精选指南" },
+  home_count: { id: "tempat makan di Batam", en: "places to eat in Batam", zh: "家巴淡岛美食" },
   idx_title: { id: "Mau Makan Apa?", en: "What to Eat", zh: "想吃什么" },
   idx_all: { id: "Semua Tempat", en: "All Places", zh: "所有店铺" },
+  dishes_all: { id: "Semua Hidangan", en: "All dishes", zh: "全部菜品" },
   near_title: { id: "Sebelum Feri Pulang", en: "Before the Ferry Home", zh: "回程前" },
   near_dek: {
     id: "Tempat terdekat dari terminal, dalam radius {km} km.",
@@ -50,6 +50,12 @@ const DICT = {
   map_open: { id: "Buka Peta", en: "Open the map", zh: "打开地图" },
   legend_title: { id: "Legendaris", en: "Legendary", zh: "老字号" },
   rare_title: { id: "Jarang Diketahui", en: "Little Known", zh: "鲜为人知" },
+  random_title: { id: "Bingung Pilih?", en: "Can't decide?", zh: "拿不定主意？" },
+  random_dek: {
+    id: "Biar kami pilihkan satu dari {n} tempat.",
+    en: "Let us pick one of {n} places.",
+    zh: "让我们从 {n} 家中选一家。",
+  },
   random: { id: "Satu Tempat Acak", en: "A random place", zh: "随机一家" },
   trust: { id: "Tidak ada tempat yang membayar.", en: "No place pays.", zh: "没有店铺付费。" },
   how: { id: "Cara Kami Memilih", en: "How We Choose", zh: "我们如何挑选" },

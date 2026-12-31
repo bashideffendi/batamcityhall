@@ -6,17 +6,17 @@ import { KIRIMAN_AKTIF } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import FeriTerakhirMuat from "@/features/jalan/FeriTerakhirMuat";
-import { areaCounts, areaMap, categories, categoryCounts, categoryMap, dalamKategori, ferries, kawasanBerisi, places } from "../lib/data";
+import { areaCounts, areaMap, categoryCounts, categoryMap, dalamKategori, ferries, kawasanBerisi, places } from "../lib/data";
 import { FilterProvider, useAlamat, useFilters } from "../lib/filters";
-import { DEK_HIDANGAN, grafisHidangan, kategoriDariSlug } from "../lib/hidangan";
+import { DEK_HIDANGAN, grafisHidangan, kategoriDariSlug, RUMPUN } from "../lib/hidangan";
 import { catName, HALAL_LABEL, miring, useI18n, type KunciTeks } from "../lib/i18n";
 import { getPanduan, ID_SAMPUL, panduan, type Panduan } from "../lib/panduan";
 import { RADIUS_FERI_KM, tautanPeta } from "../lib/saring";
 import type { Lang, PlaceWithGeo, RecLabel } from "../lib/types";
 import BarisTempat from "./BarisTempat";
-import IndeksHidangan from "./IndeksHidangan";
+import { UbinHidangan } from "./IndeksHidangan";
 import Remah from "./Remah";
 import HalamanDaftar from "./HalamanDaftar";
 import PetaCetak from "./PetaCetak";
@@ -57,57 +57,46 @@ function ModulFeri() {
       .filter((p) => p.nearestFerryId === id && p.nearestFerryKm <= RADIUS_FERI_KM)
       .sort((a, b) => a.nearestFerryKm - b.nearestFerryKm);
   const daftar = dekat(aktif);
+  // Dua kolom di layar lebar, jadi jumlahnya selalu genap supaya baris terakhir terisi.
+  const tampil = daftar.slice(0, Math.min(6, daftar.length - (daftar.length % 2) || 1));
   const nama = ferries.find((f) => f.id === aktif)?.label ?? "";
 
   return (
     <section className="bch-seksi mk-feri">
-      <div className="mk-feri-kiri">
-        <h2>{t("near_title")}</h2>
-        <p>{t("near_dek", { km: RADIUS_FERI_KM })}</p>
-        <div className="mk-terminal" role="group" aria-label={t("near_terminal")}>
-          {ferries.map((f) => (
-            <button key={f.id} type="button" aria-pressed={aktif === f.id} onClick={() => setAktif(f.id)}>
-              <span>{f.label}</span>
-              <span className="mk-terminal-n">{dekat(f.id).length}</span>
-            </button>
-          ))}
-        </div>
+      <KepalaBagian
+        judul={t("near_title")}
+        dek={t("near_dek", { km: RADIUS_FERI_KM })}
+        tautan={<TautanAksi href={`/makan/dekat-feri?terminal=${aktif}`}>{t("near_all", { nama })}</TautanAksi>}
+      />
+      <div className="mk-terminal" role="group" aria-label={t("near_terminal")}>
+        {ferries.map((f) => (
+          <button key={f.id} type="button" aria-pressed={aktif === f.id} onClick={() => setAktif(f.id)}>
+            <span>{f.label}</span>
+            <span className="mk-terminal-n">{dekat(f.id).length}</span>
+          </button>
+        ))}
       </div>
-      <div className="mk-feri-kanan">
-        <ul className="mk-daftar" key={lang}>
-          {daftar.slice(0, 5).map((p) => (
-            <li key={p.id}>
-              <BarisTempat place={p} ringkas />
-            </li>
-          ))}
-        </ul>
-        <p className="mk-feri-semua">
-          <TautanAksi href={`/makan/dekat-feri?terminal=${aktif}`}>{t("near_all", { nama })}</TautanAksi>
-        </p>
-      </div>
+      <ul className="mk-daftar" key={lang}>
+        {tampil.map((p) => (
+          <li key={p.id}>
+            <BarisTempat place={p} tanpaMenu />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
 // ---- Entri panduan ----
-function EntriPanduan({ g, utama = false }: { g: Panduan; utama?: boolean }) {
+function EntriPanduan({ g }: { g: Panduan }) {
   const { lang, t } = useI18n();
   const durasi = g.durasi(lang);
   return (
-    <Link href={`/makan/panduan/${g.id}`} className="mk-entri" data-utama={utama || undefined}>
+    <Link href={`/makan/panduan/${g.id}`} className="mk-entri">
       <span className="mk-entri-gambar">
-        <Image
-          src={versiIlustrasi(g.grafis)}
-          alt=""
-          width={720}
-          height={720}
-          loading={utama ? undefined : "lazy"}
-          priority={utama}
-          unoptimized
-        />
+        <Image src={versiIlustrasi(g.grafis)} alt="" width={720} height={720} loading="lazy" unoptimized />
       </span>
       <span className="mk-entri-teks">
-        {utama && <span className="bch-kicker">{t("cover_kicker")}</span>}
         <span className="mk-entri-judul">{g.judul(lang)}</span>
         <span className="mk-entri-dek">{miring(g.dek(lang))}</span>
         <span className="mk-entri-data">
@@ -126,7 +115,7 @@ function DaftarLabel({ label, judul }: { label: RecLabel; judul: KunciTeks }) {
     <section>
       <KepalaBagian judul={t(judul)} tautan={<TautanAksi href={tautanPeta({ labels: [label] })}>{`${t("see_all")} (${isi.length})`}</TautanAksi>} />
       <ul className="mk-daftar">
-        {isi.slice(0, 5).map((p) => (
+        {isi.slice(0, 3).map((p) => (
           <li key={p.id}>
             <BarisTempat place={p} ringkas />
           </li>
@@ -144,11 +133,42 @@ function TombolAcak() {
     <button
       type="button"
       className="bch-btn"
-      data-variant="ghost"
       onClick={() => router.push(`/makan/tempat/${places[Math.floor(Math.random() * places.length)].id}`)}
     >
       {t("random")}
     </button>
+  );
+}
+
+// ---- Mau Makan Apa? ----
+// Hanya hidangan yang sudah ada tempatnya, dalam satu kisi rapat. Kotak "Bingung Pilih?" mengisi sisa kolom baris
+// terakhir, berapa pun jumlah hidangannya; `--sN` adalah sisa kolom untuk kisi N kolom.
+const HIDANGAN_BERISI = RUMPUN.flatMap((r) => r.kategori).filter((id) => categoryCounts[id]);
+const sisaKolom = (kolom: number) => kolom - (HIDANGAN_BERISI.length % kolom);
+const SISA = { "--s3": sisaKolom(3), "--s5": sisaKolom(5), "--s7": sisaKolom(7) } as CSSProperties;
+
+function KisiHidangan() {
+  const { t } = useI18n();
+  return (
+    <ul className="mk-kisi" style={SISA}>
+      {HIDANGAN_BERISI.map((id, i) => (
+        <li key={id}>
+          <UbinHidangan id={id} n={categoryCounts[id]} segera={i < 7} />
+        </li>
+      ))}
+      <li className="mk-bingung">
+        <div>
+          <h3>{t("random_title")}</h3>
+          <p>{t("random_dek", { n: places.length })}</p>
+          <div className="mk-bingung-tombol">
+            <TombolAcak />
+            <Link href="/makan/peta" className="bch-btn" data-variant="ghost">
+              {t("idx_all")}
+            </Link>
+          </div>
+        </div>
+      </li>
+    </ul>
   );
 }
 
@@ -169,19 +189,18 @@ function BerandaIsi() {
 
   return (
     <div className="bch-page mk-beranda">
-      <div className="mk-sampul">
-        <div className="mk-sampul-kiri">
-          <h1 className="sr-only">{t("home_title")}</h1>
-          <SearchBar besar />
-          <div className="mk-chips">
-            {chips.map((c) => (
-              <Link key={c.href} href={c.href} className="mk-chip">
-                {c.teks}
-              </Link>
-            ))}
-          </div>
+      <div className="mk-pembuka">
+        <h1>
+          <b>{places.length}</b> {t("home_count")}
+        </h1>
+        <SearchBar besar />
+        <div className="mk-chips">
+          {chips.map((c) => (
+            <Link key={c.href} href={c.href} className="mk-chip">
+              {c.teks}
+            </Link>
+          ))}
         </div>
-        <EntriPanduan g={sampul} utama />
       </div>
 
       {mencari ? (
@@ -207,30 +226,35 @@ function BerandaIsi() {
       ) : (
         <>
           <section className="bch-seksi">
-            <KepalaBagian judul={t("idx_title")} />
-            <IndeksHidangan jumlah={categoryCounts} total={places.length} />
+            <KepalaBagian judul={t("idx_title")} tautan={<TautanAksi href="/makan/hidangan">{t("dishes_all")}</TautanAksi>} />
+            <KisiHidangan />
+          </section>
+
+          <section className="bch-seksi">
+            <KepalaBagian judul={t("guides_title")} tautan={<TautanAksi href="/makan/panduan">{t("guides_all")}</TautanAksi>} />
+            <div className="mk-panduan-lima">
+              <EntriPanduan g={sampul} />
+              <div>
+                {lain.slice(0, 4).map((g) => (
+                  <EntriPanduan key={g.id} g={g} />
+                ))}
+              </div>
+            </div>
           </section>
 
           <ModulFeri />
 
-          <section className="bch-seksi">
-            <KepalaBagian judul={t("guides_title")} tautan={<TautanAksi href="/makan/panduan">{t("guides_all")}</TautanAksi>} />
-            <div className="mk-entri-kisi">
-              {lain.slice(0, 3).map((g) => (
-                <EntriPanduan key={g.id} g={g} />
-              ))}
-            </div>
-          </section>
-
-          <section className="bch-seksi mk-kawasan">
-            <div className="mk-kawasan-peta">
-              <PetaCetak />
+          <section className="bch-seksi mk-kawasan-beranda">
+            <PetaCetak />
+            <div className="mk-kaki">
               <p className="mk-catatan">{t("map_legend")}</p>
               <TautanAksi href="/makan/peta">{t("map_open")}</TautanAksi>
             </div>
-            <div>
+            <div className="mk-kawasan-daftar">
               <KepalaBagian judul={t("areas_title")} />
               <DaftarKawasan />
+            </div>
+            <div className="mk-kaki">
               <TautanAksi href="/makan/food-court">Food Court dan Pujasera</TautanAksi>
             </div>
           </section>
@@ -245,7 +269,6 @@ function BerandaIsi() {
             <div className="mk-pita-tautan">
               <TautanAksi href="/makan/cara-memilih">{t("how")}</TautanAksi>
               {KIRIMAN_AKTIF && <TautanAksi href="/koreksi">{t("fix")}</TautanAksi>}
-              <TombolAcak />
             </div>
           </aside>
         </>
@@ -264,7 +287,7 @@ export function BerandaMakan() {
 
 function DaftarKawasan() {
   return (
-    <ul className="mk-tautan-daftar">
+    <ul className="mk-tautan-daftar" style={{ "--baris": Math.ceil(kawasanBerisi.length / 2) } as CSSProperties}>
       {kawasanBerisi.map((a) => (
         <li key={a.id}>
           <Link href={`/makan/kawasan/${a.id}`}>
