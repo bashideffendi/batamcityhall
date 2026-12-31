@@ -230,6 +230,26 @@ test.describe("Cuaca dan CCTV", () => {
     await expect(page.getByRole("button", { name: "Copernicus", pressed: true })).toBeVisible();
   });
 
+  test("citra yang gagal sesaat dicoba lagi sendiri tanpa memuat ulang halaman", async ({ page }) => {
+    // Sesaat sesudah penayangan 31 Des 2026 sebagian citra dijawab 502 dan baru dicoba lagi dua menit kemudian.
+    await tiruSumber(page);
+    const diminta = new Map<string, number>();
+    const berhasil = new Set<string>();
+    await page.route("**/api/radar-citra/**", (r) => {
+      const u = new URL(r.request().url()).pathname;
+      const ke = (diminta.get(u) ?? 0) + 1;
+      diminta.set(u, ke);
+      // Peta dan pramuat meminta citra yang sama hampir bersamaan, jadi kegagalannya dihitung menurut waktu.
+      if (Date.now() - mulai < 3000) return r.fulfill({ status: 502, body: "" });
+      berhasil.add(u);
+      return r.fulfill({ contentType: "image/png", body: png });
+    });
+    const mulai = Date.now();
+    await page.goto("/cuaca/hujan");
+    await expect.poll(() => diminta.size, { timeout: 15000 }).toBeGreaterThan(0);
+    await expect.poll(() => berhasil.size > 0 && berhasil.size === diminta.size, { timeout: 25000 }).toBe(true);
+  });
+
   test("citra 404 tidak pernah tampil sebagai tidak hujan", async ({ page }) => {
     await tiruSumber(page, { citraGagal: true });
     await page.goto(HALAMAN_MODE.hujan);

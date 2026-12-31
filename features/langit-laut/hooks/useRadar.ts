@@ -11,6 +11,9 @@ import { usePolling } from "./usePolling";
 const REFRESH_MS = 2 * 60 * 1000; // refetch tiap 2 mnt (radar terbit tiap 5 mnt)
 const PLAY_MS = 650;
 const PRELOAD_NOW = 6; // frame terbaru yang dipanaskan langsung; sisanya saat idle
+// Citra yang gagal dicoba lagi sesudah jeda ini, tidak menunggu polling. Hanya dua kali: server membatasi permintaan
+// citra yang belum tersimpan, dan citra yang memang tidak terbit akan gagal terus.
+const COBA_LAGI_MS = [5000, 15000];
 
 /**
  * Pipeline radar hujan: daftar frame, posisi timeline, kesegaran, echo sekitar Batam,
@@ -86,7 +89,9 @@ export function useRadar({ enabled, playing }: { enabled: boolean; playing: bool
   useEffect(() => {
     if (!enabled || saveData()) return;
     const list = [...frames].reverse();
-    const warm = (f: Frame) => {
+    let berhenti = false;
+    const jeda = new Set<number>();
+    const warm = (f: Frame, ke = 0) => {
       if (preloaded.current.has(f.url)) return;
       preloaded.current.add(f.url);
       const img = new window.Image();
@@ -96,6 +101,12 @@ export function useRadar({ enabled, playing }: { enabled: boolean; playing: bool
         // Dihapus dari daftar pramuat supaya polling berikutnya mencoba lagi.
         preloaded.current.delete(f.url);
         markBroken(f.url);
+        if (berhenti || ke >= COBA_LAGI_MS.length) return;
+        const t = window.setTimeout(() => {
+          jeda.delete(t);
+          warm(f, ke + 1);
+        }, COBA_LAGI_MS[ke]);
+        jeda.add(t);
       };
       // Berhasil (termasuk percobaan ulang): tidak lagi dianggap rusak, jadi peta dan animasi memakainya kembali.
       img.onload = () =>
@@ -107,14 +118,16 @@ export function useRadar({ enabled, playing }: { enabled: boolean; playing: bool
         });
       img.src = f.url;
     };
-    list.slice(0, PRELOAD_NOW).forEach(warm);
+    list.slice(0, PRELOAD_NOW).forEach((f) => warm(f));
     const rest = list.slice(PRELOAD_NOW);
     // requestIdleCallback belum ada di Safari lama → fallback timeout.
     const hasIdle = typeof window.requestIdleCallback === "function";
     const handle = hasIdle
-      ? window.requestIdleCallback(() => rest.forEach(warm))
-      : window.setTimeout(() => rest.forEach(warm), 1500);
+      ? window.requestIdleCallback(() => rest.forEach((f) => warm(f)))
+      : window.setTimeout(() => rest.forEach((f) => warm(f)), 1500);
     return () => {
+      berhenti = true;
+      jeda.forEach((t) => window.clearTimeout(t));
       if (hasIdle) window.cancelIdleCallback(handle);
       else window.clearTimeout(handle);
     };

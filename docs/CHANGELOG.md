@@ -12,6 +12,13 @@ Permintaan pemilik. Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media
 - Nama kampung di peta dasar diturunkan sedikit supaya tidak tertutup penanda.
 - Tes baru: tidak ada titik kampung di laut, garis jalan tidak mengambil jalan senama di Bintan, nama jalan terbaca di dua tema, dan daftar jalan selalu penuh satu baris.
 
+## 2026-12-31 · Citra radar tidak lagi gagal sesaat sesudah situs diperbarui
+
+Sesudah penayangan 31 Desember 2026, sebagian citra radar dijawab 502 selama server baru menyala. Permintaan perbaikan dari pemilik, ditayangkan pada hari yang sama.
+
+- Server menunggu unduhan citra yang sedang berjalan sebelum mulai menghaluskan, paling lama tiga detik per citra (`app/api/radar-citra/[ts]/route.ts`). Sebelumnya penghalusan menahan unduhan lain sampai kehabisan waktu. Pada tiruan server lambat, citra yang berhasil naik dari 8—9 menjadi 30 dari 30.
+- Halaman mencoba lagi sendiri citra yang gagal sesudah 5 dan 15 detik, tidak menunggu pembaruan dua menit berikutnya.
+
 ## 2026-12-31 · Things to Do disusun ulang
 
 Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 39.
