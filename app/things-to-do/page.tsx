@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
 import KisiPintu from "@/components/site/KisiPintu";
 import PembukaBagian from "@/components/site/PembukaBagian";
-import { daftarAcara } from "@/features/budaya/data";
-import Kalender from "@/features/budaya/Kalender";
-import { LABEL_STATUS } from "@/features/budaya/label";
+import BarisAcara from "@/features/agenda/BarisAcara";
+import Kalender from "@/features/agenda/Kalender";
+import Konser from "@/features/agenda/Konser";
 import { slugKategori, tempatDiKategori } from "@/features/direktori/data";
-import AgendaMendatang from "@/features/konten/AgendaMendatang";
-import { agendaMendatang } from "@/features/konten/baca";
-import "@/features/budaya/budaya.css";
+import { agendaBelumLewat, hariIniWib, semuaAgenda } from "@/features/konten/baca";
+import "@/features/agenda/agenda.css";
 
 export const metadata: Metadata = {
   title: "Things to Do",
-  description: "Acara di Batam sepanjang tahun dan tempat untuk dikunjungi.",
+  description: "Konser, festival, dan acara di Batam sepanjang tahun, dan tempat untuk dikunjungi.",
 };
-
-const ARTI_STATUS = [
-  ["rutin", "Sudah beberapa kali diadakan."],
-  ["pernah", "Pernah diadakan, belum tentu berulang."],
-  ["belum pasti", "Tanggal atau agendanya belum pasti."],
-  ["dibatalkan", "Dijadwalkan, lalu dibatalkan."],
-] as const;
 
 const TEMPAT = [
   { kategori: "wisata", nama: "Wisata", ikon: "pantai" },
@@ -33,12 +25,30 @@ const TEMPAT = [
 export const revalidate = 300;
 
 export default async function ThingsToDo() {
-  const agenda = await agendaMendatang();
+  const hariIni = hariIniWib();
+  const agenda = await semuaAgenda();
+  const mendatang = agendaBelumLewat(agenda, hariIni);
+  const terdekat = mendatang.filter((a) => a.jenis !== "konser");
   return (
     <div className="bch-page">
       <PembukaBagian id="kegiatan" />
 
-      <AgendaMendatang agenda={agenda} />
+      <Konser konser={mendatang.filter((a) => a.jenis === "konser")} hariIni={hariIni} />
+
+      {terdekat.length > 0 && (
+        <section aria-labelledby="ttd-terdekat" className="bch-seksi-rapat">
+          <h2 id="ttd-terdekat" className="bch-judul-seksi">
+            Acara Terdekat
+          </h2>
+          <ul className="ttd-terdekat">
+            {terdekat.map((a) => (
+              <li key={a.id} data-agenda={a.id}>
+                <BarisAcara a={a} hariIni={hariIni} aksen jangkar="terdekat-" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="ttd-tempat" className="bch-seksi-rapat">
         <h2 id="ttd-tempat" className="bch-judul-seksi">
@@ -58,20 +68,7 @@ export default async function ThingsToDo() {
         <h2 id="ttd-acara" className="bch-judul-seksi">
           Acara Sepanjang Tahun
         </h2>
-        <Kalender acara={daftarAcara()} />
-        <dl className="bud-legenda">
-          {ARTI_STATUS.map(([s, arti]) => (
-            <div key={s}>
-              <dt>
-                <span className="bch-badge" data-tone={LABEL_STATUS[s].nada}>
-                  {LABEL_STATUS[s].teks}
-                </span>
-              </dt>
-              <dd>{arti}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="bch-catatan-halaman">Tanggal dapat berubah. Tanyakan penyelenggara sebelum datang.</p>
+        <Kalender agenda={agenda} hariIni={hariIni} />
       </section>
     </div>
   );

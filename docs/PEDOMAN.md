@@ -30,7 +30,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 7. **Halaman bagian rapat:** judul, keterangan bila perlu, lalu isi. Tidak ada ruang kosong besar.
 > 8. **Peta tanpa klaster.** Titik tidak pernah digabung dan tidak ada angka gabungan. Saat jauh tampil titik kecil supaya sebarannya terlihat, ikon mulai zoom 13. Kamera di koordinat yang sama dikipas di layar, datanya tidak berubah. Ini menggantikan aturan klaster di bagian 5. Peta selalu di dalam wadah halaman, kecuali di ponsel.
 > 9. **Jurnal terpisah dari Berita.** Tulisan memakai judul, nama penulis, tanggal, dan narasi, bukan poin-poin. (Isi tulisan rata kanan-kiri sejak 30 Des 2026.)
-> 10. **Things to Do** menggantikan Kalender: tempat untuk dikunjungi, agenda bertanggal (konser, festival, pameran), dan acara sepanjang tahun. Agenda hanya tampil bila ada datanya, tidak dikarang.
+> 10. (Susunannya diganti 31 Des 2026, blok Tampilan media butir 39.) **Things to Do** menggantikan Kalender: tempat untuk dikunjungi, agenda bertanggal (konser, festival, pameran), dan acara sepanjang tahun. Agenda hanya tampil bila ada datanya, tidak dikarang.
 > 11. **Dashboard `/admin`** untuk Jurnal, foto makanan, data makanan, dan agenda. Foto tetap boleh ditaruh di `public/foto/makan/<id-tempat>/`.
 > 15. ~~Paragraf rata kanan-kiri.~~ Dicabut 28 Des 2026: teks rata kiri, kecuali isi tulisan sejak 30 Des 2026 (blok Rancang ulang butir 3).
 > 14. **Info Loker** (`/loker`) adalah bagian baru, diisi lewat dashboard. Menunya tampil setelah basis data tersambung. Lowongan yang lewat batas lamaran tidak tampil.
@@ -120,7 +120,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 >
 > 20. **Kotak cari di beranda** tepat di bawah menu: contoh isian "Cari tempat atau makanan" (yang lebih panjang terpotong di ponsel), tombol Cari, menuju `/cari?q=`. Ikon cari di pojok peta sampul dihapus supaya di layar pertama hanya ada satu kotak cari dan satu ikon di menu. Peta Cari Tempat di dasar halaman tetap ada.
 > 21. **Kepala halaman dalam:** di layar 1024 px ke atas nama situs, menu, satu ikon cari, dan tombol tema satu baris yang menempel saat digulir. Di bawahnya nama situs satu baris di atas menu, dan hanya menunya yang menempel. Ikon cari di sebelah nama situs hanya tampil di bawah 720 px, karena di ponsel ikon di ujung menu harus digeser dulu. Ini menggantikan nama situs di tengah dengan baris sendiri. Baris nomor darurat tetap di puncak.
-> 22. **Acara Sepanjang Tahun dimulai dari hari ini:** acara bulan berjalan yang hari biasanya sudah lewat pindah ke ujung daftar dengan tanda Sudah Lewat. Harinya dibaca dari edisi yang tercatat; acara yang tanggalnya bergeser tiap tahun (Imlek, Ramadan, Waisak) tidak pernah dianggap lewat. Tiap baris memuat kelompok, nama, lokasi, uraian, tanggal, dan status; penyelenggara, edisi, dan catatan ada di Rincian. Perbandingan antarsumber tidak ditampilkan. Bila angka antarsumber berbeda, tulis bahwa laporannya berbeda, jangan memilih salah satu.
+> 22. (Diganti 31 Des 2026, blok Tampilan media butir 39.) **Acara Sepanjang Tahun dimulai dari hari ini:** acara bulan berjalan yang hari biasanya sudah lewat pindah ke ujung daftar dengan tanda Sudah Lewat. Harinya dibaca dari edisi yang tercatat; acara yang tanggalnya bergeser tiap tahun (Imlek, Ramadan, Waisak) tidak pernah dianggap lewat. Tiap baris memuat kelompok, nama, lokasi, uraian, tanggal, dan status; penyelenggara, edisi, dan catatan ada di Rincian. Perbandingan antarsumber tidak ditampilkan. Bila angka antarsumber berbeda, tulis bahwa laporannya berbeda, jangan memilih salah satu.
 > 23. **Tema halaman peta ikut tema situs.** Radar Hujan, Tinggi Gelombang, dan CCTV tidak lagi gelap sendiri setelah pukul 18.00 WIB.
 > 24. **Pencarian mengenali nama masakan** (pemilik 29 Des 2026: "Ya, kerjakan"). Halaman Cari dan Direktori ikut mencari di menu andalan tempat makan pilihan, dan baris hasil di halaman Cari menyebut menu yang cocok bila nama tempatnya belum memuatnya: "Mi Lendir · Kopitiam · Batam Kota". Ejaan lama dan baku dianggap sama di semua pencarian tempat: mi dan mie, sup dan sop, kafe dan cafe, feri dan ferry (`lib/ejaan.ts`). Masakan yang belum tercatat di menu mana pun tetap tidak ada hasilnya; jangan ditambahkan tanpa data.
 
@@ -167,10 +167,16 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 >     - Wilayah merah muda (merah tua di tema gelap) hanya untuk kecamatan yang setengah daratannya atau lebih kena.
 >     - Dasarnya uji dengan 80 penakar hujan Singapura di bawah radar yang sama, 504 jam pada 10—30 Des 2026: dari 278 bintik 1—3 km² di atas penakar, dua yang penakarnya basah. Sebutan hujan yang semua penakarnya kering turun dari 44% menjadi 27%, hujan 1 mm ke atas yang tertangkap dari 94% menjadi 92%. Batam sendiri belum punya penakar yang datanya bisa dipakai. Jangan turunkan batasnya tanpa uji ulang.
 >     - Ini menggantikan "pantulan kecil tetap terlihat" dan "kecamatan yang hujan areanya jadi merah muda" di blok 16 Nov 2026.
-> 37. **Halaman peta cuaca dan CCTV** (pemilik 31 Des 2026: "aku gasuka scroll page disini, ada mentok dengan yg dibawahnya", "sumber radar ga dikasih", "tempet berteduh ga perlu"). Di layar lebar hanya halamannya yang bergulir; peta dan submenu menempel, dan panel kiri tidak boleh punya gulir sendiri. Radar Hujan menulis "Sumber radar: Meteorological Service Singapore" di bawah kartu jawaban, sebagai pengecualian dari 1.5, tanpa tautan. Catatan yang merendahkan data sendiri ("kurang akurat", "kadang bukan hujan") tidak ditulis di halaman.
+> 37. **Halaman peta cuaca dan CCTV** (pemilik 31 Des 2026: "aku gasuka scroll page disini, ada mentok dengan yg dibawahnya", "sumber radar ga dikasih", "tempet berteduh ga perlu"). Di layar lebar hanya halamannya yang bergulir; peta dan submenu menempel, dan panel kiri tidak boleh punya gulir sendiri. Radar Hujan menulis "Sumber: Meteorological Service Singapore" (pemilik 31 Des 2026: "cukup tulis sumber gausah radar") di bawah kartu jawaban, sebagai pengecualian dari 1.5, tanpa tautan. Catatan yang merendahkan data sendiri ("kurang akurat", "kadang bukan hujan") tidak ditulis di halaman.
 > 38. **Halaman depan Tempat Makan** (pemilik 31 Des 2026: "gimana ya bagus dan rapinya, saya gasuka liat ada space kosong", disetujui dari contoh gambar). Urutannya: jumlah tempat, kotak cari, dan enam saringan; Mau Makan Apa?; Panduan; Sebelum Feri Pulang; Peta dan Kawasan; Legendaris dan Jarang Diketahui; Cara Kami Memilih.
 >     - Mau Makan Apa? hanya memuat hidangan yang sudah ada tempatnya, dalam satu kisi tanpa nama kelompok. Hidangan yang masih kosong dan nama kelompoknya tetap ada di `/makan/hidangan`, dan hidangan itu muncul sendiri di halaman depan begitu datanya terisi.
 >     - Tidak boleh ada petak kosong di laptop, tablet, dan ponsel. Kotak "Bingung Pilih?" mengisi sisa kolom baris terakhir, tempat dekat terminal selalu berjumlah genap, dan daftar kawasan setinggi petanya.
+> 39. **Things to Do** (pemilik 30—31 Des 2026: "kok kayak banyak kali tulisan berserak", "tanggal sangat penting untuk sebuah event", "salah satu thing to do yg pingin aku highlight ada music concert"; disetujui dari contoh gambar). Urutannya: Konser, Acara Terdekat, Tempat untuk Dikunjungi, Acara Sepanjang Tahun. Menggantikan butir 10 di blok Rombak dan butir 22 di blok Tahap 1.
+>     - Setiap acara diawali kartu tanggal: angka besar, bulan, tahun. Kuning untuk yang akan datang dan bulan berjalan, hitam untuk yang lain, abu-abu bertulisan Batal untuk yang dibatalkan. Acara yang sedang berlangsung menulis "s.d." dan hari terakhirnya. Tanggal yang bukan Masehi atau belum pasti ditulis apa adanya ("27 Ramadan", "Rabu akhir Safar"), tidak dikira-kira.
+>     - Di baris hanya nama, tempat, dan jenis. Jam, harga, keterangan, penyelenggara, dan tautan terbuka saat diketuk.
+>     - Konser di panel hitam paling atas: nama artis kuning, tempat, jam, harga, dan tautan tiket. Bila artisnya belum ada, tulis "Artis belum diumumkan".
+>     - Acara Sepanjang Tahun: tiga kolom bulan yang tingginya seimbang di laptop, dua di tablet, satu di ponsel dengan dua bulan terdekat terbuka. Mulai bulan berjalan; yang harinya sudah lewat turun ke bawah bulannya.
+>     - Semua isinya dari satu daftar yang diatur di `/admin/agenda`. Selama basis data belum tersambung, situs memakai `data/agenda/daftar.json`. Acara yang bertanggal hanya masuk bila tanggal dan tempatnya tertulis di halaman penyelenggara, penjual tiket, atau media; alamat sumbernya dicatat di `docs/COVERAGE.md`.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -620,7 +626,7 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
   - Contoh baris: 13.00 · Hujan petir · 33 °C
 - Bagian: **Kondisi Saat Ini**
   - Label: Prakiraan 2 jam · Hujan terdekat · Kualitas udara (PSI) · Indeks UV · Angin
-- Sumber (di bawah kartu jawaban): Sumber radar: Meteorological Service Singapore
+- Sumber (di bawah kartu jawaban): Sumber: Meteorological Service Singapore
 - Arti status:
   - Langsung: umur citra kurang dari 15 menit.
   - Tertunda: umur citra 15 sampai 30 menit.
@@ -932,7 +938,7 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
   - Entri yang belum diperiksa penutur diberi tanda bintang (*).
   - Keterangan di atas daftar: "Kata bertanda * masih menunggu pemeriksaan penutur."
   - Arti kata ditulis dengan petik tunggal: ‘rumah liar’.
-- **Kalender, label status:** Rutin · Pernah diadakan · Belum pasti · Dibatalkan.
+- **Kalender, label status:** dihapus 31 Des 2026. Acara yang belum tentu berulang ditulis dalam keterangannya: "Pernah diadakan, belum tentu berulang."
 
 ### 3.8 Loket 06: Informasi Warga
 

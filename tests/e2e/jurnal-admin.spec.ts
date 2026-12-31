@@ -355,6 +355,46 @@ test("komunitas ditambah, diubah, disembunyikan, dan dihapus dari dashboard", as
   await expect(baris).toHaveCount(0);
 });
 
+test("konser dan acara sepanjang tahun ditambah, diubah, dan dihapus dari dashboard", async ({ page }) => {
+  const nama = `Uji ${acak()}`;
+  const simpan = page.getByRole("button", { name: "Simpan" });
+  await page.goto("/admin/agenda");
+  await page.getByLabel("Nama Acara").fill(nama);
+  await page.getByLabel("Lokasi", { exact: true }).fill("Lapangan Uji");
+  await page.getByLabel("Tanggal Mulai").fill("2099-05-04");
+  await page.getByLabel("Artis").fill("Jumat: Band Uji, Penyanyi Uji");
+  await simpan.click();
+  await expect(page.getByText("Acara tampil di Things to Do.")).toBeVisible();
+
+  const konser = page.locator(".ttd-konser li", { hasText: nama });
+  await expect(async () => {
+    await page.goto("/things-to-do");
+    await expect(konser.locator("[data-tanggal]")).toHaveText("4Mei2099", { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+  await expect(konser).toContainText("Band Uji \u00b7 Penyanyi Uji");
+
+  await page.goto("/admin/agenda");
+  const baris = page.locator(".bch-adm-baris li", { hasText: nama });
+  await baris.getByRole("button", { name: "Ubah" }).click();
+  await expect(page.getByLabel("Tanggal Mulai")).toHaveValue("2099-05-04");
+  await page.getByLabel("Tanggal Mulai").fill("");
+  await page.getByLabel("Masukkan ke Acara Sepanjang Tahun").check();
+  await page.getByLabel("Tulisan di Kartu Tanggal").fill("27 Ramadan");
+  await page.getByLabel("Bulan", { exact: true }).selectOption({ label: "Maret" });
+  await simpan.click();
+  await expect(baris).toContainText("27 Ramadan");
+  await expect(async () => {
+    await page.goto("/things-to-do");
+    await expect(page.locator('[data-bulan="3"] [data-acara]', { hasText: nama })).toHaveCount(1, { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+  await expect(konser).toHaveCount(0);
+
+  await page.goto("/admin/agenda");
+  page.once("dialog", (d) => d.accept());
+  await baris.getByRole("button", { name: "Hapus" }).click();
+  await expect(baris).toHaveCount(0);
+});
+
 test("riwayat versi bisa dilihat dan dikembalikan", async ({ page, baseURL }) => {
   const r = redaksi(page.request, baseURL);
   const slug = `versi-${acak()}`;

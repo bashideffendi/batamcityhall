@@ -12,7 +12,7 @@ import {
   GalatSlugGanda,
   memoriKosong,
   storeContoh,
-  urutNama,
+  urutAgenda, urutNama,
   type KontenStore,
 } from "@/features/konten/store";
 import { storeBasisData } from "@/features/konten/store-basisdata";
@@ -34,6 +34,7 @@ import { storeTukangBasisData } from "@/features/tukang/store-basisdata";
 import { buatStoreContoh } from "@/features/tukang/store-contoh";
 import { ambilBasisData } from "@/lib/basisdata";
 import { alamatBasisData } from "@/lib/basisdata-alamat";
+import { AGENDA_REPO } from "@/features/agenda/data";
 import { KOMUNITAS_REPO } from "@/features/komunitas/data";
 import { siapkanBasisData } from "@/lib/basisdata-skema";
 import { basisDataUji } from "./bantu-basisdata";
@@ -53,17 +54,19 @@ const nanti = (menit: number) => new Date(KINI.getTime() + menit * 60_000);
 
 describe("skema", () => {
   it("dijalankan sekali saja", async () => {
-    expect(db.skemaBaru).toEqual(["001_awal.sql", "002_komunitas.sql"]);
+    expect(db.skemaBaru).toEqual(["001_awal.sql", "002_komunitas.sql", "003_agenda_lengkap.sql"]);
     expect(await siapkanBasisData(db)).toEqual([]);
   });
 
-  it("daftar komunitas dari repo masuk sekali, lalu yang dihapus tetap terhapus", async () => {
+  it("daftar komunitas dan agenda dari repo masuk sekali, lalu yang dihapus tetap terhapus", async () => {
     await kosongkan();
     await siapkanBasisData(db);
     expect(await storeBasisData(db).komunitas(true)).toEqual([]);
+    expect(await storeBasisData(db).agenda(true)).toEqual([]);
     const baru = await basisDataUji();
     try {
       expect(await storeBasisData(baru).komunitas(false)).toEqual(urutNama(KOMUNITAS_REPO));
+      expect(await storeBasisData(baru).agenda(false)).toEqual([...AGENDA_REPO].sort(urutAgenda));
     } finally {
       await baru.tutup();
     }
@@ -78,7 +81,7 @@ describe("skema", () => {
     await expect(siapkanBasisData(db, folder)).rejects.toThrow();
     await rm(folder, { recursive: true });
     expect(await db.q("select to_regclass('uji_setengah') as t")).toEqual([{ t: null }]);
-    expect(await db.q("select nama from basisdata_skema order by nama")).toEqual([{ nama: "001_awal.sql" }, { nama: "002_komunitas.sql" }]);
+    expect(await db.q("select nama from basisdata_skema order by nama")).toEqual([{ nama: "001_awal.sql" }, { nama: "002_komunitas.sql" }, { nama: "003_agenda_lengkap.sql" }]);
   });
 
   it("hanya alamat PostgreSQL yang dianggap tersambung", () => {
@@ -231,7 +234,7 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
   it("agenda: tanggal tetap, yang belum terbit tidak ikut, bisa diubah dan dihapus", async () => {
     const data = SkemaAgenda.parse({
       nama: "Acara Uji",
-      jenis: "festival",
+      jenis: "seni",
       mulai: "2027-01-02",
       lokasi: "Lapangan Uji",
       terbit: true,
@@ -243,6 +246,11 @@ describe.each(["contoh", "basisdata"] as const)("konten: %s", (jenis) => {
     expect(a).toEqual({ ...data, id: a.id });
     await s.simpanAgenda({ ...a, jam: "19.00", mulai: "2027-01-05" });
     expect(await s.agenda(false)).toEqual([{ ...a, jam: "19.00", mulai: "2027-01-05" }]);
+    const tanpaTanggal = SkemaAgenda.parse({ nama: "Mandi Safar Uji", jenis: "melayu", tulisan_tanggal: "Rabu akhir Safar", bulan: 8, tahunan: true, lokasi: "Uji", terbit: true });
+    await s.simpanAgenda(tanpaTanggal);
+    const [, b] = await s.agenda(false);
+    expect(b).toEqual({ ...tanpaTanggal, id: b.id });
+    await s.hapusAgenda(b.id);
     await s.hapusAgenda(a.id);
     expect(await s.agenda(false)).toEqual([]);
   });

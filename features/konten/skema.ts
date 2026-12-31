@@ -3,6 +3,7 @@ import { z } from "zod";
 import kawasanMakan from "@/data/makan/areas.json";
 import kategoriMakan from "@/data/makan/categories.json";
 import foodCourtMakan from "@/data/makan/foodcourt.json";
+import { JENIS_AGENDA } from "@/features/agenda/jenis";
 import { TOPIK } from "@/features/jurnal/rubrik";
 import { KECAMATAN } from "@/lib/data/schema";
 
@@ -67,14 +68,6 @@ export const SkemaFoto = z.object({
 });
 export type InputFoto = z.output<typeof SkemaFoto>;
 
-export const JENIS_AGENDA = [
-  { slug: "konser", nama: "Konser" },
-  { slug: "festival", nama: "Festival" },
-  { slug: "pameran", nama: "Pameran" },
-  { slug: "olahraga", nama: "Olahraga" },
-  { slug: "komunitas", nama: "Komunitas" },
-  { slug: "lainnya", nama: "Lainnya" },
-] as const;
 const SLUG_JENIS = JENIS_AGENDA.map((j) => j.slug) as [string, ...string[]];
 
 export const SkemaAgenda = z
@@ -82,7 +75,13 @@ export const SkemaAgenda = z
     id: z.uuid().nullish(),
     nama: wajib(160, "Nama acara wajib diisi."),
     jenis: z.enum(SLUG_JENIS, { error: "Pilih jenis acara." }),
-    mulai: tanggal("Tanggal mulai wajib diisi."),
+    /** Kosong hanya untuk acara tahunan yang belum punya tanggal Masehi. */
+    mulai: z
+      .string()
+      .regex(TANGGAL)
+      .or(z.literal(""))
+      .nullish()
+      .transform((v) => v || null),
     selesai: z
       .string()
       .regex(TANGGAL)
@@ -90,14 +89,23 @@ export const SkemaAgenda = z
       .nullish()
       .transform((v) => v || null),
     jam: opsional(60),
+    /** Pengganti tanggal, misalnya "27 Ramadan" atau "Jan—Mar". */
+    tulisan_tanggal: opsional(24),
+    bulan: z.number().int().min(1).max(12).nullish().transform((v) => v ?? null),
     lokasi: wajib(160, "Lokasi wajib diisi."),
+    /** Dipisah koma. Satu baris per hari bila lebih dari satu hari. */
+    artis: opsional(600),
     penyelenggara: opsional(120),
     harga: opsional(80),
     tautan,
     keterangan: opsional(600),
+    /** Tampil juga di Acara Sepanjang Tahun. */
+    tahunan: z.boolean().default(false),
+    batal: z.boolean().default(false),
     terbit: z.boolean(),
   })
-  .refine((a) => !a.selesai || a.selesai >= a.mulai, { error: "Tanggal selesai sebelum tanggal mulai.", path: ["selesai"] });
+  .refine((a) => a.mulai || a.tahunan, { error: "Tanggal mulai wajib diisi.", path: ["mulai"] })
+  .refine((a) => !a.selesai || (a.mulai && a.selesai >= a.mulai), { error: "Tanggal selesai sebelum tanggal mulai.", path: ["selesai"] });
 export type InputAgenda = z.output<typeof SkemaAgenda>;
 
 /** Akun dari yang ditempel pemilik: "@akun", "akun", atau tautan profilnya. */

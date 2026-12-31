@@ -1,4 +1,5 @@
 // Pembacaan konten untuk halaman publik. Hanya di server. Bila basis data bermasalah, situs tetap tampil: lihat aman().
+import { AGENDA_REPO } from "@/features/agenda/data";
 import { KOMUNITAS_REPO } from "@/features/komunitas/data";
 import { INFOGRAFIK_REPO, type Infografik } from "@/features/infografik/data";
 import { PAKAI_CONTOH, TULISAN_CONTOH } from "@/features/jurnal/contoh";
@@ -10,6 +11,7 @@ import { sudahTayang, tanggalWib, type BarisJurnal, type IsiJurnal } from "./jur
 import {
   ambilKonten,
   AWALAN_BERKAS,
+  urutAgenda,
   urutNama,
   type BarisAgenda,
   type BarisInfografik,
@@ -101,11 +103,16 @@ export async function sumberGambar(src: string): Promise<string | Buffer> {
   return (await (await ambilKonten())?.berkas(src.slice(AWALAN_BERKAS.length)))?.isi ?? src;
 }
 
+/** Yang sudah mulai dihitung dari hari terakhirnya, sama dengan yang tertulis di kartunya. */
+const tanggalPenentu = (a: BarisAgenda, hariIni: string) => (a.mulai && a.mulai < hariIni ? a.selesai : a.mulai) ?? "";
+
 /** Acara yang belum lewat, menurut tanggal WIB. Terdekat lebih dulu. */
 export const agendaBelumLewat = (daftar: BarisAgenda[], hariIni: string) =>
-  daftar.filter((a) => (a.selesai ?? a.mulai) >= hariIni).sort((a, b) => a.mulai.localeCompare(b.mulai));
+  daftar
+    .filter((a) => a.mulai && !a.batal && (a.selesai ?? a.mulai) >= hariIni)
+    .sort((a, b) => tanggalPenentu(a, hariIni).localeCompare(tanggalPenentu(b, hariIni)) || urutAgenda(a, b));
 
-const hariIniWib = () =>
+export const hariIniWib = () =>
   new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jakarta",
     year: "numeric",
@@ -113,10 +120,10 @@ const hariIniWib = () =>
     day: "2-digit",
   }).format(new Date());
 
-export async function agendaMendatang(): Promise<BarisAgenda[]> {
-  const semua = await aman("agenda", (s) => s.agenda(false));
-  return agendaBelumLewat(semua, hariIniWib());
-}
+export const semuaAgenda = (): Promise<BarisAgenda[]> =>
+  aman("agenda", (s) => s.agenda(false), AGENDA_REPO.filter((a) => a.terbit));
+
+export const agendaMendatang = async (): Promise<BarisAgenda[]> => agendaBelumLewat(await semuaAgenda(), hariIniWib());
 
 /** Urut nama. */
 export const daftarKomunitas = (): Promise<BarisKomunitas[]> =>

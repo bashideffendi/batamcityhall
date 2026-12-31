@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import acara from "../../data/budaya/acara.json" with { type: "json" };
+import agenda from "../../data/agenda/daftar.json" with { type: "json" };
 import kamus from "../../data/budaya/kamus.json" with { type: "json" };
 import komunitas from "../../data/komunitas/daftar.json" with { type: "json" };
 import tradisi from "../../data/budaya/tradisi_melayu.json" with { type: "json" };
@@ -16,13 +16,9 @@ test.beforeEach(async ({ page }) => {
   await tiruApi(page);
 });
 
-/** Daftar hanya memuat tiga bulan pertama sampai tombol ditekan. Tunggu hidrasi, lalu buka semuanya. */
-async function bukaSemuaBulan(page: Page) {
-  await expect(page.locator(".bud-kontrol")).toBeVisible();
-  const tombol = page.locator("[data-semua-bulan]");
-  if (await tombol.count()) await tombol.click();
-  await expect(tombol).toHaveCount(0);
-}
+const hariIni = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+const TAHUNAN = agenda.filter((a) => a.tahunan);
+const MENDATANG = agenda.filter((a) => a.mulai && !a.batal && (a.selesai ?? a.mulai) >= hariIni);
 
 const idTampil = (page: Page, atribut: string) =>
   page.locator(`[${atribut}]`).evaluateAll((el, a) => el.map((e) => e.getAttribute(a) ?? ""), atribut);
@@ -31,13 +27,6 @@ const samaDengan = (tampil: string[], data: { id: string }[]) =>
   expect([...tampil].sort()).toEqual(data.map((d) => d.id).sort());
 
 test.describe("semua item file data tampil", () => {
-  test("kalender: jumlah kartu sama dengan acara.json", async ({ page }) => {
-    await page.goto("/things-to-do");
-    await bukaSemuaBulan(page);
-    samaDengan(await idTampil(page, "data-acara"), acara);
-    await expect(page.locator("[data-jumlah]")).toHaveAttribute("data-jumlah", String(acara.length));
-  });
-
   test("kamus: jumlah entri sama dengan kamus.json", async ({ page }) => {
     await page.goto("/cerita/kamus");
     samaDengan(await idTampil(page, "data-kata"), kamus);
@@ -52,88 +41,108 @@ test.describe("semua item file data tampil", () => {
 test.describe("tanpa JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("kamus dan kalender tetap menampilkan daftar penuh di HTML", async ({ page }) => {
+  test("kamus dan acara tetap menampilkan daftar penuh di HTML", async ({ page }) => {
     await page.goto("/cerita/kamus");
     await expect(page.locator("[data-kata]")).toHaveCount(kamus.length);
     await expect(page.getByLabel("Cari Kata, Arti, atau Contoh")).toBeHidden();
     await page.goto("/things-to-do");
-    await expect(page.locator("[data-acara]")).toHaveCount(acara.length);
-    await expect(page.getByLabel("Kategori")).toBeHidden();
+    for (const a of TAHUNAN) await expect(page.locator(`[data-bulan] [data-acara="${a.id}"]`)).toBeVisible();
+    await expect(page.locator(".ttd-saring")).toBeHidden();
   });
 });
 
-test.describe("kalender", () => {
-  test("filter kategori dan status menyaring lalu bisa dihapus", async ({ page }) => {
+test.describe("Things to Do", () => {
+  // Isinya bisa bertambah dari dashboard (jurnal-admin.spec.ts), jadi yang diperiksa yang dari repo.
+  test("konser paling atas dengan kartu tanggal, artis, tempat, dan tiket", async ({ page }) => {
     await page.goto("/things-to-do");
-    const pameran = acara.filter((a) => a.kategori === "MICE").length;
-    await page.getByLabel("Kategori").selectOption({ label: "Pameran Dagang" });
-    await expect(page.locator("[data-acara]")).toHaveCount(pameran);
+    const konser = MENDATANG.filter((a) => a.jenis === "konser");
+    test.skip(!konser.length, "tidak ada konser mendatang di data");
+    await expect(page.locator("main h2").first()).toHaveText("Konser");
+    for (const a of konser) {
+      const baris = page.locator(`.ttd-konser [data-agenda="${a.id}"]`);
+      await expect(baris.getByRole("heading", { level: 3 })).toHaveText(a.nama);
+      await expect(baris.locator("[data-tanggal]")).toContainText(a.mulai!.slice(0, 4));
+      await expect(baris).toContainText(a.lokasi);
+      await expect(baris).toContainText(a.artis ? a.artis.replace(/^[^:\n]+: /, "").split(",")[0] : "Artis belum diumumkan");
+      await expect(baris.getByRole("link")).toHaveAttribute("href", a.tautan!);
+    }
+  });
+
+  test("acara terdekat hanya yang belum lewat", async ({ page }) => {
+    await page.goto("/things-to-do");
+    const isi = MENDATANG.filter((a) => a.jenis !== "konser");
+    for (const a of isi) await expect(page.locator(`.ttd-terdekat [data-agenda="${a.id}"]`)).toContainText(a.nama);
+    for (const a of agenda.filter((x) => !isi.includes(x))) await expect(page.locator(`.ttd-terdekat [data-agenda="${a.id}"]`)).toHaveCount(0);
+  });
+
+  test("semua acara sepanjang tahun ada, mulai bulan ini, semuanya berkartu tanggal", async ({ page }) => {
+    await page.goto("/things-to-do");
+    const ada = await page.locator("[data-bulan] [data-acara]").evaluateAll((el) => el.map((e) => e.getAttribute("data-acara")));
+    for (const a of TAHUNAN) expect(ada.filter((x) => x === a.id), a.nama).toHaveLength(1);
+    await expect(page.locator("[data-bulan] [data-tanggal]")).toHaveCount(ada.length);
+    const pertama = page.locator("[data-bulan]").first();
+    if (TAHUNAN.some((a) => (a.mulai ? Number(a.mulai.slice(5, 7)) : a.bulan) === Number(hariIni.slice(5, 7)))) {
+      await expect(pertama).toHaveAttribute("data-ini", "true");
+      await expect(pertama.locator("h3")).toContainText("Bulan ini");
+    }
+  });
+
+  test("saringan jenis menyaring, tersimpan di alamat, dan bisa dilepas", async ({ page }) => {
+    await page.goto("/things-to-do");
+    await page.getByRole("button", { name: "Pameran" }).click();
     await expect(page).toHaveURL(/kategori=pameran/);
-    await page.getByRole("button", { name: "Hapus Saringan" }).click();
-    await expect(page.locator("[data-jumlah]")).toHaveAttribute("data-jumlah", String(acara.length));
-    await bukaSemuaBulan(page);
-    await expect(page.locator("[data-acara]")).toHaveCount(acara.length);
-
-    await page.getByLabel("Status").selectOption({ label: "Dibatalkan" });
-    await expect(page.locator("[data-acara]")).toHaveCount(1);
-    await expect(page.locator('[data-acara="ev-025"]')).toContainText("Dibatalkan");
+    const tampil = page.locator("[data-bulan] [data-acara]");
+    await expect(tampil).toHaveCount(TAHUNAN.filter((a) => a.jenis === "pameran").length);
+    for (const b of await tampil.all()) await expect(b).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Pameran" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Semua", exact: true }).click();
+    await expect(page).not.toHaveURL(/kategori/);
+    expect(await tampil.count()).toBeGreaterThanOrEqual(TAHUNAN.length);
   });
 
-  test("tampilan per bulan menampilkan acara sesuai kolom bulan", async ({ page }) => {
+  test("ponsel: dua bulan terdekat terbuka, bulan lain terbuka saat diketuk", async ({ page, viewport }) => {
     await page.goto("/things-to-do");
-    await page.getByRole("button", { name: "Per Bulan" }).click();
-    const februari = acara.filter((a) => a.bulan === 2);
-    await page.getByRole("button", { name: /^Februari/ }).click();
-    await expect(page.getByRole("heading", { level: 3, name: "Februari" })).toBeVisible();
-    samaDengan(await idTampil(page, "data-acara"), februari);
-    await expect(page).toHaveURL(/tampilan=bulan/);
-
-    await page.getByRole("button", { name: /^Bulan Tidak Tetap/ }).click();
-    samaDengan(
-      await idTampil(page, "data-acara"),
-      acara.filter((a) => a.bulan === null),
-    );
-
-    // Semua bulan bila dijumlah kembali ke total: tidak ada acara yang hilang di tampilan ini.
-    let total = 0;
-    for (const b of await page.locator(".bud-bulan .bch-data").allTextContents()) total += parseInt(b, 10);
-    expect(total).toBe(acara.length);
+    const lipat = page.locator("[data-bulan][data-lipat]");
+    const jumlah = await page.locator("[data-bulan]").count();
+    await expect(lipat).toHaveCount(jumlah - 2);
+    if ((viewport?.width ?? 0) > 700) {
+      for (const u of await page.locator("[data-bulan] > ul").all()) await expect(u).toBeVisible();
+      return;
+    }
+    const satu = lipat.first();
+    const kode = await satu.getAttribute("data-bulan");
+    await expect(satu.locator("ul")).toBeHidden();
+    await satu.getByRole("button").click();
+    await expect(page.locator(`[data-bulan="${kode}"] > ul`)).toBeVisible();
+    await expect(lipat).toHaveCount(jumlah - 3);
   });
 
-  test("bulan ini mengikuti WIB dan tersorot saat tampilan per bulan dibuka", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-10-31T17:30:00Z"));
-    await page.goto("/things-to-do?tampilan=bulan");
-    await expect(page.getByRole("button", { name: /^November/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("button", { name: /^November/ })).toContainText("bulan ini");
+  test("tautan ke satu acara membuka bulannya dan rinciannya", async ({ page }) => {
+    await page.goto("/cerita/budaya");
+    await page.locator('a[href="/things-to-do#mandi-safar"]').click();
+    const safar = page.locator("#mandi-safar");
+    await expect(safar).toHaveAttribute("open", "");
+    await expect(safar).toBeInViewport();
+    await expect(safar.locator("[data-tanggal]")).toHaveText("Rabu akhir Safar");
+    await expect(safar.getByText("Bulan Masehinya bergeser tiap tahun.")).toBeVisible();
+    await expect(safar.getByRole("link")).toHaveAttribute("href", "/info/tempat/kt-tereh");
   });
 
-  test("tanggal tidak dikarang: acara tidak pasti tertulis tidak pasti", async ({ page }) => {
+  test("acara batal dicoret, catatan penyusun tidak ikut", async ({ page }) => {
     await page.goto("/things-to-do");
-    await bukaSemuaBulan(page);
-    const safar = page.locator('[data-acara="ev-014"]');
-    await expect(safar).toContainText("Tanggal belum pasti");
-    await expect(safar).toContainText("Rabu terakhir bulan Safar");
-    await expect(safar).toContainText("Mengikuti kalender Hijriah");
-    await expect(page.locator('[data-acara="ev-t02"]')).toContainText("Belum Pasti");
-    await expect(page.locator('[data-acara="ev-011"]')).toContainText("16—18 Mei 2025");
-    await expect(page.locator('[data-acara="ev-011"]')).not.toContainText("belum pasti");
+    const batal = page.locator("[data-acara][data-batal]");
+    await expect(batal).toHaveCount(1);
+    await expect(batal.locator("[data-tanggal]")).toHaveText("Batal");
+    expect(await page.locator("main").innerText()).not.toMatch(/[\u26a0\u2705\u274c\u231b]|tahunan|Sumber:|\.go\.id/i);
   });
 
-  test("catatan penyusun dan ikon tidak sampai ke halaman", async ({ page }) => {
+  test("kartu tanggal tidak terpotong dan baris terakhir penuh", async ({ page }) => {
     await page.goto("/things-to-do");
-    const teks = await page.locator("main").innerText();
-    expect(teks).not.toMatch(/[⚠✅❌⌛]/);
-    expect(teks).not.toMatch(/jangan dimasukkan|jangan kunci|pakai versi disbudpar/i);
-    expect(teks).not.toMatch(/tahunan/i);
-    expect(teks).not.toMatch(/Sumber:|Sumber sekunder|Terakhir dicek|\.go\.id/);
-    await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
-  });
-
-  test("kartu menaut ke tempat di direktori", async ({ page }) => {
-    await page.goto("/things-to-do");
-    await bukaSemuaBulan(page);
-    const tautan = page.locator('[data-acara="ev-006"]').getByRole("link", { name: "Taman Dang Anom" });
-    await expect(tautan).toHaveAttribute("href", "/info/tempat/pub-taman-dang-anom");
+    const luber = await page.locator("[data-tanggal]").evaluateAll((el) => el.filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth).map((e) => e.textContent));
+    expect(luber).toEqual([]);
+    const [daftar, akhir] = await page.locator(".ttd-terdekat").evaluate((u) => [u.getBoundingClientRect().right, u.lastElementChild!.getBoundingClientRect().right]);
+    expect(Math.abs(daftar - akhir)).toBeLessThanOrEqual(1);
   });
 });
 
@@ -242,16 +251,9 @@ test.describe("aksesibilitas", () => {
     }
   }
 
-  test("tampilan per bulan tanpa pelanggaran axe", async ({ page }) => {
-    await page.goto("/things-to-do?tampilan=bulan");
-    await expect(page.locator(".bud-tahun")).toBeVisible();
-    const hasil = await new AxeBuilder({ page }).analyze();
-    expect(hasil.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
-  });
-
   test("tidak ada scroll horizontal di 360 px", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 760 });
-    for (const h of [...HALAMAN, "/things-to-do?tampilan=bulan"]) {
+    for (const h of HALAMAN) {
       await page.goto(h);
       await expect(page.locator("main")).toBeVisible();
       const lebih = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -261,74 +263,13 @@ test.describe("aksesibilitas", () => {
 
   test("target sentuh kontrol minimal 44 px", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 760 });
-    await page.goto("/things-to-do?tampilan=bulan");
-    await expect(page.locator(".bud-bulan").first()).toBeVisible();
-    for (const b of await page.locator(".bud-bulan, .bud-tombol").all()) {
+    await page.goto("/things-to-do");
+    await expect(page.locator(".ttd-saring")).toBeVisible();
+    for (const b of await page.locator(".ttd-saring button, .ttd-acara summary, .ttd-bulan h3 button, .ttd-tautan").all()) {
+      if (!(await b.isVisible())) continue;
       const kotak = await b.boundingBox();
       expect(kotak?.height ?? 0).toBeGreaterThanOrEqual(44);
     }
-  });
-});
-
-test.describe("Tempat dan Kegiatan: daftar bertahap", () => {
-  test("mulai dari bulan berjalan, tiga bulan pertama, lalu Tampilkan Semua Bulan", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-11-05T05:00:00Z"));
-    await page.goto("/things-to-do");
-    await expect(page.locator(".bud-kontrol")).toBeVisible();
-    const bulan = page.locator("section[id^='bulan-'] h3.bud-judul-bulan");
-    await expect(bulan).toHaveCount(3);
-    await expect(bulan.first()).toContainText("November");
-    await expect(bulan.first()).toContainText("Bulan Ini");
-    const awal = await page.locator("[data-acara]").count();
-    expect(awal).toBeGreaterThan(0);
-    expect(awal).toBeLessThan(acara.length);
-    await page.getByRole("button", { name: "Tampilkan Semua Bulan" }).click();
-    await expect(page.getByRole("button", { name: "Tampilkan Semua Bulan" })).toHaveCount(0);
-    await expect(page.locator("[data-acara]")).toHaveCount(acara.length);
-    expect(await bulan.count()).toBeGreaterThan(3);
-  });
-
-  test("acara bulan ini yang sudah lewat pindah ke ujung daftar", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-12-29T05:00:00Z"));
-    await page.goto("/things-to-do");
-    await expect(page.locator(".bud-kontrol")).toBeVisible();
-    const bulan = page.locator("section[id^='bulan-'] h3.bud-judul-bulan");
-    await expect(bulan).toHaveCount(3);
-    await expect(bulan).toContainText(["Desember", "Januari", "Februari"]);
-    samaDengan(await idTampil(page, "data-acara").then((t) => t.slice(0, 1)), [{ id: "ev-030" }]);
-    await expect(page.locator("#bulan-12 [data-acara]")).toHaveCount(1);
-    await bukaSemuaBulan(page);
-    const lewat = page.locator("#bulan-12-lewat");
-    await expect(lewat.locator("h3")).toContainText("Sudah Lewat");
-    samaDengan(
-      await lewat.locator("[data-acara]").evaluateAll((el) => el.map((e) => e.getAttribute("data-acara") ?? "")),
-      ["ev-027", "ev-028", "ev-029", "ev-t04"].map((id) => ({ id })),
-    );
-    await expect(page.locator("[data-acara]")).toHaveCount(acara.length);
-  });
-
-  test("Rincian tertutup dulu, lalu memuat penyelenggara dan catatan", async ({ page }) => {
-    await page.goto("/things-to-do");
-    await bukaSemuaBulan(page);
-    const pawai = page.locator('[data-acara="ev-029"]');
-    await expect(pawai).toContainText("Pawai lintas paguyuban dengan ribuan peserta.");
-    await expect(pawai.getByText("Pemko Batam dan paguyuban")).toBeHidden();
-    await pawai.locator("summary").click();
-    await expect(pawai.getByText("Pemko Batam dan paguyuban")).toBeVisible();
-    await expect(pawai.getByText("Jumlah peserta 2025 dilaporkan berbeda")).toBeVisible();
-  });
-
-  test("acara berbaris (bud-baris), kartu lama tidak ada", async ({ page }) => {
-    await page.goto("/things-to-do");
-    await expect(page.locator(".bud-baris").first()).toBeVisible();
-    await expect(page.locator(".bud-kartu")).toHaveCount(0);
-  });
-
-  test("status memakai Title Case", async ({ page }) => {
-    await page.goto("/things-to-do");
-    await expect(page.locator(".bud-kontrol")).toBeVisible();
-    const pilihan = await page.getByLabel("Status").locator("option").allTextContents();
-    expect(pilihan).toEqual(["Semua Status", "Rutin", "Pernah Diadakan", "Belum Pasti", "Dibatalkan"]);
   });
 });
 

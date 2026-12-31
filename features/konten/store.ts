@@ -1,6 +1,7 @@
 // Penyimpanan konten admin. Hanya di server. Mengikuti modeKiriman, sama dengan Tukang Langganan:
 // basisdata = PostgreSQL, contoh = memori (dev dan e2e), mati = tidak ada (situs memakai berkas repo saja).
 import { randomUUID } from "node:crypto";
+import { AGENDA_REPO } from "@/features/agenda/data";
 import { KOMUNITAS_REPO } from "@/features/komunitas/data";
 import { modeKiriman, type Env } from "@/features/tukang/mode";
 import { ambilBasisData } from "@/lib/basisdata";
@@ -86,8 +87,8 @@ export const memoriKosong = (): Memori => ({
 
 function memori(): Memori {
   const g = globalThis as unknown as { __bchKonten?: Memori };
-  // Sama dengan basis data yang baru disiapkan: daftar komunitas dari repo sudah ada di dalamnya.
-  return (g.__bchKonten ??= { ...memoriKosong(), komunitas: [...KOMUNITAS_REPO] });
+  // Sama dengan basis data yang baru disiapkan: daftar komunitas dan agenda dari repo sudah ada di dalamnya.
+  return (g.__bchKonten ??= { ...memoriKosong(), agenda: [...AGENDA_REPO], komunitas: [...KOMUNITAS_REPO] });
 }
 
 /** Alamat berkas unggahan yang disajikan situs ini sendiri (app/api/konten/gambar). */
@@ -95,6 +96,10 @@ export const AWALAN_BERKAS = "/api/konten/gambar/";
 
 /** Urutan nama menurut abjad Indonesia, tanpa bergantung pada pengaturan basis data. */
 export const urutNama = <T extends { nama: string }>(daftar: T[]) => [...daftar].sort((a, b) => a.nama.localeCompare(b.nama, "id"));
+
+/** Yang bertanggal lebih dulu, lalu nama. */
+export const urutAgenda = (a: BarisAgenda, b: BarisAgenda) =>
+  (a.mulai ?? "9999").localeCompare(b.mulai ?? "9999") || a.nama.localeCompare(b.nama, "id");
 
 const pasang = <T extends { id: string }>(daftar: T[], baris: T) => {
   const i = daftar.findIndex((x) => x.id === baris.id);
@@ -128,7 +133,7 @@ export function storeContoh(m: Memori = memori()): KontenStore {
     foto: async () => [...m.foto],
     tambahFoto: async (d) => void m.foto.push({ ...d, id: randomUUID() }),
     hapusFoto: async (id) => void (m.foto = m.foto.filter((f) => f.id !== id)),
-    agenda: async (semua) => m.agenda.filter((a) => semua || a.terbit).sort((a, b) => a.mulai.localeCompare(b.mulai)),
+    agenda: async (semua) => m.agenda.filter((a) => semua || a.terbit).sort(urutAgenda),
     simpanAgenda: async (d) => pasang(m.agenda, { ...d, id: d.id ?? randomUUID() }),
     hapusAgenda: async (id) => void (m.agenda = m.agenda.filter((a) => a.id !== id)),
     komunitas: async (semua) => urutNama(m.komunitas.filter((k) => semua || k.terbit)),

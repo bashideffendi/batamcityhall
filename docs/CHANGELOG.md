@@ -7,6 +7,21 @@ Sesudah penayangan 31 Desember 2026, sebagian citra radar dijawab 502 selama ser
 - Server menunggu unduhan citra yang sedang berjalan sebelum mulai menghaluskan, paling lama tiga detik per citra (`app/api/radar-citra/[ts]/route.ts`). Sebelumnya penghalusan menahan unduhan lain sampai kehabisan waktu. Pada tiruan server lambat, citra yang berhasil naik dari 8—9 menjadi 30 dari 30.
 - Halaman mencoba lagi sendiri citra yang gagal sesudah 5 dan 15 detik, tidak menunggu pembaruan dua menit berikutnya.
 
+## 2026-12-31 · Things to Do disusun ulang
+
+Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 39.
+
+- Paling atas panel Konser: malam pergantian tahun dengan Cakra Khan dan empat konser 2027 yang sudah diumumkan, lengkap dengan artis, tempat, jam, harga, dan tautan tiket.
+- Acara Terdekat: pameran, lari, dan acara lain yang sudah bertanggal.
+- Semua acara memakai kartu tanggal. Acara Sepanjang Tahun menjadi kalender tiga kolom dengan delapan saringan bergambar; di ponsel dua bulan terdekat terbuka dan sisanya dilipat.
+- Konser, acara bertanggal, dan acara sepanjang tahun sekarang satu daftar yang bisa ditambah, diubah, dan dihapus di Agenda dashboard, termasuk artis, acara batal, dan tanggal yang bukan Masehi.
+- Agenda Mendatang di beranda tampil karena sudah ada isinya.
+- Label status, tampilan Per Bulan, dan catatan panjang per acara dihapus. Yang perlu diketahui pembaca pindah ke keterangan acaranya.
+
+## 2026-12-31 · Tulisan sumber di Radar Hujan dipersingkat
+
+Permintaan pemilik. Ditayangkan 31 Desember 2026. "Sumber radar: Meteorological Service Singapore" menjadi "Sumber: Meteorological Service Singapore". Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 37.
+
 ## 2026-12-31 · Halaman Tempat Makan disusun ulang
 
 Permintaan pemilik, disetujui dari contoh gambar. Ditayangkan 31 Desember 2026. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 38.

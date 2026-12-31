@@ -37,10 +37,10 @@ async function jalankan(store: KontenStore, a: AksiKonten) {
       return [];
     case "simpan_agenda":
       await store.simpanAgenda(a.data);
-      return ["/things-to-do"];
+      return ["/", "/things-to-do"];
     case "hapus_agenda":
       await store.hapusAgenda(a.id);
-      return ["/things-to-do"];
+      return ["/", "/things-to-do"];
     case "simpan_komunitas":
       await store.simpanKomunitas(a.data);
       return ["/komunitas"];
