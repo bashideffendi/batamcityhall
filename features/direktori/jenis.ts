@@ -28,6 +28,7 @@ const KELOMPOK: Record<string, Kelompok[]> = {
   kesehatan: [
     k("rumah_sakit", "Rumah Sakit", "rs_tipe_b rs_tipe_c rs_tipe_d rs_khusus rsia_tipe_b rsia_tipe_c unit_gawat_darurat"),
     k("puskesmas", "Puskesmas", "puskesmas_rawat_inap puskesmas_non_rawat_inap"),
+    k("posyandu", "Posyandu"),
     k("klinik", "Klinik", "kelompok_medis kesehatan konsultan_kesehatan pusat_kesehatan_anak pelayanan_kesehatan_kerja"),
     k("klinik_gigi", "Klinik dan Dokter Gigi", "dokter_gigi"),
     k("dokter", "Dokter", "dokter_umum dokter_kandungan dokter_keluarga dokter_anak dokter_kulit dokter_tht dokter_mata penyakit_dalam"),
@@ -264,7 +265,25 @@ const SEKOLAH_LAIN: [RegExp, string][] = [
   [/^Bimbel|\bAhe\b|rumah belajar/i, "kursus"],
 ];
 
+// Google mencatat bidan, klinik, dan posyandu sebagai "rumah sakit". Orang yang sakit bisa salah datang, jadi hanya yang
+// namanya menyebut rumah sakit yang tetap di sana. Urutannya penting: laboratorium di dalam rumah sakit tetap laboratorium.
+const KESEHATAN: [RegExp, string][] = [
+  [/posyandu|pos yandu/i, "posyandu"],
+  [/puskesma|\bpustu\b|^PKM\b/i, "puskesmas"],
+  [/\blab(oratorium)?\b/i, "laboratorium"],
+  [/klinik|\bmedical\b/i, "klinik"],
+  [/rumah sakit|\b(RS|RSUD|RSIA|RSB|RSBP)\b|hospital/i, "rumah_sakit"],
+  [/\bbidan\b|bersalin/i, "bidan"],
+  [/^dr\b/i, "dokter"],
+  [/terapi|teraphy|bekam|pengobatan/i, "terapi"],
+];
+
 export function jenisDariNama(kategori: string, sub: string, nama: string): string {
+  if (kategori === "kesehatan") {
+    const jenis = KESEHATAN.find(([pola]) => pola.test(nama))?.[1];
+    if (sub === "rumah_sakit" || sub === "puskesmas") return jenis ?? sub;
+    if (sub === "klinik" && (jenis === "posyandu" || jenis === "puskesmas")) return jenis;
+  }
   if (kategori === "pendidikan" && SEKOLAH_UMUM.test(sub)) {
     const jenjang = JENJANG.filter(([pola]) => pola.test(nama)).map(([, j]) => j);
     if (jenjang.length === 1) return jenjang[0];

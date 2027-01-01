@@ -5,7 +5,9 @@
 Permintaan pemilik ("mending audit dan percantik halaman ini, masa ada blok rumah"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 56.
 
 - **Jenis tempat digabung.** Jasa dari 122 jenis menjadi 16, Belanja dari 176 menjadi 16, Pendidikan dari 74 menjadi 13. Alamat seperti "Blok C10 No 4" dan terjemahan janggal tidak tampil lagi. Alamat halaman jenis yang lama dialihkan ke gabungannya.
-- **307 tempat dibetulkan satu per satu** (`data/koreksi-tempat-google.json`): kategori atau jenisnya keliru, atau kantornya tercatat dua kali. 56 kantor camat, lurah, dan puskesmas yang tercatat dua kali kini tampil sekali, dengan alamat dan telepon yang digabung.
+- **76 tempat dihapus dari data** karena berisi rumah pribadi, alamat tanpa nama usaha, atau nama yang tidak bisa dikenali. Id-nya di `data/tempat-google-dibuang.json` supaya tidak ikut lagi saat impor berikutnya.
+- **Rumah Sakit dari 115 menjadi 50 tempat.** Bidan, klinik, posyandu, dan beberapa nama orang tercatat sebagai rumah sakit di data asal. Sekarang jenisnya dibaca dari namanya, dan Posyandu punya jenis sendiri.
+- **333 tempat dibetulkan satu per satu** (`data/koreksi-tempat-google.json`): kategori atau jenisnya keliru, atau kantornya tercatat dua kali. 56 kantor camat, lurah, dan puskesmas yang tercatat dua kali kini tampil sekali, dengan alamat dan telepon yang digabung.
 - **Kotak cari dan pilihan kecamatan** di setiap kategori, berlaku bersama jenisnya. Peta ikut bergeser ke hasilnya.
 - **Di ponsel** daftar dan peta bergantian lewat tombol, dan jenisnya diringkas menjadi lima.
 - **Jam buka yang panjang** ditulis di baris sendiri, dan tempat yang namanya hanya "Batam" atau "Toko" ditaruh paling akhir.

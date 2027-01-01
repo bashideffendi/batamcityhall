@@ -345,6 +345,11 @@ def main() -> int:
         hitung["ganda persis"] += len(akhir) - len(unik)
         akhir = list(unik.values())
 
+    # Rumah pribadi, alamat tanpa nama usaha, dan tempat yang tidak bisa dikenali (pemilik, 1 Januari 2027).
+    dibuang = set(json.loads((ROOT / "data/tempat-google-dibuang.json").read_text(encoding="utf-8")))
+    hitung["dibuang"] += sum(c["id"] in dibuang for c in akhir)
+    akhir = [c for c in akhir if c["id"] not in dibuang]
+
     akhir.sort(key=lambda c: (c["kategori"], c["sub"], alat.kunci_nama(c["nama"])))
     urutan = ["id", "nama", "kategori", "sub", "kecamatan", "kelurahan", "lat", "lng", "alamat", "telepon", "situs",
               "gmaps", "rating", "ulasan", "rekomendasi"]

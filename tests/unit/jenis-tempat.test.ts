@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import dibuang from "@/data/tempat-google-dibuang.json";
 import googleRaw from "@/data/tempat-google.json";
 import {
   alamatJenisLama,
@@ -110,6 +111,26 @@ describe("koreksi data Google", () => {
         expect(kelompokJenis(p.kategori === "layanan_publik" ? "pemerintahan" : p.kategori, k.sub).id, `${k.nama} ${k.sub}`).not.toBe(LAINNYA);
       }
     }
+  });
+
+  it("hanya tempat yang namanya rumah sakit yang masuk Rumah Sakit", () => {
+    const j = (nama: string, sub = "rumah_sakit") => jenisDariNama("kesehatan", sub, nama);
+    expect(j("RS Budi Kemuliaan Batam")).toBe("rumah_sakit");
+    expect(j("Bidan Suratmi")).toBe("bidan");
+    expect(j("Batam Medical Centre")).toBe("klinik");
+    expect(j("Lab KF RSB Graha Hermine")).toBe("laboratorium");
+    expect(j("Posyandu Manula")).toBe("posyandu");
+    expect(j("Pustu Bengkong Indah", "klinik")).toBe("puskesmas");
+    const rs = tempatDiKategori("kesehatan").filter((p) => p.subkategori === "rumah_sakit" && p.atribut.sumber_terbuka === "google");
+    for (const p of rs) expect(p.nama).toMatch(/rumah sakit|\bRS|hospital/i);
+  });
+
+  it("rumah pribadi dan tempat yang tidak bisa dikenali tidak ada lagi di data, dan tidak ikut terimpor lagi", () => {
+    for (const id of dibuang) {
+      expect(GOOGLE.has(id), id).toBe(false);
+      expect(KOREKSI_GOOGLE.has(id), id).toBe(false);
+    }
+    for (const nama of GOOGLE.values()) expect(nama).toMatch(/\p{L}|\p{N}/u);
   });
 
   it("jenjang sekolah dibaca dari namanya hanya bila tepat satu", () => {

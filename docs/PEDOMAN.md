@@ -198,6 +198,8 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 >     - **Kategori yang keliru** dicatat satu per satu di `data/koreksi-tempat-google.json`, bukan diubah di data mentahnya. Kantor yang tercatat dua kali tampil sekali (`ganda`), dan alamat lamanya dialihkan.
 >     - **Ubin jenis** berupa kisi yang selalu penuh sampai tepi (`features/direktori/susun-ubin.ts`). Di ponsel tampil lima ubin, sisanya di balik tombol "N Jenis Lain".
 >     - **Kotak cari dan kecamatan** di samping judul, berlaku bersama jenis, dan ikut tertulis di alamat halaman supaya bisa dibagikan. Peta mengikuti saringan. Di ponsel daftar dan peta bergantian lewat tombol.
+>     - **Rumah pribadi tidak pernah tampil**, begitu juga alamat tanpa nama usaha dan nama yang tidak bisa dikenali. Barisnya dihapus dari `data/tempat-google.json`, dan id-nya dicatat di `data/tempat-google-dibuang.json`.
+>     - **Rumah Sakit** hanya untuk tempat yang namanya menyebut rumah sakit. Bidan, klinik, dan posyandu punya jenis sendiri.
 >     - **Nama yang hanya berisi kawasan atau jenis** ("Batam", "Toko") ditaruh paling akhir.
 >     - **Ikon jenis** dibuat Codex dan dipasang serentak satu kategori: berkasnya `public/grafis/jenis/{kategori}/{jenis}.webp`, lalu kategorinya ditambahkan ke `KATEGORI_BERIKON`.
 
