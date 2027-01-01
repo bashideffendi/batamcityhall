@@ -38,6 +38,7 @@ import TombolBagikan from "@/components/site/TombolBagikan";
 import { idKartuKampung } from "@/features/kampung-tua/data";
 import { MAPPED_CAMS } from "@/features/langit-laut/lib/cctv";
 import { haversineKm } from "@/features/makan/lib/data";
+import { namaRingkas } from "@/lib/nama-ringkas";
 import { ROBOTS_KOSONG } from "@/lib/site";
 
 // Tempat dari data terbuka (ribuan) tidak dibangun saat build: halamannya dibuat saat pertama dibuka lalu disimpan.
@@ -172,7 +173,7 @@ export default async function Tempat({ params }: Props) {
                 {sejenis.map((x) => (
                   <li key={x.id}>
                     <Link href={`/info/tempat/${x.id}`} prefetch={false}>
-                      <span>{x.nama}</span>
+                      <span>{namaRingkas(x.nama)}</span>
                       {x.kecamatan && <span className="ket">{x.kecamatan}</span>}
                     </Link>
                   </li>

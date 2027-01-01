@@ -2199,6 +2199,19 @@ main h1 + .bch-note {
 .bch-cari-daftar .polos {
   font-weight: 400;
 }
+/* Nama usaha yang panjangnya sampai seratus huruf dipotong dua baris. Nama lengkapnya ada di halaman tempat itu. */
+.bch-cari-daftar a > span:first-child,
+.bch-cari-daftar .polos > span:first-child,
+.bch-baris a.nama,
+.bch-baris span.nama,
+.bch-baris h3.nama:not(:has(a)),
+.bch-baris h3.nama a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .bch-cari-daftar .ket {
   flex: none;
   max-width: 55%;

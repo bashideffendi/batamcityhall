@@ -390,36 +390,67 @@ test.describe("pin di peta beranda", () => {
     expect(berat.some((u) => u.includes("pin.json"))).toBe(true);
   });
 
-  test("panel Tempat tertutup, dibuka tombol, dan kelompok bisa dimatikan", async ({ page }) => {
+  test("jenis tempat: satu ketukan menyaring, ketukan kedua kembali ke semua", async ({ page }) => {
     await page.goto("/");
     await tungguPin(page);
-    const awal = await pinTampil(page);
-    expect(awal).toBeGreaterThan(0);
-    await expect(page.locator("[data-panel-tempat]")).toHaveCount(0);
-    await page.getByRole("button", { name: /^Tempat/ }).click();
-    const panel = page.locator("[data-panel-tempat]");
-    await expect(panel).toBeVisible();
-    // Mematikan kelompok yang menyala mengurangi pin di peta.
-    await panel.locator(".br-kelompok-kepala input:checked").first().uncheck();
-    await expect.poll(() => pinTampil(page)).toBeLessThan(awal);
-    await panel.getByRole("button", { name: "Pilih Semua" }).click();
-    await expect.poll(() => pinTampil(page)).toBeGreaterThanOrEqual(awal);
-    await page.getByRole("button", { name: "Tutup daftar tempat" }).click();
-    await expect(panel).toHaveCount(0);
+    const semua = await pinTampil(page);
+    expect(semua).toBeGreaterThan(0);
+    const ibadah = page.getByRole("button", { name: "Ibadah", exact: true });
+    await ibadah.click();
+    await expect(ibadah).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => pinTampil(page)).toBeLessThan(semua);
+    const sekelompok = await pinTampil(page);
+    // Rincian jenis muncul di atas peta dan menyaring lagi.
+    await page.getByRole("group", { name: "Jenis Ibadah" }).getByRole("button", { name: /^Gereja/ }).click();
+    await expect.poll(() => pinTampil(page)).toBeLessThan(sekelompok);
+    expect(await pinTampil(page)).toBeGreaterThan(0);
+    await ibadah.click();
+    await expect.poll(() => pinTampil(page)).toBe(semua);
   });
 
-  test("lapisan Cuaca dan Laut bisa dinyalakan dan dimatikan", async ({ page }) => {
+  test("hujan, gelombang, dan CCTV: titik tempat menyingkir, lalu kembali", async ({ page }) => {
     await page.goto("/");
     await tungguPin(page);
-    await page.getByRole("button", { name: /^Cuaca dan Laut/ }).click();
-    const radar = page.getByRole("switch", { name: "Radar Hujan" });
-    await expect(radar).toBeVisible();
-    const awal = await radar.getAttribute("aria-checked");
-    await radar.click();
-    await expect(radar).not.toHaveAttribute("aria-checked", String(awal));
-    for (const nama of ["Tinggi Gelombang", "Kamera Lalu Lintas"]) {
-      await expect(page.getByRole("switch", { name: nama })).toBeVisible();
+    const semua = await pinTampil(page);
+    for (const nama of ["Radar Hujan", "Tinggi Gelombang", "Kamera CCTV"]) {
+      const tombol = page.getByRole("button", { name: nama });
+      await expect(tombol).toHaveAttribute("aria-pressed", "false");
+      await tombol.click();
+      await expect(tombol).toHaveAttribute("aria-pressed", "true");
+      await expect.poll(() => pinTampil(page)).toBe(0);
+      await tombol.click();
+      await expect.poll(() => pinTampil(page)).toBe(semua);
     }
+  });
+
+  test("pilihan satelit memuat citra dan menulis kreditnya; peta biasa tidak memintanya", async ({ page }) => {
+    const citra: string[] = [];
+    await page.route("https://tiles.maps.eox.at/**", (r) => {
+      citra.push(r.request().url());
+      return r.abort();
+    });
+    await page.goto("/");
+    await tungguPin(page);
+    const pilihan = page.getByRole("group", { name: "Pilihan peta" });
+    await expect(pilihan.getByRole("button", { name: "Peta", exact: true })).toHaveAttribute("aria-pressed", "true");
+    expect(citra).toEqual([]);
+    await pilihan.getByRole("button", { name: "Satelit dan Nama" }).click();
+    await expect.poll(() => citra.length).toBeGreaterThan(0);
+    await expect(page.getByRole("link", { name: /EOxCloudless/ })).toBeVisible();
+    await pilihan.getByRole("button", { name: "Peta", exact: true }).click();
+    await expect(page.getByRole("link", { name: /EOxCloudless/ })).toHaveCount(0);
+  });
+
+  test("layar penuh menutupi halaman, Esc mengembalikannya", async ({ page }) => {
+    await page.goto("/");
+    await tungguPin(page);
+    await page.getByRole("button", { name: "Layar penuh" }).click();
+    const kotak = await page.locator(".br-tempat").boundingBox();
+    const layar = page.viewportSize()!;
+    expect(kotak).toMatchObject({ x: 0, y: 0, height: layar.height });
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".br-tempat[data-penuh]")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Layar penuh" })).toBeVisible();
   });
 
   test("tautan ?tempat= membuka kartu, tutup menghapus parameter", async ({ page }) => {
@@ -445,9 +476,17 @@ test.describe("pin di peta beranda", () => {
   test("cari tempat membuka kartunya", async ({ page }) => {
     await page.goto("/");
     await tungguPin(page);
-    await page.getByLabel("Cari tempat atau kecamatan").fill("masjid agung raja");
+    const cari = page.getByLabel("Cari tempat atau kecamatan");
+    const kartu = page.getByRole("complementary", { name: /Kartu Masjid Agung Raja Hamidah/ });
+    await cari.fill("masjid agung raja");
     await page.getByRole("button", { name: /Masjid Agung Raja Hamidah/ }).click();
-    await expect(page.getByRole("complementary", { name: /Kartu Masjid Agung Raja Hamidah/ })).toBeVisible();
+    await expect(kartu).toBeVisible();
+    await expect(kartu.getByRole("link", { name: "Petunjuk Arah" })).toHaveAttribute("href", /google\.com\/maps\/dir/);
+    // Enter memilih hasil teratas dan kartunya tidak ikut tertutup.
+    await page.getByRole("button", { name: "Tutup kartu" }).click();
+    await cari.fill("masjid agung raja");
+    await cari.press("Enter");
+    await expect(kartu).toBeVisible();
     expect(page.url()).toContain("tempat=masjid-agung-raja-hamidah");
   });
 

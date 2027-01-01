@@ -8,6 +8,7 @@ import { isOpenNow } from "@/features/makan/lib/format";
 import { useSekarang } from "@/features/makan/lib/waktu";
 import { KECAMATAN } from "@/lib/data/konstanta";
 import { ejaanLain } from "@/lib/ejaan";
+import { namaRingkas } from "@/lib/nama-ringkas";
 import type { BarisIndeks } from "./data";
 
 const LANGKAH = 40;
@@ -239,10 +240,10 @@ export default function Penjelajah({ kategori, kepala, children }: Props) {
                 <li key={b.id} className="bch-baris">
                   {b.h ? (
                     <Link className="nama" href={`/info/tempat/${b.id}`} prefetch={false}>
-                      {b.nama}
+                      {namaRingkas(b.nama)}
                     </Link>
                   ) : (
-                    <span className="nama">{b.nama}</span>
+                    <span className="nama">{namaRingkas(b.nama)}</span>
                   )}
                   {s && (
                     <span className="bch-status" data-tone={s === "Buka Sekarang" || s === "IGD 24 Jam" ? "ok" : undefined}>

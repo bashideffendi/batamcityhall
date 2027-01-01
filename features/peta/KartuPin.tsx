@@ -2,10 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { namaRingkas } from "@/lib/nama-ringkas";
 import type { PinPeta } from "./lapisan";
 
+/** Titik perkiraan tidak dipakai untuk mengarahkan orang: yang belum pasti dicari menurut namanya. */
+const petunjukArah = (p: PinPeta) =>
+  p.perkiraan
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.nama} Batam`)}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+
+/** Foto jalan dan citra rapat di Google Maps (URL resmi, tanpa kunci API). Hanya untuk titik yang sudah pasti. */
+const streetView = (p: PinPeta) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.lat},${p.lng}`;
+const satelitGoogle = (p: PinPeta) =>
+  `https://www.google.com/maps/@?${new URLSearchParams({ api: "1", map_action: "map", center: `${p.lat},${p.lng}`, zoom: "19", basemap: "satellite" })}`;
+
 // Kartu label museum saat pin diklik: panel samping di layar lebar, bottom sheet di HP.
-export default function KartuPin({ pin, onTutup }: { pin: PinPeta; onTutup: () => void }) {
+export default function KartuPin({ pin, onTutup, onDekat }: { pin: PinPeta; onTutup: () => void; onDekat?: () => void }) {
   const tutup = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -52,6 +64,31 @@ export default function KartuPin({ pin, onTutup }: { pin: PinPeta; onTutup: () =
           ))}
         </div>
       )}
+      <div className="peta-kartu-aksi">
+        {onDekat && (
+          <button type="button" className="bch-btn" onClick={onDekat}>
+            Dekatkan
+          </button>
+        )}
+        <a className="bch-btn" data-variant="ghost" href={petunjukArah(pin)} target="_blank" rel="noopener noreferrer">
+          Petunjuk Arah
+        </a>
+      </div>
+      <p className="peta-kartu-tautan">
+        <Link href={`/info/tempat/${pin.id}`} prefetch={false}>
+          Buka Kartu Lengkap
+        </Link>
+        {!pin.perkiraan && (
+          <>
+            <a href={streetView(pin)} target="_blank" rel="noopener noreferrer">
+              Street View
+            </a>
+            <a href={satelitGoogle(pin)} target="_blank" rel="noopener noreferrer">
+              Satelit Google
+            </a>
+          </>
+        )}
+      </p>
       {pin.lain.length > 0 && (
         <>
           <p className="mt-3 mb-1">Di titik yang sama:</p>
@@ -59,18 +96,13 @@ export default function KartuPin({ pin, onTutup }: { pin: PinPeta; onTutup: () =
             {pin.lain.map((l) => (
               <li key={l.id}>
                 <Link href={`/info/tempat/${l.id}`} prefetch={false}>
-                  {l.nama}
+                  {namaRingkas(l.nama)}
                 </Link>
               </li>
             ))}
           </ul>
         </>
       )}
-      <p className="mt-3 mb-0">
-        <Link href={`/info/tempat/${pin.id}`} prefetch={false}>
-          Buka Kartu Lengkap
-        </Link>
-      </p>
     </aside>
   );
 }

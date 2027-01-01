@@ -3,3 +3,5 @@
 export const MIN_ZOOM = 6;
 /** Dikunci: lebih dari ini citra radar (1 km per piksel) mulai pecah. Mode kamera menaikkannya sendiri. */
 export const MAX_ZOOM = 11;
+/** Peta tempat dan peta kecil di halaman tempat: sampai bangunan dan gang kelihatan. */
+export const ZOOM_TEMPAT = 18;

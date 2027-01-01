@@ -407,17 +407,14 @@ test.describe("Kartu Pos", () => {
 });
 
 test.describe("beranda dan peta", () => {
-  test("tidak ada klaster berangka, panel Tempat tertutup saat awal", async ({ page }) => {
+  test("tidak ada klaster berangka, jenis tempat langsung terlihat di atas peta", async ({ page }) => {
     await page.goto("/");
     await page.locator(".mx-tempat").scrollIntoViewIfNeeded();
     await expect(page.locator(".peta, .maplibregl-map").first()).toBeAttached({ timeout: 45_000 });
     await expect(page.locator('[class*="cluster"], [class*="klaster"]')).toHaveCount(0);
-    await expect(page.locator("[data-panel-tempat]")).toHaveCount(0);
-    const tombol = page.getByRole("button", { name: /^Tempat/ }).first();
-    await expect(tombol).toHaveAttribute("aria-expanded", "false");
-    await tombol.click();
-    await expect(tombol).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("[data-panel-tempat]")).toBeVisible();
+    const jenis = page.getByRole("group", { name: "Jenis tempat" });
+    await expect(jenis.getByRole("button", { name: "Semua" })).toHaveAttribute("aria-pressed", "true");
+    await expect(jenis.getByRole("button")).toHaveCount(9);
   });
 
   test("peta tidak memakai sumber atau lapisan klaster", async ({ page }) => {

@@ -203,6 +203,26 @@ describe("urutan lapisan", () => {
     expect(sisipSebelum(ada, "ll-ofs-1")).toBe("ll-kec-line");
   });
 
+  it("ikon dan nama tempat di atas label peta dasar, juga sesudah ganti peta", () => {
+    expect(sisipSebelum(dasar, "ll-tempat-titik")).toBeUndefined();
+    const ada = [...dasar, { id: "ll-tempat-label", type: "symbol" }];
+    expect(sisipSebelum(ada, "ll-tempat-titik")).toBe("ll-tempat-label");
+    expect(sisipSebelum(ada, "ll-tempat-nama")).toBe("ll-tempat-label");
+    const lama = baseStyle("light", "http://x");
+    const titik: LayerSpecification = { id: "ll-tempat-titik", type: "symbol", source: "ll-tempat" };
+    const hasil = gabungGaya({ ...lama, layers: [...lama.layers, titik] }, baseStyle("light", "http://x", { dasar: "gabungan" }));
+    expect(hasil.layers.at(-1)?.id).toBe("ll-tempat-titik");
+  });
+
+  it("peta satelit: citra paling bawah, nama jalan hanya di pilihan gabungan", () => {
+    const polos = baseStyle("light", "http://x", { dasar: "satelit" });
+    expect(polos.layers.map((l) => l.id)).toEqual(["satelit"]);
+    const gabungan = baseStyle("dark", "http://x", { dasar: "gabungan" });
+    expect(gabungan.layers[0].id).toBe("satelit");
+    expect(gabungan.layers.some((l) => l.id.startsWith("roads_labels"))).toBe(true);
+    expect(gabungan.layers.some((l) => l.type === "fill" || l.type === "background")).toBe(false);
+  });
+
   it("ganti tema mempertahankan lapisan fitur", () => {
     const radar: LayerSpecification = { id: "ll-radar", type: "raster", source: "ll-radar" };
     const lama: StyleSpecification = {

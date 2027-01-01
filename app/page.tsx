@@ -11,7 +11,6 @@ import LabelRubrik from "@/components/site/LabelRubrik";
 import SampulBeranda from "@/components/site/SampulBeranda";
 import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import { daftarKata } from "@/features/budaya/data";
-import { tempatDiKategori } from "@/features/direktori/data";
 import HariIniMuat from "@/features/hari-ini/HariIniMuat";
 import { ringkasKata } from "@/features/hari-ini/kata-hari-ini";
 import ModulKata from "@/features/hari-ini/ModulKata";
@@ -40,7 +39,6 @@ import "@/features/infografik/infografik.css";
 export const metadata: Metadata = { verification: { google: "D5ooZCsKyMJZ5mPAkjXVENFu1Ry3anLF_3irB77jZ0I" } };
 
 // Jumlah dihitung dari data saat build (PEDOMAN 5.3).
-const JUMLAH_HOTEL = tempatDiKategori("akomodasi").length;
 
 // Jelajahi Batam: tujuh pintasan bagian, pilihan pemilik 9 Desember 2026. Ikonnya sama dengan yang
 // dipakai halaman tujuannya.
@@ -242,7 +240,7 @@ export default async function Beranda() {
           <h2 id="br-tempat" className="mx-label">
             Cari Tempat di Batam
           </h2>
-          <PetaMuat jumlahTanpaTitik={{ hotel: JUMLAH_HOTEL }} />
+          <PetaMuat />
         </section>
 
         <section className="mx-seksi mx-bagian-seri" aria-labelledby="mx-seri">

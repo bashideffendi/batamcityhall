@@ -44,11 +44,12 @@ export default async function Privasi() {
           <li>Warga tidak perlu memiliki akun. Akun hanya dipakai moderator.</li>
           <li>Pilihan tampilan disimpan di peramban, tidak di server kami.</li>
           <li>
-            Radar, cuaca, peringatan, dan data gempa diambil server kami dari sumber resminya. Peta gelombang dan video
-            CCTV dimuat langsung dari server sumbernya sehingga server itu menerima alamat IP perangkatmu.
+            Radar, cuaca, peringatan, dan data gempa diambil server kami dari sumber resminya. Peta gelombang, video
+            CCTV, dan citra satelit dimuat langsung dari server sumbernya sehingga server itu menerima alamat IP
+            perangkatmu. Citra satelit baru dimuat setelah kamu memilihnya.
           </li>
           <li>
-            Tombol “Di sekitarku” di peta meminta lokasi dari peramban. Lokasi itu hanya dipakai di layarmu dan tidak
+            Tombol “Di Sekitar Saya” di peta meminta lokasi dari peramban. Lokasi itu hanya dipakai di layarmu dan tidak
             dikirim ke server kami.
           </li>
           <li>

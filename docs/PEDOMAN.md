@@ -566,13 +566,10 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
 - Legenda menampilkan skala asli radar MSS dari ringan hingga lebat, dan waktu citra yang berhasil dimuat. Bedakan tidak terpantau hujan dari data radar yang belum tersedia atau belum diperbarui.
 
 **Peta Tempat** (peta kerja, 5.2)
-- Penanda: PETA
-- Judul: Cari tempat di Batam
-- Keterangan: Pilih jenis tempat yang ingin ditampilkan. Setiap jenis punya ikon sendiri. Saat ini {216} tempat sudah punya titik lokasi; sisanya sedang dilengkapi.
-- Tombol: [Tempat] [Cuaca dan laut] [Di sekitar saya]
-- Kolom cari: "Cari tempat atau kecamatan"
-- Panel Tempat: 5.3.
-- Legenda di bawah peta: Lokasi pasti · Lokasi perkiraan · Beberapa tempat berdekatan; perbesar peta untuk melihatnya · © OpenStreetMap · Protomaps
+- Judul: Cari Tempat di Batam
+- Kolom cari: "Cari tempat atau kecamatan". Hasil kosong: "Tidak ada hasil untuk “{kata}”. Coba kata lain."
+- Tombol: [Di Sekitar Saya], jenis tempat, pilihan peta, dan [Hujan] [Gelombang] [CCTV] (5.3).
+- Di bawah peta: "{5.210} tempat" · "Radar pukul {10.20} WIB" · Lokasi pasti · Lokasi perkiraan · © OpenStreetMap · Protomaps
 
 **Loket**
 - Penanda: LOKET
@@ -1357,7 +1354,7 @@ Rumah sakit tipe C · Belian, Batam Kota
 **Beranda** (contoh: `beranda.html`, `beranda-ponsel.html`)
 1. Baris tanggal, kepala beranda, dan menu loket.
 2. Hari Ini (5 kolom) dan Peta Hari Ini (7 kolom). Judul utama dan angka Hari Ini terlihat tanpa menggulir di 1440 px.
-3. Peta Tempat selebar wadah, dengan panel Tempat (5.3).
+3. Peta Tempat selebar wadah, dengan pilihan jenis tempat di atasnya (5.3).
 4. Indeks loket.
 5. Cerita pilihan: ilustrasi 7 kolom, teks 5 kolom, diapit garis tegas dan garis tipis.
 6. Berita Batam, tiga kolom.
@@ -1485,26 +1482,27 @@ Dipakai di beranda (Peta Tempat), cuaca, direktori, kategori, transportasi, kamp
 - Tanpa garis koordinat, mawar angin, atau ornamen peta laut.
 - **Bingkai:** garis 1,5 px tinta, sudut 10 px.
 - **Kendali:** tombol + dan − di kanan atas (kotak putih bergaris tinta). Atribusi "© OpenStreetMap · Protomaps" di bawah peta atau di pojok kanan bawah.
+- **Batas zoom:** peta cuaca dikunci di zoom 11 karena citra radarnya 1 km per piksel. Peta Tempat dan peta kecil di halaman tempat sampai zoom 18, supaya jalan dan bangunannya terlihat (`features/peta/zoom.ts`).
 - **Panel di atas peta:** latar putih solid, garis 1,5 px tinta, sudut 10 px, bayangan `--bch-shadow-panel`. Ini satu-satunya bayangan yang diizinkan karena panel melayang di atas peta.
 - **Peta gelombang:** warna tile diredam dengan *opacity* 0,4—0,5 dan *blend* `multiply`, atau dipetakan ulang ke gradasi biru. Laut tidak boleh berwarna biru pekat.
 - **Radar:** ringan berupa titik raster biru di atas `--bch-radar-light`, sedang `--bch-radar-mid`, lebat `--bch-radar-heavy`.
 - **Peta kecil di detail tempat:** penanda kategori, lingkaran putus-putus bila lokasi perkiraan, dan terminal feri terdekat bila masuk bingkai.
 
-### 5.3 Panel Tempat
+### 5.3 Jenis Tempat dan Pilihan Peta
 
-Panel ini menggantikan panel lapisan lama. Bentuknya seperti panel tempat di Hoodmaps: daftar centang per jenis tempat, dan setiap jenis punya ikon sendiri di peta.
+Sejak 1 Januari 2027 panel centang dan menu [Cuaca dan laut] diganti tombol yang langsung terlihat (pemilik: "ux disini ga enak banget, dibuat lebih enak dioperasikan"; "orang gatau lokasi pastinya, coba kasih banyak opsi pilihan petanya satelit"). Kotak cari, jenis tempat, peta, dan tombol cuaca muat dalam satu layar.
 
-- **Membuka:** tombol [Tempat] di atas peta.
-  - Desktop: panel melayang di kiri atas peta, lebar 312 px, tinggi paling besar 560 px, bisa digulir.
-  - Ponsel: lembar bawah. Di bawah peta ada deret *chip* kelompok yang sedang tampil.
-- **Kepala panel:** "Tempat", tautan [Pilih semua], dan tombol tutup berlabel "Tutup daftar tempat".
-- **Isi:** kelompok bercentang dengan jumlah, lalu jenis tempat dengan ikon dan jumlah (5.4).
-  - Mencentang kelompok mencentang semua jenis di dalamnya.
-  - Bila hanya sebagian jenis tercentang, kotak kelompok menampilkan tanda strip.
-- **Awal:** semua jenis yang punya titik lokasi tercentang. Jenis yang belum punya titik (saat ini Hotel) tidak tercentang dan diberi keterangan "Lokasi sedang dilengkapi".
-- Pilihan disimpan di `localStorage` dengan kunci `bch-tempat`.
-- Jumlah dihitung dari data saat *build*.
-- Tombol [Cuaca dan laut] di sebelahnya membuka sakelar: Radar hujan · Tinggi gelombang · Kamera lalu lintas.
+- **Jenis tempat:** sebaris tombol di atas peta, yaitu [Semua] dan delapan kelompok berikon (5.4). Satu kelompok sekali pilih; diketuk lagi kembali ke Semua. Di ponsel barisnya digeser ke samping.
+  - Kelompok yang punya lebih dari satu jenis menampilkan rinciannya di kiri atas peta, dengan jumlah. Jenis yang belum punya titik tidak ditampilkan.
+  - Pilihan tidak disimpan. Setiap kunjungan dimulai dari Semua.
+- **Cuaca dan laut:** [Hujan], [Gelombang], dan [CCTV] di bawah peta. Saat salah satunya menyala dan jenis tempat masih Semua, titik tempat disembunyikan supaya lapisannya terbaca, lalu kembali setelah dimatikan.
+- **Pilihan peta** di kiri bawah: [Peta], [Satelit], [Satelit dan Nama]. Gelombang hanya di atas peta biasa.
+  - Citra satelit: EOxCloudless 2025 dari EOX, 10 meter per piksel, CC BY-NC-SA 4.0. Gratis hanya untuk situs non-komersial, dan kreditnya wajib terlihat di peta. Bila situs beriklan atau berbayar, ganti sumbernya atau beli lisensinya.
+  - Citra baru diunduh setelah dipilih. Dari dekat citranya buram, jadi [Satelit dan Nama] menambahkan garis jalan dan bangunan, dan kartu tempat menautkan Satelit Google serta Street View.
+  - Jangan memakai ubin Google atau Esri langsung: keduanya melarang pemakaian tanpa akun.
+- **Kendali** di kanan atas: perbesar, perkecil, dan layar penuh (Esc untuk keluar). Di laptop peta digulir tanpa Ctrl setelah diklik, sampai tetikusnya keluar dari peta.
+- **Nama tempat** muncul mulai zoom 15, atau mulai zoom 11 bila titiknya paling banyak 60. Nama tempat yang dipilih atau disorot selalu tampil.
+- **Kartu tempat** punya [Dekatkan] dan [Petunjuk Arah]. Titik perkiraan tidak punya [Dekatkan], Street View, dan Satelit Google, karena letaknya bisa meleset. Di ponsel kartu menempati separuh bawah dan titiknya digeser ke bagian yang terlihat.
 
 ### 5.4 Ikon dan Penanda Tempat
 
@@ -1521,7 +1519,7 @@ Bentuk ikon (*glyph*), warna, dan emoji ada di `tools/grafis/ikon.json`. Ubah me
 | Cerita dan sejarah | #914E72 | Kampung tua; Jembatan Barelang; Museum dan situs sejarah |
 | Alam dan ruang publik | #00995A | Pantai; Taman dan alun-alun; Olahraga |
 
-Kategori data pemerintahan, layanan publik, pemakaman, pertanahan, jasa, dan lain-lain tidak tampil di panel Tempat. Kategori itu tetap ada di Direktori.
+Kategori data pemerintahan, layanan publik, pemakaman, pertanahan, jasa, dan lain-lain tidak tampil di Peta Tempat. Kategori itu tetap ada di Direktori.
 
 **Penanda**
 - **Gaya A** (dipilih pemilik pada 5 November 2026): lingkaran 26 px berwarna kelompok dengan ikon garis putih 15 px (garis 2 px, ujung bulat). Kelompok kuning memakai ikon tinta. Cincin putih 2 px dan bayangan `0 1px 4px rgba(0, 0, 0, .28)`.
@@ -1631,7 +1629,7 @@ Beri 1 poin untuk setiap jawaban "ya". Skor 0—2 lolos. Skor 3 atau lebih harus
    - pecah `/langit-laut` menjadi `/cuaca/hujan`, `/cuaca/gelombang`, dan `/cuaca/cctv`;
    - alihkan alamat lama `?mode=` ke alamat baru dengan mempertahankan `view` dan `cam`;
    - redam peta gelombang.
-5. **Beranda:** Hari Ini dan Peta Hari Ini di layar pertama (3.2, 5.1), lalu Peta Tempat dengan panel Tempat (5.3) dan ikon (5.4).
+5. **Beranda:** Hari Ini dan Peta Hari Ini di layar pertama (3.2, 5.1), lalu Peta Tempat dengan pilihan jenis tempat (5.3) dan ikon (5.4).
 6. **Makan** (8.3), **Berita** (8.4), lalu halaman lain (8.2).
 7. **Teknis** (8.5).
 8. **Tinjau ulang:**

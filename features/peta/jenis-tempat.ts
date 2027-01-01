@@ -62,23 +62,3 @@ export function jenisDari(kategori: string, sub: string | null | undefined): str
 
 /** Tempat penting yang selalu berlabel nama (PEDOMAN 5.4). */
 export const jenisPenting = (jenis: string) => jenis === "feri" || jenis === "bandara";
-
-const KUNCI = "bch-tempat";
-
-export function bacaPilihan(semua: string[], awal: string[]): Set<string> {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KUNCI) ?? "null");
-    if (Array.isArray(raw)) return new Set(raw.filter((x) => semua.includes(x)));
-  } catch {
-    /* abaikan */
-  }
-  return new Set(awal);
-}
-
-export function simpanPilihan(pilihan: ReadonlySet<string>) {
-  try {
-    localStorage.setItem(KUNCI, JSON.stringify([...pilihan]));
-  } catch {
-    /* abaikan */
-  }
-}

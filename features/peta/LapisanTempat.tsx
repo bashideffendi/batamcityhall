@@ -1,8 +1,9 @@
 "use client";
 
-import type { GeoJSONSource, MapLayerMouseEvent } from "maplibre-gl";
+import type { ExpressionSpecification, GeoJSONSource, MapLayerMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef } from "react";
 import { tambahLayer, usePeta } from "@/features/peta/PetaKerja";
+import { namaRingkas } from "@/lib/nama-ringkas";
 import { muatGambar, namaGambar } from "./gambar-penanda";
 import { FONT } from "./style";
 
@@ -11,9 +12,14 @@ const L_BULAT = "ll-tempat-bulat";
 const L_TITIK = "ll-tempat-titik";
 const L_SENTUH = "ll-tempat-sentuh";
 const L_LABEL = "ll-tempat-label";
+const L_NAMA = "ll-tempat-nama";
 
 /** Di bawah zoom ini tempat tampil sebagai titik kecil, supaya sebarannya terlihat. Di atasnya memakai ikon. */
 export const ZOOM_IKON = 13;
+
+/** Di bawah zoom ini tidak ada nama tempat, supaya sebaran titik di seluruh pulau terlihat. */
+const ZOOM_PENTING = 11;
+const ID: ExpressionSpecification = ["get", "id"];
 
 /** Satu penanda gaya A di peta (PEDOMAN 5.4). */
 export type FiturPin = {
@@ -34,9 +40,18 @@ export default function LapisanTempat({
   fitur,
   pilihId = null,
   onPilih,
+  zoomIkon = ZOOM_IKON,
+  zoomNama,
+  latarGelap = false,
 }: {
   fitur: FiturPin[];
   pilihId?: string | null;
+  /** Mulai zoom ini titiknya menjadi ikon. */
+  zoomIkon?: number;
+  /** Mulai zoom ini semua tempat bernama. Kosong: hanya tempat penting. */
+  zoomNama?: number;
+  /** Tema gelap atau citra satelit: nama ditulis putih bertepi gelap. */
+  latarGelap?: boolean;
   onPilih: (id: string | null) => void;
 }) {
   const map = usePeta();
@@ -52,7 +67,7 @@ export default function LapisanTempat({
       features: fitur.map((p) => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: [p.lng, p.lat] },
-        properties: { id: p.id, nama: p.nama, warna: p.warna, ikon: namaGambar(p.glyph, p.warna, p.perkiraan), penting: p.penting },
+        properties: { id: p.id, nama: namaRingkas(p.nama), warna: p.warna, ikon: namaGambar(p.glyph, p.warna, p.perkiraan), penting: p.penting },
       })),
     }),
     [fitur],
@@ -85,7 +100,7 @@ export default function LapisanTempat({
         "icon-image": ["get", "ikon"],
         "icon-size": ["interpolate", ["linear"], ["zoom"], ZOOM_IKON, 0.7, 15, 1],
         "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
+        "icon-padding": 0,
       },
     });
     // Area sentuh tak terlihat: titik kecil terlalu sempit untuk jari.
@@ -99,19 +114,37 @@ export default function LapisanTempat({
       id: L_LABEL,
       type: "symbol",
       source: SUMBER,
-      filter: ["get", "penting"],
+      filter: ["==", ID, ""],
       layout: {
         "text-field": ["get", "nama"],
         "text-font": [FONT.island],
         "text-size": 12.5,
         "text-anchor": "left",
         "text-offset": [1.2, 0],
-        "text-optional": true,
+        "text-allow-overlap": true,
+      },
+      paint: { "text-color": "#161616", "text-halo-color": "#FFFFFF", "text-halo-width": 1.5 },
+    });
+    tambahLayer(map, {
+      id: L_NAMA,
+      type: "symbol",
+      source: SUMBER,
+      minzoom: ZOOM_PENTING,
+      layout: {
+        "text-field": ["get", "nama"],
+        "text-font": [FONT.place],
+        "text-size": 12,
+        "text-max-width": 9,
+        // Di luar lingkaran ikonnya sendiri; pindah sisi bila terhalang tempat lain.
+        "text-variable-anchor": ["top", "left", "right", "bottom"],
+        "text-justify": "auto",
+        "text-radial-offset": 2.05,
+        "text-padding": 1,
       },
       paint: { "text-color": "#161616", "text-halo-color": "#FFFFFF", "text-halo-width": 1.5 },
     });
     const saringLabel = (sorot: string) =>
-      map.setFilter(L_LABEL, ["any", ["get", "penting"], ["==", ["get", "id"], pilihRef.current ?? ""], ["==", ["get", "id"], sorot]]);
+      map.setFilter(L_LABEL, ["any", ["==", ID, pilihRef.current ?? ""], ["==", ID, sorot]]);
     const klik = (e: MapLayerMouseEvent) => {
       const id = e.features?.[0]?.properties?.id;
       if (typeof id === "string") onPilihRef.current(id);
@@ -134,7 +167,7 @@ export default function LapisanTempat({
       map.off("click", L_SENTUH, klik);
       map.off("mousemove", L_SENTUH, sorot);
       map.off("mouseleave", L_SENTUH, lepas);
-      for (const l of [L_LABEL, L_SENTUH, L_TITIK, L_BULAT]) if (map.getLayer(l)) map.removeLayer(l);
+      for (const l of [L_LABEL, L_NAMA, L_SENTUH, L_TITIK, L_BULAT]) if (map.getLayer(l)) map.removeLayer(l);
       if (map.getSource(SUMBER)) map.removeSource(SUMBER);
     };
   }, [map]);
@@ -146,7 +179,27 @@ export default function LapisanTempat({
 
   useEffect(() => {
     if (!map.getLayer(L_LABEL)) return;
-    map.setFilter(L_LABEL, ["any", ["get", "penting"], ["==", ["get", "id"], pilihId ?? ""]]);
-  }, [map, pilihId]);
+    map.setFilter(L_LABEL, ["==", ID, pilihId ?? ""]);
+    map.setFilter(L_NAMA, [
+      "all",
+      ["!=", ID, pilihId ?? ""],
+      ["any", ["get", "penting"], [">=", ["zoom"], zoomNama ?? 24]],
+    ]);
+  }, [map, pilihId, zoomNama]);
+
+  useEffect(() => {
+    if (!map.getLayer(L_TITIK)) return;
+    map.setLayerZoomRange(L_BULAT, 0, zoomIkon);
+    map.setLayerZoomRange(L_TITIK, zoomIkon, 24);
+  }, [map, zoomIkon]);
+
+  useEffect(() => {
+    if (!map.getLayer(L_TITIK)) return;
+    for (const l of [L_LABEL, L_NAMA]) {
+      map.setPaintProperty(l, "text-color", latarGelap ? "#FFFFFF" : "#161616");
+      map.setPaintProperty(l, "text-halo-color", latarGelap ? "#161616" : "#FFFFFF");
+    }
+    map.setPaintProperty(L_BULAT, "circle-stroke-color", latarGelap ? "#161616" : "#FFFFFF");
+  }, [map, latarGelap]);
   return null;
 }

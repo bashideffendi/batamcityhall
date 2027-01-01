@@ -89,30 +89,13 @@
 }
 .br-tombol {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--bch-space-2);
   align-items: flex-start;
 }
-.br-cuaca {
-  position: relative;
-}
-.br-cuaca-isi {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 20;
-  width: 280px;
-  padding: var(--bch-space-3) var(--bch-space-4);
-  background: var(--bch-paper);
-  border: 1.5px solid var(--bch-ink);
-  border-radius: var(--bch-radius-panel);
-  box-shadow: var(--bch-shadow-panel);
-}
 .br-cari {
   position: relative;
-  flex: 1 1 16rem;
-  min-width: 12rem;
-  max-width: 28rem;
+  flex: 1;
+  min-width: 0;
 }
 .br-cari .bch-input {
   min-height: var(--tap-min);
@@ -161,21 +144,46 @@
 }
 .br-sekitar {
   margin-left: auto;
+  flex: none;
 }
 .br-pesan {
   margin: var(--bch-space-2) 0 0;
   font-size: 0.875rem;
   color: var(--bch-ink-muted);
 }
-/* Penampung sebelum peta dimuat, setinggi peta yang sudah jadi (diukur 8 Nov 2026), supaya halaman tidak bergeser. */
+/*
+ * Kotak cari, jenis tempat, peta, dan tombol cuaca muat dalam satu layar. Penampung sebelum peta dimuat setinggi
+ * semuanya (kendali di atas dan bawah peta diukur 1 Jan 2027), supaya halaman tidak bergeser.
+ */
+.mx-tempat {
+  --peta-tinggi: clamp(440px, calc(100svh - 330px), 680px);
+  --peta-kendali: 156px;
+}
 .br-peta-muat {
   display: grid;
   place-items: center;
-  height: 809px;
+  height: calc(var(--peta-tinggi) + var(--peta-kendali));
+}
+.br-pilah {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--bch-space-3);
+}
+.br-tempat .bch-pil {
+  flex: none;
+  white-space: nowrap;
+}
+.br-tempat .bch-pil[aria-pressed="true"] {
+  background: var(--bch-ink);
+  color: var(--bch-paper);
+}
+.br-pilah .bch-pil:has(> span) {
+  padding: 0 11px 0 6px;
 }
 .app-root.br-peta {
   position: relative;
-  height: 720px;
+  height: var(--peta-tinggi);
   margin-top: var(--bch-space-3);
   border: 1.5px solid var(--bch-ink);
   border-radius: var(--bch-radius-panel);
@@ -212,86 +220,73 @@
 .br-zoom button + button {
   border-top: 1px solid var(--bch-ink);
 }
-.br-panel {
+.br-zoom svg {
+  display: block;
+  margin: auto;
+}
+.br-rinci {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 6;
-  width: 312px;
-  max-height: min(560px, calc(100% - 32px));
+  top: 12px;
+  left: 12px;
+  right: 68px;
+  z-index: 5;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+.br-rinci .bch-pil {
+  height: 36px;
+  padding: 0 12px;
+  pointer-events: auto;
+}
+.br-dasar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  overflow: hidden;
   background: var(--bch-paper);
   border: 1.5px solid var(--bch-ink);
-  border-radius: var(--bch-radius-panel);
-  box-shadow: var(--bch-shadow-panel);
-  line-height: 1.4;
+  border-radius: var(--radius-sm);
 }
-.br-panel-kepala {
-  display: flex;
-  align-items: center;
-  gap: var(--bch-space-3);
-  padding: var(--bch-space-2) var(--bch-space-3) var(--bch-space-2) var(--bch-space-4);
-  border-bottom: 1px solid var(--bch-rule);
-  font-size: 0.875rem;
-}
-.br-panel-kepala b {
-  margin-right: auto;
-}
-.br-panel-tutup {
-  width: 28px;
-  height: 28px;
-  padding: 0;
+.br-dasar button {
+  height: 40px;
+  padding: 0 14px;
   border: 0;
   background: none;
   color: var(--bch-ink);
-  font-size: 1.25rem;
-  line-height: 1;
+  font: 600 0.84375rem/1 var(--bch-font-sans);
+  white-space: nowrap;
   cursor: pointer;
 }
-.br-panel-isi {
-  overflow-y: auto;
-  padding: var(--bch-space-1) 0 var(--bch-space-2);
+.br-dasar button + button {
+  border-left: 1px solid var(--bch-ink);
 }
-.br-kelompok {
-  margin: 0;
-  padding: 0;
-  border: 0;
+.br-dasar button[aria-pressed="true"] {
+  background: var(--bch-ink);
+  color: var(--bch-paper);
 }
-.br-kelompok-kepala,
-.br-jenis {
+.br-zoom button:focus-visible,
+.br-dasar button:focus-visible {
+  outline: 2px solid var(--bch-link);
+  outline-offset: -4px;
+}
+/* Layar penuh: seluruh alat ikut, petanya mengisi sisa layar. */
+.br-tempat[data-penuh] {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
   display: flex;
-  align-items: center;
-  gap: var(--bch-space-2);
-  font-size: 0.875rem;
-  cursor: pointer;
+  flex-direction: column;
+  padding: var(--bch-space-3);
+  background: var(--bch-paper);
 }
-.br-kelompok-kepala {
-  padding: var(--bch-space-3) var(--bch-space-4) var(--bch-space-1);
-}
-.br-jenis {
-  padding: 5px var(--bch-space-4) 5px 2.25rem;
-}
-.br-jenis[data-kosong] {
-  color: var(--bch-ink-faint);
-  cursor: default;
-}
-.br-jenis small {
-  display: block;
-  font-size: 0.75rem;
-}
-.br-kelompok-kepala .bch-data,
-.br-jenis .bch-data {
-  margin-left: auto;
-  color: var(--bch-ink-muted);
-  font-size: 0.75rem;
-}
-.br-kelompok input,
-.br-jenis input {
-  accent-color: var(--bch-ink);
-  width: 16px;
-  height: 16px;
-  flex: none;
+.br-tempat[data-penuh] .app-root.br-peta {
+  flex: 1;
+  height: auto;
+  min-height: 0;
 }
 .app-root.br-peta .peta-kartu {
   position: absolute;
@@ -324,12 +319,70 @@
   background: var(--bch-riso-blue);
   box-shadow: 0 0 0 3px #fff;
 }
-.br-legenda {
+.app-root.br-peta .peta-kartu h2 {
+  font: 700 1.125rem/1.3 var(--bch-font-display);
+}
+.app-root.br-peta .peta-kartu-tautan a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.peta-kartu-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bch-space-2);
+  margin-top: var(--bch-space-4);
+}
+.peta-kartu-tautan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bch-space-2) var(--bch-space-4);
+  margin: var(--bch-space-3) 0 0;
+}
+.br-bawah {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--bch-space-2) var(--bch-space-5);
   margin-top: var(--bch-space-3);
+}
+.br-lapisan {
+  display: flex;
+  gap: var(--bch-space-2);
+}
+.br-keadaan {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Tetap ada di DOM untuk pembaca layar, tetapi tidak menggeser isi sesudahnya. */
+.br-keadaan:empty {
+  margin-right: calc(var(--bch-space-5) * -1);
+}
+.br-kredit {
+  margin: 0 0 0 auto;
+  font-size: 0.8125rem;
+  color: var(--bch-ink-muted);
+}
+/* Kredit citra satelit wajib terlihat di petanya (lisensi EOX). */
+.br-kredit-satelit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  max-width: calc(100% - 330px);
+  padding: 3px 8px;
+  background: var(--bch-paper);
+  color: var(--bch-ink-muted);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.br-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bch-space-2) var(--bch-space-5);
   font-size: 0.8125rem;
   color: var(--bch-ink-muted);
 }
@@ -338,33 +391,6 @@
   align-items: center;
   gap: var(--bch-space-2);
 }
-
-.br-legenda-osm {
-  margin-left: auto;
-}
-.br-chip {
-  display: flex;
-  gap: var(--bch-space-2);
-  overflow-x: auto;
-  margin-top: var(--bch-space-2);
-  padding-bottom: var(--bch-space-1);
-}
-.br-chip li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 12px;
-  border: 1.5px solid var(--bch-garis-isian);
-  border-radius: var(--bch-radius-pill);
-  font-size: 0.84375rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.br-chip li {
-  padding-left: 6px;
-}
-
 @media (max-width: 800px) {
   .br-pertama {
     grid-template-columns: minmax(0, 1fr);
@@ -374,21 +400,58 @@
       "angka";
     grid-template-rows: none;
   }
-  .app-root.br-peta {
-    height: 480px;
+  .mx-tempat {
+    --peta-tinggi: clamp(380px, calc(100svh - 320px), 520px);
+    --peta-kendali: 256px;
   }
-  .br-peta-muat {
-    height: 697px;
+  /* Satu baris yang digeser ke samping, sampai tepi layar. */
+  .br-pilah,
+  .br-rinci {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }
-  .br-panel {
-    top: auto;
+  .br-pilah {
+    margin-inline: calc(var(--br-tepi, 16px) * -1);
+    padding-inline: var(--br-tepi, 16px);
+  }
+  .br-pilah .bch-pil,
+  .br-lapisan .bch-pil,
+  .br-rinci .bch-pil {
+    height: 44px;
+  }
+  .br-rinci {
+    pointer-events: auto;
+  }
+  .br-dasar button {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .br-tempat[data-penuh] .br-legenda {
+    display: none;
+  }
+  .br-kredit {
+    margin-left: 0;
+  }
+  .br-kredit-satelit {
     left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    max-height: 72%;
-    border-width: 1.5px 0 0;
-    border-radius: var(--bch-radius-panel) var(--bch-radius-panel) 0 0;
+    max-width: none;
+  }
+  .app-root.br-peta:has(.br-kredit-satelit) .br-dasar {
+    bottom: 44px;
+  }
+  /* Kartu menempati separuh bawah; pilihan peta pindah ke atas supaya tetap bisa disentuh. */
+  .app-root.br-peta:has(.peta-kartu) .br-dasar {
+    top: 12px;
+    bottom: auto;
+  }
+  .app-root.br-peta:has(.peta-kartu) .br-rinci,
+  .app-root.br-peta .peta-kartu .bch-card-rule {
+    display: none;
+  }
+  .app-root.br-peta:has(.br-kredit-satelit) .peta-kartu {
+    bottom: 44px;
   }
   .app-root.br-peta .peta-kartu {
     top: auto;
@@ -396,12 +459,7 @@
     right: 8px;
     bottom: 8px;
     width: auto;
-    max-height: 70%;
-  }
-  .br-cari {
-    order: 5;
-    flex-basis: 100%;
-    max-width: none;
+    max-height: 54%;
   }
   .br-sekitar {
     margin-left: auto;
@@ -409,9 +467,6 @@
   }
   .br-sekitar-teks {
     display: none;
-  }
-  .br-legenda-osm {
-    margin-left: 0;
   }
 }
 .br-modul {

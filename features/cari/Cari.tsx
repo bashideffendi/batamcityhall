@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useParamUrl } from "@/features/budaya/useParamUrl";
 import type { BarisIndeks } from "@/features/direktori/data";
+import { namaRingkas } from "@/lib/nama-ringkas";
 import { RUBRIK_TAMPIL } from "@/lib/rubrik";
 import { BAGIAN } from "@/lib/site";
 import { cariDi, halamanSitus, LANGKAH_HASIL, menuCocok, type IsiSitus } from "./cocok";
@@ -145,12 +146,12 @@ export default function Cari() {
               <li key={b.id}>
                 {b.h ? (
                   <Link href={`/info/tempat/${b.id}`} prefetch={false}>
-                    <span>{b.nama}</span>
+                    <span>{namaRingkas(b.nama)}</span>
                     <span className="ket">{keterangan(b, q)}</span>
                   </Link>
                 ) : (
                   <span className="polos">
-                    <span>{b.nama}</span>
+                    <span>{namaRingkas(b.nama)}</span>
                     <span className="ket">{keterangan(b, q)}</span>
                   </span>
                 )}

@@ -1,10 +1,10 @@
 "use client";
 
 import type { Map as MapLibre } from "maplibre-gl";
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { IkonLingkaran, JENIS_PETA, KELOMPOK_PETA, KELOMPOK_URUT } from "@/components/map/icons";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { IkonLingkaran, JENIS_PETA, KELOMPOK_PETA, KELOMPOK_URUT, type KelompokId } from "@/components/map/icons";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
-import { useMedia, useNow } from "@/features/langit-laut/hooks/useBrowser";
+import { useNow } from "@/features/langit-laut/hooks/useBrowser";
 import { useOfs } from "@/features/langit-laut/hooks/useOfs";
 import { useResource } from "@/features/langit-laut/hooks/useResource";
 import CctvLayer from "@/features/langit-laut/components/CctvLayer";
@@ -14,19 +14,20 @@ import OfsField from "@/features/langit-laut/components/OfsField";
 import PetaKerja, { usePeta } from "@/features/peta/PetaKerja";
 import PetaMarker from "@/features/peta/PetaMarker";
 import RadarLayer from "@/features/langit-laut/components/RadarLayer";
-import { Sakelar } from "@/features/langit-laut/components/panel/Controls";
 import type { FramesResponse } from "@/features/langit-laut/lib/api-types";
 import type { Cam } from "@/features/langit-laut/lib/cctv";
 import type { SumberGelombang } from "@/features/langit-laut/lib/copernicus";
 import { PREF, bmkgBaruGagal, catatBmkgGagal, readPref } from "@/features/langit-laut/lib/prefs";
 import { ageMinutesOf } from "@/features/langit-laut/lib/radar";
 import { RADAR_OLD_MIN } from "@/features/langit-laut/lib/status";
+import { namaRingkas } from "@/lib/nama-ringkas";
 import { cariPin, type PesanLokasi } from "./CariPeta";
-import { bacaPilihan, jenisDari, jenisPenting, simpanPilihan } from "./jenis-tempat";
+import { jenisDari, jenisPenting } from "./jenis-tempat";
 import KartuPin from "./KartuPin";
 import LapisanTempat, { type FiturPin } from "./LapisanTempat";
 import type { PinPeta } from "./lapisan";
-import { MAP_BOUNDS } from "./style";
+import { type DasarPeta, KREDIT_SATELIT, MAP_BOUNDS } from "./style";
+import { ZOOM_TEMPAT } from "./zoom";
 import "@/features/langit-laut/langit-laut.css";
 import "@/features/langit-laut/cuaca.css";
 import "./peta.css";
@@ -37,19 +38,52 @@ const TAMPILAN_TEMPAT: [[number, number], [number, number]] = [
   [104.18, 1.205],
 ];
 
-function Panah() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-      <path d="m3 4.5 3 3 3-3" />
-    </svg>
-  );
-}
+const PILIHAN_DASAR: { id: DasarPeta; nama: string }[] = [
+  { id: "peta", nama: "Peta" },
+  { id: "satelit", nama: "Satelit" },
+  { id: "gabungan", nama: "Satelit dan Nama" },
+];
+
+type Lapisan = "radar" | "gelombang" | "kamera";
+const LAPISAN: { id: Lapisan; nama: string; label: string; ikon: ReactNode }[] = [
+  {
+    id: "radar",
+    nama: "Hujan",
+    label: "Radar Hujan",
+    ikon: <path d="M7 15a4 4 0 0 1-.6-7.96 5.5 5.5 0 0 1 10.6-.9A4.5 4.5 0 0 1 17 15M8.5 18.5l-1 2.5M12.5 18.5l-1 2.5M16.5 18.5l-1 2.5" />,
+  },
+  {
+    id: "gelombang",
+    nama: "Gelombang",
+    label: "Tinggi Gelombang",
+    ikon: <path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" />,
+  },
+  {
+    id: "kamera",
+    nama: "CCTV",
+    label: "Kamera CCTV",
+    ikon: <path d="M3 7h11v10H3ZM14 10.5 21 7v10l-7-3.5Z" />,
+  },
+];
+const LAPISAN_MATI: Record<Lapisan, boolean> = { radar: false, gelombang: false, kamera: false };
+
+/** Titik sebanyak ini atau kurang tidak berdesakan, jadi ikon dan namanya langsung tampil. */
+const SEDIKIT = 60;
+/** Mulai zoom ini semua tempat bernama. */
+const ZOOM_NAMA = 15;
+/** Jalan dan bangunan di sekitar tempatnya sudah terlihat. */
+const ZOOM_PASTI = 16.5;
+/** Titik perkiraan bisa meleset, jadi dibuka lebih lebar. */
+const ZOOM_PERKIRAAN = 14;
 
 const JENIS = new Map(JENIS_PETA.map((j) => [j.id, j]));
-const ID_JENIS = JENIS_PETA.map((j) => j.id);
 
 type PinBerjenis = PinPeta & { jenis: string };
 
+/** Lebar kartu tempat dan tombol zoom di sisi kanan peta. */
+const LEBAR_KARTU = 400;
+/** Di lebar ini kartu tempat menjadi lembar bawah (beranda.css). */
+const layarSempit = () => window.matchMedia("(max-width: 800px)").matches;
 const gerakTenang = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function keFitur(p: PinBerjenis): FiturPin {
@@ -67,8 +101,8 @@ function keFitur(p: PinBerjenis): FiturPin {
   };
 }
 
-/** Tombol + dan − di kanan atas, dan akses peta untuk kendali di luar kanvas. */
-function KendaliPeta({ onMap }: { onMap: (m: MapLibre) => void }) {
+/** Tombol perbesar, perkecil, dan layar penuh di kanan atas, serta akses peta untuk kendali di luar kanvas. */
+function KendaliPeta({ onMap, penuh, onPenuh }: { onMap: (m: MapLibre) => void; penuh: boolean; onPenuh: () => void }) {
   const map = usePeta();
   useEffect(() => onMap(map), [map, onMap]);
   return (
@@ -79,81 +113,11 @@ function KendaliPeta({ onMap }: { onMap: (m: MapLibre) => void }) {
       <button type="button" aria-label="Perkecil peta" onClick={() => map.zoomOut({ animate: !gerakTenang() })}>
         −
       </button>
-    </div>
-  );
-}
-
-function PanelTempat({
-  pins,
-  jumlahTanpaTitik,
-  pilihan,
-  ubah,
-  onTutup,
-}: {
-  pins: PinBerjenis[];
-  jumlahTanpaTitik: Record<string, number>;
-  pilihan: ReadonlySet<string>;
-  ubah: (ids: string[], nyala: boolean) => void;
-  onTutup: () => void;
-}) {
-  const jumlah = useMemo(() => {
-    const m = new Map<string, number>();
-    // Tempat lain di titik yang sama ikut dihitung, supaya jumlahnya sama dengan keterangan di atas peta.
-    for (const p of pins) m.set(p.jenis, (m.get(p.jenis) ?? 0) + 1 + p.lain.length);
-    return m;
-  }, [pins]);
-  const adaTitik = (id: string) => (jumlah.get(id) ?? 0) > 0;
-  return (
-    <div className="br-panel" data-panel-tempat>
-      <div className="br-panel-kepala">
-        <b>Tempat</b>
-        <button type="button" className="bch-tautan-tombol" onClick={() => ubah(ID_JENIS.filter(adaTitik), true)}>
-          Pilih Semua
-        </button>
-        <button type="button" className="br-panel-tutup" onClick={onTutup} aria-label="Tutup daftar tempat">
-          ×
-        </button>
-      </div>
-      <div className="br-panel-isi">
-        {KELOMPOK_URUT.map((k) => {
-          const anggota = JENIS_PETA.filter((j) => j.kelompok === k);
-          const bisa = anggota.filter((j) => adaTitik(j.id));
-          const nyala = bisa.filter((j) => pilihan.has(j.id));
-          const total = anggota.reduce((n, j) => n + (jumlah.get(j.id) ?? jumlahTanpaTitik[j.id] ?? 0), 0);
-          return (
-            <fieldset key={k} className="br-kelompok">
-              <legend className="sr-only">{KELOMPOK_PETA[k].nama}</legend>
-              <label className="br-kelompok-kepala">
-                <input
-                  type="checkbox"
-                  checked={bisa.length > 0 && nyala.length === bisa.length}
-                  disabled={!bisa.length}
-                  ref={(el) => {
-                    if (el) el.indeterminate = nyala.length > 0 && nyala.length < bisa.length;
-                  }}
-                  onChange={(e) => ubah(bisa.map((j) => j.id), e.target.checked)}
-                />
-                <b>{KELOMPOK_PETA[k].nama}</b>
-                <span className="bch-data">{total}</span>
-              </label>
-              {anggota.map((j) => {
-                const ada = adaTitik(j.id);
-                return (
-                  <label key={j.id} className="br-jenis" data-kosong={ada ? undefined : ""}>
-                    <input type="checkbox" checked={pilihan.has(j.id)} disabled={!ada} onChange={(e) => ubah([j.id], e.target.checked)} />
-                    <IkonLingkaran glyph={j.glyph} warna={KELOMPOK_PETA[k].warna} ukuran={22} />
-                    <span>
-                      {j.nama}
-                      {!ada && <small>Lokasi sedang dilengkapi</small>}
-                    </span>
-                    <span className="bch-data">{jumlah.get(j.id) ?? jumlahTanpaTitik[j.id] ?? 0}</span>
-                  </label>
-                );
-              })}
-            </fieldset>
-          );
-        })}
-      </div>
+      <button type="button" aria-label={penuh ? "Keluar dari layar penuh" : "Layar penuh"} onClick={onPenuh}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          {penuh ? <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" /> : <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />}
+        </svg>
+      </button>
     </div>
   );
 }
@@ -163,6 +127,10 @@ function CariTempat({ pins, onPilih }: { pins: PinPeta[]; onPilih: (p: PinPeta) 
   const idHasil = useId();
   const hasil = useMemo(() => cariPin(pins, q), [pins, q]);
   const ketik = q.trim().length >= 2;
+  const pilih = (p: PinPeta) => {
+    onPilih(p);
+    setQ("");
+  };
   return (
     <div className="br-cari">
       <input
@@ -172,24 +140,29 @@ function CariTempat({ pins, onPilih }: { pins: PinPeta[]; onPilih: (p: PinPeta) 
         placeholder="Cari tempat atau kecamatan"
         value={q}
         onChange={(e) => setQ(e.target.value)}
+        onKeyDown={(e) => {
+          // Fokus pindah ke tombol tutup kartu; tanpa preventDefault, Enter yang sama langsung menutupnya.
+          if (e.key === "Enter" && hasil[0]) {
+            e.preventDefault();
+            pilih(hasil[0]);
+          }
+          if (e.key === "Escape" && q) {
+            e.stopPropagation();
+            setQ("");
+          }
+        }}
         aria-controls={ketik ? idHasil : undefined}
       />
       {ketik && (
         <ul id={idHasil} className="br-cari-hasil">
           {hasil.map((p) => (
             <li key={p.id}>
-              <button
-                type="button"
-                onClick={() => {
-                  onPilih(p);
-                  setQ("");
-                }}
-              >
-                {p.nama} <span>{p.lokasi}</span>
+              <button type="button" onClick={() => pilih(p)}>
+                {namaRingkas(p.nama)} <span>{p.lokasi}</span>
               </button>
             </li>
           ))}
-          {!hasil.length && <li className="br-cari-kosong">Tidak ada hasil untuk “{q.trim()}”. Coba kata lain atau hapus saringan.</li>}
+          {!hasil.length && <li className="br-cari-kosong">Tidak ada hasil untuk “{q.trim()}”. Coba kata lain.</li>}
         </ul>
       )}
     </div>
@@ -200,16 +173,19 @@ const SEGAR_MS = 2 * 60 * 1000;
 const tanpaAksi = () => {};
 
 /** Peta Tempat di beranda (PEDOMAN 3.2, 5.2, 5.3). */
-export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Record<string, number> }) {
+export default function PetaTempat() {
   const theme = useSiteTheme();
-  const lebar = useMedia("(min-width: 900px)");
   const [map, setMap] = useState<MapLibre | null>(null);
   const [semuaPin, setSemuaPin] = useState<PinBerjenis[] | null>(null);
   const [pinGagal, setPinGagal] = useState(false);
-  const [panelBuka, setPanelBuka] = useState<boolean | null>(null);
-  const [cuacaBuka, setCuacaBuka] = useState(false);
-  const [lapisan, setLapisan] = useState({ radar: false, gelombang: false, kamera: false });
-  const [pilihan, setPilihan] = useState<ReadonlySet<string> | null>(null);
+  // Satu kelompok sekali pilih. null: titik tempat disembunyikan supaya lapisan cuaca terbaca.
+  const [kelompok, setKelompok] = useState<"semua" | KelompokId | null>("semua");
+  const [jenis, setJenis] = useState<string | null>(null);
+  const [lapisan, setLapisan] = useState(LAPISAN_MATI);
+  const [dasar, setDasar] = useState<DasarPeta>("peta");
+  const [penuh, setPenuh] = useState(false);
+  // Peta yang sudah diklik digulir tanpa Ctrl sampai tetikusnya keluar.
+  const [aktif, setAktif] = useState(false);
   const [pilihId, setPilihId] = useState<string | null>(() => new URLSearchParams(window.location.search).get("tempat"));
   const [saya, setSaya] = useState<[number, number] | null>(null);
   const [pesan, setPesan] = useState<PesanLokasi>(null);
@@ -254,12 +230,6 @@ export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Rec
           return jenis ? [{ ...p, jenis }] : [];
         });
         setSemuaPin(berjenis);
-        setPilihan(
-          bacaPilihan(
-            ID_JENIS,
-            ID_JENIS.filter((id) => berjenis.some((p) => p.jenis === id)),
-          ),
-        );
       })
       .catch(() => hidup && setPinGagal(true));
     return () => {
@@ -267,22 +237,57 @@ export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Rec
     };
   }, []);
 
-  const ubah = useCallback((ids: string[], nyala: boolean) => {
-    setPilihan((lama) => {
-      const baru = new Set(lama ?? []);
-      for (const id of ids) {
-        if (nyala) baru.add(id);
-        else baru.delete(id);
-      }
-      simpanPilihan(baru);
-      return baru;
-    });
-  }, []);
+  const jumlah = useMemo(() => {
+    const m = new Map<string, number>();
+    // Tempat lain di titik yang sama ikut dihitung.
+    for (const p of semuaPin ?? []) m.set(p.jenis, (m.get(p.jenis) ?? 0) + 1 + p.lain.length);
+    return m;
+  }, [semuaPin]);
+  const jenisKelompok = JENIS_PETA.filter((j) => j.kelompok === kelompok && jumlah.has(j.id));
+
+  const pilihKelompok = (k: KelompokId) => {
+    setKelompok(k === kelompok ? "semua" : k);
+    setJenis(null);
+  };
+
+  const ubahLapisan = (id: Lapisan) => {
+    const baru = { ...lapisan, [id]: !lapisan[id] };
+    setLapisan(baru);
+    const adaLapisan = baru.radar || baru.gelombang || baru.kamera;
+    if (adaLapisan && kelompok === "semua") setKelompok(null);
+    if (!adaLapisan && kelompok === null) setKelompok("semua");
+    // Warna gelombang hanya terbaca di atas peta biasa.
+    if (baru.gelombang) setDasar("peta");
+  };
+
+  const pilihDasar = (d: DasarPeta) => {
+    setDasar(d);
+    if (d !== "peta" && lapisan.gelombang) ubahLapisan("gelombang");
+  };
+
+  useEffect(() => {
+    if (!penuh) return;
+    const akar = document.documentElement;
+    const semula = akar.style.overflow;
+    akar.style.overflow = "hidden";
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setPenuh(false);
+    window.addEventListener("keydown", esc);
+    return () => {
+      akar.style.overflow = semula;
+      window.removeEventListener("keydown", esc);
+    };
+  }, [penuh]);
 
   const pilih = useMemo(() => semuaPin?.find((p) => p.id === pilihId) ?? null, [semuaPin, pilihId]);
   const tampil = useMemo(
-    () => (semuaPin ?? []).filter((p) => pilihan?.has(p.jenis) || p.id === pilihId),
-    [semuaPin, pilihan, pilihId],
+    () =>
+      (semuaPin ?? []).filter(
+        (p) =>
+          p.id === pilihId ||
+          kelompok === "semua" ||
+          (JENIS.get(p.jenis)?.kelompok === kelompok && (jenis === null || p.jenis === jenis)),
+      ),
+    [semuaPin, kelompok, jenis, pilihId],
   );
 
   const fitur = useMemo(() => tampil.map(keFitur), [tampil]);
@@ -295,13 +300,35 @@ export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Rec
     window.history.replaceState(null, "", u);
   }, []);
 
+  // Di ponsel kartu menutupi separuh bawah peta, jadi titiknya ditaruh di bagian atas yang masih terlihat.
+  const keTitik = useCallback(
+    (p: PinPeta, zoom: number) =>
+      map?.easeTo({
+        center: [p.lng, p.lat],
+        zoom: Math.max(map.getZoom(), zoom),
+        offset: layarSempit() ? [0, -0.2 * map.getContainer().clientHeight] : [0, 0],
+        animate: !gerakTenang(),
+      }),
+    [map],
+  );
+  const dekati = useCallback((p: PinPeta) => keTitik(p, p.perkiraan ? ZOOM_PERKIRAAN : ZOOM_PASTI), [keTitik]);
+
+  const pilihDiPeta = (id: string | null) => {
+    ubahPilih(id);
+    const p = semuaPin?.find((x) => x.id === id);
+    if (!map || !p) return;
+    const { x, y } = map.project([p.lng, p.lat]);
+    const { clientWidth: w, clientHeight: h } = map.getContainer();
+    if (layarSempit() ? y > 0.45 * h : x > w - LEBAR_KARTU) keTitik(p, 0);
+  };
+
   // Tautan ?tempat=: bawa peta ke pin itu setelah data dan peta siap.
   const sudahBawa = useRef(false);
   useEffect(() => {
     if (!map || !pilih || sudahBawa.current) return;
     sudahBawa.current = true;
-    map.easeTo({ center: [pilih.lng, pilih.lat], zoom: Math.max(map.getZoom(), 13), animate: !gerakTenang() });
-  }, [map, pilih]);
+    dekati(pilih);
+  }, [map, pilih, dekati]);
 
   const keSekitar = () => {
     if (!navigator.geolocation) {
@@ -318,49 +345,33 @@ export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Rec
         }
         setSaya([coords.latitude, coords.longitude]);
         setPesan({ teks: "Titik lokasimu hanya ada di layar ini dan tidak dikirim ke mana pun." });
-        map?.easeTo({ center: [coords.longitude, coords.latitude], zoom: Math.max(map.getZoom(), 14), animate: !gerakTenang() });
+        map?.easeTo({ center: [coords.longitude, coords.latitude], zoom: Math.max(map.getZoom(), 15), animate: !gerakTenang() });
       },
       () => setPesan({ teks: "Lokasi tidak tersedia. Izinkan akses lokasi, lalu coba lagi." }),
       { timeout: 10_000, maximumAge: 0 },
     );
   };
 
-  // Panel tertutup sampai pengguna membukanya, supaya sebaran titik langsung terlihat.
-  const buka = panelBuka ?? false;
-  const kelompokAktif = KELOMPOK_URUT.filter((k) => JENIS_PETA.some((j) => j.kelompok === k && pilihan?.has(j.id)));
+  const sedikit = tampil.length <= SEDIKIT;
+  const adaTitik = kelompok !== null;
+  const banyak = tampil.reduce((n, p) => n + 1 + p.lain.length, 0);
 
   const onMati = useCallback((slug: string, lastSeen: number | null) => {
     setMati((m) => new Map(m).set(slug, lastSeen));
   }, []);
 
   return (
-    <div className="br-tempat" data-pin-tampil={semuaPin ? tampil.length : undefined}>
+    <div className="br-tempat" data-pin-tampil={semuaPin ? tampil.length : undefined} data-penuh={penuh || undefined}>
       <div className="br-tombol">
-        <button type="button" className="bch-btn" data-variant={buka ? undefined : "ghost"} aria-expanded={buka} onClick={() => setPanelBuka(!buka)}>
-          Tempat <Panah />
-        </button>
-        <div className="br-cuaca">
-          <button
-            type="button"
-            className="bch-btn"
-            data-variant={cuacaBuka ? undefined : "ghost"}
-            aria-expanded={cuacaBuka}
-            onClick={() => setCuacaBuka((v) => !v)}
-          >
-            Cuaca dan Laut <Panah />
-          </button>
-          {cuacaBuka && (
-            <div className="br-cuaca-isi">
-              <Sakelar label="Radar Hujan" nyala={lapisan.radar} onUbah={(v) => setLapisan((l) => ({ ...l, radar: v }))} />
-              <Sakelar label="Tinggi Gelombang" nyala={lapisan.gelombang} onUbah={(v) => setLapisan((l) => ({ ...l, gelombang: v }))} />
-              <Sakelar label="Kamera Lalu Lintas" nyala={lapisan.kamera} onUbah={(v) => setLapisan((l) => ({ ...l, kamera: v }))} />
-            </div>
-          )}
-        </div>
-        {semuaPin && <CariTempat pins={semuaPin} onPilih={(p) => {
-          ubahPilih(p.id);
-          map?.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 14), animate: !gerakTenang() });
-        }} />}
+        {semuaPin && (
+          <CariTempat
+            pins={semuaPin}
+            onPilih={(p) => {
+              ubahPilih(p.id);
+              dekati(p);
+            }}
+          />
+        )}
         <button type="button" className="bch-btn br-sekitar" data-variant="ghost" aria-label="Di Sekitar Saya" onClick={keSekitar}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="7" />
@@ -376,10 +387,55 @@ export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Rec
         </p>
       )}
 
-      <div className="app-root br-peta">
-        <PetaKerja theme={theme === "dark" ? "dark" : "light"} opsi={{ bounds: TAMPILAN_TEMPAT, maxBounds: MAP_BOUNDS, koperatif: true, selubung: true, tanpaAtribusi: true }}>
-          <KendaliPeta onMap={setMap} />
-          {semuaPin && <LapisanTempat fitur={fitur} pilihId={pilihId} onPilih={ubahPilih} />}
+      <div className="br-pilah" role="group" aria-label="Jenis tempat">
+        <button
+          type="button"
+          className="bch-pil"
+          aria-pressed={kelompok === "semua"}
+          onClick={() => {
+            setKelompok("semua");
+            setJenis(null);
+          }}
+        >
+          Semua
+        </button>
+        {KELOMPOK_URUT.map((k) => (
+          <button key={k} type="button" className="bch-pil" aria-pressed={kelompok === k} onClick={() => pilihKelompok(k)}>
+            <IkonLingkaran glyph={JENIS_PETA.find((j) => j.kelompok === k)?.glyph ?? ""} warna={KELOMPOK_PETA[k].warna} ukuran={24} />
+            {KELOMPOK_PETA[k].nama}
+          </button>
+        ))}
+      </div>
+
+      <div
+        className="app-root br-peta"
+        onPointerDown={(e) => e.pointerType === "mouse" && setAktif(true)}
+        onPointerLeave={() => setAktif(false)}
+      >
+        <PetaKerja
+          theme={theme === "dark" ? "dark" : "light"}
+          opsi={{
+            bounds: TAMPILAN_TEMPAT,
+            maxBounds: MAP_BOUNDS,
+            koperatif: !aktif && !penuh,
+            pesanGulir: "Klik peta dulu, lalu gulir untuk memperbesar",
+            selubung: true,
+            tanpaAtribusi: true,
+            zoomMaks: ZOOM_TEMPAT,
+            dasar,
+          }}
+        >
+          <KendaliPeta onMap={setMap} penuh={penuh} onPenuh={() => setPenuh(!penuh)} />
+          {semuaPin && (
+            <LapisanTempat
+              fitur={fitur}
+              pilihId={pilihId}
+              onPilih={pilihDiPeta}
+              zoomIkon={sedikit ? 0 : undefined}
+              zoomNama={sedikit ? 11 : ZOOM_NAMA}
+              latarGelap={theme === "dark" || dasar !== "peta"}
+            />
+          )}
           {lapisan.radar && <RadarLayer url={urlRadar} opacity={0.85} onBroken={tanpaAksi} />}
           {lapisan.gelombang && ofs.ofs?.baserun && validOfs && (ofs.ofs.source === "copernicus") === (sumberGelombang === "copernicus") && (
             <OfsField
@@ -400,33 +456,63 @@ export default function PetaTempat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Rec
             </PetaMarker>
           )}
         </PetaKerja>
-        {buka && semuaPin && pilihan && (
-          <PanelTempat pins={semuaPin} jumlahTanpaTitik={jumlahTanpaTitik} pilihan={pilihan} ubah={ubah} onTutup={() => setPanelBuka(false)} />
+        {jenisKelompok.length > 1 && (
+          <div className="br-rinci" role="group" aria-label={`Jenis ${KELOMPOK_PETA[kelompok as KelompokId].nama}`}>
+            {jenisKelompok.map((j) => (
+              <button key={j.id} type="button" className="bch-pil" aria-pressed={jenis === j.id} onClick={() => setJenis(jenis === j.id ? null : j.id)}>
+                {j.nama} <span className="bch-data">{jumlah.get(j.id)}</span>
+              </button>
+            ))}
+          </div>
         )}
-        {pilih && <KartuPin pin={pilih} onTutup={() => ubahPilih(null)} />}
+        <div className="br-dasar" role="group" aria-label="Pilihan peta">
+          {PILIHAN_DASAR.map((d) => (
+            <button key={d.id} type="button" aria-pressed={dasar === d.id} onClick={() => pilihDasar(d.id)}>
+              {d.nama}
+            </button>
+          ))}
+        </div>
+        {dasar !== "peta" && (
+          <a className="br-kredit-satelit" href={KREDIT_SATELIT.href} target="_blank" rel="noopener noreferrer">
+            {KREDIT_SATELIT.teks}
+          </a>
+        )}
+        {pilih && <KartuPin pin={pilih} onTutup={() => ubahPilih(null)} onDekat={pilih.perkiraan ? undefined : () => keTitik(pilih, 17.5)} />}
         {pinGagal && <p className="br-pesan-peta">Data tempat tidak dapat dimuat. Coba muat ulang dalam beberapa saat.</p>}
       </div>
 
-      {!lebar && pilihan && (
-        // Baris ini digulir mendatar di ponsel, jadi harus bisa dicapai papan ketik.
-        <ul className="bch-daftar-polos br-chip" tabIndex={0} aria-label="Jenis tempat yang ditampilkan">
-          {kelompokAktif.map((k) => (
-            <li key={k}>
-              <IkonLingkaran glyph={JENIS_PETA.find((j) => j.kelompok === k)?.glyph ?? ""} warna={KELOMPOK_PETA[k].warna} ukuran={24} />
-              {KELOMPOK_PETA[k].nama}
-            </li>
+      <div className="br-bawah">
+        <div className="br-lapisan" role="group" aria-label="Cuaca dan laut di peta">
+          {LAPISAN.map((l) => (
+            <button key={l.id} type="button" className="bch-pil" aria-label={l.label} aria-pressed={lapisan[l.id]} onClick={() => ubahLapisan(l.id)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {l.ikon}
+              </svg>
+              {l.nama}
+            </button>
           ))}
-        </ul>
-      )}
-
-      <div className="br-legenda">
-        <span>
-          <IkonLingkaran glyph="seafood" warna={KELOMPOK_PETA.makan.warna} ukuran={18} /> Lokasi pasti
-        </span>
-        <span>
-          <IkonLingkaran glyph="seafood" warna={KELOMPOK_PETA.makan.warna} ukuran={18} garis /> Lokasi perkiraan
-        </span>
-        <span className="br-legenda-osm">© OpenStreetMap · Protomaps</span>
+        </div>
+        <p className="br-keadaan" role="status">
+          {[
+            adaTitik && semuaPin && `${banyak.toLocaleString("id-ID")} tempat`,
+            lapisan.radar && urlRadar && `Radar pukul ${citra?.time} WIB`,
+            lapisan.radar && !urlRadar && (frames.data || frames.error) && "Radar belum tersedia",
+            lapisan.gelombang && ofs.failed && "Gelombang belum tersedia",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        {adaTitik && (
+          <div className="br-legenda">
+            <span>
+              <IkonLingkaran glyph="seafood" warna={KELOMPOK_PETA.makan.warna} ukuran={18} /> Lokasi pasti
+            </span>
+            <span>
+              <IkonLingkaran glyph="seafood" warna={KELOMPOK_PETA.makan.warna} ukuran={18} garis /> Lokasi perkiraan
+            </span>
+          </div>
+        )}
+        <p className="br-kredit">© OpenStreetMap · Protomaps</p>
       </div>
 
       {kamera && <CctvPlayer key={kamera.slug} cam={kamera} onClose={() => setKamera(null)} onDead={onMati} autoStart />}

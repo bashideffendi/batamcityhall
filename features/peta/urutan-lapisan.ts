@@ -13,6 +13,10 @@ export const AWALAN = "ll-";
 // batas kecamatan paling atas, supaya bentuk pulau tetap terbaca.
 const URUTAN = ["ll-ofs", "ll-land", "ll-kec-fill", "ll-radar", "ll-pantai", "ll-kec-line", "ll-kec-sorot"];
 
+// Ikon dan nama tempat di atas label peta dasar: nama jalan mengalah, bukan menimpa tempat yang dicari. Dari bawah ke
+// atas; MapLibre menata label dari atas, jadi nama tempat juga menghindari ikon.
+const DI_ATAS_LABEL = ["ll-tempat-nama", "ll-tempat-titik", "ll-tempat-label"];
+
 export function peringkat(id: string): number {
   const i = URUTAN.findIndex((u) => id === u || id.startsWith(`${u}-`));
   return i === -1 ? URUTAN.length : i;
@@ -20,6 +24,8 @@ export function peringkat(id: string): number {
 
 /** Id layer tempat layer baru harus disisipkan di depannya. undefined = paling atas. */
 export function sisipSebelum(urutanLayer: { id: string; type: string }[], idBaru: string): string | undefined {
+  const atas = DI_ATAS_LABEL.indexOf(idBaru);
+  if (atas !== -1) return urutanLayer.find((l) => DI_ATAS_LABEL.indexOf(l.id) > atas)?.id;
   const r = peringkat(idBaru);
   return urutanLayer.find((l) => l.type === "symbol" || (l.id.startsWith(AWALAN) && peringkat(l.id) > r))?.id;
 }
@@ -28,10 +34,20 @@ export function gabungGaya(lama: StyleSpecification | undefined, baru: StyleSpec
   if (!lama) return baru;
   const sources = { ...baru.sources };
   for (const [id, s] of Object.entries(lama.sources)) if (id.startsWith(AWALAN)) sources[id] = s;
+  const diAtas = (l: LayerSpecification) => DI_ATAS_LABEL.includes(l.id);
   const milik: LayerSpecification[] = lama.layers.filter((l) => l.id.startsWith(AWALAN));
   const iLabel = baru.layers.findIndex((l) => l.type === "symbol");
   const batas = iLabel === -1 ? baru.layers.length : iLabel;
-  return { ...baru, sources, layers: [...baru.layers.slice(0, batas), ...milik, ...baru.layers.slice(batas)] };
+  return {
+    ...baru,
+    sources,
+    layers: [
+      ...baru.layers.slice(0, batas),
+      ...milik.filter((l) => !diAtas(l)),
+      ...baru.layers.slice(batas),
+      ...milik.filter(diAtas),
+    ],
+  };
 }
 
 /** [[selatan, barat], [utara, timur]] dari kode lama menjadi [[barat, selatan], [timur, utara]]. */

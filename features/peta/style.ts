@@ -255,14 +255,29 @@ const LAYER_DIBUANG = new Set([
   "landuse_pedestrian",
 ]);
 
+/** Peta biasa, citra satelit polos, atau citra satelit dengan jalan dan nama. */
+export type DasarPeta = "peta" | "satelit" | "gabungan";
+
+/**
+ * Citra satelit Sentinel-2 tanpa awan, 10 meter per piksel. Gratis untuk situs non-komersial (CC BY-NC-SA 4.0) dengan
+ * kredit di dekat petanya. Bila situs ini kelak beriklan atau berbayar, lisensinya harus dibeli dulu.
+ */
+const SATELIT = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg";
+export const KREDIT_SATELIT = {
+  teks: "EOxCloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)",
+  href: "https://cloudless.eox.at",
+};
+
 export type OpsiGaya = {
+  dasar?: DasarPeta;
   /** Selubung pulau di luar Batam. Halaman cuaca mematikannya. */
   chart?: boolean;
   /** Dasar netral tanpa simbol yang bertabrakan dengan label HTML cuaca. */
   cuaca?: boolean;
 };
 
-export function baseStyle(theme: MapTheme, origin: string, { chart = true, cuaca = false }: OpsiGaya = {}): StyleSpecification {
+export function baseStyle(theme: MapTheme, origin: string, { chart: pakaiChart = true, cuaca = false, dasar = "peta" }: OpsiGaya = {}): StyleSpecification {
+  const chart = pakaiChart && dasar === "peta";
   const flavor = flavorFor(theme, cuaca);
   const c = (cuaca ? PALET_CUACA : PALET)[theme];
   const base = layers(SOURCE_ID, flavor, { lang: "id" }) as LayerSpecification[];
@@ -326,6 +341,35 @@ export function baseStyle(theme: MapTheme, origin: string, { chart = true, cuaca
     ...tuned.filter((l) => l.type === "symbol"),
   ];
 
+  const diAtasCitra = (): LayerSpecification[] => [
+    { id: "satelit", type: "raster", source: "satelit" },
+    ...(dasar === "gabungan"
+      ? [
+          ...garis
+            .filter((l) => l.id.startsWith("roads_") && !l.id.includes("casing") && l.type === "line")
+            .map((l) => ({ ...l, paint: { ...l.paint, "line-color": "#FFFFFF", "line-opacity": 0.55 } }) as LayerSpecification),
+          // Citranya 10 meter per piksel, jadi dari dekat bentuk bangunan dibantu garis.
+          {
+            id: "bangunan-garis",
+            type: "line",
+            source: SOURCE_ID,
+            "source-layer": "buildings",
+            minzoom: 15,
+            paint: { "line-color": "#FFFFFF", "line-opacity": 0.7, "line-width": 0.8 },
+          } as LayerSpecification,
+          ...tuned
+            .filter((l) => l.type === "symbol")
+            .map(
+              (l) =>
+                ({
+                  ...l,
+                  paint: { ...l.paint, "text-color": "#FFFFFF", "text-halo-color": "rgba(16, 20, 24, 0.85)", "text-halo-width": 1.4 },
+                }) as LayerSpecification,
+            ),
+        ]
+      : []),
+  ];
+
   // Protokol pmtiles dan glyph dimuat di luar konteks dokumen, jadi URL harus absolut.
   const pmtiles = new URL(PMTILES_URL, origin).href;
 
@@ -339,6 +383,7 @@ export function baseStyle(theme: MapTheme, origin: string, { chart = true, cuaca
         attribution:
           '<a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>',
       },
+      ...(dasar === "peta" ? {} : { satelit: { type: "raster" as const, tiles: [SATELIT], tileSize: 256, maxzoom: 14, bounds: MAP_BOUNDS.flat() as [number, number, number, number] } }),
       ...(chart
         ? {
             "luar-fokus": {
@@ -352,6 +397,6 @@ export function baseStyle(theme: MapTheme, origin: string, { chart = true, cuaca
           }
         : {}),
     },
-    layers: merged,
+    layers: dasar === "peta" ? merged : diAtasCitra(),
   };
 }

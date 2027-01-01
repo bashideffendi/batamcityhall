@@ -20,6 +20,7 @@ const DATA = [
   "Food court: BatamGems, Wikivoyage, Eatbook, Trip.com, Wanderlog, KepriOnline, Foursquare, dan TribunBatam.",
   "Sebagian tempat di Direktori: Google Maps.",
   "Data OpenStreetMap berlisensi ODbL.",
+  "Citra satelit di peta Cari Tempat di Batam: EOxCloudless oleh EOX IT Services GmbH, memuat data Copernicus Sentinel 2025 yang diolah (CC BY-NC-SA 4.0).",
 ];
 
 export default function Kolofon() {

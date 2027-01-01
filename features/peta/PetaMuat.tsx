@@ -26,7 +26,7 @@ const JARAK_MUAT = "600px";
  * tempat lebih dari 1 MB, jadi baru diunduh saat pembaca menggulir mendekatinya; puncak beranda tetap ringan. Peramban
  * yang meminta hemat data tetap mendapat tombol. Tautan ?tempat= langsung membukanya.
  */
-export default function PetaMuat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Record<string, number> }) {
+export default function PetaMuat() {
   const langsung = useSyncExternalStore(tanpaLangganan, adaTempatDiUrl, () => false);
   const [buka, setBuka] = useState(false);
   const hemat = useSyncExternalStore(tanpaLangganan, hematData, () => false);
@@ -39,7 +39,7 @@ export default function PetaMuat({ jumlahTanpaTitik }: { jumlahTanpaTitik: Recor
     return () => io.disconnect();
   }, [tunggu]);
 
-  if (langsung || buka) return <PetaTempat jumlahTanpaTitik={jumlahTanpaTitik} />;
+  if (langsung || buka) return <PetaTempat />;
   if (!hemat)
     return (
       <div ref={wadah}>

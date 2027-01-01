@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2027-01-01 · Peta Cari Tempat di Batam lebih mudah dipakai
+
+Permintaan pemilik ("ux disini ga enak banget", "petanya ga bisa lebih di-zoom", "kasih banyak opsi pilihan petanya satelit"). Belum ditayangkan. Aturannya di PEDOMAN 5.2 dan 5.3.
+
+- **Jenis tempat** dipilih lewat sebaris tombol di atas peta, menggantikan panel centang yang menutupi peta. Rincian jenis muncul di kiri atas peta.
+- **Hujan, Gelombang, dan CCTV** menjadi tombol yang selalu terlihat di bawah peta.
+- **Zoom sampai bangunan.** Sebelumnya peta ini ikut batas peta radar (zoom 11), padahal ikon baru muncul di zoom 13. Nama tempat tampil saat peta didekatkan.
+- **Pilihan peta:** Peta, Satelit, serta Satelit dan Nama. Citranya dari EOX (lisensi non-komersial) dan baru diunduh setelah dipilih.
+- **Layar penuh,** dan di laptop peta bisa digulir setelah diklik tanpa menekan Ctrl.
+- **Kartu tempat** punya tombol Dekatkan dan Petunjuk Arah, serta tautan Street View dan Satelit Google.
+- **Nama tempat yang kepanjangan** dipendekkan di daftar direktori, hasil pencarian, dan peta (`lib/nama-ringkas.ts`). Nama yang dijejali kata promosi setelah garis tegak hanya tampil nama usahanya; nama lengkapnya tetap di halaman tempatnya.
+- Peta kecil di halaman tempat dibuka lebih dekat bila titiknya pasti.
+
 ## 2027-01-01 · Audit situs dan perbaikannya
 
 Permintaan pemilik ("audit bug pada websiteku", lalu "kerjakan semua tanpa berhenti dan bertanya"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 48 sampai 55. Laporan auditnya di `konten/draf/audit-situs-2027-01-01.md` (tidak ikut git).

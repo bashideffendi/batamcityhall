@@ -5,7 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { batasiKamera } from "@/features/peta/cakupan-ubin";
 import { pasangGlobalPeta, webglAda } from "@/features/peta/global";
-import { baseStyle, SOURCE_ID, type MapTheme } from "@/features/peta/style";
+import { baseStyle, SOURCE_ID, type DasarPeta, type MapTheme } from "@/features/peta/style";
 import { gabungGaya, sisipSebelum } from "@/features/peta/urutan-lapisan";
 import { MAX_ZOOM, MIN_ZOOM } from "@/features/peta/zoom";
 import type { LayerSpecification } from "maplibre-gl";
@@ -54,6 +54,11 @@ export type OpsiPeta = {
    * tidak pernah tampak terpotong di tepi berkas peta.
    */
   ikutiUbin?: boolean;
+  /** Batas memperbesar. Bawaannya batas peta cuaca, yang dikunci supaya citra radar tidak pecah. */
+  zoomMaks?: number;
+  dasar?: DasarPeta;
+  /** Pesan saat roda tetikus digulir di atas peta yang belum aktif. */
+  pesanGulir?: string;
 };
 
 export default function PetaKerja({ theme, children, opsi }: { theme: MapTheme; children: ReactNode; opsi?: OpsiPeta }) {
@@ -64,6 +69,7 @@ export default function PetaKerja({ theme, children, opsi }: { theme: MapTheme; 
   const opsiAwal = useRef(opsi);
   const selubung = !!opsi?.selubung;
   const netral = !!opsi?.netral;
+  const dasar = opsi?.dasar ?? "peta";
 
   useEffect(() => {
     const el = wadah.current;
@@ -71,7 +77,7 @@ export default function PetaKerja({ theme, children, opsi }: { theme: MapTheme; 
     pasangGlobalPeta();
     const m = new MapLibre({
       container: el,
-      style: baseStyle(temaPeta(temaAwal.current), window.location.origin, { cuaca: !!opsiAwal.current?.netral, chart: !!opsiAwal.current?.selubung }),
+      style: baseStyle(temaPeta(temaAwal.current), window.location.origin, { cuaca: !!opsiAwal.current?.netral, chart: !!opsiAwal.current?.selubung, dasar: opsiAwal.current?.dasar }),
       ...(opsiAwal.current?.bounds ? { bounds: opsiAwal.current.bounds, fitBoundsOptions: { padding: 24 } } : { center: [104.0, 0.9] as [number, number], zoom: 8 }),
       ...(opsiAwal.current?.maxBounds ? { maxBounds: opsiAwal.current.maxBounds } : {}),
       ...(opsiAwal.current?.ikutiUbin
@@ -85,14 +91,20 @@ export default function PetaKerja({ theme, children, opsi }: { theme: MapTheme; 
         : {}),
       cooperativeGestures: opsiAwal.current?.koperatif ?? false,
       minZoom: MIN_ZOOM,
-      maxZoom: MAX_ZOOM,
+      maxZoom: opsiAwal.current?.zoomMaks ?? MAX_ZOOM,
       maxPitch: 0,
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
       renderWorldCopies: false,
       attributionControl: opsiAwal.current?.tanpaAtribusi ? false : { compact: false },
-      locale: TEKS_PETA,
+      locale: opsiAwal.current?.pesanGulir
+        ? {
+            ...TEKS_PETA,
+            "CooperativeGesturesHandler.WindowsHelpText": opsiAwal.current.pesanGulir,
+            "CooperativeGesturesHandler.MacHelpText": opsiAwal.current.pesanGulir,
+          }
+        : TEKS_PETA,
     });
     m.touchZoomRotate.disableRotation();
     m.keyboard.disableRotation();
@@ -111,8 +123,8 @@ export default function PetaKerja({ theme, children, opsi }: { theme: MapTheme; 
   }, []);
 
   useEffect(() => {
-    map?.setStyle(baseStyle(temaPeta(theme), window.location.origin, { cuaca: netral, chart: selubung }), { transformStyle: gabungGaya });
-  }, [map, theme, selubung, netral]);
+    map?.setStyle(baseStyle(temaPeta(theme), window.location.origin, { cuaca: netral, chart: selubung, dasar }), { transformStyle: gabungGaya });
+  }, [map, theme, selubung, netral, dasar]);
 
   useEffect(() => {
     if (!map) return;
