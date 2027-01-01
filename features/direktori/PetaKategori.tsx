@@ -20,6 +20,7 @@ export default function PetaKategori({
   glyph,
   warna,
   pusat,
+  ikuti = false,
   dasarTautan = "/info/tempat/",
 }: {
   pins: PinKategori[];
@@ -27,6 +28,8 @@ export default function PetaKategori({
   warna: string;
   /** detail tempat: peta dipusatkan ke titik ini */
   pusat?: [number, number];
+  /** peta bergeser ke pin yang tersisa setelah disaring */
+  ikuti?: boolean;
   /** Awalan alamat saat pin diketuk. */
   dasarTautan?: string;
 }) {
@@ -40,6 +43,7 @@ export default function PetaKategori({
     <Isi
       fitur={fitur}
       pusat={pusat}
+      ikuti={ikuti}
       theme={theme === "dark" ? "dark" : "light"}
       onPilih={(id) => {
         if (id) router.push(`${dasarTautan}${id}`);

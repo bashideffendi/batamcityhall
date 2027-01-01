@@ -8,7 +8,7 @@ import {
   slugKategori,
   slugKecamatan,
   slugSub,
-  subDiKategori,
+  jenisDiKategori,
   TEMPAT,
 } from "@/features/direktori/data";
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
@@ -47,9 +47,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...baris(KECAMATAN.map((k) => `/info/kecamatan/${slugKecamatan(k)}`), "monthly", 0.5),
     ...baris(
       DAFTAR_KATEGORI.flatMap((k) =>
-        subDiKategori(k.kategori)
-          .filter((s) => s.jumlah >= MIN_SUB_DICARI)
-          .map((s) => `/info/direktori/${slugKategori(k.kategori)}/${slugSub(s.sub)}`),
+        jenisDiKategori(k.kategori)
+          .filter((s) => s.jumlah >= MIN_SUB_DICARI && s.id !== "lainnya")
+          .map((s) => `/info/direktori/${slugKategori(k.kategori)}/${slugSub(s.id)}`),
       ),
       "monthly",
       0.5,

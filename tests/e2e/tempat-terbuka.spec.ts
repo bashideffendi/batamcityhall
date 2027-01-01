@@ -59,7 +59,7 @@ test.describe("direktori dan kredit", () => {
 
   test("kategori Kesehatan memuat jenis dari data Google", async ({ page }) => {
     await page.goto("/info/direktori/kesehatan");
-    const saring = page.getByRole("navigation", { name: "Saringan" });
+    const saring = page.getByRole("navigation", { name: "Jenis" });
     await expect(saring.getByRole("link", { name: /^Klinik \d+/ })).toBeVisible();
     await expect(saring.getByRole("link", { name: /^Apotek \d+/ })).toBeVisible();
   });

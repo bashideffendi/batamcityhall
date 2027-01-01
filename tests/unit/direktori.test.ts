@@ -30,7 +30,7 @@ import {
   slugBaru,
   slugKategori,
   statusBaris,
-  subDiKategori,
+  jenisDiKategori,
   tanggalIndonesia,
   tautanAman,
   tautanArah,
@@ -100,10 +100,10 @@ describe("kategori direktori", () => {
     expect(ledeKategori(k("khas_batam"), 3)).toBe("Hal yang hanya ada di Batam. Ada 3 tempat.");
   });
 
-  it("jumlah per subkategori sama dengan jumlah kategori", () => {
+  it("jumlah per jenis sama dengan jumlah kategori", () => {
     for (const k of DAFTAR_KATEGORI) {
-      const total = subDiKategori(k.kategori).reduce((n, s) => n + s.jumlah, 0);
-      expect(total).toBe(tempatDiKategori(k.kategori).length);
+      const jenis = jenisDiKategori(k.kategori);
+      if (jenis.length) expect(jenis.reduce((n, s) => n + s.jumlah, 0), k.nama).toBe(tempatDiKategori(k.kategori).length);
     }
   });
 

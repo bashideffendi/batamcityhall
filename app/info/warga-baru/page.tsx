@@ -33,7 +33,7 @@ export default function WargaBaru() {
         <h2>Kesehatan</h2>
         <p>
           Direktori memuat <Link href="/info/direktori/kesehatan">puskesmas dan rumah sakit</Link>, juga{" "}
-          <Link href="/info/direktori/pemerintahan/bpjs-kes">BPJS Kesehatan</Link>.
+          <Link href="/info/direktori/pemerintahan/bpjs">BPJS Kesehatan</Link>.
         </p>
 
         <h2>Keadaan Darurat</h2>

@@ -2,7 +2,7 @@ import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import Link from "next/link";
 import panduan from "@/data/panduan/urusan_tanah.json";
-import { labelSub, slugSub, tempatPerId } from "@/features/direktori/data";
+import { labelSub, tautanJenis, tempatPerId } from "@/features/direktori/data";
 import Teks from "@/features/direktori/Teks";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function UrusanTanah() {
                   <Teks isi={k.ke_mana} />
                   {k.subkategori_terkait?.map((s) => (
                     <span key={s} className="bch-sel-kecil">
-                      <Link href={`/info/direktori/pertanahan-hukum/${slugSub(s)}`} prefetch={false}>
+                      <Link href={tautanJenis("pertanahan_hukum", s)} prefetch={false}>
                         Daftar {labelSub(s)}
                       </Link>
                     </span>

@@ -1,11 +1,10 @@
 import { bagikan } from "@/lib/bagikan";
 import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
-import { kaidahJudul } from "@/lib/judul";
 import TautanKirim from "@/components/site/TautanKirim";
 import Link from "next/link";
 import { KATEGORI_DIREKTORI } from "@/components/map/icons";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import {
   adalahProfesi,
   adalahTerbuka,
@@ -17,7 +16,8 @@ import {
   kartuMinimal,
   kontakPublik,
   kunciTampil,
-  labelSub,
+  judulSejenis,
+  labelJenis,
   layakDicari,
   lokasiTeks,
   namaKategori,
@@ -25,10 +25,11 @@ import {
   punyaTitik,
   slugKategori,
   slugKecamatan,
-  subTampil,
   tempatSejenis,
   tautanArah,
   TEMPAT,
+  cariTempat,
+  ID_LAMA,
   tempatPerId,
 } from "@/features/direktori/data";
 import HujanKecamatan from "@/features/direktori/HujanKecamatan";
@@ -43,7 +44,8 @@ import { ROBOTS_KOSONG } from "@/lib/site";
 
 // Tempat dari data terbuka (ribuan) tidak dibangun saat build: halamannya dibuat saat pertama dibuka lalu disimpan.
 export function generateStaticParams() {
-  return TEMPAT.filter((p) => !adalahTerbuka(p)).map((p) => ({ id: p.id }));
+  // Id lama ikut dibuat di awal supaya pengalihannya benar (lihat alamatJenisLama di features/direktori/data.ts).
+  return [...TEMPAT.filter((p) => !adalahTerbuka(p)).map((p) => p.id), ...ID_LAMA].map((id) => ({ id }));
 }
 
 type Props = { params: Promise<{ id: string }> };
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const alamat = alamatPublik(p);
   const description = [
-    `${[labelSub(p.subkategori), lokasiTeks(p)].filter(Boolean).join(", ")}.`,
+    `${[labelJenis(p), lokasiTeks(p)].filter(Boolean).join(", ")}.`,
     alamat && `Alamat: ${alamat.replace(/\.$/, "")}.`,
     punyaTitik(p) ? "Titiknya di peta dan petunjuk arah." : "Petunjuk arah dan tempat sejenis di Batam.",
   ]
@@ -79,7 +81,10 @@ function kameraTerdekat(lat: number | null, lng: number | null) {
 }
 
 export default async function Tempat({ params }: Props) {
-  const p = tempatPerId.get((await params).id);
+  const { id } = await params;
+  const p = cariTempat(id);
+  // Kantor yang dulu tercatat dua kali (data Google dan data kurasi): alamat lamanya menuju yang tersisa.
+  if (p && p.id !== id) permanentRedirect(`/info/tempat/${p.id}`);
   if (!p) notFound();
   if (!punyaHalaman(p)) redirect(barisDaftar(p));
   const minimal = kartuMinimal(p);
@@ -114,8 +119,8 @@ export default async function Tempat({ params }: Props) {
         <p className="bch-kicker mt-4 mb-0">{penanda}</p>
         <h1 className="mt-2">{p.nama}</h1>
         <p className="bch-detail-bawah">
-          {labelSub(p.subkategori)}
-          {(p.kelurahan || p.kecamatan) && " · "}
+          {labelJenis(p)}
+          {labelJenis(p) && (p.kelurahan || p.kecamatan) && " · "}
           {p.kelurahan && `${p.kelurahan}${p.kecamatan ? ", " : ""}`}
           {p.kecamatan && <Link href={`/info/kecamatan/${slugKecamatan(p.kecamatan)}`}>{p.kecamatan}</Link>}
         </p>
@@ -167,7 +172,7 @@ export default async function Tempat({ params }: Props) {
           {sejenis.length > 0 && (
             <section className="bch-sejenis" aria-labelledby="judul-sejenis">
               <h2 id="judul-sejenis" className="bch-judul-seksi">
-                {kaidahJudul(labelSub(subTampil(p.subkategori)))} Lainnya
+                {judulSejenis(p)}
               </h2>
               <ul>
                 {sejenis.map((x) => (

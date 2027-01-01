@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2027-01-01 · Halaman kategori direktori dirapikan
+
+Permintaan pemilik ("mending audit dan percantik halaman ini, masa ada blok rumah"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 56.
+
+- **Jenis tempat digabung.** Jasa dari 122 jenis menjadi 16, Belanja dari 176 menjadi 16, Pendidikan dari 74 menjadi 13. Alamat seperti "Blok C10 No 4" dan terjemahan janggal tidak tampil lagi. Alamat halaman jenis yang lama dialihkan ke gabungannya.
+- **307 tempat dibetulkan satu per satu** (`data/koreksi-tempat-google.json`): kategori atau jenisnya keliru, atau kantornya tercatat dua kali. 56 kantor camat, lurah, dan puskesmas yang tercatat dua kali kini tampil sekali, dengan alamat dan telepon yang digabung.
+- **Kotak cari dan pilihan kecamatan** di setiap kategori, berlaku bersama jenisnya. Peta ikut bergeser ke hasilnya.
+- **Di ponsel** daftar dan peta bergantian lewat tombol, dan jenisnya diringkas menjadi lima.
+- **Jam buka yang panjang** ditulis di baris sendiri, dan tempat yang namanya hanya "Batam" atau "Toko" ditaruh paling akhir.
+- Semua tempat di satu kategori dimuat dari satu berkas ringkas (`/info/direktori/baris/{kategori}.json`), jadi pindah jenis tidak mengunduh ulang.
+- **Alamat lama dibuat saat membangun situs** (`alamatJenisLama`, `ID_LAMA`). Pengalihan yang baru dibuat saat pertama kali dibuka mengirim alamat tujuan dua kali dan berakhir di halaman 404.
+- **Daftar sampai 36 tempat** tampil semua, tanpa tombol untuk satu dua sisanya.
+
 ## 2027-01-01 · Peta Cari Tempat di Batam lebih mudah dipakai
 
 Permintaan pemilik ("ux disini ga enak banget", "petanya ga bisa lebih di-zoom", "kasih banyak opsi pilihan petanya satelit"). Belum ditayangkan. Aturannya di PEDOMAN 5.2 dan 5.3.

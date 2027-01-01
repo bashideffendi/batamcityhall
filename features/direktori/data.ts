@@ -1,6 +1,7 @@
 import "server-only";
 import kategoriMakan from "@/data/makan/categories.json";
 import { kaidahJudul } from "@/lib/judul";
+import { namaRingkas } from "@/lib/nama-ringkas";
 // Direktori Informasi Warga dari data/places.json. Fungsi di sini murni dan hanya dipakai di server, kecuali
 // lewat route indeks.json dan pin.json yang mengirim versi ringkasnya ke browser.
 //
@@ -8,23 +9,26 @@ import { kaidahJudul } from "@/lib/judul";
 // fungsi *Publik membersihkannya saat tampil supaya catatan kerja tidak sampai ke pembaca (pedoman 2.9).
 import raw from "@/data/places.json";
 import { KECAMATAN, type Place } from "@/lib/data/schema";
-import { adalahTerbuka, TEMPAT_TERBUKA } from "./terbuka";
+import { anggotaJenis, gambarJenis, kelompokJenis, LAINNYA, punyaJenis } from "./jenis";
+import { adalahTerbuka, gabungGanda, namaUmum, SUB_MENTAH, TEMPAT_TERBUKA } from "./terbuka";
 import { bulanDekatAngka, hariLengkap, jamBertitik, POLA_HARI, POLA_HARI_SINGKAT, tanggalIndonesia } from "@/lib/rapi-teks";
 
 export type { Place };
 export { adalahTerbuka };
 /** Data kurasi lebih dulu, lalu tempat dari data Google Maps pemilik (features/direktori/terbuka.ts). */
-export const TEMPAT_KURASI = raw as unknown as Place[];
+export const TEMPAT_KURASI = gabungGanda(raw as unknown as Place[]);
 export const TEMPAT: Place[] = [...TEMPAT_KURASI, ...TEMPAT_TERBUKA];
 export const tempatPerId = new Map(TEMPAT.map((p) => [p.id, p]));
 
 // Panduan dan nomor darurat merujuk id sumber lama; id_alias memetakannya ke entri gabungan.
 const perAlias = new Map(TEMPAT.flatMap((p) => p.id_alias.map((a) => [a, p] as const)));
 export const cariTempat = (id: string) => tempatPerId.get(id) ?? perAlias.get(id);
+/** Id lama yang dialihkan ke tempat penggantinya. */
+export const ID_LAMA = [...perAlias.keys()].filter((id) => !tempatPerId.has(id));
 
 const kapital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export { kaidahJudul };
+export { kaidahJudul, kelompokJenis };
 
 export type InfoKategori = {
   /** Kunci kategori tampilan, sekaligus dasar slug URL. */
@@ -51,7 +55,7 @@ export const DAFTAR_KATEGORI: InfoKategori[] = [
   kat(
     "pemerintahan",
     "Kantor dan Layanan Publik",
-    "Kantor camat dan lurah, kantor pos, listrik, air, BPJS, dan KUA",
+    "Kantor camat dan lurah, bank, ATM, kantor pos, listrik, air, BPJS, dan KUA",
     ["pemerintahan", "layanan_publik"],
   ),
   kat("pendidikan", "Pendidikan", "Sekolah, pesantren, perguruan tinggi, dan kursus"),
@@ -68,7 +72,7 @@ export const DAFTAR_KATEGORI: InfoKategori[] = [
   kat("wisata", "Wisata", "Pantai, pulau, museum, taman hiburan, dan bioskop"),
   kat("olahraga", "Olahraga", "Lapangan, kolam renang, pusat kebugaran, lapangan golf, dan stadion"),
   kat("akomodasi", "Hotel dan Penginapan", "Hotel, resor, dan penginapan"),
-  kat("jasa", "Jasa", "Bank, ATM, bengkel, penukaran valuta asing, pusat servis, dan ekspedisi"),
+  kat("jasa", "Jasa", "Bengkel, salon, binatu, servis elektronik, percetakan, penukaran valuta asing, dan ekspedisi"),
   kat("pertanahan_hukum", "Pertanahan dan Hukum", "PPAT, notaris, bantuan hukum, pengadilan, dan penilai properti"),
   kat("kuliner", "Kuliner", "Restoran, rumah makan, kafe, dan kedai"),
   kat("kampung_tua", "Kampung Tua", "Permukiman lama sebelum Batam dibangun"),
@@ -126,6 +130,7 @@ const LABEL_SUB: Record<string, string> = {
   damkar: "Pemadam Kebakaran",
   polres: "Polres",
   polsek: "Polsek",
+  satpol_pp: "Satpol PP",
   sar: "SAR",
   militer_tni_ad: "TNI AD",
   militer_tni_al: "TNI AL",
@@ -235,6 +240,75 @@ const LABEL_SUB: Record<string, string> = {
   pusat_kebugaran: "Pusat Kebugaran",
   kolam_renang: "Kolam Renang",
   lapangan: "Lapangan dan Gedung Olahraga",
+  hotel: "Hotel",
+  masjid: "Masjid",
+  gereja: "Gereja",
+  rumah_sakit: "Rumah Sakit",
+  dokter: "Dokter",
+  bidan: "Bidan",
+  universitas: "Universitas",
+  politeknik: "Politeknik",
+  madrasah_diniyah: "Madrasah Diniyah dan TPQ",
+  pkbm: "PKBM",
+  kantor_kelurahan: "Kantor Lurah",
+  kecamatan: "Kantor Camat",
+  samsat: "Samsat",
+  mal: "Mal",
+  pasar: "Pasar",
+  kawasan_ruko: "Kawasan Ruko",
+  toko_bahan_makanan: "Toko Bahan Makanan",
+  toko_kelontong: "Toko Kelontong",
+  toko_kelontong_asia: "Toko Kelontong",
+  toko_buah_dan_sayuran: "Toko Buah dan Sayuran",
+  toko_pakaian: "Toko Pakaian",
+  toko_sepatu: "Toko Sepatu",
+  toko_perhiasan: "Toko Perhiasan",
+  toko_komputer: "Toko Komputer",
+  toko_ponsel: "Toko Ponsel",
+  toko_mebel: "Toko Mebel",
+  toko_ban: "Toko Ban",
+  toko_buku: "Toko Buku",
+  toko_alat_tulis: "Toko Alat Tulis",
+  toko_suvenir: "Toko Suvenir",
+  toko_kosmetik: "Toko Kosmetik",
+  toko_parfum: "Toko Parfum",
+  toko_rokok_elektrik: "Toko Rokok Elektrik",
+  toko_hewan_peliharaan: "Toko Hewan Peliharaan",
+  toko_suku_cadang_motor: "Toko Suku Cadang Motor",
+  toko_suku_cadang_mobil: "Toko Suku Cadang Mobil",
+  dealer_sepeda_motor: "Dealer Sepeda Motor",
+  dealer_mobil: "Dealer Mobil",
+  halte_bus: "Halte Bus",
+  terminal_bus: "Terminal Bus",
+  terminal_feri: "Terminal Feri",
+  pelabuhan: "Pelabuhan",
+  pangkalan_ojek: "Pangkalan Ojek",
+  pangkalan_taksi: "Pangkalan Taksi",
+  taman: "Taman",
+  museum: "Museum",
+  pantai: "Pantai",
+  pulau: "Pulau",
+  danau: "Danau",
+  bukit: "Bukit",
+  padel: "Padel",
+  golf: "Golf",
+  lapangan_sepak_bola: "Lapangan Sepak Bola",
+  stadion: "Stadion",
+  gedung_apartemen: "Apartemen",
+  kos: "Kos",
+  ekspedisi: "Ekspedisi",
+  jasa_titip: "Jasa Titip",
+  agen_gas_elpiji: "Agen Gas Elpiji",
+  tukang_kunci: "Tukang Kunci",
+  service_ac: "Servis AC",
+  servis_elektronik: "Servis Elektronik",
+  spa: "Spa",
+  spa_pijat: "Spa dan Pijat",
+  warnet: "Warnet",
+  perawatan_hewan: "Perawatan Hewan",
+  penyelenggara_acara: "Penyelenggara Acara",
+  kolam_memancing: "Tempat Memancing",
+  katering: "Katering",
 };
 
 export const slugSub = (s: string) => s.replace(/_/g, "-");
@@ -246,86 +320,114 @@ export function labelSub(sub: string | null): string {
   return kaidahJudul(sub.replace(/[_-]+/g, " "));
 }
 
-// Jenis yang diminta warga tetapi belum punya satu pun data (research/00 bagian 5, brief 06, 07, 12). Halamannya
-// tetap ada, tetapi tidak ditautkan dari saringan kecuali ada daftar nama dari OpenStreetMap.
-export const SUB_KOSONG: Partial<Record<Place["kategori"], { slug: string; nama: string }[]>> = {
-  // Klinik, apotek, laboratorium, dan TK/PAUD sudah berisi data terbuka Overture (9 Nov 2026), jadi tidak di sini lagi.
-  kesehatan: [
-    { slug: "dokter-umum", nama: "Dokter Umum" },
-    { slug: "dokter-gigi", nama: "Dokter Gigi" },
-    { slug: "dokter-kandungan", nama: "Dokter kandungan" },
-    { slug: "dokter-anak", nama: "Dokter anak" },
-    { slug: "dokter-kulit", nama: "Dokter kulit" },
-    { slug: "dokter-tht", nama: "Dokter THT" },
-    { slug: "dokter-mata", nama: "Dokter mata" },
-    { slug: "penyakit-dalam", nama: "Penyakit dalam" },
-    { slug: "psikolog-psikiater", nama: "Psikolog dan psikiater" },
-    { slug: "fisioterapi", nama: "Fisioterapi" },
-    { slug: "bidan", nama: "Bidan" },
-    { slug: "dokter-hewan", nama: "Dokter Hewan" },
-  ],
-  pendidikan: [
-    { slug: "daycare", nama: "Penitipan anak" },
-    { slug: "mi-mts-ma", nama: "MI, MTs, dan MA" },
-  ],
-  olahraga: [
-    { slug: "futsal", nama: "Futsal" },
-    { slug: "mini-soccer", nama: "Sepak bola mini" },
-    { slug: "basket", nama: "Basket" },
-    { slug: "tenis", nama: "Tenis" },
-    { slug: "voli", nama: "Voli" },
-  ],
-  belanja: [{ slug: "minimarket", nama: "Minimarket" }],
-  ibadah: [{ slug: "klenteng", nama: "Kelenteng" }],
-  transportasi: [
-    { slug: "spbu", nama: "SPBU" },
-    { slug: "terminal-bus", nama: "Terminal Bus" },
-  ],
-  jasa: [
-    { slug: "bengkel", nama: "Bengkel" },
-    { slug: "laundry", nama: "Binatu" },
-    { slug: "servis-elektronik", nama: "Servis elektronik" },
-    { slug: "pijat-refleksi", nama: "Pijat dan Refleksi" },
-    { slug: "pijat-panggilan", nama: "Pijat Panggilan" },
-    { slug: "salon-barbershop", nama: "Salon dan Pangkas Rambut" },
-    { slug: "percetakan", nama: "Fotokopi dan Percetakan" },
-  ],
-  akomodasi: [{ slug: "kos", nama: "Kos" }],
-};
-
 /** Kategori tampilan ke kategori datanya. Kunci data yang bukan kunci tampilan berdiri sendiri. */
 const sumberKategori = (k: string): string[] => DAFTAR_KATEGORI.find((d) => d.kategori === k)?.sumber ?? [k];
 
 export function tempatDiKategori(k: string): Place[] {
   const sumber = sumberKategori(k);
-  // Tempat bertanda Rekomendasi lebih dulu, lalu menurut abjad.
-  const rek = (p: Place) => (p.atribut.rekomendasi === true ? 0 : 1);
+  // Tempat bertanda Rekomendasi lebih dulu, lalu menurut abjad. Yang namanya hanya "Batam" atau "Toko" paling akhir.
+  const rek = (p: Place) => (namaUmum(p.nama) ? 2 : p.atribut.rekomendasi === true ? 0 : 1);
   return TEMPAT.filter((p) => sumber.includes(p.kategori)).sort((a, b) => rek(a) - rek(b) || a.nama.localeCompare(b.nama, "id"));
 }
 
-/** Jenis yang sama bagi warga tampil sebagai satu saringan. Tipe rinci tetap ada di data dan di baris tempat. */
-export const subTampil = (sub: string | null): string => {
-  const s = sub ?? "lainnya";
-  if (/^(rs|rsia)_/.test(s)) return "rumah_sakit";
-  if (/^puskesmas_/.test(s)) return "puskesmas";
-  if (s === "dukcapil") return "disdukcapil";
-  return s;
-};
+/** Jenis tampilan satu tempat (features/direktori/jenis.ts): "Service AC" menjadi "Servis AC dan Elektronik". */
+export const jenisTempat = (p: Pick<Place, "kategori" | "subkategori">) => kelompokJenis(kunciTampil(p.kategori), p.subkategori);
+
+/**
+ * Jenis yang ditulis di samping nama tempat. Nama jenis dari Google diterjemahkan mesin dan banyak yang janggal ("Pusat
+ * Saran Konsumen", "Toko Kelontong Italia"), jadi yang dipakai hanya yang ejaannya sudah diperiksa di LABEL_SUB, selebihnya
+ * nama kelompoknya. Kosong bila jenisnya tidak jelas.
+ */
+export function labelJenis(p: Pick<Place, "kategori" | "subkategori" | "atribut">): string {
+  if (!p.subkategori || p.subkategori === LAINNYA) return "";
+  if (!adalahTerbuka(p) || Object.hasOwn(LABEL_SUB, p.subkategori)) return labelSub(p.subkategori);
+  const j = jenisTempat(p);
+  return j.id === LAINNYA ? "" : j.nama;
+}
+
+/** Judul daftar tempat serupa di halaman tempat: "Apotek Lainnya". */
+export function judulSejenis(p: Place): string {
+  const j = jenisTempat(p);
+  return j.id === LAINNYA ? "Tempat Serupa" : `${j.nama} Lainnya`;
+}
+
+/** Halaman daftar untuk satu jenis. Jenis yang tidak punya halaman sendiri menuju kategorinya. */
+export function tautanJenis(kategori: string, sub: string): string {
+  const k = kunciTampil(kategori);
+  const j = kelompokJenis(k, sub);
+  return `/info/direktori/${slugKategori(k)}${j.id === LAINNYA ? "" : `/${slugSub(j.id)}`}`;
+}
 
 /** Tempat sejenis yang punya halaman sendiri, yang sekecamatan lebih dulu. */
 export function tempatSejenis(p: Place, jumlah: number): Place[] {
-  return TEMPAT.filter((x) => x.id !== p.id && x.kategori === p.kategori && subTampil(x.subkategori) === subTampil(p.subkategori) && punyaHalaman(x))
+  const jenis = jenisTempat(p).id;
+  return TEMPAT.filter((x) => x.id !== p.id && x.kategori === p.kategori && jenisTempat(x).id === jenis && punyaHalaman(x))
     .sort((a, b) => Number(b.kecamatan === p.kecamatan) - Number(a.kecamatan === p.kecamatan) || a.nama.localeCompare(b.nama, "id"))
     .slice(0, jumlah);
 }
 
-export function subDiKategori(k: string): { sub: string; jumlah: number }[] {
-  const sumber = sumberKategori(k);
-  const hitung = new Map<string, number>();
-  for (const p of TEMPAT) {
-    if (sumber.includes(p.kategori)) hitung.set(subTampil(p.subkategori), (hitung.get(subTampil(p.subkategori)) ?? 0) + 1);
+export type Jenis = { id: string; nama: string; jumlah: number; gambar?: string };
+
+/** Datanya tetap sepanjang server berjalan, jadi hitungan per kategori cukup sekali. */
+function sekali<T>(hitung: (k: string) => T): (k: string) => T {
+  const simpanan = new Map<string, T>();
+  return (k) => {
+    if (!simpanan.has(k)) simpanan.set(k, hitung(k));
+    return simpanan.get(k) as T;
+  };
+}
+
+/** Saringan jenis di satu kategori: yang terbanyak lebih dulu, Lainnya di akhir. Kosong bila kategorinya tidak dibagi. */
+export const jenisDiKategori = sekali((k): Jenis[] => {
+  if (!punyaJenis(k)) return [];
+  const hitung = new Map<string, Jenis>();
+  for (const p of tempatDiKategori(k)) {
+    const j = jenisTempat(p);
+    const ada = hitung.get(j.id);
+    if (ada) ada.jumlah += 1;
+    else hitung.set(j.id, { ...j, jumlah: 1, gambar: gambarJenis(k, j.id) });
   }
-  return [...hitung.entries()].map(([sub, jumlah]) => ({ sub, jumlah })).sort((a, b) => b.jumlah - a.jumlah);
+  return [...hitung.values()].sort((a, b) => Number(a.id === LAINNYA) - Number(b.id === LAINNYA) || b.jumlah - a.jumlah);
+});
+
+/** Semua jenis rinci yang pernah punya alamat di satu kategori, termasuk sebelum datanya dikoreksi. */
+const subDiKategori = sekali((k) => {
+  const sumber = sumberKategori(k);
+  const mentah = SUB_MENTAH.filter((t) => sumber.includes(t.kategori)).map((t) => t.sub);
+  const kini = tempatDiKategori(k).map((p) => p.subkategori ?? "");
+  return new Set([...anggotaJenis(k), ...kini, ...mentah].map((s) => s.replace(/-/g, "_")).filter(Boolean));
+});
+
+/**
+ * Alamat jenis di halaman kategori. Alamat lama yang jenisnya sudah digabung dialihkan ke halaman gabungannya, dan yang
+ * kini masuk Lainnya dialihkan ke kategorinya.
+ */
+export function bacaJenis(k: string, slug: string): { jenis: Jenis } | { alih: string } | null {
+  const sub = slug.replace(/-/g, "_");
+  const isi = jenisDiKategori(k);
+  const jenis = isi.find((j) => j.id === sub);
+  if (jenis) return { jenis };
+  const gabungan = isi.find((j) => j.id === kelompokJenis(k, sub).id && j.id !== LAINNYA);
+  if (gabungan) return { alih: slugSub(gabungan.id) };
+  return subDiKategori(k).has(sub) ? { alih: "" } : null;
+}
+
+/**
+ * Alamat jenis lama yang dialihkan. Semuanya dibuat saat membangun situs: pengalihan yang baru dibuat Next saat
+ * pertama kali dibuka mengirim alamat tujuannya dua kali, dan peramban mendarat di halaman 404.
+ */
+export function alamatJenisLama(): { kategori: string; sub: string }[] {
+  const alamat = new Map<string, { kategori: string; sub: string }>();
+  const catat = (kategori: string, sub: string) => alamat.set(`${kategori}/${sub}`, { kategori, sub });
+  for (const k of DAFTAR_KATEGORI) {
+    const subs = [...subDiKategori(k.kategori), ...jenisDiKategori(k.kategori).map((j) => j.id)].map(slugSub);
+    for (const s of subs) {
+      const isi = bacaJenis(k.kategori, s);
+      if (isi && "alih" in isi) catat(slugKategori(k.kategori), s);
+      for (const lama of SLUG_KATEGORI_LAMA) if (SLUG_LAMA[lama] === slugKategori(k.kategori)) catat(lama, s);
+    }
+  }
+  return [...alamat.values()];
 }
 
 // Catatan di places.json sebagian besar catatan kerja penyusun ("seed", "laporan", "jangan tampilkan"),
@@ -699,7 +801,7 @@ export function barisIndeks(p: Place) {
     /** Kategori tampilan, bukan kategori data. */
     k: kunciTampil(p.kategori),
     s: p.subkategori,
-    sl: labelSub(p.subkategori),
+    sl: labelJenis(p),
     c: p.kecamatan,
     l: p.kelurahan,
     /** Jam mentah, untuk menghitung "Buka Sekarang". */
@@ -717,6 +819,58 @@ export function barisIndeks(p: Place) {
   };
 }
 export type BarisIndeks = ReturnType<typeof barisIndeks>;
+
+/** Satu baris di halaman kategori. Kunci yang kosong tidak ditulis supaya berkasnya kecil. */
+export type BarisTempat = {
+  id: string;
+  /** nama yang sudah diringkas */
+  n: string;
+  /** jenis, lokasi, dan catatan, sudah disambung titik tengah */
+  m: string;
+  /** jenis tampilan (features/direktori/jenis.ts) */
+  g: string;
+  c?: string;
+  /** jam buka atau IGD 24 Jam */
+  s?: string;
+  igd?: 1;
+  tel?: string;
+  /** tidak punya halaman sendiri */
+  h0?: 1;
+  /** kata lain untuk mencarinya */
+  a?: string;
+  y?: number;
+  x?: number;
+  /** titiknya perkiraan */
+  p?: 1;
+};
+
+export function barisTempat(p: Place): BarisTempat {
+  const catatan = labelTempat(p).map((l) => l.teks);
+  const telepon = kontakPublik(p).find((k) => k.label === "Telepon" && k.href);
+  const status = statusBaris(p);
+  const alt = [...p.nama_alternatif, namaRingkas(p.nama) === p.nama ? "" : p.nama].filter(Boolean).join(" ");
+  return {
+    id: p.id,
+    n: namaRingkas(p.nama),
+    m: [labelJenis(p), lokasiTeks(p), ...catatan].filter(Boolean).join(" · "),
+    g: jenisTempat(p).id,
+    ...(p.kecamatan ? { c: p.kecamatan } : {}),
+    ...(status ? { s: status } : {}),
+    ...(p.atribut.igd_24jam === true ? { igd: 1 as const } : {}),
+    ...(telepon ? { tel: telepon.teks } : {}),
+    ...(punyaHalaman(p) ? {} : { h0: 1 as const }),
+    ...(alt ? { a: alt } : {}),
+    ...(punyaTitik(p) ? { y: bulat(p.lat as number), x: bulat(p.lng as number) } : {}),
+    ...(punyaTitik(p) && p.status_koordinat !== "terverifikasi" ? { p: 1 as const } : {}),
+  };
+}
+
+const bulat = (n: number) => Math.round(n * 1e5) / 1e5;
+
+/** Isi halaman kategori: Rekomendasi lebih dulu, lalu IGD 24 jam, lalu abjad. */
+export const barisKategori = sekali((k): BarisTempat[] =>
+  [...tempatDiKategori(k)].sort((a, b) => Number(b.atribut.igd_24jam === true) - Number(a.atribut.igd_24jam === true)).map(barisTempat),
+);
 
 export type Pin = {
   id: string;
@@ -753,7 +907,7 @@ export function daftarPin(sumber: Place[] = TEMPAT): Pin[] {
       id: p.id,
       nama: p.nama,
       k: p.kategori,
-      sl: labelSub(p.subkategori),
+      sl: labelJenis(p),
       s: p.subkategori,
       lat: p.lat as number,
       lng: p.lng as number,

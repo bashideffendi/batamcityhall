@@ -193,6 +193,13 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 > 53. **Daftar panjang dilipat atau dicicil.** Lebih dari sekitar 30 baris: kelompok yang bisa dibuka, atau 24 per 24 dengan tombol "Tampilkan N Tempat Lagi". Saringan tetap mencari di seluruh daftar.
 > 54. **Isi yang datang belakangan diberi tempat sejak awal** (`.bch-tunggu`) supaya halaman tidak meloncat. Pergeseran tata letak dijaga di bawah 0,1.
 > 55. **Bidang sentuh paling kecil 44 px** untuk tombol. Tautan kecil diperlebar tanpa mengubah tampilannya.
+> 56. **Halaman kategori direktori** (pemilik 1 Januari 2027: "mending audit dan percantik halaman ini, masa ada blok rumah"). Menang atas 3.8 dan 4.6 bila bertentangan.
+>     - **Jenis tempat digabung** menjadi paling banyak 16 per kategori di `features/direktori/jenis.ts`. Jenis baru dari data masuk ke kelompok yang ada; yang tidak jelas masuk Lainnya, selalu paling akhir. Nama jenis tidak pernah memuat alamat atau terjemahan mentah dari Google Maps.
+>     - **Kategori yang keliru** dicatat satu per satu di `data/koreksi-tempat-google.json`, bukan diubah di data mentahnya. Kantor yang tercatat dua kali tampil sekali (`ganda`), dan alamat lamanya dialihkan.
+>     - **Ubin jenis** berupa kisi yang selalu penuh sampai tepi (`features/direktori/susun-ubin.ts`). Di ponsel tampil lima ubin, sisanya di balik tombol "N Jenis Lain".
+>     - **Kotak cari dan kecamatan** di samping judul, berlaku bersama jenis, dan ikut tertulis di alamat halaman supaya bisa dibagikan. Peta mengikuti saringan. Di ponsel daftar dan peta bergantian lewat tombol.
+>     - **Nama yang hanya berisi kawasan atau jenis** ("Batam", "Toko") ditaruh paling akhir.
+>     - **Ikon jenis** dibuat Codex dan dipasang serentak satu kategori: berkasnya `public/grafis/jenis/{kategori}/{jenis}.webp`, lalu kategorinya ditambahkan ke `KATEGORI_BERIKON`.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -1010,9 +1017,11 @@ Keterangan kategori hanya menyebut jenis tempat yang benar-benar ada di data. Bi
 - Remah roti: Informasi Warga / Direktori / {Kategori}
 - Judul: {Kategori} (kaidah judul), dengan ikon kategori di sampingnya
 - Lede: {keterangan kategori} di Batam. Ada {45} tempat di kategori ini.
-- Saringan: Semua {45} · {jenis} {jumlah} · … · Kecamatan · {saringan khusus, misalnya IGD 24 jam}
-- Bila hanya sebagian tempat punya titik: "Baru {1} dari {45} tempat di kategori ini yang punya titik di peta. Titik lainnya menyusul setelah lokasinya diperiksa."
-- Tombol di bawah daftar: [Tampilkan {33} tempat lagi]
+- Halaman satu jenis: judulnya nama jenis, ledenya "Ada {45} tempat di Batam."
+- Kotak cari "Cari di {Kategori}" · Semua Kecamatan · {saringan khusus, misalnya IGD 24 Jam}, lalu ubin Semua {45} · {jenis} {jumlah} · …
+- Tidak ada hasil: "Tidak ada yang cocok." diikuti tautan ke pencarian yang lebih luas dan tombol [Hapus Saringan]
+- Bila hanya sebagian tempat punya titik: "Baru {1} dari {45} tempat punya titik di peta."
+- Tombol di bawah daftar: [Tampilkan {48} Tempat Lagi]
 
 **Baris tempat di daftar:** {nama} · {jenis} · {kelurahan}, {kecamatan} · {Buka sekarang | IGD 24 jam | jam buka}
 
@@ -1382,7 +1391,7 @@ Rumah sakit tipe C · Belian, Batam Kota
 - Menurut kecamatan: empat kolom.
 
 **Kategori** (contoh: `kategori-kesehatan.html`)
-- Remah roti, ikon kategori 76 px di samping H1, paragraf pembuka, baris saringan dengan jumlah per jenis.
+- Remah roti, ikon kategori 76 px di samping H1, paragraf pembuka, kotak cari dan kecamatan di kanan, lalu ubin jenis berjumlah selebar halaman.
 - Daftar baris tempat (7 kolom) dan peta (5 kolom) yang menempel saat menggulir.
 
 **Detail tempat** (contoh: `detail-makan.html`)

@@ -79,7 +79,6 @@ const nextConfig: NextConfig = {
       { source: "/info/direktori/kesehatan/rs-:tipe", destination: "/info/direktori/kesehatan/rumah-sakit", permanent: true },
       { source: "/info/direktori/kesehatan/rsia-:tipe", destination: "/info/direktori/kesehatan/rumah-sakit", permanent: true },
       { source: "/info/direktori/kesehatan/puskesmas-:tipe", destination: "/info/direktori/kesehatan/puskesmas", permanent: true },
-      { source: "/info/direktori/pemerintahan/dukcapil", destination: "/info/direktori/pemerintahan/disdukcapil", permanent: true },
       // Rombak menu situs (5 Nov 2026).
       { source: "/cuaca/cctv", destination: "/cctv", permanent: true },
       { source: "/langit-laut/peringatan", destination: "/cuaca/peringatan", permanent: true },

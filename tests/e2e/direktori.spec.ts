@@ -2,10 +2,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import tempat from "../../data/places.json" with { type: "json" };
 import stats from "../../data/places_stats.json" with { type: "json" };
+import koreksi from "../../data/koreksi-tempat-google.json" with { type: "json" };
 import terbuka from "../../data/tempat-google.json" with { type: "json" };
 
 // Statistik hanya menghitung data kurasi; tempat dari data Google Maps pemilik ditambahkan (11 Nov 2026).
-const TERBUKA = terbuka.tempat as { kategori: string; kecamatan: string }[];
+// Kategori yang keliru sudah dikoreksi, dan kantor yang tercatat dua kali dihitung sekali (1 Jan 2027).
+const KOREKSI = new Map((koreksi as { id: string; kategori?: string; ganda?: string }[]).map((k) => [k.id, k]));
+const TERBUKA = (terbuka.tempat as { id: string; kategori: string; kecamatan: string }[])
+  .filter((t) => !KOREKSI.get(t.id)?.ganda)
+  .map((t) => ({ ...t, kategori: KOREKSI.get(t.id)?.kategori ?? t.kategori }));
 const TOTAL = stats.total_tempat + TERBUKA.length;
 const PER = (k: string) => (stats.per_kategori as Record<string, number>)[k] + TERBUKA.filter((t) => t.kategori === k).length;
 const PER_KEC = (k: string) =>
@@ -125,18 +130,21 @@ test.describe("direktori", () => {
     await expect(page.locator(".bch-lede")).toHaveText(
       `Polisi, pemadam kebakaran, dan SAR di Batam. Ada ${PER("keamanan_darurat")} tempat.`,
     );
-    const saring = page.getByRole("navigation", { name: "Saringan" });
+    const saring = page.getByRole("navigation", { name: "Jenis" });
     await expect(saring.getByRole("link").first()).toContainText("Semua");
-    await expect(page.locator("#isi")).toContainText("Kecamatan");
+    await expect(page.getByLabel("Kecamatan")).toBeVisible();
   });
 
   test("daftar panjang dibuka bertahap", async ({ page }) => {
     await page.goto("/info/direktori/kesehatan");
     const baris = page.locator("#isi article.bch-baris");
-    await expect(baris).toHaveCount(12);
-    // Dibuka 40 per klik (DaftarBertahap).
-    await page.getByRole("button", { name: /^Tampilkan 40 Tempat Lagi$/ }).click();
-    await expect(baris).toHaveCount(Math.min(52, PER("kesehatan")));
+    await expect(baris).toHaveCount(24);
+    await page.getByRole("button", { name: /^Tampilkan 48 Tempat Lagi$/ }).click();
+    await expect(baris).toHaveCount(72);
+    // Daftar pendek tampil semua.
+    await page.goto("/info/direktori/landmark");
+    await expect(baris).toHaveCount(PER("landmark"));
+    await expect(page.getByRole("button", { name: /^Tampilkan/ })).toHaveCount(0);
   });
 
   test("kategori gabungan: slug lama dialihkan", async ({ page }) => {
@@ -144,18 +152,94 @@ test.describe("direktori", () => {
     await expect(page).toHaveURL(/\/info\/direktori\/pemerintahan$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kantor dan Layanan Publik");
     await page.goto("/info/direktori/layanan-publik/bpjs-kes");
-    await expect(page).toHaveURL(/\/info\/direktori\/pemerintahan\/bpjs-kes$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("BPJS Kesehatan");
+    await expect(page).toHaveURL(/\/info\/direktori\/pemerintahan\/bpjs$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("BPJS");
   });
 
-  test("jenis tanpa data tidak ditautkan, halamannya memakai kalimat kategori kosong", async ({ page }) => {
-    await page.goto("/info/direktori/kesehatan");
-    await expect(page.getByRole("link", { name: /Dokter anak/ })).toHaveCount(0);
-    await page.goto("/info/direktori/kesehatan/dokter-anak");
-    await expect(page.locator(".bch-lede")).toContainText(
-      "Belum ada tempat di kategori ini.",
-    );
-    await expect(page.locator(".bch-lede").getByRole("link", { name: "Kirim Usulan" })).toHaveAttribute("href", "/koreksi");
+  test("alamat jenis lama dialihkan ke jenis gabungannya", async ({ page }) => {
+    for (const [lama, baru] of [
+      ["kesehatan/dokter-anak", "kesehatan/dokter"],
+      ["kesehatan/dokter-gigi", "kesehatan/klinik-gigi"],
+      ["jasa/kontraktor-hvac", "jasa/servis-elektronik"],
+      ["jasa/warnet", "jasa"],
+    ]) {
+      await page.goto(`/info/direktori/${lama}`);
+      expect(new URL(page.url()).pathname, lama).toBe(`/info/direktori/${baru}`);
+    }
+    expect((await page.goto("/info/direktori/jasa/tidak-ada"))?.status()).toBe(404);
+  });
+
+  test("pengalihan mengirim satu alamat tujuan sejak dibuka pertama kali", async ({ request }) => {
+    for (const a of [
+      "direktori/jasa/warnet",
+      "direktori/jasa/kontraktor-hvac",
+      "direktori/kesehatan/rs-tipe-b",
+      "direktori/layanan-publik",
+      "direktori/layanan-publik/bpjs-kes",
+      "tempat/gm-d79fb9cb2c",
+      "tempat/gm-6f6089e7f4",
+    ]) {
+      const r = await request.get(`/info/${a}`, { maxRedirects: 0 });
+      expect(r.status(), a).toBe(308);
+      expect(r.headersArray().filter((h) => h.name.toLowerCase() === "location"), a).toHaveLength(1);
+    }
+  });
+
+  test("jenis usaha sedikit, jelas, dan tidak ada alamat di antaranya", async ({ page }) => {
+    await page.goto("/info/direktori/jasa");
+    const nama = await page.getByRole("navigation", { name: "Jenis" }).locator("a .nama").allInnerTexts();
+    const semua = await page.getByRole("navigation", { name: "Jenis" }).locator("a .nama").evaluateAll((e) => e.map((x) => x.textContent ?? ""));
+    expect(semua.length).toBeLessThanOrEqual(17);
+    expect(semua).toContain("Bengkel dan Cuci Kendaraan");
+    for (const n of [...nama, ...semua]) expect(n).not.toMatch(/\d|blok|komp/i);
+  });
+
+  test("cari, kecamatan, dan jenis bekerja bersama, dan bisa dibagikan lewat alamatnya", async ({ page }) => {
+    await page.goto("/info/direktori/jasa");
+    const jumlah = page.locator("[data-jumlah-kategori]");
+    const angka = async () => Number(await jumlah.getAttribute("data-jumlah-kategori"));
+    await expect(page.getByRole("button", { name: /^Tampilkan/ })).toBeEnabled();
+    const semua = await angka();
+    await page.getByLabel("Kecamatan").selectOption("Nongsa");
+    await expect(page).toHaveURL(/\?kecamatan=Nongsa$/);
+    await expect.poll(angka).toBeLessThan(semua);
+    const nongsa = await angka();
+    await page.getByRole("navigation", { name: "Jenis" }).getByRole("link", { name: /^Bengkel/ }).click();
+    await expect(page).toHaveURL(/\/jasa\/bengkel\?kecamatan=Nongsa$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bengkel dan Cuci Kendaraan");
+    await expect.poll(angka).toBeLessThan(nongsa);
+    await expect(page.locator("#isi article.bch-baris .meta").first()).toContainText("Nongsa");
+
+    await page.getByLabel("Cari di Jasa").fill("zzzzzz");
+    await expect(page.getByText("Tidak ada yang cocok.")).toBeVisible();
+    await page.getByRole("button", { name: "Hapus Saringan" }).click();
+    await expect(page).toHaveURL(/\/jasa\/bengkel$/);
+    await expect.poll(angka).toBeGreaterThan(nongsa);
+
+    await page.goto("/info/direktori/jasa?q=ahass&kecamatan=Batam+Kota");
+    await expect(page.getByLabel("Cari di Jasa")).toHaveValue("ahass");
+    await expect(page.locator("#isi article.bch-baris h3").first()).toContainText(/ahass/i);
+    await expect.poll(angka).toBeLessThan(40);
+  });
+
+  test("ponsel: jenis diringkas, dan peta baru dimuat saat dipilih", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/info/direktori/jasa");
+    const jenis = page.getByRole("navigation", { name: "Jenis" });
+    await expect(jenis.getByRole("link").filter({ visible: true })).toHaveCount(5);
+    await jenis.getByRole("button", { name: /Jenis Lain$/ }).click();
+    await expect(jenis.getByRole("link").filter({ visible: true })).toHaveCount(17);
+    await expect(page.locator(".maplibregl-canvas")).toHaveCount(0);
+    await page.getByRole("button", { name: "Peta", exact: true }).click();
+    await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+    await expect(page.locator("#isi article.bch-baris").first()).toBeHidden();
+    await page.getByRole("button", { name: "Daftar", exact: true }).click();
+    await expect(page.locator("#isi article.bch-baris").first()).toBeVisible();
+  });
+
+  test("kantor yang dulu tercatat dua kali menuju satu halaman", async ({ page }) => {
+    await page.goto("/info/tempat/gm-6f6089e7f4");
+    await expect(page).toHaveURL(/\/info\/tempat\/pkm-batuaji$/);
   });
 
   test("angka pembanding tampil tanpa sumber", async ({ page }) => {
@@ -164,12 +248,8 @@ test.describe("direktori", () => {
     await expect(page.locator(".bch-kelengkapan")).not.toContainText("Sumber");
   });
 
-  test("subkategori kosong menampilkan daftar OSM terpisah, tanpa tautan sumber", async ({ page }) => {
-    await page.goto("/info/direktori/kesehatan");
-    // Dokter Umum kini berisi data Google; Dokter Gigi masih kosong dan punya daftar OpenStreetMap.
-    await page.getByRole("link", { name: /Dokter Gigi/ }).click();
-    await expect(page).toHaveURL(/\/kesehatan\/dokter-gigi$/);
-    await expect(page.locator(".bch-lede")).toContainText("Belum ada tempat di kategori ini");
+  test("nama dari OpenStreetMap yang belum ada di direktori ditulis terpisah, tanpa tautan", async ({ page }) => {
+    await page.goto("/info/direktori/kesehatan/klinik");
     const osm = page.locator("[data-daftar-osm]");
     await expect(osm).toContainText("OpenStreetMap");
     await expect(osm).toContainText("di luar hitungan direktori");
@@ -532,7 +612,8 @@ test.describe("aksesibilitas", () => {
       "/info",
       "/info/direktori",
       "/info/direktori/pertanahan-hukum",
-      "/info/direktori/kesehatan/dokter-gigi",
+      "/info/direktori/jasa",
+      "/info/direktori/kesehatan/klinik-gigi",
       "/info/tempat/mpp-batam",
       "/info/kecamatan/galang",
       "/info/darurat",
@@ -555,7 +636,7 @@ test.describe("aksesibilitas", () => {
 
   test("tidak ada scroll horizontal di HP", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
-    for (const h of ["/info/direktori", "/info/urusan-tanah", "/info/darurat", "/info/tempat/mpp-batam"]) {
+    for (const h of ["/info/direktori", "/info/direktori/jasa", "/info/direktori/kesehatan", "/info/urusan-tanah", "/info/darurat", "/info/tempat/mpp-batam"]) {
       await page.goto(h);
       const lebih = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(lebih, h).toBeLessThanOrEqual(0);

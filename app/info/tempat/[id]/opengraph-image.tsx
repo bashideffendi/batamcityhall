@@ -1,7 +1,7 @@
 import {
   adalahTerbuka,
   kunciTampil,
-  labelSub,
+  labelJenis,
   lokasiTeks,
   punyaHalaman,
   TEMPAT,
@@ -50,7 +50,7 @@ const ikonTempat = (p: Place) =>
 export default async function Gambar({ params }: { params: Promise<{ id: string }> }) {
   const p = tempatPerId.get((await params).id);
   return kartuBagikan({
-    kicker: p ? [labelSub(p.subkategori), lokasiTeks(p)].filter(Boolean).join(" · ") : "Direktori Batam",
+    kicker: p ? [labelJenis(p), lokasiTeks(p)].filter(Boolean).join(" · ") : "Direktori Batam",
     judul: p?.nama ?? SITE_NAME,
     gambar: `/grafis/komik/${p ? ikonTempat(p) : "penanda"}.webp`,
     posisi: "ikon",
