@@ -2,7 +2,7 @@
 
 ## 2027-01-01 · Halaman kategori direktori dirapikan
 
-Permintaan pemilik ("mending audit dan percantik halaman ini, masa ada blok rumah"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 56.
+Permintaan pemilik ("mending audit dan percantik halaman ini, masa ada blok rumah"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 56.
 
 - **Jenis tempat digabung.** Jasa dari 122 jenis menjadi 16, Belanja dari 176 menjadi 16, Pendidikan dari 74 menjadi 13. Alamat seperti "Blok C10 No 4" dan terjemahan janggal tidak tampil lagi. Alamat halaman jenis yang lama dialihkan ke gabungannya.
 - **76 tempat dihapus dari data** karena berisi rumah pribadi, alamat tanpa nama usaha, atau nama yang tidak bisa dikenali. Id-nya di `data/tempat-google-dibuang.json` supaya tidak ikut lagi saat impor berikutnya.
@@ -17,7 +17,7 @@ Permintaan pemilik ("mending audit dan percantik halaman ini, masa ada blok ruma
 
 ## 2027-01-01 · Peta Cari Tempat di Batam lebih mudah dipakai
 
-Permintaan pemilik ("ux disini ga enak banget", "petanya ga bisa lebih di-zoom", "kasih banyak opsi pilihan petanya satelit"). Belum ditayangkan. Aturannya di PEDOMAN 5.2 dan 5.3.
+Permintaan pemilik ("ux disini ga enak banget", "petanya ga bisa lebih di-zoom", "kasih banyak opsi pilihan petanya satelit"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN 5.2 dan 5.3.
 
 - **Jenis tempat** dipilih lewat sebaris tombol di atas peta, menggantikan panel centang yang menutupi peta. Rincian jenis muncul di kiri atas peta.
 - **Hujan, Gelombang, dan CCTV** menjadi tombol yang selalu terlihat di bawah peta.
