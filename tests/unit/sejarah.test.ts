@@ -182,6 +182,12 @@ describe("label gambar", () => {
     const html = renderToStaticMarkup(createElement(Fragment, null, ...Object.values(GAMBAR_BABAK).map((g) => g.isi)));
     expect(html + JSON.stringify(BABAK)).not.toMatch(/mewakili|dari dekat|diperbesar|berskala/i);
   });
+
+  it("adegan ilustrasi tidak diceritakan seperti kejadian nyata", () => {
+    const ket = BABAK.find((b) => b.id === "pabrik-bata")?.gambar;
+    expect(ket).toMatch(/Ilustrasi: Istimewa$/);
+    expect(ket).not.toMatch(/pekerja|ayam|terakhir|menaruh|memegang/i);
+  });
 });
 
 describe("asal nama dan bacaan", () => {

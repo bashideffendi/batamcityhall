@@ -36,8 +36,11 @@ export const BABAK: Babak[] = [
     waktu: "Sekitar 1896 sampai 1901",
     judul: "Bata dari Batam Dikirim ke Singapura",
     teks: "Jauh sebelum ada kawasan industri, Batam sudah punya pabrik bata. Raja Ali Kelana mengelolanya bersama pengusaha Singapura, Ong Sam Leong. Ada yang menulis pabrik itu berdiri pada 1896, ada yang menulis 1901. Produksinya disebut 30.000 bata per hari, sebagian dikirim ke Singapura. Pada 2021 satu cerobongnya masih berdiri di Tanjung Uncang.",
-    gambar: "Bata terakhir dari 30.000 bata yang disebut dibuat dalam sehari.",
-    rujukan: ["Dinas Kebudayaan dan Pariwisata Kota Batam, survei cerobong Batam Brick Works, 12 Maret 2021"],
+    gambar: "Batanya dicap BATAM dan dua kali meraih medali perunggu, di Penang dan Hanoi. Ilustrasi: Istimewa",
+    rujukan: [
+      "Dinas Kebudayaan dan Pariwisata Kota Batam, survei cerobong Batam Brick Works, 12 Maret 2021",
+      "Rojak Librarian, penelusuran tentang Batam Brick Works, Februari 2018",
+    ],
     baca: [],
   },
   {
