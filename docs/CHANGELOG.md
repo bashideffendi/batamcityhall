@@ -2,7 +2,7 @@
 
 ## 2027-01-01 · Berita Barelang Bridge Festival
 
-- Berita singkat tentang festival di Nipah Island Resort, Jembatan 2 Barelang, yang dijadwalkan sampai Sabtu, 2 Januari 2027. Faktanya dari keterangan Pemko dan DPRD Batam, cuacanya dari BMKG untuk Pulau Setokok.
+- Berita singkat tentang festival di Nipah Island Resort, Jembatan 2 Barelang, yang dijadwalkan sampai Sabtu, 2 Januari 2027. Faktanya dari keterangan Pemko dan DPRD Batam, cuacanya dari BMKG untuk Pulau Setokok. Foto pembukaannya dari Humas Diskominfo Pemko Batam, dipasang di badan berita atas permintaan pemilik.
 
 ## 2027-01-01 · Gambar Sejarah Batam, peta Koridor 7, dan kutipan lama
 
