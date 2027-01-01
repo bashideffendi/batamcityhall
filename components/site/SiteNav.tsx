@@ -78,8 +78,8 @@ function Submenu({ path }: { path: string }) {
 }
 
 /**
- * Kepala situs, sama di semua halaman (rekonstruksi 30 Des 2026): baris info kota, lalu logo, menu rubrik, cari, dan
- * tema. Saat digulir baris info dan menu rubrik sama-sama menempel. Di bawah 1024 px logo di atas menu dan ikut tergulir;
+ * Kepala situs, sama di semua halaman (rekonstruksi 30 Des 2026): baris info kota, lalu logo, menu rubrik, tombol Kirim
+ * Tulisan (pemilik 1 Jan 2027), cari, dan tema. Saat digulir baris info dan menu rubrik sama-sama menempel. Di bawah 1024 px logo di atas menu dan ikut tergulir;
  * di layar lebar logo dan menu satu baris. Tidak ada tombol burger (pemilik 12 Nov 2026).
  */
 export default function SiteNav() {
@@ -121,6 +121,15 @@ export default function SiteNav() {
             <MenuBagian path={path} />
           </div>
           <div className="bch-nav-tools">
+            <Link
+              href="/kirim-tulisan"
+              prefetch={false}
+              className="bch-kirim"
+              aria-current={path === "/kirim-tulisan" ? "page" : undefined}
+            >
+              <span className="panjang">Kirim Tulisan</span>
+              <span className="pendek">Tulis</span>
+            </Link>
             <Link href="/cari" prefetch={false} className="bch-icon-btn" aria-label="Cari">
               <Icon d={CARI} />
             </Link>

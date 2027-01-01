@@ -1,0 +1,98 @@
+/* Kirim Tulisan. Sebelas rubrik dengan Opini selebar dua kolom mengisi 12 petak: penuh di 2, 3, dan 4 kolom. */
+.kt-kepala {
+  display: grid;
+  gap: var(--sp-5);
+}
+.kt-kepala .bch-lede {
+  margin-bottom: 0;
+}
+.kt-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin: 0;
+}
+.kt-tombol .bch-btn {
+  flex: 1 1 auto;
+}
+.kt > section {
+  margin-top: var(--sp-7);
+}
+.kt-rubrik {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--bch-ink);
+  border-radius: var(--radius-sm);
+  background: var(--bch-ink);
+  overflow: hidden;
+}
+.kt-rubrik > li {
+  padding: 14px;
+  background: var(--bch-paper);
+}
+.kt-rubrik > li:first-child {
+  grid-column: span 2;
+}
+.kt-rubrik b {
+  display: block;
+  font: 700 1.0625rem/1.3 var(--bch-font-display);
+}
+.kt-rubrik span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--bch-ink-muted);
+}
+.kt-aturan {
+  display: grid;
+  gap: var(--sp-7) var(--sp-6);
+  margin-top: var(--sp-7);
+}
+.kt-aturan :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: langkah;
+}
+.kt-aturan li {
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--bch-rule);
+  line-height: 1.55;
+}
+.kt-aturan :is(ul, ol) > li:first-child {
+  padding-top: 0;
+}
+.kt-aturan ol > li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  counter-increment: langkah;
+}
+.kt-aturan ol > li::before {
+  content: counter(langkah);
+  font-weight: 800;
+}
+@media (min-width: 640px) {
+  .kt-tombol .bch-btn {
+    flex: none;
+  }
+  .kt-rubrik {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .kt-kepala {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .kt-rubrik {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kt-aturan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

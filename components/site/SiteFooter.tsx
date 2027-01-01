@@ -20,6 +20,7 @@ export default function SiteFooter() {
   const tentang = [
     { label: "Tentang", href: "/tentang" },
     { label: "Kolofon", href: "/kolofon" },
+    { label: "Kirim Tulisan", href: "/kirim-tulisan" },
     ...(KIRIMAN_AKTIF
       ? [
           { label: "Cara Berkontribusi", href: "/kontribusi" },

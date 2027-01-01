@@ -10,6 +10,8 @@ export const AKUN = {
   nama: "@barelang.co",
   instagram: "https://www.instagram.com/barelang.co/",
   threads: "https://www.threads.com/@barelang.co",
+  /** Langsung membuka kotak pesan Instagram. */
+  pesan: "https://ig.me/m/barelang.co",
 };
 export const SITE_TAGLINE = "Informasi Kota Batam";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

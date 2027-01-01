@@ -35,6 +35,10 @@ export default function HalamanRubrik({
           <Link href="/jurnal" prefetch={false}>
             Tulisan Terbaru
           </Link>
+          , dan tulisan warga diterima lewat{" "}
+          <Link href="/kirim-tulisan" prefetch={false}>
+            Kirim Tulisan
+          </Link>
           .
         </p>
       )}

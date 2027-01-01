@@ -67,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...baris(DATASET.map((d) => `/dataset/${d.slug}`), "monthly", 0.4),
     ...baris(["/tentang", "/kolofon", "/privasi", "/syarat", "/standar-redaksi", "/aksesibilitas"], "monthly", 0.3),
     ...baris(["/log-koreksi"], "weekly", 0.3),
+    ...baris(["/kirim-tulisan"], "monthly", 0.5),
     // Formulir warga hanya didaftarkan bila sudah aktif.
     ...baris(KIRIMAN_AKTIF ? ["/kontribusi", "/koreksi", "/tukang/rekomendasi"] : [], "monthly", 0.3),
   ];

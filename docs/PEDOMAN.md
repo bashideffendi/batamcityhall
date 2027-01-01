@@ -202,6 +202,7 @@ Versi 1.1 mengganti arah tampilan menjadi editorial dengan grafis Riso (bagian 4
 >     - **Rumah Sakit** hanya untuk tempat yang namanya menyebut rumah sakit. Bidan, klinik, dan posyandu punya jenis sendiri.
 >     - **Nama yang hanya berisi kawasan atau jenis** ("Batam", "Toko") ditaruh paling akhir.
 >     - **Ikon jenis** dibuat Codex dan dipasang serentak satu kategori: berkasnya `public/grafis/jenis/{kategori}/{jenis}.webp`, lalu kategorinya ditambahkan ke `KATEGORI_BERIKON`.
+> 57. **Kirim Tulisan** (pemilik 1 Januari 2027: "ada button kirim tulisan"). Tombolnya di kepala situs, sebelah kiri kotak cari, hitam, dan tidak boleh menempel ke logo (paling sedikit 12 px). Berita tidak menerima kiriman. Halamannya tidak meminta KTP, NPWP, atau nomor rekening, dan hanya menyebut saluran yang benar-benar dibaca redaksi. Naskah kiriman tetap diperiksa seperti tulisan sendiri sebelum terbit.
 
 > **Nama situs, 11 Nov 2026 (keputusan pemilik). Menang atas semua penyebutan Batam City Hall di pedoman ini.** Nama situs dan *wordmark* ditulis Barelang.co (`SITE_NAME` di `lib/site.ts`). Nama penulis redaksi: Redaksi Barelang.co. Logo tetap tanpa siluet Jembatan Barelang (lambang resmi Kota Batam memuatnya).
 
@@ -1145,6 +1146,11 @@ Keterangan kategori hanya menyebut jenis tempat yang benar-benar ada di data. Bi
 - Judul: Kirim Koreksi
 - Lede: Bantu kami memperbaiki data: tempat yang sudah tutup, pindah, berganti nomor, atau titik yang keliru di peta.
 - Formulir belum aktif: Formulir ini belum aktif.
+
+**Kirim Tulisan (/kirim-tulisan)**
+- Judul: Kirim Tulisan
+- Lede: Barelang.co menerima tulisan warga tentang Batam: pendapat, cerita, kenangan, dan pengetahuan tentang kota ini.
+- Tombol: Kirim lewat Instagram, Kirim lewat Threads. Di kepala situs: Kirim Tulisan, atau Tulis bila sempit
 
 **Cara Berkontribusi (/kontribusi)**
 - Judul: Cara Berkontribusi

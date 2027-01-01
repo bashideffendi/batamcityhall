@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 const HALAMAN = [
   ["/standar-redaksi", "Standar Redaksi"],
+  ["/kirim-tulisan", "Kirim Tulisan"],
   ["/log-koreksi", "Log Koreksi"],
   ["/aksesibilitas", "Aksesibilitas"],
 ] as const;
@@ -20,6 +21,33 @@ const ambilLd = async (page: Page) =>
       return (d["@graph"] ?? [d]) as Record<string, unknown>[];
     }),
   );
+
+test.describe("Kirim Tulisan", () => {
+  test("tombol di kepala situs membuka halamannya", async ({ page }) => {
+    await page.goto("/berita");
+    await page.getByRole("banner").getByRole("link", { name: /^(Kirim Tulisan|Tulis)$/ }).click();
+    await expect(page).toHaveURL(/\/kirim-tulisan$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Kirim Tulisan" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kirim lewat Instagram" })).toHaveAttribute("href", "https://ig.me/m/barelang.co");
+    // Berita ditulis redaksi sendiri, jadi tidak ada di daftar rubrik yang menerima tulisan.
+    await expect(page.locator(".kt-rubrik > li")).toHaveCount(11);
+    await expect(page.locator(".kt-rubrik b").filter({ hasText: /^Berita$/ })).toHaveCount(0);
+  });
+
+  for (const lebar of [320, 360, 390, 1024, 1120]) {
+    test(`tombolnya tidak menindih logo atau menu di lebar ${lebar}`, async ({ page }) => {
+      await page.setViewportSize({ width: lebar, height: 700 });
+      await page.goto("/berita");
+      const jarak = await page.evaluate(() => {
+        const kotak = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        const alat = kotak(".bch-nav-tools").left;
+        return { logo: alat - kotak(".bch-wordmark").right, lebih: document.documentElement.scrollWidth - innerWidth };
+      });
+      expect(jarak.logo).toBeGreaterThanOrEqual(12);
+      expect(jarak.lebih).toBeLessThanOrEqual(0);
+    });
+  }
+});
 
 test.describe("halaman kebijakan", () => {
   for (const [alamat, judul] of HALAMAN) {

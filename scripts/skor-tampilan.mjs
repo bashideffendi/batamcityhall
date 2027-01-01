@@ -79,6 +79,7 @@ export const HALAMAN = [
   ["/privasi", "Kebijakan Privasi"],
   ["/syarat", "Syarat Penggunaan"],
   ["/standar-redaksi", "Standar Redaksi"],
+  ["/kirim-tulisan", "Kirim Tulisan"],
   ["/log-koreksi", "Log Koreksi"],
   ["/aksesibilitas", "Aksesibilitas"],
   ["/dataset", "Dataset"],

@@ -100,6 +100,12 @@ export default async function Privasi() {
           </li>
         </ul>
 
+        <h2>Pengirim Tulisan</h2>
+        <ul>
+          <li>Nama dan kalimat tentang penulis tampil bersama tulisannya.</li>
+          <li>Kontaknya hanya dipakai untuk membahas tulisan itu dan tidak ditampilkan.</li>
+        </ul>
+
         <h2>Pelanggan Newsletter</h2>
         <ul>
           <li>Yang disimpan hanya alamat email dan tanggal berlangganan.</li>

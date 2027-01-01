@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2027-01-01 · Halaman Kirim Tulisan
+
+Permintaan pemilik ("kayaknya kita perlu bikin begini, ada button kirim tulisan", lalu "kerjakan kirim tulisan"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 57.
+
+- **Halaman `/kirim-tulisan`:** sebelas rubrik yang menerima tulisan, syarat, cara mengirim, dan yang terjadi setelah dikirim. Naskah dikirim lewat pesan Instagram atau Threads, karena domain ini belum punya alamat email.
+- **Tombol Kirim Tulisan di kepala situs,** di sebelah kotak cari. Di ponsel dan di layar 1024—1119 px labelnya Tulis. Di bawah 350 px tombolnya tidak tampil; tautannya tetap ada di kaki situs.
+- **Tautan** dari kaki situs, Standar Redaksi, dan rubrik yang masih kosong. Kebijakan Privasi memuat bagian Pengirim Tulisan.
+
 ## 2027-01-01 · Halaman kategori direktori dirapikan
 
 Permintaan pemilik ("mending audit dan percantik halaman ini, masa ada blok rumah"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 56.

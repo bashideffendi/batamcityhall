@@ -59,7 +59,8 @@ export default function StandarRedaksi() {
             <strong>Berita dan Liputan</strong> ditulis redaksi dan penulis Barelang.co, bertanggal dan bernama penulis.
           </li>
           <li>
-            <strong>Opini</strong> adalah pendapat atau esai atas nama penulisnya, bukan sikap redaksi.
+            <strong>Opini</strong> adalah pendapat atau esai atas nama penulisnya, bukan sikap redaksi. Warga bisa
+            mengirimnya lewat <Link href="/kirim-tulisan">Kirim Tulisan</Link>.
           </li>
           <li>
             <strong>Infografik</strong> menyajikan angka dari data yang sudah diperiksa. Isinya juga tersedia sebagai
