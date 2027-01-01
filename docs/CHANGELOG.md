@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2027-01-01 · Foto asli di 12 tulisan
+
+Permintaan pemilik: foto pendukung diselipkan di badan tulisan, tetapi hanya yang memang penting dan dibutuhkan ceritanya.
+
+- **13 foto** dipasang di 12 tulisan, tujuh di antaranya sudah tayang dan lima terjadwal sampai 4 Februari. Isinya kamp Rempang dan pelabuhan Singapura 1945, Pulau Sambu sekitar 1928 dan 1936, gambir yang dijemur, perahu Orang Laut, dua cangkang gonggong, babi berjanggut, Ivan Lyon, bekas kantor PBB di Galang, dan Waduk Duriangkang 2011.
+- **Ujiannya:** kalau fotonya ditutup, pembaca kehilangan sesuatu. Foto terminal Hang Nadim, Jodoh 2008, persimpangan Lubuk Baja, puing Tokyo, dan beberapa foto lain tidak lolos, jadi tidak dipasang.
+- **Izinnya dicek satu per satu.** Semuanya domain publik atau berlisensi Creative Commons, dipasang utuh, dan kreditnya menyebut pemilik serta lisensinya.
+- Kartu pos Nyonya Meijer 1901 belum dipasang karena pemilik koleksinya belum memberi izin.
+- Beberapa kalimat di tiga tulisan yang belum tayang dirapikan supaya sama dengan sumbernya: Camat Belakang Padang, Orang Sabimba, dan jamban Rempang.
+
 ## 2027-01-01 · 21 tulisan dijadwalkan dari 7 Januari sampai 4 Februari
 
 Pemilik menyetujui penjadwalannya. Lima belas cerita dan enam resep tayang sendiri pukul 09.00 WIB di tanggalnya, tanpa build atau push lagi.
