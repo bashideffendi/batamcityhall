@@ -9,6 +9,7 @@ import warisan from "@/data/budaya/warisan_takbenda.json";
 import { buatPencariKata, hurufDari } from "@/features/budaya/cari";
 import {
   belumDiperiksaPenutur,
+  CERITA_TRADISI,
   daftarKata,
   daftarTradisi,
   ISTILAH_ETNIS_LAMA,
@@ -17,6 +18,7 @@ import {
   KATEGORI_BUDAYA,
 } from "@/features/budaya/data";
 import { KELOMPOK_KATA } from "@/features/budaya/label";
+import { tulisanAda } from "./gambar-ada";
 
 const baca = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
@@ -128,6 +130,13 @@ describe("budaya Melayu", () => {
       if (!t.gambar) continue;
       expect(t.alt, t.nama).toBeTruthy();
       for (const a of ["", "-kecil"]) expect(existsSync(join(process.cwd(), "public/grafis/budaya", `${t.gambar}${a}.webp`)), t.gambar).toBe(true);
+    }
+  });
+
+  it("tautan ke tulisan menunjuk tradisi dan tulisan yang ada", () => {
+    for (const [id, slug] of Object.entries(CERITA_TRADISI)) {
+      expect(tradisi.some((x) => x.id === id), id).toBe(true);
+      tulisanAda(id, slug);
     }
   });
 

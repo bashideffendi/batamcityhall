@@ -9,6 +9,7 @@ export const KISAH_TOKOH: Record<string, KisahTokoh> = {
     teks: "Panglima yang mengalahkan Belanda di Pulau Penyengat pada Januari 1784. Lima bulan kemudian ia gugur di Teluk Ketapang, Melaka.",
     gambar: "/grafis/tokoh-raja-haji.webp",
     alt: "Panglima Melayu berdiri di haluan perahu perang, menghadap kapal layar besar Belanda",
+    tulisan: "raja-haji-pendayung-1784",
   },
   engku_putri: {
     nama: "Engku Putri Raja Hamidah",
@@ -16,6 +17,7 @@ export const KISAH_TOKOH: Record<string, KisahTokoh> = {
     teks: "Permaisuri yang menyimpan regalia, pusaka tanda sahnya seorang sultan. Inggris dan Belanda memintanya, ia menolak.",
     gambar: "/grafis/tokoh-engku-putri.webp",
     alt: "Bangsawan perempuan Melayu duduk di atas peti besar di depan dua pejabat Eropa",
+    tulisan: "engku-putri-regalia-penyengat",
   },
   raja_ali_haji: {
     nama: "Raja Ali Haji",
@@ -23,6 +25,7 @@ export const KISAH_TOKOH: Record<string, KisahTokoh> = {
     teks: "Cucu Raja Haji, pujangga yang menulis Gurindam Dua Belas.",
     gambar: "/grafis/budaya/gurindam.webp",
     alt: "Kitab terbuka di atas rehal di samping pena dan lampu minyak",
+    tulisan: "peti-mati-raja-ali-haji",
   },
   nong_isa: {
     nama: "Nong Isa",
@@ -45,6 +48,7 @@ export const KISAH_TOKOH: Record<string, KisahTokoh> = {
     teks: "Naik takhta ketika masih kanak-kanak, lalu melawan Belanda dengan perang gerilya di laut.",
     gambar: "/grafis/tokoh-sultan-mahmud.webp",
     alt: "Perahu-perahu Melayu bersembunyi di antara bakau saat kapal Eropa lewat",
+    tulisan: "sultan-mahmud-pindah-lingga-1787",
   },
   embung_fatimah: {
     nama: "Tengku Embung Fatimah",
@@ -59,7 +63,7 @@ export const KISAH_TOKOH: Record<string, KisahTokoh> = {
     teks: "Bangsawan Riau-Lingga yang mengelola pabrik bata di Batu Aji sekitar 1896. Batanya dicap BATAM.",
     gambar: "/grafis/cerita-bata-batam.webp",
     alt: "Bata merah bercap BATAM di atas rumput",
-    tulisan: "bata-batam-makam-singapura",
+    tulisan: "raja-ali-kelana-turki-1904",
   },
   hang_nadim: {
     nama: "Hang Nadim",

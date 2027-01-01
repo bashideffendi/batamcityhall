@@ -30,7 +30,7 @@ test.describe("Kirim Tulisan", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Kirim Tulisan" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Kirim lewat Instagram" })).toHaveAttribute("href", "https://ig.me/m/barelang.co");
     // Berita ditulis redaksi sendiri, jadi tidak ada di daftar rubrik yang menerima tulisan.
-    await expect(page.locator(".kt-rubrik > li")).toHaveCount(11);
+    await expect(page.locator(".kt-rubrik > li")).toHaveCount(12);
     await expect(page.locator(".kt-rubrik b").filter({ hasText: /^Berita$/ })).toHaveCount(0);
   });
 

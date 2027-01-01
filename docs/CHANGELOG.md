@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2027-01-02 · Rubrik Tokoh dan dua puluh sembilan tulisan baru
+
+Pemilik: "apakah baiknya ditambah rubrik Tokoh?", lalu "aku ikut rekoemndajsi objektif terbaikmu" dan "ambil keputusanmu sendiri".
+
+- **Rubrik Tokoh** ada di menu Liputan, sesudah Sejarah. Satu tulisan tentang satu orang, dulu atau sekarang. Kejadian dan tempat tetap di Sejarah.
+- **Enam tulisan tokoh** tayang sekaligus: Raja Haji, Engku Putri, Raja Ali Haji, Sultan Mahmud, Raja Kecik, dan Raja Ali Kelana. Dua tulisan lama pindah ke sini: insinyur Pulau Sambu dan pejabat pajak di Pulau Bojan.
+- **Dua puluh tiga tulisan budaya dan sejarah** dari riset budaya Melayu: enam tayang sekarang, sisanya terbit sendiri sampai 10 Februari. Tiga ditahan karena keterangannya masih harus ditanyakan ke panitia, dinas, atau sekolah.
+- **Kartu di Nama Jalan dan Budaya Melayu** menautkan ke tulisannya begitu tayang.
+
 ## 2027-01-02 · Kampung Tua dan Nama Jalan bergambar dan lebih pendek
 
 Pemilik: "kayaknya page ini perlu dipercantik juga kayak yg lainnya" (Kampung Tua) dan "bagian bahwanya kebanyakan teks panjang orang malas baca" (Nama Jalan).

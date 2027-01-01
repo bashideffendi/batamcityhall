@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import PembukaHalaman from "@/components/site/PembukaHalaman";
-import { daftarTradisi, daftarWarisan, KATEGORI_BUDAYA, type KategoriBudaya, type TradisiPublik } from "@/features/budaya/data";
+import { CERITA_TRADISI, daftarTradisi, daftarWarisan, KATEGORI_BUDAYA, type KategoriBudaya, type TradisiPublik } from "@/features/budaya/data";
 import SaringBudaya from "@/features/budaya/SaringBudaya";
+import BacaTulisan from "@/features/jurnal/BacaTulisan";
+import "@/features/kampung-tua/kisah.css";
 import "@/features/budaya/melayu.css";
+
+// Tautan ke tulisan yang dijadwalkan muncul sendiri setelah waktunya.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Budaya Melayu di Batam",
@@ -55,6 +60,7 @@ function Utama({ id, baris, balik = false }: { id: string; baris: string[]; bali
         <Gambar t={t(id)} />
         <h3>{t(id).nama}</h3>
         <p>{t(id).penjelasan}</p>
+        <BacaTulisan slug={CERITA_TRADISI[id]} />
       </article>
       <div className="bm-tiga">
         {baris.map((b) => (
@@ -64,6 +70,7 @@ function Utama({ id, baris, balik = false }: { id: string; baris: string[]; bali
               <h3>{t(b).nama}</h3>
               <p>{t(b).penjelasan}</p>
               <Acara t={t(b)} />
+              <BacaTulisan slug={CERITA_TRADISI[b]} />
             </div>
           </article>
         ))}
@@ -81,6 +88,7 @@ function Pita({ id, balik = false, children }: { id: string; balik?: boolean; ch
         <h3>{t(id).nama}</h3>
         <p>{t(id).penjelasan}</p>
         {children}
+        <BacaTulisan slug={CERITA_TRADISI[id]} />
       </div>
     </article>
   );
@@ -103,6 +111,7 @@ const Kartu = ({ id }: { id: string }) => (
     <h3>{t(id).nama}</h3>
     <p>{t(id).penjelasan}</p>
     <Fakta t={t(id)} />
+    <BacaTulisan slug={CERITA_TRADISI[id]} />
   </article>
 );
 

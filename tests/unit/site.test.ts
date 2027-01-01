@@ -29,6 +29,7 @@ describe("menu", () => {
       "Semua Liputan",
       "Batam Arus Bawah",
       "Sejarah",
+      "Tokoh",
       "Asal-Usul",
       "Ekonomi & Bisnis",
       "Teknologi",
@@ -79,7 +80,7 @@ describe("menu", () => {
 
   it("submenu hanya di menu yang punya lebih dari satu halaman", () => {
     for (const p of ["/berita", "/opini", "/cctv", "/komunitas", "/dataset", "/cerita/budaya", "/"]) expect(submenuDi(p), p).toBeUndefined();
-    expect(submenuDi("/liputan/otomotif")?.isi.length).toBe(11);
+    expect(submenuDi("/liputan/otomotif")?.isi.length).toBe(12);
   });
 
   it("urutan bagian sesuai keputusan pemilik", () => {

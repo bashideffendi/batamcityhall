@@ -8,6 +8,17 @@ import type { KataPublik, KelompokKata, RagamKata } from "./label";
 
 export const DATA_DIHIMPUN = "Data dihimpun pada November 2026.";
 
+/** Tulisan Jurnal tentang satu tradisi. Tautannya baru tampil di kartu setelah tulisannya tayang. */
+export const CERITA_TRADISI: Record<string, string> = {
+  "tr-004": "peti-mati-raja-ali-haji",
+  "tr-005": "makyong-pulau-panjang",
+  "tr-007": "tari-jogi-pulau-panjang",
+  "tr-014": "nasi-besar-pengantin-batam",
+  "tr-017": "jong-batu-besar-angin-utara",
+  "tr-024": "resep-lendot",
+  "tr-026": "nama-laut-orang-suku-laut",
+};
+
 // ---------- Kamus ----------
 
 type KataMentah = (typeof kamus)[number];

@@ -1,4 +1,4 @@
-// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sepuluh rubrik di dalam Liputan, dan Opini. Yang belum punya
+// Rubrik Barelang.co (pilihan pemilik, 30 Des 2026): Berita, sebelas rubrik di dalam Liputan (Tokoh sejak 2 Jan 2027), dan Opini. Yang belum punya
 // tulisan tidak tampil di menu dan pencarian (pemilik menyerahkan pilihannya, 1 Jan 2027), lihat RUBRIK_TAMPIL.
 // Infografik punya data sendiri. Sejarah Batam, Kampung Tua, Nama Jalan, dan Budaya Melayu di baris info kota isinya tetap dan bukan rubrik.
 // Tanpa impor lain, supaya menu dan dashboard bisa memakainya.
@@ -24,7 +24,8 @@ const liputan = (id: string, nama: string, ket: string): Rubrik => ({
 
 export const LIPUTAN: Rubrik[] = [
   liputan("batam-arus-bawah", "Batam Arus Bawah", "Orang, tempat, dan kebiasaan yang jarang diberitakan"),
-  liputan("sejarah", "Sejarah", "Orang dan kejadian masa lalu di Batam"),
+  liputan("sejarah", "Sejarah", "Kejadian dan tempat masa lalu di Batam"),
+  liputan("tokoh", "Tokoh", "Satu orang, satu cerita, dari raja sampai warga Batam sekarang"),
   liputan("asal-usul", "Asal-Usul", "Asal nama tempat, makanan, dan benda di Batam"),
   liputan("ekonomi-bisnis", "Ekonomi & Bisnis", "Industri, dagang, investasi, dan harga di Batam"),
   liputan("teknologi", "Teknologi", "Perangkat, layanan digital, dan orang yang membuatnya"),

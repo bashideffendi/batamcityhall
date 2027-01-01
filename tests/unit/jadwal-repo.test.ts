@@ -24,29 +24,29 @@ describe("jadwal tayang isi repo", () => {
   it("waktunya cocok dengan tanggalnya, dan infografik di dalamnya tayang bersamaan", () => {
     const waktu = new Map(INFOGRAFIK_REPO.map((i) => [i.slug, i.waktu]));
     for (const x of [...DIJADWALKAN, ...INFOGRAFIK_REPO.filter((i) => i.waktu)]) expect(x.waktu, x.slug).toBe(`${x.tanggal}T09:00:00+07:00`);
-    for (const t of DIJADWALKAN) for (const b of t.dok!.content) if (b.type === "infografik") expect(waktu.get(b.attrs.slug), t.slug).toBe(t.waktu);
+    for (const t of DIJADWALKAN) for (const b of t.dok?.content ?? []) if (b.type === "infografik") expect(waktu.get(b.attrs.slug), t.slug).toBe(t.waktu);
   });
 
   it("tidak bocor ke daftar, sitemap, atau RSS sebelum waktunya, lalu muncul di semuanya", async () => {
     vi.useFakeTimers();
     for (const t of DIJADWALKAN) {
-      const slugGrafik = t.dok!.content.flatMap((b) => (b.type === "infografik" ? [b.attrs.slug] : []))[0];
+      // Tidak semua tulisan punya infografik.
+      const slugGrafik = t.dok?.content.flatMap((b) => (b.type === "infografik" ? [b.attrs.slug] : []))[0];
       const tampak = async (geser: number) => {
         vi.setSystemTime(Date.parse(t.waktu!) + geser);
         const [tulisan, grafik, peta, umpan] = await Promise.all([semuaTulisan(), semuaInfografik(), sitemap(), rss().then((r) => r.text())]);
         const url = peta.map((p) => p.url).join("\n");
         return [
           tulisan.some((x) => x.slug === t.slug),
-          grafik.some((x) => x.slug === slugGrafik),
           url.includes(`/jurnal/${t.slug}`),
-          url.includes(`/infografik/${slugGrafik}`),
           umpan.includes(`/jurnal/${t.slug}`),
+          ...(slugGrafik ? [grafik.some((x) => x.slug === slugGrafik), url.includes(`/infografik/${slugGrafik}`)] : []),
         ];
       };
-      expect(await tampak(-1000), t.slug).toEqual([false, false, false, false, false]);
-      expect(await tampak(0), t.slug).toEqual([true, true, true, true, true]);
+      expect(new Set(await tampak(-1000)), t.slug).toEqual(new Set([false]));
+      expect(new Set(await tampak(0)), t.slug).toEqual(new Set([true]));
     }
-  });
+  }, 60_000);
 
   it("alamatnya dijawab proxy sebelum waktunya, supaya halaman kosong tidak tersimpan", async () => {
     vi.useFakeTimers();

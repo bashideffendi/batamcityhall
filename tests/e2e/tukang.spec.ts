@@ -13,7 +13,8 @@ async function modeServer(request: APIRequestContext): Promise<string | null> {
 }
 
 let nomor = 0;
-const unik = (dasar: string) => `${dasar} ${Date.now().toString(36)}${(nomor += 1)}${Math.floor(Math.random() * 1e4)}`;
+// Huruf x memutus deret angkanya. Tanpa itu namanya sesekali mirip nomor telepon dan ditolak penyaring kontak pribadi.
+const unik = (dasar: string) => `${dasar} ${Date.now().toString(36)}x${(nomor += 1)}x${Math.floor(Math.random() * 1e4)}`;
 
 const FOTO = {
   judul: "Pelabuhan rekaan",
