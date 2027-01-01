@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2027-01-02 · Nama di tulisan dijelaskan untuk pembaca dari luar Batam
+
+Permintaan pemilik: "tolong dong anggap dirimu adalah seorang pembaca ... ga semua orang tau tarempa di anambas itu apa".
+
+- **100 kalimat di 47 tulisan** ditambah keterangan pendek saat sebuah nama pertama kali muncul: Tarempa ibu kota Kabupaten Kepulauan Anambas, Rempang pulau di selatan Batam, Pulau Sambu pulau minyak di barat Batam, dan seterusnya. Kalimatnya disiapkan sesi Kliping beserta sumbernya.
+- **Angka, tanggal, judul, dan ringkasan tidak berubah,** jadi tidak ada catatan di Log Koreksi.
+- **Belum dijelaskan karena sumbernya belum ada:** kepanjangan KDA dan KBC serta letak Kaliban di tulisan Koridor 7.
+
+## 2027-01-02 · Resep Asam Pedas Ikan
+
+- **Halaman baru** `/jurnal/resep-asam-pedas-ikan` beserta infografiknya (pemilik: "Buatkan"). Caption Instagram sejak 31 Desember sudah menaut ke alamat itu, padahal halamannya belum ada.
+- **Takarannya belum diuji di dapur**, dan halamannya mengatakan itu di bagian Asal Takarannya dan di infografik, sama dengan resep lain.
+
 ## 2027-01-01 · Tulisan utama beranda berganti-ganti, halaman Batam dalam Angka dihapus
 
 - **Kartu besar beranda** berganti tiap delapan detik (pemilik: "ini bisa dibuat ganti ganti ga sih ga statis ini terus"). Isinya paling banyak lima tulisan, yang terbaru dari tiap rubrik. Berita yang sudah lewat seminggu tidak dipajang lagi. Ada tombol sebelumnya, berikutnya, dan jeda; di ponsel juga bisa digeser dengan jari.

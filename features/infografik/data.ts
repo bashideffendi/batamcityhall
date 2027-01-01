@@ -34,6 +34,25 @@ const SERAGAM = { w: 1080, h: 1920 };
 /** Semua infografik di repo, termasuk yang belum waktunya tayang. Halaman memakai features/konten/baca.ts. */
 export const INFOGRAFIK_REPO: Infografik[] = [
   {
+    slug: "urutan-memasak-asam-pedas-ikan",
+    judul: "Urutan Memasak Asam Pedas Ikan",
+    ringkasan: "Kuah merah tanpa santan ini memakai 600 gram ikan laut, cukup untuk empat porsi.",
+    topik: "Makanan",
+    tanggal: "2027-01-02",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/asam-pedas.webp",
+      ...SERAGAM,
+      deskripsi: `Cabai kering: rendam 10 menit, lalu haluskan bersama bumbu.
+Bumbu: tumis sampai baunya tidak lagi menyengat.
+Air dan asam: didihkan, lalu cicipi kuahnya.
+Ikan: masak 8–10 menit tanpa diaduk.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "SMarisa, Cookpad, 2024; Erika Susilawaty, 2023; umi anfara, 2020",
+  },
+  {
     slug: "tahanan-jepang-kembali-ke-rempang",
     judul: "Tahanan Jepang yang Kembali ke Rempang",
     ringkasan: "Tentara Jepang yang kelaparan di Rempang pada 1945 datang lagi puluhan tahun kemudian sebagai tamu.",
