@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2027-01-01 · Nama media lain dibersihkan dari tulisan dan infografik
+
+Aturan pemilik ("gausah nyebut media lain di beritaku") di PEDOMAN, blok Tampilan media dan rubrik butir 50, sekarang dijaga tes.
+
+- **Empat tulisan:** Resep Roti Kirai menyebut penulis resepnya, Raja Widiyaningsih. Rujukan di Asal Nama Nagoya, Bimbar, dan Nongsa ditulis dengan nama penulis, judul, dan tanggal saja.
+- **Delapan infografik** dibuat ulang karena baris sumbernya memuat nama media: radio Zoo, nama Jodoh, teh obeng, nama Nagoya, luti gendang, landasan Hang Nadim, Bimbar, dan roti kirai. Isi lainnya tetap.
+- Koran Singapura dari 1981 sampai 1989 tetap disebut karena itu arsip sejarah.
+
 ## 2027-01-01 · Berita Barelang Bridge Festival
 
 - Berita singkat tentang festival di Nipah Island Resort, Jembatan 2 Barelang, yang dijadwalkan sampai Sabtu, 2 Januari 2027. Faktanya dari keterangan Pemko dan DPRD Batam, cuacanya dari BMKG untuk Pulau Setokok. Foto pembukaannya dari Humas Diskominfo Pemko Batam, dipasang di badan berita atas permintaan pemilik.

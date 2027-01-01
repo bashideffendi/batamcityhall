@@ -24,6 +24,13 @@ describe("tulisan Jurnal di repo", () => {
     for (const r of t.rujukan ?? []) expect(r, "rujukan berupa teks tanpa tautan").not.toMatch(/https?:|www\./);
     expect(t.ketGambar).toBeTruthy();
   });
+
+  // Pemilik, 31 Des 2026: media lain tidak disebut. Koran Singapura 1980-an dan RRI sebagai radio zaman itu boleh (arsip).
+  const MEDIA = /\b(?:Batam ?Pos|Tribun(?:news| ?Batam)?|Kompas|detik(?:com|News|Inet|Sumut)|ANTARA|CNN|CNBC|Liputan ?6|Kumparan|Tirto|Republika|GoWest|Ulasan\.co|RRI|Jakarta Post|Batamnews|Teras Batam|Suara ?Batam|Batambanget|Harian Lingga|Indotren|Good News From Indonesia|GNFI)\b/;
+  it("tidak menyebut media lain di Rujukan dan baris sumber infografik", () => {
+    const baris = [...TULISAN.flatMap((t) => t.rujukan ?? []), ...INFOGRAFIK_REPO.map((i) => i.sumber ?? "")];
+    expect(baris.filter((b) => MEDIA.test(b))).toEqual([]);
+  });
 });
 
 describe("infografik di tulisan repo", () => {

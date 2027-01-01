@@ -48,7 +48,7 @@ Lipat: setelah permukaannya kering dan agak kekuningan.
 
 Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
     },
-    sumber: "RRI Tanjungpinang, 29 September 2026; blog Namakucella, 2017",
+    sumber: "Raja Widiyaningsih, 29 September 2026; blog Namakucella, 2017",
   },
   {
     slug: "siapa-yang-tinggal-di-rempang-sebelum-kamp-tahanan",
@@ -268,7 +268,7 @@ Orang sampan: menikahkan anak mereka di dekat pantai Jodoh.
 
 Catatan sejarah yang memastikan salah satunya belum kami temukan.`,
     },
-    sumber: "Yulia Marza, 2016; Good News From Indonesia, 2024; Ulasan.co, 2024; YLGI",
+    sumber: "Yulia Marza, 2016; Machmur Ismail, tokoh Melayu Tanjung Uma; YLGI",
   },
   {
     slug: "asal-nama-nagoya-di-batam",
@@ -287,7 +287,7 @@ Akhir 2017: Kru televisi dari Nagoya, Jepang, mencari asalnya.
 
 Dokumen yang mencatat lahirnya nama itu belum kami temukan.`,
     },
-    sumber: "detikNews, 2007; The Jakarta Post, 2019; Teras Batam, 2021",
+    sumber: "Keterangan Machmur Ismail, Tjahjo Prionggo, dan Maaz Ismail; Fadli, 2019",
   },
   {
     slug: "zoo-dari-batam-perfect-10-dari-singapura",
@@ -308,7 +308,7 @@ Sekitar 1993: Iklan dari Singapura berkurang.
 
 Survei lembaga penyiaran Singapura sendiri memberi hasil lain.`,
     },
-    sumber: "Bintoro Suryo, GoWest, 2025",
+    sumber: "Bintoro Suryo, 2025",
   },
   {
     slug: "25-saluran-di-satu-antena",
@@ -366,7 +366,7 @@ Rendang: di Tarempa berarti digoreng.
 
 Kamus Dewan mencatat rendang berarti goreng, tetapi asal nama rotinya belum pasti.`,
     },
-    sumber: "Batambanget, 2021; Harian Lingga, 2024; Indotren, 2025; Kamus Dewan",
+    sumber: "Vero, 2021; Ruzi Wiranata, 2024; Asni Ovier DP, 2025; Kamus Dewan",
   },
   {
     slug: "mengenal-bimbar-dari-nama-dan-warnanya",
@@ -385,7 +385,7 @@ Semua warna: dipanggil Bimbar, singkatan dari Bintang Kembar.
 
 Keadaan armadanya sekarang belum kami ketahui. Catatan terakhir berasal dari Desember 2022.`,
     },
-    sumber: "SuaraBatam, 24 Juni 2021; IJOMS, Desember 2022",
+    sumber: "M. Nurhadi, 24 Juni 2021; IJOMS, Desember 2022",
   },
   {
     slug: "beda-jembatan-barelang-dan-golden-gate",
@@ -464,7 +464,7 @@ Tiga jam pertama menunjukkan saat yang sama.`,
 
 Tahun perpanjangannya menurut Suwarso, pemimpin badan usaha bandara itu pada 2020.`,
     },
-    sumber: "Kementerian Perhubungan; Changi Airport Group, 2026; Batam Pos, 2020",
+    sumber: "Kementerian Perhubungan; Changi Airport Group, 2026; keterangan Suwarso, 2020",
   },
   {
     slug: "teh-teh-peng-teh-o-peng",
@@ -483,6 +483,6 @@ Teh obeng: sebutan di Batam untuk es teh manis tanpa susu.
 
 O berarti hitam, peng berarti es. Belum ada kajian bahasa yang memastikan asal namanya.`,
     },
-    sumber: "Remember Singapore, 2011; Suara Batam, 2021",
+    sumber: "Remember Singapore, 2011; catatan tentang teh obeng, Agustus 2021",
   },
 ];
