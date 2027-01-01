@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import ALIHAN_DATASET from "./data/dataset/alihan.json";
 import tulisan from "./data/jurnal/tulisan.json";
 import { alamatBasisData } from "./lib/basisdata-alamat";
+import { repoTayang } from "./lib/jadwal-repo";
 
 // Header keamanan dibawa dari hujandibatam (next.config.ts). Beda satu hal:
 // geolocation=(self), karena tombol "Di sekitarku" di peta memintanya dari situs ini sendiri.
@@ -33,7 +34,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASIS_DATA: alamatBasisData() ? "1" : "",
     // Rubrik yang belum punya tulisan tidak tampil di menu (lib/rubrik.ts). Dengan tulisan contoh semuanya tampil.
-    ...(process.env.TULISAN_CONTOH === "1" ? {} : { NEXT_PUBLIC_RUBRIK_TERISI: [...new Set(tulisan.map((t) => t.rubrik))].join("|") }),
+    ...(process.env.TULISAN_CONTOH === "1" ? {} : { NEXT_PUBLIC_RUBRIK_TERISI: [...new Set(repoTayang(tulisan, new Date()).map((t) => t.rubrik))].join("|") }),
   },
   // Dari hujandibatam: cache build Turbopack pernah menghasilkan CSS basi di produksi
   // (deploy 006ab42, 29 Sep 2026). Build bersih sedikit lebih lama, hasilnya selalu sesuai kode.

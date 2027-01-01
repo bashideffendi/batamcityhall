@@ -11,9 +11,8 @@ import {
   jenisDiKategori,
   TEMPAT,
 } from "@/features/direktori/data";
-import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { KAMPUNG } from "@/features/kampung-tua/data";
-import { tulisanTerbit } from "@/features/konten/baca";
+import { semuaInfografik, tulisanTerbit } from "@/features/konten/baca";
 import { categoryCounts, kawasanBerisi, places } from "@/features/makan/lib/data";
 import { semuaSlugHidangan } from "@/features/makan/lib/hidangan";
 import { panduan } from "@/features/makan/lib/panduan";
@@ -29,7 +28,7 @@ export const revalidate = 300;
 
 /** Menu dan submenu sumber utamanya, jadi alamat baru tidak perlu ditulis dua kali. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const tulisan = await tulisanTerbit();
+  const [tulisan, infografik] = await Promise.all([tulisanTerbit(), semuaInfografik()]);
   const baris = (daftar: string[], changeFrequency: Ubah, priority: number) =>
     daftar.map((alamat) => ({ url: `${SITE_URL}${alamat}`, changeFrequency, priority }));
 
@@ -62,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Rubrik yang belum punya tulisan tidak didaftarkan.
     ...baris(tulisan.some((t) => diKelompok(t.rubrik, "liputan")) ? ["/liputan"] : [], "weekly", 0.7),
     ...baris(RUBRIK.filter((r) => tulisan.some((t) => t.rubrik === r.nama)).map((r) => r.href), "weekly", 0.6),
-    ...INFOGRAFIK_REPO.map((i) => ({ ...baris([`/infografik/${i.slug}`], "monthly", 0.6)[0], lastModified: i.tanggal })),
+    ...infografik.map((i) => ({ ...baris([`/infografik/${i.slug}`], "monthly", 0.6)[0], lastModified: i.tanggal })),
     ...baris(TEMA_DATASET.map((t) => `/dataset/tema/${t.id}`), "monthly", 0.5),
     ...baris(DATASET.map((d) => `/dataset/${d.slug}`), "monthly", 0.4),
     ...baris(["/tentang", "/kolofon", "/privasi", "/syarat", "/standar-redaksi", "/aksesibilitas"], "monthly", 0.3),

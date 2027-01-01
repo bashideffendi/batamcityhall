@@ -25,6 +25,7 @@ export async function GET() {
         judul: i.judul,
         ringkasan: i.ringkasan,
         tanggal: i.tanggal,
+        waktu: i.waktu,
         alamat: `/infografik/${i.slug}`,
         rubrik: "Infografik",
       })),

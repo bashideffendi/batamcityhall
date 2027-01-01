@@ -96,8 +96,8 @@ export const ATURAN = [
   { id: "tidak-baku", re: new RegExp(`\\b(${TIDAK_BAKU.join("|")})\\b`, "i"), indonesia: true, nama: true },
   { id: "tidak-baku", re: /\bJum'at\b/, indonesia: true },
   { id: "tidak-baku", re: /\bnon[ -](halal|tunai)\b/i, indonesia: true },
-  // Pola salah
-  { id: "jam-titik-dua", re: /\b\d{1,2}:\d{2}\b/, indonesia: true },
+  // Pola salah. Detik dan zona di waktu mesin (2027-01-07T09:00:00+07:00) bukan teks.
+  { id: "jam-titik-dua", re: /(?<![:+])\b\d{1,2}:\d{2}\b/, indonesia: true },
   { id: "rupiah", re: /\bRp(\s|\.)/ },
   { id: "satuan-menempel", re: /\d(km|m|kg)\b/, indonesia: true },
   { id: "di-pisah", re: /\bdi (update|cek)\b/i },

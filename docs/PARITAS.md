@@ -122,6 +122,7 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Kualitas Udara di `/cuaca/udara` dan baris Hari Ini (9 Nov 2026): tambahan, tidak ada di situs lama — unit dan e2e, tayang 9 Nov 2026
 - Direktori diperbesar dengan 3.423 tempat dari data terbuka Overture (9 Nov 2026): tambahan — unit dan e2e, tayang 10 Nov 2026; diganti 11 Nov 2026 dengan 11.447 tempat dari data Google Maps pemilik (`data/tempat-google.json`), 682 bertanda Rekomendasi — unit dan e2e
 - Halaman kategori direktori: jenis digabung paling banyak 16, kotak cari, kecamatan, dan peta yang mengikuti saringan (1 Jan 2027): tambahan — unit dan e2e, tayang 1 Jan 2027
+- Jadwal tayang untuk tulisan dan infografik di repo (1 Jan 2027): isian `waktu`, 21 tulisan dari 7 Januari sampai 4 Februari 2027. Tambahan, tidak ada alamat yang berubah — unit, dan uji dengan jam server dimajukan
 - Kirim Tulisan (1 Jan 2027): halaman /kirim-tulisan dan tombolnya di kepala situs: tambahan — unit dan e2e, tayang 1 Jan 2027
 - Tampilan ponsel (1 Jan 2027): menu rubrik di dasar layar, konser di beranda, dan jenis tempat di peta sebagai daftar; tidak ada alamat atau fitur yang hilang — unit dan e2e, tayang 1 Jan 2027
 - Pencarian (1 Jan 2027): kata sehari-hari dikenali; hasil untuk kata yang sama seperti nama aslinya tidak berubah — unit dan e2e, tayang 1 Jan 2027

@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import tulisanRepo from "../../data/jurnal/tulisan.json" with { type: "json" };
+import { repoTayang } from "../../lib/jadwal-repo";
 import { LIPUTAN } from "../../lib/rubrik";
 import { BUTUH_SANDI, masukLewatForm, SANDI, test } from "./bantu";
 
@@ -27,7 +28,7 @@ test.beforeEach(async ({ page }) => {
 
 const INFO = ["Cuaca", "CCTV", "Transportasi", "Tempat Makan", "Things to Do", "Komunitas", "Layanan Warga", "Sejarah Batam", "Kampung Tua", "Nama Jalan", "Budaya Melayu"];
 // Rubrik yang belum punya tulisan tidak tampil di menu (lib/rubrik.ts).
-const TERISI = new Set((tulisanRepo as { rubrik: string }[]).map((t) => t.rubrik));
+const TERISI = new Set(repoTayang(tulisanRepo as { rubrik: string; tanggal: string; waktu?: string }[], new Date()).map((t) => t.rubrik));
 const RUBRIK = ["Berita", "Liputan", ...(TERISI.has("Opini") ? ["Opini"] : []), "Infografik", "Dataset"];
 const LIPUTAN_TERISI = LIPUTAN.map((r) => r.nama).filter((n) => TERISI.has(n));
 const teksBersih = (d: string[]) => d.map((t) => t.trim());

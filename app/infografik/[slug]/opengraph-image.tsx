@@ -1,5 +1,6 @@
 import { INFOGRAFIK_REPO } from "@/features/infografik/data";
 import { semuaInfografik, sumberGambar } from "@/features/konten/baca";
+import { repoTayang } from "@/lib/jadwal-repo";
 import { kartuBagikan, UKURAN_BAGIKAN } from "@/lib/kartu-bagikan";
 
 export const alt = "Judul dan gambar infografik";
@@ -7,7 +8,7 @@ export const size = UKURAN_BAGIKAN;
 export const contentType = "image/jpeg";
 export const revalidate = 3600;
 
-export const generateStaticParams = () => INFOGRAFIK_REPO.map((i) => ({ slug: i.slug }));
+export const generateStaticParams = () => repoTayang(INFOGRAFIK_REPO, new Date()).map((i) => ({ slug: i.slug }));
 
 export default async function Gambar({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

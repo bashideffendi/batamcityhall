@@ -11,6 +11,8 @@ export type Infografik = {
   topik: Topik;
   /** YYYY-MM-DD */
   tanggal: string;
+  /** Waktu tayang lengkap dengan zona, hanya untuk yang dijadwalkan. Lihat lib/jadwal-repo.ts. */
+  waktu?: string;
   penulis: string;
   /** `deskripsi` adalah isi infografik dalam teks, untuk pembaca layar. */
   gambar: {
@@ -29,7 +31,445 @@ const REDAKSI = "Redaksi Barelang.co";
 /** Semua infografik di repo berukuran sama, 9:16, supaya deretannya rapi dan pas di Story (pemilik, 30 Des 2026). */
 const SERAGAM = { w: 1080, h: 1920 };
 
+/** Semua infografik di repo, termasuk yang belum waktunya tayang. Halaman memakai features/konten/baca.ts. */
 export const INFOGRAFIK_REPO: Infografik[] = [
+  {
+    slug: "tahanan-jepang-kembali-ke-rempang",
+    judul: "Tahanan Jepang yang Kembali ke Rempang",
+    ringkasan: "Tentara Jepang yang kelaparan di Rempang pada 1945 datang lagi puluhan tahun kemudian sebagai tamu.",
+    topik: "Kota",
+    tanggal: "2027-02-04",
+    waktu: "2027-02-04T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/rindu-nasi.webp",
+      ...SERAGAM,
+      deskripsi: `Oktober 1945: Tentara Jepang yang kalah perang mulai mendarat.
+Desember 1945: Ransum kaleng Inggris mulai dibagikan.
+April sampai Juli 1946: Mereka dipulangkan dengan kapal.
+1981: Bekas tahanan mendirikan tugu di Sembulang.
+Pertengahan 1990-an: Kunjungan berhenti karena para tamu semakin tua.
+
+Lebih dari 150 orang meninggal dalam tahanan di Rempang dan Galang.`,
+    },
+    sumber: "Ogihara-Schuck dan Gaspar, majalah Perpustakaan Nasional Singapura, 2026",
+  },
+  {
+    slug: "sumpah-orang-sabimba",
+    judul: "Sumpah Orang Sabimba di Hutan Batam",
+    ringkasan: "Menurut cerita mereka, tiga pantangan ini lahir setelah perompak tujuh kali menghancurkan kampungnya.",
+    topik: "Budaya",
+    tanggal: "2027-02-02",
+    waktu: "2027-02-02T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/orang-sabimba.webp",
+      ...SERAGAM,
+      deskripsi: `Leluhurnya: orang Bugis yang kapalnya karam di pantai Batam.
+Pantangan pertama: berladang.
+Pantangan kedua: tinggal menetap.
+Pantangan ketiga: makan ayam, karena kokoknya membuka tempat mereka.
+Awal abad ke-20: sisanya di Teluk Senimba sudah berladang lagi.
+
+Cerita turun-temurun ini dicatat J.R. Logan pada 1847.`,
+    },
+    sumber: "J.R. Logan, 1847; C. Boden Kloss, 1908",
+  },
+  {
+    slug: "ketika-batam-masih-satu-kecamatan",
+    judul: "Ketika Batam Masih Satu Kecamatan",
+    ringkasan: "Kantor camatnya berdiri di sebuah bukit di Belakang Padang.",
+    topik: "Kota",
+    tanggal: "2027-01-31",
+    waktu: "2027-01-31T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/camat-belakang-padang.webp",
+      ...SERAGAM,
+      deskripsi: `Akhir 1950-an sampai 1983: satu Kecamatan Batam, berpusat di Belakang Padang.
+7 Desember 1983: kecamatan itu dihapus, Kotamadya Batam dibentuk.
+Batam Barat: kecamatan baru, berpusat di Sekupang.
+Batam Timur: kecamatan baru, berpusat di Lubuk Baja.
+Belakang Padang: tetap pusat kecamatan, dengan satu kelurahan dan empat desa.
+
+Rempang dan Galang tidak termasuk.`,
+    },
+    sumber: "Peraturan Pemerintah Nomor 34 Tahun 1983; Disbudpar Batam, 2020",
+  },
+  {
+    slug: "dari-perahu-ke-rumah-di-tanjung-gundap",
+    judul: "Dari Perahu ke Rumah di Tanjung Gundap",
+    ringkasan: "Sejumlah keluarga Suku Laut pindah ke pesisir Sagulung, Batam, untuk mengurus dapur arang.",
+    topik: "Budaya",
+    tanggal: "2027-01-29",
+    waktu: "2027-01-29T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/tanjung-gundap.webp",
+      ...SERAGAM,
+      deskripsi: `Sebelum 1982: Tinggal di Pulau Tumba, tidur di kajang.
+1982: Toke di Pulau Buluh meminta mereka pindah.
+Sebulan sekali: Toke mengambil arang, membawa beras, kopi, dan gula.
+1998: Sudah ada anak yang tamat sekolah dasar.
+2012: Rata-rata melaut sehari atau semalam.
+
+Kajang adalah perahu beratap tempat tinggal satu keluarga.`,
+    },
+    sumber: "Desma Yulia, jurnal Historia Universitas Riau Kepulauan, 2016",
+  },
+  {
+    slug: "satu-peleton-mengurus-jamban-rempang",
+    judul: "Satu Peleton Mengurus Jamban Rempang, 1946",
+    ringkasan: "Berbulan-bulan tentara Jepang itu menggali dan menimbun lubangnya, sementara kapal mulai menjemput.",
+    topik: "Kota",
+    tanggal: "2027-01-27",
+    waktu: "2027-01-27T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/jamban-rempang.webp",
+      ...SERAGAM,
+      deskripsi: `Sedalam dada: kira-kira dalam lubangnya.
+5–6 meter: kira-kira panjangnya.
+Papan peti ransum: penutupnya, lengkap dengan tutup geser.
+Setelah penuh: ditimbun, lalu lubang baru digali.
+
+Ukurannya taksiran pemimpin peleton itu, yang diwawancarai 13 kali lewat telepon.`,
+    },
+    sumber: "Yusuke Watanabe, Japan Oral History Review 12, 2016",
+  },
+  {
+    slug: "kartu-pos-batam-singgah-di-singapura",
+    judul: "Kartu Pos Batam Singgah Dulu di Singapura",
+    ringkasan: "Pada Juli 1901 Nyonya Meijer menanyakan paketnya yang belum datang kepada sebuah perusahaan di Batavia.",
+    topik: "Kota",
+    tanggal: "2027-01-25",
+    waktu: "2027-01-25T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/kartu-pos-1901.webp",
+      ...SERAGAM,
+      deskripsi: `20 Juli 1901: Kartunya dicap BATAM.
+Hari yang sama: Dicap agen pos di Singapura.
+25 Juli 1901: Tampaknya dicap di Batavia.
+2007: Perkumpulan filateli menulis tentang cap BATAM itu.
+
+Tanggal cap Batavia agak samar. Nasib paketnya tidak diketahui.`,
+    },
+    sumber: "Studiegroep Zuid-West Pacific, Januari 2007",
+  },
+  {
+    slug: "dari-tongkol-kukus-menjadi-luti-gendang",
+    judul: "Dari Tongkol Kukus Menjadi Luti Gendang",
+    ringkasan: "Roti goreng isi abon tongkol ini selesai dalam sekitar 2 jam 40 menit, untuk 18 buah.",
+    topik: "Makanan",
+    tanggal: "2027-01-24",
+    waktu: "2027-01-24T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/resep-luti-gendang.webp",
+      ...SERAGAM,
+      deskripsi: `10–15 menit: kukus tongkol, lalu tumbuk kasar.
+20 menit: masak dengan bumbu dan santan sampai kering.
+10 menit: uleni adonan tepung, telur, dan santan.
+45–60 menit: diamkan sampai mengembang.
+20–30 menit: isi, bentuk lonjong, diamkan lagi.
+5 menit: goreng di api kecil.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "Siti Umi Hani, situs Palmia; Diah Didi's Kitchen, 2017",
+  },
+  {
+    slug: "beras-90-kati-ditulis-100-kati",
+    judul: "Beras 90 Kati Ditulis 100 Kati",
+    ringkasan: "Pekebun gambir dan lada berutang beras kepada pemodal, menurut laporan kontrolir Belanda yang terbit pada 1882.",
+    topik: "Ekonomi",
+    tanggal: "2027-01-23",
+    waktu: "2027-01-23T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/utang-gambir.webp",
+      ...SERAGAM,
+      deskripsi: `90 kati: yang diterima pekebun.
+100 kati: yang ditulis di buku utang.
+2,5 dolar: harga beras sepikul.
+3 sampai 4 dolar: harga yang ditulis di buku utang.
+
+Sepikul sama dengan 100 kati.`,
+    },
+    sumber: "J.G. Schot, De Indische Gids, 1882, terjemahan Bintoro Suryo",
+  },
+  {
+    slug: "urutan-memasak-kuah-lakse",
+    judul: "Urutan Memasak Kuah Lakse",
+    ringkasan: "Kuah kari ikan ini disiramkan ke 500 gram mi sagu basah, cukup untuk empat porsi.",
+    topik: "Makanan",
+    tanggal: "2027-01-21",
+    waktu: "2027-01-21T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/lakse-kuah.webp",
+      ...SERAGAM,
+      deskripsi: `Bumbu halus: tumis dengan daun salam dan daun jeruk.
+Santan encer: 300 ml, masuk bersama ikan, lalu didihkan.
+Santan kental: 300 ml, api kecil, diaduk terus.
+Mi sagu: direbus 3–5 menit, digulung segenggam.
+Pelengkap: irisan timun dan sambal.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "SMarisa, Cookpad, 2020; Rindi Antika, 2023; Melani Lusiana, 2026",
+  },
+  {
+    slug: "umur-pendek-uang-kr",
+    judul: "Umur Pendek Uang KR di Kepulauan Riau",
+    ringkasan: "Uang khusus ini dibuat senilai dolar supaya warga Kepulauan Riau berhenti memakai dolar.",
+    topik: "Ekonomi",
+    tanggal: "2027-01-20",
+    waktu: "2027-01-20T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/uang-kr.webp",
+      ...SERAGAM,
+      deskripsi: `21 September 1963: Presiden Sukarno memerintahkan pemakaian dolar dihentikan.
+15 Oktober 1963: Uang KR mulai berlaku, satu KR senilai satu dolar.
+1 Juli 1964: Uang KR mulai diganti rupiah biasa.
+Delapan setengah bulan: umur uang KR sampai mulai diganti.
+Awal 1990-an: Dolar Singapura masih beredar di pulau-pulau jauh.`,
+    },
+    sumber: "Peraturan Presiden 21/1963; Penetapan Presiden 3/1964; kenangan warga",
+  },
+  {
+    slug: "pabrik-bata-batam-raja-ali-kelana",
+    judul: "Pabrik Bata BATAM Dibesarkan Raja Ali Kelana",
+    ringkasan: "Ong Sam Leong lama disebut pemilik pabriknya, tetapi yang membesarkannya Raja Ali Kelana.",
+    topik: "Kota",
+    tanggal: "2027-01-18",
+    waktu: "2027-01-18T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/bata-batam.webp",
+      ...SERAGAM,
+      deskripsi: `1896: Pendirinya gagal, Raja Ali Kelana membeli pabriknya.
+1898–1901: Menurut penelusuran, Ong Sam Leong menjadi mitranya.
+1910: Pabrik beralih ke Sam Bee Brick Works.
+1912: Ong menjadi salah satu agen penjual batanya.
+2018: Cap BATAM dicatat di bata makam Ong, Singapura.
+2021: Di Tanjung Uncang tersisa satu cerobong.
+
+Kapan pabriknya tutup belum diketahui.`,
+    },
+    sumber: "Rojak Librarian, 2018; Aswandi Syahri, 2021; dinas kebudayaan Batam, 2021",
+  },
+  {
+    slug: "urutan-masuk-panci-untuk-lendot",
+    judul: "Urutan Masuk Panci untuk Semangkuk Lendot",
+    ringkasan: "Kuah siput dan udang ini dikentalkan dengan larutan sagu, yang dituang paling akhir.",
+    topik: "Makanan",
+    tanggal: "2027-01-17",
+    waktu: "2027-01-17T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/lendot.webp",
+      ...SERAGAM,
+      deskripsi: `Bumbu halus: direbus sekitar 5 menit dalam 1 liter air.
+Siput: sekitar 10 menit, sampai matang ke dalam.
+Kangkung dan pakis: sampai mulai layu.
+Udang: sekitar 3 menit.
+Larutan sagu: sambil diaduk, sampai kentalnya pas.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "“Lendot Kudapan Khas Melayu Kepri”, 2024; Ruzi Wiranata, 2024",
+  },
+  {
+    slug: "pulau-nipa-yang-nyaris-hilang",
+    judul: "Pulau Nipa yang Nyaris Hilang",
+    ringkasan: "Pulau di Belakang Padang ini digerus ombak, dan pengerukan pasir diduga ikut mempercepatnya.",
+    topik: "Lingkungan",
+    tanggal: "2027-01-16",
+    waktu: "2027-01-16T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/pulau-nipa.webp",
+      ...SERAGAM,
+      deskripsi: `Saat surut: luasnya 60 hektare, sebelum ditimbun.
+Saat pasang: tinggal 0,62 hektare.
+Februari 2003: Ekspor pasir laut dihentikan sementara.
+Oktober 2004: Penimbunan dimulai.
+Mei 2005: Baru tiga dari 42 hektare yang jadi.
+2008: Penimbunan selesai.
+2012: Luasnya tercatat 49,97 hektare.
+
+Catatan 2012 tidak menyebut keadaan pasang atau surut.`,
+    },
+    sumber: "laporan pemerintah, dikutip 2009; catatan Hendra Jailani; Kementerian Pertahanan, 2012",
+  },
+  {
+    slug: "arisan-pekerja-sambu-ke-singapura",
+    judul: "Pekerja Sambu Arisan demi Pelesir ke Singapura",
+    ringkasan: "Pada 1929 pekerja pribumi di pulau minyak itu mengumpulkan uang bersama untuk pergi bersenang-senang.",
+    topik: "Kota",
+    tanggal: "2027-01-14",
+    waktu: "2027-01-14T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/arisan-sambu.webp",
+      ...SERAGAM,
+      deskripsi: `5–6 orang: membentuk satu kelompok.
+±1 dolar: disetor tiap orang setiap minggu.
+Sebulan sekali: mengundi siapa yang berangkat.
+1 jam: naik kapal uap kecil ke Singapura.
+Sesudah berangkat: tetap menyetor sampai semua kebagian.`,
+    },
+    sumber: "Ons Zeewezen, Maret 1929, terjemahan Bintoro Suryo",
+  },
+  {
+    slug: "kontrolir-batam-tinggal-di-pulau-bojan",
+    judul: "Kontrolir Batam Dulu Tinggal di Pulau Bojan",
+    ringkasan: "Dari pulau kecil itu pejabat Belanda mengawasi Kepulauan Batam pada awal abad ke-20.",
+    topik: "Kota",
+    tanggal: "2027-01-13",
+    waktu: "2027-01-13T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/kontrolir-bojan.webp",
+      ...SERAGAM,
+      deskripsi: `12½ menit: waktu untuk mengelilingi pulaunya.
+±200 pulau: wilayah yang diawasinya.
+12 prajurit: bawahannya di sana.
+Setiap hari: air minum didatangkan dengan perahu.
+Setiap bulan: mendatangi kebun gambir untuk menagih pajak.
+1 jam: naik kapal uap ke Singapura.
+
+Pulau Bojan sekarang ditulis Pulau Boyan.`,
+    },
+    sumber: "kenangan L.M.F. Plate, 1919, terjemahan Bintoro Suryo",
+  },
+  {
+    slug: "cara-membungkus-otak-otak-tanjungpinang",
+    judul: "Cara Membungkus Otak-Otak Tanjungpinang",
+    ringkasan: "Satu resep dari 300 gram ikan dan 150 gram cumi menjadi sekitar 28 bungkus.",
+    topik: "Makanan",
+    tanggal: "2027-01-12",
+    waktu: "2027-01-12T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/otak-otak.webp",
+      ...SERAGAM,
+      deskripsi: `Ratakan: 1 sdm adonan di potongan daun kelapa 20 cm.
+Tutup: dengan potongan daun lain.
+Semat: kedua ujungnya dengan lidi.
+Bakar: 8–12 menit di api sedang, sambil dibalik.
+Periksa: belah satu, tengahnya harus sudah padat.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "Endang Indriani, Just Try dan Taste, 2011; SMarisa, Cookpad, 2023",
+  },
+  {
+    slug: "pasar-jodoh-dari-warung-rawa-ke-toko",
+    judul: "Pasar Jodoh, dari Warung Rawa ke Toko",
+    ringkasan: "Pasar ini dibuka untuk pekerja proyek Batam dan baru pindah ke darat sesudah dua kali terbakar.",
+    topik: "Kota",
+    tanggal: "2027-01-11",
+    waktu: "2027-01-11T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/pasar-jodoh.webp",
+      ...SERAGAM,
+      deskripsi: `1971: warung kopi dan warung makan dibuka di atas rawa.
+1978: Batu Ampar dikembangkan, warga dibujuk pindah, sebagian menolak.
+Sekitar 1981: terbakar, lalu pasar baru dibangun di sampingnya.
+Sekitar 1983: terbakar lagi, kegiatan pasar beralih ke Nagoya.
+Sesudah itu: deretan toko Tanjung Pantun dibangun di darat.
+
+Tahun kebakarannya berbeda-beda di sumber yang kami baca.`,
+    },
+    sumber: "Loka, Hutagaol, dan Arnesih, jurnal Historia, 2024",
+  },
+  {
+    slug: "cara-muara-asin-menjadi-waduk-duriangkang",
+    judul: "Cara Muara Asin Menjadi Waduk Duriangkang",
+    ringkasan: "Air laut di muara ini dikeluarkan sedikit demi sedikit supaya Batam mendapat air tawar.",
+    topik: "Lingkungan",
+    tanggal: "2027-01-10",
+    waktu: "2027-01-10T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/waduk-duriangkang.webp",
+      ...SERAGAM,
+      deskripsi: `1. Ditutup: tanggul memisahkan muara dari laut.
+2. Dibuang: saat surut, air payau mengalir keluar lewat saluran bawah.
+3. Ditahan: saat pasang, tekanan air laut menutup katupnya.
+4. Diisi: hujan menambah air tawar.
+Sekitar tiga tahun: lama mengisi waduk dan menurunkan kadar garamnya.
+
+Warga kampung di sana dipindahkan, dan sekitar 785 hektare hutan bakau tergenang.`,
+    },
+    sumber: "Hariyadi dan Mawardi, Jurnal Teknologi Lingkungan, 2006",
+  },
+  {
+    slug: "lima-bahan-bingka-ubi-kayu",
+    judul: "Lima Bahan Bingka Ubi Kayu",
+    ringkasan: "Panggang sekitar satu jam pada suhu 200°C, lalu dinginkan paling sedikit tiga jam sebelum dipotong.",
+    topik: "Makanan",
+    tanggal: "2027-01-09",
+    waktu: "2027-01-09T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/bingka-ubi-kayu.webp",
+      ...SERAGAM,
+      deskripsi: `Ubi kayu manis: 1 kg, diparut dan diperas.
+Santan pekat: 450 ml.
+Gula pasir: 200 g.
+Garam: ½ sdt.
+Margarin cair: 1 sdm, boleh tidak dipakai.
+
+Jangan memakai ubi kayu pahit. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "Huda Ahsin, 2012, mengutip buku Rohani Jelani; resep Kak Ann, 2015",
+  },
+  {
+    slug: "sehari-ika-di-batamindo",
+    judul: "Sehari Ika di Batamindo, 2009",
+    ringkasan: "Seorang buruh pabrik, yang disebut Ika dalam sebuah tesis, menceritakan harinya saat mendapat sif pagi.",
+    topik: "Kota",
+    tanggal: "2027-01-08",
+    waktu: "2027-01-08T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/ika-batamindo.webp",
+      ...SERAGAM,
+      deskripsi: `06.30: bangun, berbagi empat kamar mandi dengan 15 perempuan lain.
+07.30: paling lambat sudah di gerbang pabrik.
+08.30: mulai merakit.
+12.00: istirahat makan 45 menit.
+17.30: selesai bekerja.
+20.30: selesai, kalau ada lembur.`,
+    },
+    sumber: "Siti Nuraidah bt. Abdul Rahman, tesis National University of Singapore, 2009",
+  },
+  {
+    slug: "satu-mi-tarempa-tiga-cara-menyajikannya",
+    judul: "Satu Mi Tarempa, Tiga Cara Menyajikannya",
+    ringkasan: "Bahannya sama untuk dua porsi, yang berubah hanya jumlah kaldu tongkolnya.",
+    topik: "Makanan",
+    tanggal: "2027-01-07",
+    waktu: "2027-01-07T09:00:00+07:00",
+    penulis: REDAKSI,
+    gambar: {
+      src: "/grafis/infografik/mi-tarempa.webp",
+      ...SERAGAM,
+      deskripsi: `Bahan utama: 150 g mi pipih, 200 g tongkol, dan 2 telur.
+Basah: 500 ml kaldu, angkat selagi kuahnya banyak.
+Lembap: 300 ml kaldu, masak sampai kuahnya tinggal sedikit.
+Kering: tanpa kaldu, mi matang diaduk dengan sausnya.
+
+Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
+    },
+    sumber: "Izam Lisa, 2025; Febi Anindya Kirana, 2021; Andri77, 2017",
+  },
   {
     slug: "dari-adonan-encer-menjadi-roti-kirai",
     judul: "Dari Adonan Encer Menjadi Roti Kirai",

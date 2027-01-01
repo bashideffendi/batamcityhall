@@ -40,7 +40,9 @@ describe("infografik di tulisan repo", () => {
     expect(berinfografik.length).toBeGreaterThan(0);
     for (const t of berinfografik) {
       for (const b of t.dok!.content) if (b.type === "infografik") expect(slug, t.slug).toContain(b.attrs.slug);
-      expect(t.dok!.content.filter((b) => b.type === "paragraph")).toHaveLength(t.isi.length);
+      // Judul daftar (Bumbu Halus) ditulis tebal dan bukan paragraf isi.
+      const paragraf = t.dok!.content.flatMap((b) => (b.type === "paragraph" && !b.content.some((s) => s.type === "text" && s.marks) ? [b] : []));
+      expect(paragraf).toHaveLength(t.isi.length);
       expect(t.isi.every((p) => typeof p === "string")).toBe(true);
     }
   });

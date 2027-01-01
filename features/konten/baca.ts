@@ -6,6 +6,7 @@ import { PAKAI_CONTOH, TULISAN_CONTOH } from "@/features/jurnal/contoh";
 import { KET_ILUSTRASI, TULISAN, type Tulisan } from "@/features/jurnal/data";
 import type { Foto } from "@/features/makan/lib/foto";
 import { ketDanKredit, teksDok } from "@/features/jurnal/dok";
+import { repoTayang } from "@/lib/jadwal-repo";
 import { diKelompok, type Kelompok } from "@/lib/rubrik";
 import { sudahTayang, tanggalWib, type BarisJurnal, type IsiJurnal } from "./jurnal";
 import {
@@ -81,10 +82,11 @@ export function gabungTulisan(repo: Tulisan[], db: Tulisan[]): Tulisan[] {
   return [...db, ...repo.filter((t) => !slugDb.has(t.slug))].sort((a, b) => waktuTerbit(b).localeCompare(waktuTerbit(a)));
 }
 
-/** Tulisan yang benar-benar terbit. Dipakai sitemap, RSS, dan dashboard. */
+/** Tulisan yang benar-benar terbit, dari repo dan basis data. Dipakai sitemap, RSS, dan dashboard. */
 export async function tulisanTerbit(): Promise<Tulisan[]> {
   const db = await aman("jurnal", (s) => s.jurnal());
-  return gabungTulisan(TULISAN, tulisanTayang(db, new Date()));
+  const kini = new Date();
+  return gabungTulisan(repoTayang(TULISAN, kini), tulisanTayang(db, kini));
 }
 
 /** Tulisan untuk halaman pembaca. Di laptop bisa ditambah tulisan contoh, lihat features/jurnal/contoh.ts. */
@@ -176,5 +178,5 @@ export function gabungInfografik(repo: Infografik[], db: Infografik[]): Infograf
 
 export async function semuaInfografik(): Promise<Infografik[]> {
   const db = await aman("infografik", (s) => s.infografik(false));
-  return gabungInfografik(INFOGRAFIK_REPO, db.map(infografikDariBaris));
+  return gabungInfografik(repoTayang(INFOGRAFIK_REPO, new Date()), db.map(infografikDariBaris));
 }

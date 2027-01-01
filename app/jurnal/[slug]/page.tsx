@@ -3,13 +3,14 @@ import { notFound } from "next/navigation";
 import { bacaJuga, TULISAN } from "@/features/jurnal/data";
 import TulisanLengkap from "@/features/jurnal/TulisanLengkap";
 import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
+import { repoTayang } from "@/lib/jadwal-repo";
 
 export const revalidate = 300;
 
 const cariTulisan = async (slug: string) => (await semuaTulisan()).find((t) => t.slug === slug);
 
 export function generateStaticParams() {
-  return TULISAN.map((t) => ({ slug: t.slug }));
+  return repoTayang(TULISAN, new Date()).map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

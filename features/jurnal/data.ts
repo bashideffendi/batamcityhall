@@ -24,7 +24,7 @@ export type Tulisan = {
   isi: string[];
   /** Isi lengkap dengan subjudul, kutipan, tautan, gambar, dan infografik. Tulisan dari dashboard, atau tulisan di repo yang berinfografik. */
   dok?: Dok;
-  /** Waktu terbit lengkap dengan zona. Hanya tulisan dari dashboard. */
+  /** Waktu terbit lengkap dengan zona. Di repo hanya untuk tulisan yang dijadwalkan, lihat lib/jadwal-repo.ts. */
   waktu?: string;
   /** Tanggal perubahan isi yang berarti (YYYY-MM-DD). Kosong bila belum pernah berubah. */
   diperbarui?: string;
@@ -39,8 +39,16 @@ export type Tulisan = {
 /** `gambar` diisi bacaJuga untuk tulisan dan infografik. Halaman lain memakai gambar di ./sampul-bacaan. */
 export type BacaJuga = { judul: string; href: string; jenis: string; gambar?: string };
 
-/** Tulisan di repo: paragraf biasa, subjudul, daftar (bahan atau langkah resep), gambar, dan infografik menurut alamatnya. */
-type BlokRepo = string | { infografik: string } | { gambar: GambarTulisan } | { subjudul: string } | { daftar: string[]; urut?: boolean };
+/**
+ * Tulisan di repo: paragraf biasa, subjudul, daftar (bahan atau langkah resep), gambar, dan infografik menurut alamatnya.
+ * `judul` untuk daftar yang terbagi, misalnya Bumbu Halus di dalam Bahan.
+ */
+type BlokRepo =
+  | string
+  | { infografik: string }
+  | { gambar: GambarTulisan }
+  | { subjudul: string }
+  | { daftar: string[]; urut?: boolean; judul?: string };
 type TulisanRepo = Omit<Tulisan, "isi" | "dok"> & { isi: BlokRepo[] };
 
 const paragrafDok = (text: string) => ({ type: "paragraph" as const, content: [{ type: "text" as const, text }] });
@@ -48,17 +56,18 @@ const paragrafDok = (text: string) => ({ type: "paragraph" as const, content: [{
 function dariRepo({ isi, ...t }: TulisanRepo): Tulisan {
   const paragraf = isi.filter((b) => typeof b === "string");
   if (paragraf.length === isi.length) return { ...t, isi: paragraf };
-  const content = isi.map((b): Blok => {
+  const content = isi.flatMap((b): Blok | Blok[] => {
     if (typeof b === "string") return paragrafDok(b);
     if ("gambar" in b) return { type: "gambar", attrs: b.gambar };
     if ("infografik" in b) return { type: "infografik", attrs: { slug: b.infografik } };
     if ("subjudul" in b) return { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: b.subjudul }] };
-    return { type: "daftar", attrs: { urut: b.urut ?? false }, content: b.daftar.map(paragrafDok) };
+    const daftar: Blok = { type: "daftar", attrs: { urut: b.urut ?? false }, content: b.daftar.map(paragrafDok) };
+    return b.judul ? [{ type: "paragraph", content: [{ type: "text", text: b.judul, marks: [{ type: "bold" }] }] }, daftar] : daftar;
   });
   return { ...t, isi: paragraf, dok: { type: "doc", content } };
 }
 
-/** Terbaru lebih dulu. */
+/** Semua tulisan di repo, termasuk yang belum waktunya tayang. Halaman memakai features/konten/baca.ts. Terbaru lebih dulu. */
 export const TULISAN: Tulisan[] = (tulisanRaw as TulisanRepo[]).map(dariRepo).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 
 export const cariTulisan = (slug: string) => TULISAN.find((t) => t.slug === slug);

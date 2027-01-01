@@ -15,11 +15,12 @@ import { tanggalTulisan } from "@/features/jurnal/data";
 import { tulisanPemuat } from "@/features/jurnal/susunan";
 import { semuaInfografik, semuaTulisan } from "@/features/konten/baca";
 import { artikel, grafLd, organisasi } from "@/lib/data-terstruktur";
+import { repoTayang } from "@/lib/jadwal-repo";
 
 export const revalidate = 300;
 
 export function generateStaticParams() {
-  return INFOGRAFIK_REPO.map((i) => ({ slug: i.slug }));
+  return repoTayang(INFOGRAFIK_REPO, new Date()).map((i) => ({ slug: i.slug }));
 }
 
 const cari = async (slug: string) => (await semuaInfografik()).find((i) => i.slug === slug);

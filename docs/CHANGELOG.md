@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2027-01-01 · 21 tulisan dijadwalkan dari 7 Januari sampai 4 Februari
+
+Pemilik menyetujui penjadwalannya. Lima belas cerita dan enam resep tayang sendiri pukul 09.00 WIB di tanggalnya, tanpa build atau push lagi.
+
+- **Jadwal:** tulisan di `data/jurnal/tulisan.json` dan infografik di `features/infografik/data.ts` boleh punya `waktu`. Sebelum waktunya, keduanya tidak ada di beranda, rubrik, pencarian, Infografik, sitemap, dan RSS (`lib/jadwal-repo.ts`).
+- **Alamat yang dibuka terlalu cepat** dijawab "tidak ditemukan" oleh `proxy.ts`, tanpa disimpan. Dengan begitu pembaca pertama sesudah jam tayang langsung mendapat tulisannya.
+- **Daftar bahan resep** bisa punya judul kecil, misalnya Bumbu Halus dan Pembungkus.
+- **Diuji** dengan memajukan jam server ke 7 Januari pukul 08.50 dan 09.02, 20 Januari, dan 5 Februari.
+- Repo ini publik, jadi naskah yang belum tayang tetap bisa dibaca di GitHub.
+
 ## 2027-01-01 · Nama media lain dibersihkan dari tulisan dan infografik
 
 Aturan pemilik ("gausah nyebut media lain di beritaku") di PEDOMAN, blok Tampilan media dan rubrik butir 50, sekarang dijaga tes.
