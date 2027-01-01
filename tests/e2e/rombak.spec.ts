@@ -68,11 +68,14 @@ test.describe("menu", () => {
     }
   });
 
-  test("nomor darurat ada di kaki situs, tidak di baris paling atas", async ({ page }) => {
+  test("nomor darurat ada di Layanan Warga, tidak di baris paling atas dan tidak di kaki situs", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".bch-info").getByRole("link", { name: /darurat/i })).toHaveCount(0);
-    const kaki = page.getByRole("navigation", { name: "Nomor Darurat" }).getByRole("link");
-    expect(await kaki.evaluateAll((a) => a.map((x) => x.getAttribute("href")))).toEqual(["tel:112", "tel:110", "tel:113", "tel:115", "tel:119"]);
+    await expect(page.locator("footer").getByText(/darurat/i)).toHaveCount(0);
+    await expect(page.locator('footer a[href^="tel:"]')).toHaveCount(0);
+    await page.goto("/info");
+    const nomor = page.locator(".bch-darurat-besar a");
+    expect(await nomor.evaluateAll((a) => a.map((x) => x.getAttribute("href")))).toEqual(["tel:112", "tel:110", "tel:113", "tel:115", "tel:119"]);
   });
 
   test("di ponsel menu rubrik menempel di dasar layar, lima kolom sama lebar, dan tidak menutupi kaki situs", async ({ page }) => {
@@ -400,8 +403,11 @@ test.describe("Jurnal", () => {
     await page.goto("/jurnal/nongsa-dan-mandat-1829");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nongsa dan Mandat 18 Desember 1829");
     await expect(page.locator(".bch-tulisan-byline")).toContainText("Redaksi Barelang.co");
-    await expect(page.locator(".bch-tulisan-byline time")).toHaveAttribute("datetime", "2026-11-05");
-    await expect(page.locator(".bch-tulisan-byline time")).toContainText("5 November 2026");
+    const waktu = page.locator(".bch-tulisan-byline time");
+    await expect(waktu.first()).toHaveAttribute("datetime", "2026-11-05");
+    // Tulisan yang isinya ditulis ulang menyebut juga tanggal pembaruannya.
+    await expect(waktu.nth(1)).toHaveAttribute("datetime", "2027-01-01");
+    await expect(waktu.first()).toContainText("5 November 2026");
     const p = page.locator(".bch-tulisan-isi p");
     expect(await p.count()).toBeGreaterThan(1);
     expect(await p.evaluateAll((el) => [...new Set(el.map((e) => getComputedStyle(e).textAlign))])).toEqual(["justify"]);

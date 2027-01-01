@@ -33,7 +33,7 @@ test("tulisan: penulis, keterangan gambar, Rujukan tanpa tautan, dan Baca Juga",
 
 test("tulisan: baris isi tidak lebih dari 80 karakter dan rata kanan-kiri", async ({ page }) => {
   await page.goto(TULISAN);
-  const p = page.locator("article p", { hasText: "Raja Isa dikenal" });
+  const p = page.locator("article p", { hasText: "jauh dari bayangan orang" });
   // Karakter per baris dihitung dari letak hurufnya di layar.
   const [terpanjang, rata] = await p.evaluate((e) => {
     const baris = new Map<number, number>();

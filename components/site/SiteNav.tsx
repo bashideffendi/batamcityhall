@@ -43,7 +43,7 @@ function useGeserAktif(kunci: string | undefined) {
   return baris;
 }
 
-/** Baris hitam di puncak semua halaman: info kota. Nomor darurat ada di kaki situs dan di Layanan Warga. */
+/** Baris hitam di puncak semua halaman: info kota. Nomor darurat ada di Layanan Warga. */
 function BarisInfo({ path }: { path: string }) {
   const aktif = menuDiAlamat(path)?.menu.id;
   const baris = useGeserAktif(aktif);

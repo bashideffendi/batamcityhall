@@ -5,16 +5,7 @@ import { AKUN, KIRIMAN_AKTIF, SITE_NAME } from "@/lib/site";
 import TahunIni from "./TahunIni";
 import { IkonInstagram } from "./TautanInstagram";
 
-// Nomor nasional dari data/darurat. Ditulis di sini supaya tetap tampil walau data lain gagal dimuat.
-const DARURAT = [
-  { nomor: "112", nama: "Darurat" },
-  { nomor: "110", nama: "Polisi" },
-  { nomor: "113", nama: "Damkar" },
-  { nomor: "115", nama: "SAR" },
-  { nomor: "119", nama: "Ambulans" },
-];
-
-/** Kaki situs: akun resmi, tentang situs, nomor darurat, kebijakan, dan newsletter. Menu tidak diulang di sini (koreksi pemilik 7 Nov 2026). */
+/** Kaki situs: akun resmi, tentang situs, kebijakan, dan newsletter. Menu tidak diulang di sini (koreksi pemilik 7 Nov 2026). */
 export default function SiteFooter() {
   const donasi = process.env.NEXT_PUBLIC_DONASI_URL;
   const tentang = [
@@ -55,16 +46,6 @@ export default function SiteFooter() {
               </Link>
             ))}
             {donasi && <a href={donasi}>Donasi</a>}
-          </nav>
-          <nav aria-labelledby="kaki-darurat" className="bch-footer-tautan bch-footer-darurat">
-            <p id="kaki-darurat" className="bch-footer-judul">
-              Nomor Darurat
-            </p>
-            {DARURAT.map((d) => (
-              <a key={d.nomor} href={`tel:${d.nomor}`} aria-label={`${d.nomor} ${d.nama}, telepon`}>
-                <b>{d.nomor}</b> {d.nama}
-              </a>
-            ))}
           </nav>
           <nav aria-labelledby="kaki-kebijakan" className="bch-footer-tautan">
             <p id="kaki-kebijakan" className="bch-footer-judul">

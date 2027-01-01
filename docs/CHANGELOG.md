@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2027-01-01 · 23 cerita ditulis ulang supaya bercerita
+
+Permintaan pemilik ("aku ga menikmati, ga membacanya mengalir, ga bisa menangkap isi ceritanya", lalu "coba berita yg udah tampil dan akan tampil diperbaiki"). Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 61.
+
+- **23 tulisan di Liputan ditulis ulang** dari bahan aslinya. Tiap tulisan sekarang punya satu pokok, pembukanya langsung menyebut hal yang ada di judul, dan keterangan yang tidak menuju ke pokok itu dibuang. Judul, alamat, gambar, dan infografiknya tetap.
+- **Semua sudah dicocokkan lagi ke sumbernya** dan dibaca pembaca uji. Pembaca ujinya AI, belum orang.
+- **Zoo FM:** keterangan bahwa Perfect 10 bersiaran 24 jam sejak hari pertama dihapus karena tidak cocok dengan sumbernya. Masuk Log Koreksi.
+- Tiga tulisan lain tidak diubah: dua berita Trans Batam dan resep roti kirai.
+
+## 2027-01-01 · Nomor darurat tidak lagi di kaki situs
+
+Permintaan pemilik ("ini buang ajalah"). Kaki situs tinggal tiga kolom: logo dan akun, Tentang Situs, dan Kebijakan, ditambah newsletter bila sudah dibuka. Nomor darurat tetap ada di Layanan Warga.
+
 ## 2027-01-01 · Tampilan ponsel, konser di beranda, pencarian, dan daftar jenis di peta
 
 Permintaan pemilik ("audit ulang untuk tampilan mobile", "gimana kalo info konser juga taruh di home page", "harus sama ya tulisannya", "enakanya emg list ke bawah"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 10, 58, 59, dan 60, serta 5.3.

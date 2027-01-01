@@ -818,13 +818,13 @@ h4 {
 }
 .bch-footer-atas {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   gap: var(--bch-space-5) 40px;
   padding-bottom: var(--bch-space-5);
   border-bottom: 1px solid var(--c-garis-hitam);
 }
 .bch-footer-atas[data-newsletter] {
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.5fr);
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.8fr)) minmax(0, 1.5fr);
 }
 .bch-footer-akun {
   display: flex;
@@ -866,12 +866,6 @@ h4 {
 }
 .bch-footer-tautan a:hover {
   color: var(--c-di-hitam);
-}
-.bch-footer-tautan b {
-  display: inline-block;
-  min-width: 2.6em;
-  color: var(--c-di-hitam);
-  font-variant-numeric: tabular-nums;
 }
 .bch-footer-newsletter {
   display: grid;
@@ -945,7 +939,7 @@ h4 {
     grid-column: 1 / -1;
   }
 }
-/* Ponsel: nomor darurat sebaris dan dua kolom tautan, supaya kaki situs tidak lebih tinggi daripada satu layar. */
+/* Ponsel: dua kolom tautan, supaya kaki situs tidak lebih tinggi daripada satu layar. */
 @media (max-width: 700px) {
   .bch-footer-inner {
     padding-bottom: calc(var(--bch-space-4) + var(--bilah-h));
@@ -960,26 +954,6 @@ h4 {
     align-items: center;
     min-height: var(--tap-min);
     box-sizing: border-box;
-  }
-  .bch-footer-darurat {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0 var(--bch-space-2);
-  }
-  .bch-footer-darurat .bch-footer-judul {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-  .bch-footer-darurat a {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 52px;
-    font-size: var(--fs-caption);
-  }
-  .bch-footer-darurat b {
-    font-size: 1.125rem;
   }
   .bch-footer-bawah {
     padding-top: var(--bch-space-3);
