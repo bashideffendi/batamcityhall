@@ -2,7 +2,7 @@
 
 ## 2027-01-01 · Audit situs dan perbaikannya
 
-Permintaan pemilik ("audit bug pada websiteku", lalu "kerjakan semua tanpa berhenti dan bertanya"). Belum tayang sampai pemilik berkata "Tayangkan". Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 48 sampai 55. Laporan auditnya di `konten/draf/audit-situs-2027-01-01.md` (tidak ikut git).
+Permintaan pemilik ("audit bug pada websiteku", lalu "kerjakan semua tanpa berhenti dan bertanya"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 48 sampai 55. Laporan auditnya di `konten/draf/audit-situs-2027-01-01.md` (tidak ikut git).
 
 - **Pencarian** mencari sekaligus di tulisan, halaman, tempat, dan makanan, dan mengurutkan yang paling cocok di atas (`features/cari/cocok.ts`). Isinya diambil dari `/cari/isi.json`, bukan ikut dikirim bersama halaman.
 - **Rubrik yang belum punya tulisan tidak tampil** di menu, panel, kaki situs, dan beranda (`punyaTulisan` di `lib/rubrik.ts`). Tulisan contoh hanya tampil bila `TULISAN_CONTOH=1`.
