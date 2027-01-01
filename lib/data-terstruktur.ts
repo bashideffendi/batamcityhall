@@ -25,7 +25,7 @@ export function organisasi(): Simpul {
     correctionsPolicy: urlPenuh("/standar-redaksi#koreksi"),
     actionableFeedbackPolicy: urlPenuh("/standar-redaksi#koreksi"),
     ownershipFundingInfo: urlPenuh("/tentang"),
-    sameAs: [AKUN.instagram, AKUN.threads],
+    sameAs: [AKUN.instagram, AKUN.threads, AKUN.facebook],
   };
 }
 

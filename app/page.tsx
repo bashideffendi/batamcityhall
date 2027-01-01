@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { salinanKecil } from "@/lib/gambar-kecil";
+import { salinanKecil, salinanMini } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import Form from "next/form";
 import IkonKomik from "@/components/site/IkonKomik";
@@ -64,7 +64,21 @@ const barisPenuh = (sisa: Tulisan[], kelompok: Kelompok, deret: number) => {
   const isi = sisa.filter((t) => diKelompok(t.rubrik, kelompok));
   return isi.slice(0, Math.min(deret, Math.floor(isi.length / SEDERET)) * SEDERET);
 };
-const SERI = BABAK.slice(0, 5);
+/** Gambar lima bab pertama di beranda. Di halaman Sejarah sendiri bab memakai peta dan bagan (GambarBabak.tsx). */
+const GAMBAR_SERI = [
+  "/grafis/cerita-nongsa.webp",
+  "/grafis/cerita-bata-batam.webp",
+  "/grafis/cerita-pertamina-1969.webp",
+  "/grafis/cerita-landasan-hang-nadim.webp",
+  "/grafis/cerita-waduk-duriangkang.webp",
+];
+const SERI = BABAK.slice(0, GAMBAR_SERI.length).map((b, n) => ({
+  id: b.id,
+  tahun: b.jejak.tahun,
+  judul: b.judul,
+  gambar: salinanKecil(GAMBAR_SERI[n]) ?? versiIlustrasi(GAMBAR_SERI[n]),
+  mini: salinanMini(GAMBAR_SERI[n]),
+}));
 const KATA = daftarKata().map(ringkasKata);
 
 // Hanya tempat yang jam bukanya diketahui, pilihan kurator lebih dulu. Yang tampil dipilih di peramban menurut jam WIB.
@@ -251,7 +265,18 @@ export default async function Beranda() {
             {SERI.map((b) => (
               <li key={b.id}>
                 <Link href={`/cerita/sejarah#${b.id}`} prefetch={false}>
-                  <span className="bch-data">{b.waktu}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- salinan kecilnya sudah dibuat tools/grafis/kecil.py */}
+                  <img
+                    src={b.gambar}
+                    srcSet={b.mini ? `${b.mini} 384w, ${b.gambar} 768w` : undefined}
+                    sizes="(min-width: 1024px) 224px, 260px"
+                    alt=""
+                    width={768}
+                    height={512}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="tahun">{b.tahun}</span>
                   <span className="judul">{b.judul}</span>
                 </Link>
               </li>

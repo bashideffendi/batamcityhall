@@ -20,6 +20,7 @@ describe("data terstruktur", () => {
   it("organisasi mengumumkan kebijakan redaksi lewat alamat internal", () => {
     const o = organisasi();
     expect(o["@id"]).toBe(ID_ORGANISASI);
+    expect((o.sameAs as string[]).map((u) => new URL(u).host)).toEqual(["www.instagram.com", "www.threads.com", "www.facebook.com"]);
     for (const k of ["publishingPrinciples", "correctionsPolicy", "actionableFeedbackPolicy", "ownershipFundingInfo"]) {
       expect(new URL(o[k] as string).pathname).toMatch(/^\/(standar-redaksi|tentang)$/);
     }

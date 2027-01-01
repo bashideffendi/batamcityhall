@@ -2,6 +2,7 @@ import Link from "next/link";
 import FormNewsletter from "@/components/site/FormNewsletter";
 import Logo from "@/components/site/Logo";
 import { AKUN, KIRIMAN_AKTIF, SITE_NAME } from "@/lib/site";
+import IkonFacebook from "./IkonFacebook";
 import TahunIni from "./TahunIni";
 import { IkonInstagram } from "./TautanInstagram";
 
@@ -33,6 +34,9 @@ export default function SiteFooter() {
               </a>
               <a href={AKUN.threads} target="_blank" rel="noopener noreferrer">
                 <span aria-hidden="true">@</span> Threads
+              </a>
+              <a href={AKUN.facebook} target="_blank" rel="noopener noreferrer">
+                <IkonFacebook /> Facebook
               </a>
             </nav>
           </div>

@@ -281,6 +281,16 @@ test.describe("beranda bergaya media", () => {
     const bab = modul(page, "mx-seri").locator(".mx-seri li");
     await expect(bab).toHaveCount(5);
     await expect(bab.first()).toContainText("Umur Batam Dihitung dari Surat untuk Raja Isa");
+    await expect(bab.locator(".tahun")).toHaveText(["1829", "1896/1901", "1969", "1973", "1979"]);
+    // Gambar tiap bab berbeda, termuat, dan tampil utuh 3:2.
+    await bab.first().scrollIntoViewIfNeeded();
+    for (const img of await bab.locator("img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+      const k = (await img.boundingBox())!;
+      expect(k.width / k.height).toBeCloseTo(1.5, 1);
+    }
+    expect(new Set(await bab.locator("img").evaluateAll((a) => a.map((x) => x.getAttribute("src")))).size).toBe(5);
     // Tiap kartu menuju babnya sendiri, dan bab itu ada di halaman sejarah.
     const href = await bab.locator("a").evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""));
     expect(new Set(href).size).toBe(5);

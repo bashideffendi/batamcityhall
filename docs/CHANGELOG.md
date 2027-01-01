@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 2027-01-02 · Seri Sejarah di beranda bergambar
+
+Pemilik menunjuk kotak warna Seri Sejarah Batam: "ini dipercantik atau dihapus aja, terserahmu".
+
+- **Lima bab pertama** kini bergambar, dengan tahunnya di satu garis waktu: 1829, 1896/1901, 1969, 1973, 1979. Kotak warna polos dan tulisan "Bab 1" sampai "Bab 5" dihapus.
+- **Gambar baru** untuk bab Pertamina. Empat gambar lain sudah ada di tulisan yang membahas hal yang sama.
+- Di ponsel kartunya tetap digeser ke samping.
+
+## 2027-01-02 · Halaman Facebook masuk situs
+
+Pemilik: "page facebook jgn lupa diupdate di website juga".
+
+- **Kaki halaman** menampilkan Instagram, Threads, dan Facebook berurutan, dengan ikon setebal ikon Instagram.
+- **Kalimat kontak redaksi** di Tentang, Kolofon, Standar Redaksi, Privasi, dan kaki tulisan ikut menyebut Facebook. Data organisasi untuk mesin pencari juga memuat alamatnya.
+- **Kirim Tulisan tidak berubah:** kiriman naskah tetap lewat Instagram atau Threads, supaya tidak tersebar di tiga kotak pesan.
+
+## 2027-01-02 · Nama di infografik ikut dijelaskan
+
+Lanjutan permintaan pemilik soal konteks, supaya infografik terbaca sendiri tanpa membuka tulisannya.
+
+- **17 infografik** mendapat keterangan pendek di kalimat pengantar atau butirnya, sama isinya dengan versi yang akan naik di Instagram. Angka dan tanggalnya tidak berubah.
+
 ## 2027-01-02 · Nama di tulisan dijelaskan untuk pembaca dari luar Batam
 
 Permintaan pemilik: "tolong dong anggap dirimu adalah seorang pembaca ... ga semua orang tau tarempa di anambas itu apa".

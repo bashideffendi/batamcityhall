@@ -55,7 +55,7 @@ Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
   {
     slug: "tahanan-jepang-kembali-ke-rempang",
     judul: "Tahanan Jepang yang Kembali ke Rempang",
-    ringkasan: "Tentara Jepang yang kelaparan di Rempang pada 1945 datang lagi puluhan tahun kemudian sebagai tamu.",
+    ringkasan: "Tentara Jepang yang kelaparan di Rempang, pulau di selatan Batam, pada 1945 datang lagi puluhan tahun kemudian sebagai tamu.",
     topik: "Kota",
     tanggal: "2027-02-04",
     waktu: "2027-02-04T09:00:00+07:00",
@@ -66,10 +66,10 @@ Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
       deskripsi: `Oktober 1945: Tentara Jepang yang kalah perang mulai mendarat.
 Desember 1945: Ransum kaleng Inggris mulai dibagikan.
 April sampai Juli 1946: Mereka dipulangkan dengan kapal.
-1981: Bekas tahanan mendirikan tugu di Sembulang.
+1981: Bekas tahanan mendirikan tugu di Sembulang, kampung di Rempang.
 Pertengahan 1990-an: Kunjungan berhenti karena para tamu semakin tua.
 
-Lebih dari 150 orang meninggal dalam tahanan di Rempang dan Galang.`,
+Lebih dari 150 orang meninggal dalam tahanan di Rempang dan Pulau Galang di sebelahnya.`,
     },
     sumber: "Ogihara-Schuck dan Gaspar, majalah Perpustakaan Nasional Singapura, 2026",
   },
@@ -88,7 +88,7 @@ Lebih dari 150 orang meninggal dalam tahanan di Rempang dan Galang.`,
 Pantangan pertama: berladang.
 Pantangan kedua: tinggal menetap.
 Pantangan ketiga: makan ayam, karena kokoknya membuka tempat mereka.
-Awal abad ke-20: sisanya di Teluk Senimba sudah berladang lagi.
+Awal abad ke-20: sisanya di Teluk Senimba, Batam barat, sudah berladang lagi.
 
 Cerita turun-temurun ini dicatat J.R. Logan pada 1847.`,
     },
@@ -97,7 +97,7 @@ Cerita turun-temurun ini dicatat J.R. Logan pada 1847.`,
   {
     slug: "ketika-batam-masih-satu-kecamatan",
     judul: "Ketika Batam Masih Satu Kecamatan",
-    ringkasan: "Kantor camatnya berdiri di sebuah bukit di Belakang Padang.",
+    ringkasan: "Kantor camatnya berdiri di sebuah bukit di Belakang Padang, pulau kecil di sebelah barat Batam.",
     topik: "Kota",
     tanggal: "2027-01-31",
     waktu: "2027-01-31T09:00:00+07:00",
@@ -111,7 +111,7 @@ Batam Barat: kecamatan baru, berpusat di Sekupang.
 Batam Timur: kecamatan baru, berpusat di Lubuk Baja.
 Belakang Padang: tetap pusat kecamatan, dengan satu kelurahan dan empat desa.
 
-Rempang dan Galang tidak termasuk.`,
+Rempang dan Galang, dua pulau di selatan Batam, tidak termasuk.`,
     },
     sumber: "Peraturan Pemerintah Nomor 34 Tahun 1983; Disbudpar Batam, 2020",
   },
@@ -127,7 +127,7 @@ Rempang dan Galang tidak termasuk.`,
       src: "/grafis/infografik/tanjung-gundap.webp",
       ...SERAGAM,
       deskripsi: `Sebelum 1982: Tinggal di Pulau Tumba, tidur di kajang.
-1982: Toke di Pulau Buluh meminta mereka pindah.
+1982: Toke, atau juragan, di Pulau Buluh meminta mereka pindah.
 Sebulan sekali: Toke mengambil arang, membawa beras, kopi, dan gula.
 1998: Sudah ada anak yang tamat sekolah dasar.
 2012: Rata-rata melaut sehari atau semalam.
@@ -139,7 +139,7 @@ Kajang adalah perahu beratap tempat tinggal satu keluarga.`,
   {
     slug: "satu-peleton-mengurus-jamban-rempang",
     judul: "Satu Peleton Mengurus Jamban Rempang, 1946",
-    ringkasan: "Berbulan-bulan tentara Jepang itu menggali dan menimbun lubangnya, sementara kapal mulai menjemput.",
+    ringkasan: "Di Rempang, pulau di selatan Batam, tentara Jepang yang kalah perang menggali dan menimbun lubangnya sambil menunggu kapal pulang.",
     topik: "Kota",
     tanggal: "2027-01-27",
     waktu: "2027-01-27T09:00:00+07:00",
@@ -159,7 +159,7 @@ Ukurannya taksiran pemimpin peleton itu, yang diwawancarai 13 kali lewat telepon
   {
     slug: "kartu-pos-batam-singgah-di-singapura",
     judul: "Kartu Pos Batam Singgah Dulu di Singapura",
-    ringkasan: "Pada Juli 1901 Nyonya Meijer menanyakan paketnya yang belum datang kepada sebuah perusahaan di Batavia.",
+    ringkasan: "Pada Juli 1901 Nyonya Meijer menanyakan paketnya ke Batavia, sekarang Jakarta.",
     topik: "Kota",
     tanggal: "2027-01-25",
     waktu: "2027-01-25T09:00:00+07:00",
@@ -214,7 +214,7 @@ Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
 2,5 dolar: harga beras sepikul.
 3 sampai 4 dolar: harga yang ditulis di buku utang.
 
-Sepikul sama dengan 100 kati.`,
+Sepikul sama dengan 100 kati, sekitar 60 kilogram. Gambir tanaman penghasil bahan penyamak kulit.`,
     },
     sumber: "J.G. Schot, De Indische Gids, 1882, terjemahan Bintoro Suryo",
   },
@@ -261,7 +261,7 @@ Awal 1990-an: Dolar Singapura masih beredar di pulau-pulau jauh.`,
   {
     slug: "pabrik-bata-batam-raja-ali-kelana",
     judul: "Pabrik Bata BATAM Dibesarkan Raja Ali Kelana",
-    ringkasan: "Ong Sam Leong lama disebut pemilik pabriknya, tetapi yang membesarkannya Raja Ali Kelana.",
+    ringkasan: "Ong Sam Leong, pengusaha Singapura, lama disebut pemilik pabriknya. Yang membesarkannya Raja Ali Kelana, bangsawan Melayu.",
     topik: "Kota",
     tanggal: "2027-01-18",
     waktu: "2027-01-18T09:00:00+07:00",
@@ -274,7 +274,7 @@ Awal 1990-an: Dolar Singapura masih beredar di pulau-pulau jauh.`,
 1910: Pabrik beralih ke Sam Bee Brick Works.
 1912: Ong menjadi salah satu agen penjual batanya.
 2018: Cap BATAM dicatat di bata makam Ong, Singapura.
-2021: Di Tanjung Uncang tersisa satu cerobong.
+2021: Di Tanjung Uncang, Batam, tersisa satu cerobong.
 
 Kapan pabriknya tutup belum diketahui.`,
     },
@@ -304,7 +304,7 @@ Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
   {
     slug: "pulau-nipa-yang-nyaris-hilang",
     judul: "Pulau Nipa yang Nyaris Hilang",
-    ringkasan: "Pulau di Belakang Padang ini digerus ombak, dan pengerukan pasir diduga ikut mempercepatnya.",
+    ringkasan: "Pulau kecil Batam di perbatasan dengan Singapura ini digerus ombak, dan pengerukan pasir diduga ikut mempercepatnya.",
     topik: "Lingkungan",
     tanggal: "2027-01-16",
     waktu: "2027-01-16T09:00:00+07:00",
@@ -327,7 +327,7 @@ Catatan 2012 tidak menyebut keadaan pasang atau surut.`,
   {
     slug: "arisan-pekerja-sambu-ke-singapura",
     judul: "Pekerja Sambu Arisan demi Pelesir ke Singapura",
-    ringkasan: "Pada 1929 pekerja pribumi di pulau minyak itu mengumpulkan uang bersama untuk pergi bersenang-senang.",
+    ringkasan: "Pada 1929 pekerja pribumi di pulau minyak di sebelah barat Batam ini mengumpulkan uang bersama untuk pergi bersenang-senang.",
     topik: "Kota",
     tanggal: "2027-01-14",
     waktu: "2027-01-14T09:00:00+07:00",
@@ -346,7 +346,7 @@ Sesudah berangkat: tetap menyetor sampai semua kebagian.`,
   {
     slug: "kontrolir-batam-tinggal-di-pulau-bojan",
     judul: "Kontrolir Batam Dulu Tinggal di Pulau Bojan",
-    ringkasan: "Dari pulau kecil itu pejabat Belanda mengawasi Kepulauan Batam pada awal abad ke-20.",
+    ringkasan: "Dari pulau kecil di barat daya Batam ini kontrolir, pejabat Belanda, mengawasi Kepulauan Batam pada awal abad ke-20.",
     topik: "Kota",
     tanggal: "2027-01-13",
     waktu: "2027-01-13T09:00:00+07:00",
@@ -368,7 +368,7 @@ Pulau Bojan sekarang ditulis Pulau Boyan.`,
   {
     slug: "cara-membungkus-otak-otak-tanjungpinang",
     judul: "Cara Membungkus Otak-Otak Tanjungpinang",
-    ringkasan: "Satu resep dari 300 gram ikan dan 150 gram cumi menjadi sekitar 28 bungkus.",
+    ringkasan: "Otak-otak itu adonan ikan yang dibakar dalam daun kelapa. Dari 300 gram ikan dan 150 gram cumi, jadinya sekitar 28 bungkus.",
     topik: "Makanan",
     tanggal: "2027-01-12",
     waktu: "2027-01-12T09:00:00+07:00",
@@ -389,7 +389,7 @@ Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
   {
     slug: "pasar-jodoh-dari-warung-rawa-ke-toko",
     judul: "Pasar Jodoh, dari Warung Rawa ke Toko",
-    ringkasan: "Pasar ini dibuka untuk pekerja proyek Batam dan baru pindah ke darat sesudah dua kali terbakar.",
+    ringkasan: "Pasar di pantai utara Batam ini baru pindah ke darat sesudah dua kali terbakar.",
     topik: "Kota",
     tanggal: "2027-01-11",
     waktu: "2027-01-11T09:00:00+07:00",
@@ -400,7 +400,7 @@ Takaran lengkapnya di artikel. Resep ini belum kami coba di dapur.`,
       deskripsi: `1971: warung kopi dan warung makan dibuka di atas rawa.
 1978: Batu Ampar dikembangkan, warga dibujuk pindah, sebagian menolak.
 Sekitar 1981: terbakar, lalu pasar baru dibangun di sampingnya.
-Sekitar 1983: terbakar lagi, kegiatan pasar beralih ke Nagoya.
+Sekitar 1983: terbakar lagi, kegiatan pasar beralih ke Nagoya di dekatnya.
 Sesudah itu: deretan toko Tanjung Pantun dibangun di darat.
 
 Tahun kebakarannya berbeda-beda di sumber yang kami baca.`,
@@ -410,7 +410,7 @@ Tahun kebakarannya berbeda-beda di sumber yang kami baca.`,
   {
     slug: "cara-muara-asin-menjadi-waduk-duriangkang",
     judul: "Cara Muara Asin Menjadi Waduk Duriangkang",
-    ringkasan: "Air laut di muara ini dikeluarkan sedikit demi sedikit supaya Batam mendapat air tawar.",
+    ringkasan: "Air laut di muara di tenggara Batam ini dikeluarkan sedikit demi sedikit.",
     topik: "Lingkungan",
     tanggal: "2027-01-10",
     waktu: "2027-01-10T09:00:00+07:00",
@@ -431,7 +431,7 @@ Warga kampung di sana dipindahkan, dan sekitar 785 hektare hutan bakau tergenang
   {
     slug: "lima-bahan-bingka-ubi-kayu",
     judul: "Lima Bahan Bingka Ubi Kayu",
-    ringkasan: "Panggang sekitar satu jam pada suhu 200°C, lalu dinginkan paling sedikit tiga jam sebelum dipotong.",
+    ringkasan: "Bingka itu kue panggang dari ubi kayu parut dan santan. Panggang sekitar satu jam pada suhu 200°C, lalu dinginkan paling sedikit tiga jam sebelum dipotong.",
     topik: "Makanan",
     tanggal: "2027-01-09",
     waktu: "2027-01-09T09:00:00+07:00",
@@ -452,7 +452,7 @@ Jangan memakai ubi kayu pahit. Resep ini belum kami coba di dapur.`,
   {
     slug: "sehari-ika-di-batamindo",
     judul: "Sehari Ika di Batamindo, 2009",
-    ringkasan: "Seorang buruh pabrik, yang disebut Ika dalam sebuah tesis, menceritakan harinya saat mendapat sif pagi.",
+    ringkasan: "Batamindo kawasan industri di Batam. Seorang buruhnya, disebut Ika, menceritakan sif paginya.",
     topik: "Kota",
     tanggal: "2027-01-08",
     waktu: "2027-01-08T09:00:00+07:00",
@@ -472,7 +472,7 @@ Jangan memakai ubi kayu pahit. Resep ini belum kami coba di dapur.`,
   {
     slug: "satu-mi-tarempa-tiga-cara-menyajikannya",
     judul: "Satu Mi Tarempa, Tiga Cara Menyajikannya",
-    ringkasan: "Bahannya sama untuk dua porsi, yang berubah hanya jumlah kaldu tongkolnya.",
+    ringkasan: "Mi dari Tarempa, Kepulauan Anambas, ini bahannya sama untuk dua porsi. Yang berubah hanya jumlah kaldu tongkolnya.",
     topik: "Makanan",
     tanggal: "2027-01-07",
     waktu: "2027-01-07T09:00:00+07:00",

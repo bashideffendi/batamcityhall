@@ -10,6 +10,8 @@ export const AKUN = {
   nama: "@barelang.co",
   instagram: "https://www.instagram.com/barelang.co/",
   threads: "https://www.threads.com/@barelang.co",
+  /** Halaman Facebook belum punya nama pengguna, jadi alamatnya memakai nomor. */
+  facebook: "https://www.facebook.com/profile.php?id=61598474545550",
   /** Langsung membuka kotak pesan Instagram. */
   pesan: "https://ig.me/m/barelang.co",
 };

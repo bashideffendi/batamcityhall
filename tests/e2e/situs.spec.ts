@@ -47,6 +47,10 @@ test.describe("teks wajib", () => {
       await expect(page.locator("header .bch-wordmark .bch-simbol")).toBeVisible();
       await expect(footer.locator(".bch-footer-merek .bch-simbol")).toBeVisible();
       await expect(footer).not.toContainText(/proyek independen|tanpa iklan/i);
+      // Tiga akun resmi berurutan; Facebook ditambahkan pemilik 2 Jan 2027.
+      const akun = footer.getByRole("navigation", { name: "Akun Resmi" }).getByRole("link");
+      await expect(akun).toHaveText([/Instagram/, /Threads/, /Facebook/]);
+      await expect(akun.last()).toHaveAttribute("href", /^https:\/\/www\.facebook\.com\//);
       await expect(footer.locator(".bch-footer-atas")).toBeVisible();
       // Kaki situs berisi tentang situs, nomor darurat, kebijakan, dan newsletter, bukan menu.
       await expect(footer.getByRole("link", { name: "Radar Hujan" })).toHaveCount(0);
