@@ -11,7 +11,7 @@ import { catName, useI18n } from "../lib/i18n";
 export function UbinHidangan({ id, n, segera = false }: { id: string; n: number; segera?: boolean }) {
   const { lang } = useI18n();
   return (
-    <Link href={`/makan/hidangan/${slugHidangan(id)}`} className="mk-ubin">
+    <Link href={`/makan/hidangan/${slugHidangan(id)}`} prefetch={false} className="mk-ubin">
       <Image src={versiIlustrasi(grafisHidanganKecil(id))} alt="" width={352} height={352} loading={segera ? "eager" : "lazy"} unoptimized />
       <span className="mk-ubin-nama">{catName(lang, categoryMap[id])}</span>
       <span className="mk-ubin-n">{n}</span>
@@ -60,7 +60,7 @@ export default function IndeksHidangan({
           <p className="mk-rumpun-nama" aria-hidden="true">
             {" "}
           </p>
-          <Link href="/makan/peta" className="mk-ubin-semua">
+          <Link href="/makan/peta" prefetch={false} className="mk-ubin-semua">
             <span className="mk-ubin-nama">{t("idx_all")}</span>
             <span className="mk-ubin-n">{total}</span>
             <span className="mk-panah" aria-hidden="true">

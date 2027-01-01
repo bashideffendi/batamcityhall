@@ -1830,3 +1830,7 @@ Permintaan pemilik di luar spesifikasi awal. Statusnya di `docs/RENCANA-ROMBAK.m
 - [x] public/grafis/hidangan/kecil, public/kartu-pos/layar, scripts/buat-varian-gambar.mjs · Versi kecil gambar hidangan dan kartu pos (8 Nov), dijaga tests/unit/varian-gambar.test.ts
 - [x] data/koordinat_perlu_diisi.xlsx, tools/buat_lembar_koordinat.py, tools/impor_lembar_koordinat.py · Lembar 1.145 lokasi yang butuh koordinat (dibuat ulang 8 Nov; lembar yang habis diisi tidak ditulis). Rumus kolom Cek belum dibuka di Excel sungguhan
 - [x] /kirim-tulisan, components/site/SiteNav.tsx · Kirim Tulisan atas permintaan pemilik (1 Jan 2027). Menunggu pemilik: alamat email redaksi dan honor
+- [x] components/site/MenuBagian.tsx, components/site/TautanMenu.tsx, lib/penggal.ts, app/globals.css, styles/tokens.css (`--bilah-h`) · Audit tampilan ponsel (1 Jan 2027), 34 halaman diukur di lebar 390 px. Belum diuji di iPhone dan Android asli
+- [x] features/agenda/KonserBeranda.tsx · Konser di beranda atas permintaan pemilik (1 Jan 2027), datanya sama dengan Things to Do
+- [x] lib/kata-dicari.ts, features/cari/cocok.ts · Padanan kata di kotak cari tempat (1 Jan 2027)
+- [x] features/peta/DaftarJenis.tsx · Daftar jenis tempat di peta beranda (1 Jan 2027)

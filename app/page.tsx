@@ -28,7 +28,8 @@ import { urutkan } from "@/features/makan/lib/saring";
 import PetaMuat from "@/features/peta/PetaMuat";
 import { BABAK } from "@/features/sejarah/babak";
 import { grafLd, organisasi, situsWeb } from "@/lib/data-terstruktur";
-import { tanggalSebaris } from "@/features/agenda/susun";
+import KonserBeranda from "@/features/agenda/KonserBeranda";
+import { jangkarAcara, tanggalSebaris } from "@/features/agenda/susun";
 import { diKelompok, type Kelompok } from "@/lib/rubrik";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import "@/features/hari-ini/beranda.css";
@@ -102,7 +103,7 @@ function SeksiTulisan({ id, nama, href, tulisan }: { id: string; nama: string; h
 }
 
 // Susunan ala media (30 Des 2026): peta Batam di puncak, tulisan utama berdampingan dengan Hari Ini di Batam dan peta
-// radarnya, daftar Terbaru, lalu satu bagian per rubrik. Isinya tulisan sendiri; judul dari media lain hanya ada di
+// radarnya, daftar Terbaru, konser terdekat (1 Jan 2027), lalu satu bagian per rubrik. Isinya tulisan sendiri; judul dari media lain hanya ada di
 // halaman Berita (pemilik, 30 Des 2026). Tulisan yang sudah tampil di atas tidak diulang di bawahnya. Urutan di sini adalah urutan ponsel dan pembaca layar. Desktop menatanya dalam 12 kolom lewat features/hari-ini/media.css.
 export default async function Beranda() {
   // Peta Hari Ini hanya tampil di layar lebar; di ponsel cukup empat angka.
@@ -111,6 +112,9 @@ export default async function Beranda() {
   const [utama, ...lain] = tulisan;
   const terbaru = lain.slice(0, JUMLAH_TERBARU);
   const sisa = lain.slice(JUMLAH_TERBARU);
+  const hariIni = hariIniWib();
+  const konser = agenda.filter((a) => a.jenis === "konser");
+  const acara = agenda.filter((a) => a.jenis !== "konser");
 
   return (
     <>
@@ -166,6 +170,7 @@ export default async function Beranda() {
       </div>
 
       <div className="br-halaman mx">
+        <KonserBeranda konser={konser} hariIni={hariIni} />
         <SeksiTulisan id="mx-berita" nama="Berita" href="/berita" tulisan={barisPenuh(sisa, "berita", 1)} />
         <SeksiTulisan id="mx-liputan" nama="Liputan" href="/liputan" tulisan={barisPenuh(sisa, "liputan", 2)} />
 
@@ -218,17 +223,17 @@ export default async function Beranda() {
 
         <ModulKata daftar={KATA} />
 
-        {agenda.length > 0 && (
+        {acara.length > 0 && (
           <section className="mx-seksi mx-agenda" aria-labelledby="mx-agenda">
             <h2 id="mx-agenda" className="mx-label">
               Agenda Mendatang
             </h2>
             <ul className="mx-terkait">
-              {agenda.slice(0, 3).map((a) => (
+              {acara.slice(0, 3).map((a) => (
                 <li key={a.id}>
-                  <Link href="/things-to-do" prefetch={false}>
+                  <Link href={`/things-to-do#terdekat-${jangkarAcara(a.nama)}`} prefetch={false}>
                     {a.nama}
-                    <span className="bch-data">{tanggalSebaris(a, hariIniWib())}</span>
+                    <span className="bch-data">{tanggalSebaris(a, hariIni)}</span>
                   </Link>
                 </li>
               ))}

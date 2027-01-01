@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Isi beranda: peta Batam, tulisan utama, Hari Ini dengan peta radar, Terbaru, satu bagian per rubrik, Infografik,
+// Isi beranda: peta Batam, tulisan utama, Hari Ini dengan peta radar, Terbaru, Konser, satu bagian per rubrik, Infografik,
 // Jelajahi Batam, Makan Sekarang, Kata Hari Ini, Agenda Mendatang, Cari Tempat, dan Seri Sejarah. Semua /api/* ditiru supaya tidak memanggil MSS,
 // BMKG, atau feed berita. Jadwal feri diambil dari /jalan/feri/terakhir.json milik situs sendiri.
 
@@ -89,7 +89,7 @@ test.describe("beranda bergaya media", () => {
     await page.goto("/");
     const judul = (await page.locator(".mx .mx-label, .mx .br-modul > h2").allTextContents()).map((t) => t.replace(/(Pukul|Lihat|Semua|Selengkapnya).*$/, "").trim());
     // Terbaru, bagian per rubrik, Infografik, dan Agenda Mendatang hanya ada bila isinya cukup.
-    const bersyarat = ["Terbaru", "Berita", "Liputan", "Infografik", "Opini", "Agenda Mendatang"];
+    const bersyarat = ["Terbaru", "Konser", "Berita", "Liputan", "Infografik", "Opini", "Agenda Mendatang"];
     expect(judul.filter((j) => !bersyarat.includes(j))).toEqual([
       "Hari Ini di Batam",
       "Jelajahi Batam",
@@ -105,6 +105,22 @@ test.describe("beranda bergaya media", () => {
     }).toPass({ timeout: 5000 });
     const utama = (await page.getByRole("heading", { level: 1 }).textContent()) ?? "-";
     await expect(page.locator("main").getByText(utama, { exact: true })).toHaveCount(1);
+  });
+
+  test("konser di beranda membuka rinciannya di Things to Do, dan tidak terulang di Agenda Mendatang", async ({ page }) => {
+    await page.goto("/");
+    const baris = modul(page, "mx-konser").locator("li a");
+    test.skip((await baris.count()) === 0, "tidak ada konser mendatang");
+    expect(await baris.count()).toBeLessThanOrEqual(4);
+    const nama = (await baris.locator("b").allTextContents()).map((t) => t.trim());
+    for (const n of nama) await expect(page.locator("main").getByText(n, { exact: true })).toHaveCount(1);
+    // Seluruh barisnya bisa diketuk, termasuk tanggalnya.
+    for (const k of await baris.evaluateAll((a) => a.map((x) => x.getBoundingClientRect().height))) expect(k).toBeGreaterThanOrEqual(44);
+    await baris.first().locator("[data-tanggal]").click();
+    await expect(page).toHaveURL(/\/things-to-do#konser-/);
+    const tujuan = page.locator(`[id="${new URL(page.url()).hash.slice(1)}"]`);
+    await expect(tujuan).toContainText(nama[0]);
+    await expect(tujuan).toBeInViewport();
   });
 
   test("tulisan utama dan peta radar Hari Ini berdampingan", async ({ page }, info) => {

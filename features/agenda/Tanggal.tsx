@@ -1,4 +1,5 @@
 import type { KartuTanggal } from "./susun";
+import "./tanggal.css";
 
 /** Kartu tanggal. Nada "lama": tanggal penyelenggaraan terakhir, bukan jadwal berikutnya. Ukuran angkanya mengikuti panjangnya, supaya "28\u201330" tetap satu baris. */
 export default function Tanggal({ isi, nada }: { isi: KartuTanggal; nada?: "aksen" | "batal" | "lama" }) {

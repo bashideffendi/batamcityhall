@@ -1,0 +1,60 @@
+/* Kartu tanggal acara, dipakai Things to Do dan bagian Konser di beranda. */
+.ttd-tanggal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 80px;
+  min-height: 80px;
+  padding: 6px 2px;
+  border-radius: 8px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  text-align: center;
+  font-family: var(--bch-font-display);
+}
+.ttd-tanggal b {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ttd-tanggal b[data-ukuran="sedang"] {
+  font-size: 1.4375rem;
+}
+.ttd-tanggal b[data-ukuran="kecil"] {
+  font-size: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.ttd-tanggal span {
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ttd-tanggal small {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+.ttd-tanggal[data-nada="aksen"] {
+  background: var(--aksen);
+  color: #000;
+}
+/* Tanggal penyelenggaraan terakhir: bergaris, bukan berisi, supaya tidak terbaca sebagai jadwal yang akan datang. */
+.ttd-tanggal[data-nada="lama"] {
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+.ttd-tanggal[data-nada="lama"] small {
+  color: var(--c-ink-2);
+}
+.ttd-tanggal[data-nada="lama"] small:first-child {
+  margin-bottom: 3px;
+}
+.ttd-tanggal[data-nada="batal"] {
+  background: var(--c-line);
+  color: var(--c-ink);
+}

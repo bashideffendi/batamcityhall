@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Logo from "@/components/site/Logo";
 import MenuBagian from "@/components/site/MenuBagian";
+import TautanMenu from "@/components/site/TautanMenu";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
 import { MENU_INFO, menuDiAlamat, submenuDi } from "@/lib/site";
 import { followSystemTheme, toggleTheme } from "@/lib/theme";
@@ -79,8 +80,9 @@ function Submenu({ path }: { path: string }) {
 
 /**
  * Kepala situs, sama di semua halaman (rekonstruksi 30 Des 2026): baris info kota, lalu logo, menu rubrik, tombol Kirim
- * Tulisan (pemilik 1 Jan 2027), cari, dan tema. Saat digulir baris info dan menu rubrik sama-sama menempel. Di bawah 1024 px logo di atas menu dan ikut tergulir;
- * di layar lebar logo dan menu satu baris. Tidak ada tombol burger (pemilik 12 Nov 2026).
+ * Tulisan (pemilik 1 Jan 2027), cari, dan tema. Saat digulir baris info dan menu rubrik sama-sama menempel. Di bawah
+ * 1024 px logo di atas menu dan ikut tergulir; di layar lebar logo dan menu satu baris. Di ponsel (sampai 700 px) menu
+ * rubriknya bilah di dasar layar, jadi yang menempel di atas hanya baris info. Tidak ada tombol burger (pemilik 12 Nov 2026).
  */
 export default function SiteNav() {
   const path = usePathname();
@@ -114,9 +116,9 @@ export default function SiteNav() {
       <BarisInfo path={path} />
       <header className="bch-kepala">
         <div className="bch-kepala-utama">
-          <Link href="/" className="bch-wordmark" aria-current={path === "/" ? "page" : undefined}>
+          <TautanMenu href="/" className="bch-wordmark" aria-current={path === "/" ? "page" : undefined}>
             <Logo />
-          </Link>
+          </TautanMenu>
           <div className="bch-pita-menu">
             <MenuBagian path={path} />
           </div>

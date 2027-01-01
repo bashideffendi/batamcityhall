@@ -64,7 +64,7 @@
 .bm-acara {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: var(--tap-min);
   font-weight: 700;
   font-size: 0.9375rem;
 }

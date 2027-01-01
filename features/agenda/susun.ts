@@ -97,6 +97,13 @@ export const barisArtis = (artis: string) =>
     return m ? [{ hari: m[1] ?? null, nama: m[2].split(",").map((n) => n.trim()).filter(Boolean) }] : [];
   });
 
+/** Nama artis semua hari dalam satu baris, paling banyak `batas` nama: "Perunggu, Nadin Amizah, dan 9 lainnya". */
+export function artisRingkas(artis: string, batas = 4): string {
+  const nama = barisArtis(artis).flatMap((b) => b.nama);
+  if (nama.length <= batas + 1) return nama.join(", ");
+  return `${nama.slice(0, batas).join(", ")}, dan\u00a0${nama.length - batas}\u00a0lainnya`;
+}
+
 /** Alamat acara di halaman ini: /things-to-do#cap-go-meh. */
 export const jangkarAcara = (nama: string) =>
   nama

@@ -374,7 +374,7 @@
 /* Bilah bawah di ponsel dan tablet, karena panel statusnya jauh di bawah. */
 .jr-bawah {
   position: sticky;
-  bottom: 0;
+  bottom: var(--bilah-h);
   z-index: 3;
   display: flex;
   align-items: center;

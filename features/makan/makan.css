@@ -1254,7 +1254,7 @@
     position: fixed;
     z-index: 31;
     left: 50%;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(14px + max(var(--bilah-h), env(safe-area-inset-bottom, 0px)));
     transform: translateX(-50%);
     display: flex;
     background: var(--bch-ink);
@@ -1285,7 +1285,7 @@
     padding-bottom: 72px;
   }
   .mk-tata .mk-kartu-mini {
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(70px + max(var(--bilah-h), env(safe-area-inset-bottom, 0px)));
   }
 }
 

@@ -15,8 +15,8 @@ const SKALA_SIMPUL = 0.7;
 /** Pusat awal: Baloi, di antara Sekupang, Jodoh, dan Batam Centre. Skala awal: nama halte sekitar 12 px. */
 const PUSAT_AWAL: [number, number] = [1000, 800];
 const SKALA_AWAL = 1.1;
-/** Di layar sempit pandangan awal lebih luas dan hanya memuat nama terminal. */
-const SKALA_AWAL_SEMPIT = 0.9;
+/** Di layar sempit pandangan awal memuat Sekupang sampai Batam Centre dan Tanjung Piayu, hanya dengan nama terminal. */
+const SISI_AWAL_SEMPIT: [number, number] = [-115, 1855];
 
 export default function PetaBusInteraktif({
   lebar,
@@ -104,13 +104,13 @@ export default function PetaBusInteraktif({
     [pasang],
   );
 
-  /** Satu koridor utuh. Tepinya dalam piksel layar: nama terminal di kiri dan kanan, papan nama dan tombol peta di atas. */
+  /** Satu koridor utuh. Tepinya dalam piksel layar: nama terminal di kiri dan kanan, papan nama dan tombol peta di atas (di ponsel papan namanya di bawah). */
   const muatKoridor = useCallback(
     ([x0, y0, x1, y1]: Kotak) => {
       const { W, H } = ukuranLayar();
       const samping = 80;
-      const atas = W < 640 ? 212 : 64;
-      const bawah = 48;
+      const atas = W < 640 ? 96 : 64;
+      const bawah = W < 640 ? 100 : 48;
       const skala = Math.min((W - 2 * samping) / (x1 - x0 || 1), (H - atas - bawah) / (y1 - y0 || 1));
       const w = W / skala;
       const h = H / skala;
@@ -125,8 +125,14 @@ export default function PetaBusInteraktif({
       return;
     }
     const { W, H } = ukuranLayar();
+    if (W < 640) {
+      const [x0, x1] = SISI_AWAL_SEMPIT;
+      const h = ((x1 - x0) * H) / W;
+      pasang({ x: x0, y: (tinggi - h) / 2, w: x1 - x0, h });
+      return;
+    }
     const seluruh = Math.min(W / lebar, H / tinggi);
-    const skala = Math.max(seluruh, W < 640 ? SKALA_AWAL_SEMPIT : SKALA_AWAL);
+    const skala = Math.max(seluruh, SKALA_AWAL);
     const w = W / skala;
     const h = H / skala;
     pasang({ x: PUSAT_AWAL[0] - w / 2, y: PUSAT_AWAL[1] - h / 2, w, h });

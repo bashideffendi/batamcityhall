@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2027-01-01 · Tampilan ponsel, konser di beranda, pencarian, dan daftar jenis di peta
+
+Permintaan pemilik ("audit ulang untuk tampilan mobile", "gimana kalo info konser juga taruh di home page", "harus sama ya tulisannya", "enakanya emg list ke bawah"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 10, 58, 59, dan 60, serta 5.3.
+
+- **Menu rubrik di ponsel pindah ke dasar layar,** berikon, dengan Beranda di depan. Baris hitam tetap menempel di atas. Logo dan tombolnya ikut tergulir, jadi isi halaman mulai lebih tinggi.
+- **Konser di beranda,** tepat sesudah Terbaru: empat konser terdekat dengan tanggal, artis, tempat, jam, dan harga. Tiap baris membuka rinciannya di Things to Do. Agenda Mendatang tidak mengulanginya.
+- **Halaman lebih ringan.** Setiap halaman tadinya diam-diam mengunduh sekitar 300 KB gambar milik halaman lain lewat tautan menu. Huruf tulisan turun dari 129 KB menjadi 57 KB, dan gambar hidangan kecil turun sekitar seperempatnya.
+- **Tulisan rata kiri kanan** di ponsel memakai tanda hubung, jadi jarak antarkata tidak melebar.
+- **Peta Bus di ponsel** langsung memuat Sekupang sampai Batam Centre, dan tombolnya di atas laut.
+- **Bidang sentuh 44 px** untuk saringan, submenu, baris direktori, kecamatan di peta cuaca, dan tautan di kaki situs. Lima nomor darurat sebaris.
+- **Pencarian mengenali kata sehari-hari** ("potong rambut" menemukan Pangkas Rambut, "laundry" menemukan Binatu) di halaman Cari, Direktori, halaman kategori, dan peta beranda (`lib/kata-dicari.ts`).
+- **Jenis tempat di peta beranda menjadi daftar ke bawah** dengan kotak centang, jumlah tempat, Pilih Semua, dan Hapus Semua. Di laptop daftarnya di samping peta, di ponsel berupa lembar yang dibuka dari satu tombol.
+
 ## 2027-01-01 · Halaman Kirim Tulisan
 
 Permintaan pemilik ("kayaknya kita perlu bikin begini, ada button kirim tulisan", lalu "kerjakan kirim tulisan"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 57.

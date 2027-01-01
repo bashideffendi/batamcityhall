@@ -39,6 +39,8 @@
      ikut menempel, dan jarak tautan ke tanda pagar, memakai angka ini. */
   --info-h: 44px;
   --kepala-h: calc(var(--info-h) + var(--nav-h) + 2px);
+  /* Tinggi menu rubrik di dasar layar ponsel, termasuk garis atasnya dan ruang aman di bawah layar. Nol di layar lain. */
+  --bilah-h: 0px;
   --hero-h: min(34svh, 300px);
   --tap-min: 44px;
 
@@ -60,6 +62,14 @@
   --c-danger-bg: #b42318;
   --c-warn-bg: #fff4d6;
   --c-warn-ink: #6b4e00;
+}
+
+/* Ponsel: menu rubrik pindah ke dasar layar, jadi yang menempel di atas hanya baris info kota. */
+@media (max-width: 700px) {
+  :root {
+    --kepala-h: var(--info-h);
+    --bilah-h: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (min-width: 1024px) {

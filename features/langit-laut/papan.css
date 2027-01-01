@@ -680,6 +680,48 @@
   }
 }
 
+/* Ponsel: ikonnya di kanan angka, bukan di atasnya, jadi kartunya tidak setinggi setengah layar. Kalimatnya selebar kartu. */
+@media (max-width: 699px) {
+  .pc-utama {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: var(--sp-2) var(--sp-3);
+    padding: var(--sp-4);
+  }
+  .pc-utama-ikon {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    width: 112px;
+    height: 112px;
+  }
+  .pc-utama-lebar .pc-utama-ikon {
+    grid-row: 1 / span 3;
+  }
+  .pc-utama-isi {
+    display: contents;
+  }
+  .pc-utama-isi > * {
+    grid-column: 1 / -1;
+  }
+  .pc-utama-isi > :is(.pc-utama-label, .pc-utama-suhu, h2.pc-utama-waktu) {
+    grid-column: 1;
+  }
+  .pc-utama-suhu {
+    font-size: 3.5rem;
+  }
+  .pc-utama .pc-skala-udara {
+    justify-self: stretch;
+  }
+  .pc-kartu-kec {
+    min-height: var(--tap-min);
+  }
+  .pc-batang tr {
+    grid-template-rows: 104px auto auto;
+  }
+  .pc-angka div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 899px) {
   .pc-strip {
     grid-auto-flow: row;

@@ -141,7 +141,7 @@ export default function TersimpanMakan() {
       {ready && saved.length === 0 && (
         <div className="mk-kosong">
           <p>{t("saved_empty")}</p>
-          <Link href="/makan/peta" className="bch-btn">
+          <Link href="/makan/peta" prefetch={false} className="bch-btn">
             {t("idx_all")}
           </Link>
         </div>

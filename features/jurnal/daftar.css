@@ -266,6 +266,10 @@
     grid-template-columns: 104px minmax(0, 1fr);
     gap: var(--sp-3);
   }
+  /* Nama penulis ada di dalam tulisannya. Di daftar sempit cukup tanggal, supaya judulnya yang terbaca. */
+  :is(.jd-baris, .jd-daftar > li:not(:first-child)) .jd-kaki b {
+    display: none;
+  }
   /* Kartu kedua dan seterusnya mendatar dengan gambar kecil, supaya satu bagian tidak sepanjang tiga layar. */
   .jd-daftar > li:not(:first-child) .jd-kartu {
     display: grid;

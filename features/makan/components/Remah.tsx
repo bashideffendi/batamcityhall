@@ -17,7 +17,7 @@ export default function Remah({ isi, diMenu = false }: { isi: { teks: string; hr
       {isi.map((x, i) => (
         <span key={x.teks}>
           {i > 0 && " / "}
-          {x.href ? <Link href={x.href}>{x.teks}</Link> : <span aria-current="page">{x.teks}</span>}
+          {x.href ? <Link href={x.href} prefetch={false}>{x.teks}</Link> : <span aria-current="page">{x.teks}</span>}
         </span>
       ))}
     </nav>

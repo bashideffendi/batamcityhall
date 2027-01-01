@@ -126,6 +126,11 @@
   user-select: none;
   -webkit-user-select: none;
 }
+@media (max-width: 700px) {
+  .pb-svg {
+    height: clamp(350px, 46svh, 420px);
+  }
+}
 .pb-svg:active {
   cursor: grabbing;
 }
@@ -327,6 +332,12 @@
   display: grid;
   gap: 6px;
 }
+/* Di ponsel tombolnya sebaris di atas laut, tidak menutupi Batam Centre. */
+@media (max-width: 700px) {
+  .pb-kendali {
+    grid-auto-flow: column;
+  }
+}
 .pb-tombol {
   display: grid;
   place-items: center;
@@ -385,6 +396,19 @@
   font-size: var(--bch-text-small);
   text-align: left;
   cursor: pointer;
+}
+@media (max-width: 700px) {
+  .pb-sorot-label {
+    top: auto;
+    bottom: var(--bch-space-2);
+    max-width: calc(100% - 2 * var(--bch-space-2));
+  }
+  .pb[data-penuh] .pb-sorot-label {
+    bottom: calc(var(--bch-space-3) + env(safe-area-inset-bottom, 0px));
+  }
+  .pb-petunjuk {
+    bottom: 64px;
+  }
 }
 .pb-sorot-tutup {
   margin-left: var(--bch-space-2);
@@ -711,7 +735,7 @@
 }
 @media (max-width: 700px) {
   .jl-kartu-rute summary {
-    grid-template: "nama panah" auto "harga panah" auto / minmax(0, 1fr) 20px;
+    grid-template: "nama nama panah" auto "harga lama panah" auto / auto minmax(0, 1fr) 20px;
     gap: 2px var(--sp-3);
   }
   .jl-kartu-rute h4 {
@@ -721,8 +745,8 @@
     grid-area: harga;
   }
   .jl-kartu-rute .lama {
-    grid-area: harga;
-    justify-self: end;
+    grid-area: lama;
+    text-align: end;
   }
   .jl-kartu-rute summary svg {
     grid-area: panah;

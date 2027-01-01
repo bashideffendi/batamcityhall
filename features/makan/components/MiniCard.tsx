@@ -30,7 +30,7 @@ export default function MiniCard() {
         </button>
       </div>
       <h2>
-        <Link href={`/makan/tempat/${p.id}`}>{p.name}</Link>
+        <Link href={`/makan/tempat/${p.id}`} prefetch={false}>{p.name}</Link>
       </h2>
       <p className="mk-baris-meta">{HALAL_LABEL[p.halal][lang]}</p>
       <p className="mk-baris-data">
@@ -39,7 +39,7 @@ export default function MiniCard() {
         {feri && <span>{t("ferry_short", { km: formatKmDesimal(p.nearestFerryKm, lang), nama: feri.label })}</span>}
       </p>
       <div className="mk-aksi">
-        <Link href={`/makan/tempat/${p.id}`} className="bch-btn">
+        <Link href={`/makan/tempat/${p.id}`} prefetch={false} className="bch-btn">
           {t("detail")}
         </Link>
         <a href={p.gmaps} target="_blank" rel="noopener noreferrer" className="bch-btn" data-variant="ghost">

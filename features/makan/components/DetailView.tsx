@@ -143,7 +143,7 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
             <dt>{t("halal_label")}</dt>
             <dd>
               <HalalBadge status={p.halal} />{" "}
-              <Link href="/makan/cara-memilih#status-halal" className="mk-fakta-tautan">
+              <Link href="/makan/cara-memilih#status-halal" prefetch={false} className="mk-fakta-tautan">
                 {t("what_means")}
               </Link>
             </dd>
@@ -167,7 +167,7 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
             <div>
               <dt>Food Court</dt>
               <dd>
-                <Link href={`/makan/food-court#${foodCourt.id}`} data-food-court-tautan>
+                <Link href={`/makan/food-court#${foodCourt.id}`} prefetch={false} data-food-court-tautan>
                   {foodCourt.nama}
                 </Link>
               </dd>
@@ -230,7 +230,7 @@ export default function DetailView({ slug, cuaca, feri }: { slug: string; cuaca?
             <ul className="mk-tautan-daftar">
               {diPanduan.map((g) => (
                 <li key={g.id}>
-                  <Link href={`/makan/panduan/${g.id}`}>
+                  <Link href={`/makan/panduan/${g.id}`} prefetch={false}>
                     <span>{g.judul(lang)}</span>
                     <span className="mk-panah" aria-hidden="true">
                       →

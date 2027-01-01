@@ -65,7 +65,7 @@ export default function BarisTempat({ place, Judul = "h3", nomor, ringkas = fals
       )}
       <div className="mk-baris-isi">
         <Judul className="mk-baris-nama">
-          <Link href={`/makan/tempat/${place.id}`}>{place.name}</Link>
+          <Link href={`/makan/tempat/${place.id}`} prefetch={false}>{place.name}</Link>
         </Judul>
         <p className="mk-baris-meta">
           {/* Di baris bergambar, ilustrasi dan menu andalan sudah menyebut hidangannya. */}

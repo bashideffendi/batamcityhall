@@ -68,6 +68,11 @@
   display: inline-block;
   padding-block: 3px;
 }
+@media (max-width: 700px) {
+  .br-peta-hari figcaption > a {
+    padding-block: 11px;
+  }
+}
 .br-legenda-peta > a {
   align-self: center;
 }

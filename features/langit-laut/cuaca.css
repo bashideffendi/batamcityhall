@@ -1001,3 +1001,13 @@ main .cu-jawab p {
     min-height: 260px;
   }
 }
+
+/* Target sentuh 44 px di ponsel. */
+@media (max-width: 700px) {
+  .cam-wilayah button {
+    min-height: var(--tap-min);
+  }
+  .cu-rng {
+    height: var(--tap-min);
+  }
+}

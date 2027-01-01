@@ -32,7 +32,7 @@ const Panah = () => (
 
 function TautanAksi({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="mk-aksi-tautan">
+    <Link href={href} prefetch={false} className="mk-aksi-tautan">
       {children} <Panah />
     </Link>
   );
@@ -92,7 +92,7 @@ function EntriPanduan({ g }: { g: Panduan }) {
   const { lang, t } = useI18n();
   const durasi = g.durasi(lang);
   return (
-    <Link href={`/makan/panduan/${g.id}`} className="mk-entri">
+    <Link href={`/makan/panduan/${g.id}`} prefetch={false} className="mk-entri">
       <span className="mk-entri-gambar">
         <Image src={versiIlustrasi(g.grafis)} alt="" width={352} height={352} loading="lazy" unoptimized />
       </span>
@@ -162,7 +162,7 @@ function KisiHidangan() {
           <p>{t("random_dek", { n: places.length })}</p>
           <div className="mk-bingung-tombol">
             <TombolAcak />
-            <Link href="/makan/peta" className="bch-btn" data-variant="ghost">
+            <Link href="/makan/peta" prefetch={false} className="bch-btn" data-variant="ghost">
               {t("idx_all")}
             </Link>
           </div>
@@ -196,7 +196,7 @@ function BerandaIsi() {
         <SearchBar besar />
         <div className="mk-chips">
           {chips.map((c) => (
-            <Link key={c.href} href={c.href} className="mk-chip">
+            <Link key={c.href} href={c.href} prefetch={false} className="mk-chip">
               {c.teks}
             </Link>
           ))}
@@ -290,7 +290,7 @@ function DaftarKawasan() {
     <ul className="mk-tautan-daftar" style={{ "--baris": Math.ceil(kawasanBerisi.length / 2) } as CSSProperties}>
       {kawasanBerisi.map((a) => (
         <li key={a.id}>
-          <Link href={`/makan/kawasan/${a.id}`}>
+          <Link href={`/makan/kawasan/${a.id}`} prefetch={false}>
             <span>{a.name}</span>
             <span className="mk-tautan-n">{areaCounts[a.id]}</span>
           </Link>

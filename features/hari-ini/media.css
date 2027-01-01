@@ -247,6 +247,19 @@
   padding-inline: var(--sp-3) 0;
   border-left: var(--hairline);
 }
+/* Ponsel: ikonnya di sudut kanan kotak, angkanya tetap di kiri. */
+@media (max-width: 1023px) {
+  .br-ringkas .br-angka dt .ikon-komik {
+    position: absolute;
+    top: var(--sp-2);
+    right: var(--sp-2);
+    width: 32px;
+    height: 32px;
+  }
+  .br-ringkas .br-angka dl > div:nth-child(even of :not(.br-luas)) .ikon-komik {
+    right: 0;
+  }
+}
 .br-ringkas .br-angka dl > div[data-baris="gempa"] {
   grid-column: 1 / -1;
   min-height: 0;

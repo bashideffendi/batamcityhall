@@ -94,17 +94,6 @@
     --menu-gap: 20px;
   }
 }
-/* Lima nama di menu bawah harus muat sebaris tanpa digeser sampai layar 320 px. Ukuran hurufnya di .bch-menu-butir. */
-@media (max-width: 374px) {
-  :root {
-    --menu-gap: 14px;
-  }
-}
-@media (max-width: 349px) {
-  :root {
-    --menu-gap: 10px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   :root {
     --bch-dur-instant: 0ms;
@@ -133,6 +122,7 @@ html {
   background: var(--bch-paper);
   /* Judul tujuan tautan dan elemen yang difokus dengan papan ketik tidak tertutup menu yang menempel di atas. */
   scroll-padding-top: calc(var(--kepala-h) + var(--sp-2));
+  scroll-padding-bottom: var(--bilah-h);
 }
 [id] {
   scroll-margin-top: var(--sp-2);
@@ -540,20 +530,85 @@ h4 {
   text-decoration: none;
   white-space: nowrap;
 }
-@media (max-width: 411px) {
-  .bch-menu-butir > a {
-    font-size: var(--fs-small);
-  }
-}
-@media (max-width: 349px) {
-  .bch-menu-butir > a {
-    font-size: var(--fs-caption);
-  }
-}
 .bch-menu-butir > a:hover,
 .bch-menu-butir[data-terbuka] > a,
 .bch-menu-butir > a[aria-current="page"] {
   border-bottom-color: var(--aksen);
+}
+.bch-menu-ikon,
+.bch-menu-beranda {
+  display: none;
+}
+/* Ponsel: bilah di dasar layar, terjangkau jempol. Logo dan tombolnya ikut tergulir, jadi isi mulai lebih atas. */
+@media (max-width: 700px) {
+  .bch-kepala {
+    position: static;
+    z-index: auto;
+  }
+  .bch-kepala-utama {
+    grid-template-rows: var(--merek-h);
+  }
+  .bch-menu {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 25;
+    gap: 0;
+    height: var(--bilah-h);
+    box-sizing: border-box;
+    padding-inline: 4px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bch-paper);
+    border-top: 2px solid var(--bch-rule-strong);
+  }
+  .bch-menu-butir {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .bch-menu-butir > a {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 0;
+    border-block: 0;
+    border-top: 4px solid transparent;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    line-height: 1.1;
+    touch-action: manipulation;
+  }
+  .bch-menu-butir > a:hover {
+    border-color: transparent;
+  }
+  .bch-menu-butir > a[aria-current="page"] {
+    border-top-color: var(--aksen);
+    font-weight: 800;
+  }
+  .bch-menu-butir > a:active {
+    background: var(--bch-paper-2);
+  }
+  .bch-menu-butir > a:focus-visible {
+    outline-offset: -4px;
+  }
+  .bch-menu-ikon {
+    display: block;
+  }
+  .bch-menu-beranda {
+    display: flex;
+  }
+  .bch-menu-panel {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .bch-menu-butir > a {
+    font-size: 0.75rem;
+  }
+}
+@media print {
+  .bch-menu {
+    display: none;
+  }
 }
 .bch-menu-buka {
   display: inline-flex;
@@ -580,8 +635,10 @@ h4 {
 }
 
 /* Panel di bawah rubrik yang ditunjuk: tulisan terbaru dengan gambar kecil. Semua panel mulai dari tepi kiri menu. */
-.bch-menu {
-  position: relative;
+@media (min-width: 701px) {
+  .bch-menu {
+    position: relative;
+  }
 }
 .bch-menu-panel:not([hidden]):has(> *) {
   position: absolute;
@@ -888,9 +945,44 @@ h4 {
     grid-column: 1 / -1;
   }
 }
-@media (max-width: 560px) {
+/* Ponsel: nomor darurat sebaris dan dua kolom tautan, supaya kaki situs tidak lebih tinggi daripada satu layar. */
+@media (max-width: 700px) {
+  .bch-footer-inner {
+    padding-bottom: calc(var(--bch-space-4) + var(--bilah-h));
+  }
+  .bch-footer-atas,
+  .bch-footer-atas[data-newsletter] {
+    gap: var(--bch-space-4);
+    padding-bottom: var(--bch-space-4);
+  }
   .bch-footer-tautan a {
-    padding-block: 11px;
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    box-sizing: border-box;
+  }
+  .bch-footer-darurat {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 var(--bch-space-2);
+  }
+  .bch-footer-darurat .bch-footer-judul {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .bch-footer-darurat a {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 52px;
+    font-size: var(--fs-caption);
+  }
+  .bch-footer-darurat b {
+    font-size: 1.125rem;
+  }
+  .bch-footer-bawah {
+    padding-top: var(--bch-space-3);
   }
 }
 
@@ -2616,6 +2708,32 @@ main h1 + .bch-note {
 }
 
 /* Target sentuh 44 px di ponsel. */
+@media (max-width: 700px) {
+  .bch-segmen button,
+  .bch-sub-nav a {
+    min-height: var(--tap-min);
+  }
+  /* Seluruh barisnya membuka halaman tempat itu. Nomor telepon dan tombol lain tetap di atasnya. */
+  .bch-baris {
+    position: relative;
+  }
+  .bch-baris .nama a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .bch-baris :is(a, button):not(.nama a) {
+    position: relative;
+    z-index: 1;
+  }
+  /* Tombol halaman tempat sebaris dan sama lebar. */
+  .bch-detail-aksi .bch-btn {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+    justify-content: center;
+    font-size: 0.875rem;
+  }
+}
 @media (max-width: 640px) {
   .bch-submenu a {
     display: inline-flex;

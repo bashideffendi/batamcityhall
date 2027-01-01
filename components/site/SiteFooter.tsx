@@ -56,7 +56,7 @@ export default function SiteFooter() {
             ))}
             {donasi && <a href={donasi}>Donasi</a>}
           </nav>
-          <nav aria-labelledby="kaki-darurat" className="bch-footer-tautan">
+          <nav aria-labelledby="kaki-darurat" className="bch-footer-tautan bch-footer-darurat">
             <p id="kaki-darurat" className="bch-footer-judul">
               Nomor Darurat
             </p>

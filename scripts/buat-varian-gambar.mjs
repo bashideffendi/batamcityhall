@@ -12,7 +12,7 @@ import sharp from "sharp";
 
 const ROOT = join(import.meta.dirname, "..");
 const TUGAS = [
-  { dari: "public/grafis/hidangan", ke: "public/grafis/hidangan/kecil", lebar: 352, tinggi: 352, mutu: 78 },
+  { dari: "public/grafis/hidangan", ke: "public/grafis/hidangan/kecil", lebar: 352, tinggi: 352, mutu: 62, alfa: 60 },
   { dari: "public/grafis/panduan", ke: "public/grafis/panduan/kecil", lebar: 352, tinggi: 352, mutu: 78 },
   { dari: "public/kartu-pos", ke: "public/kartu-pos/layar", lebar: 874, tinggi: 620, mutu: 80 },
   { dari: "public/kartu-pos", ke: "public/kartu-pos/kecil", lebar: 320, tinggi: 227, mutu: 76 },
@@ -30,7 +30,7 @@ for (const t of TUGAS) {
     } catch {
       /* belum ada */
     }
-    const info = await sharp(sumber).resize(t.lebar, t.tinggi, { fit: "cover" }).webp({ quality: t.mutu }).toFile(hasil);
+    const info = await sharp(sumber).resize(t.lebar, t.tinggi, { fit: "cover" }).webp({ quality: t.mutu, alphaQuality: t.alfa ?? 100, effort: 6, smartSubsample: true }).toFile(hasil);
     console.log(`${t.ke}/${nama}: ${Math.round(info.size / 1024)} KB`);
   }
 }

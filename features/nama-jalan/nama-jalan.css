@@ -60,6 +60,17 @@
 .nj-kartu[data-hikayat="true"] {
   border-style: dashed;
 }
+/* Di ponsel seluruh kartunya membuka halaman tokoh itu. */
+@media (max-width: 700px) {
+  .nj-kartu {
+    position: relative;
+  }
+  .nj-kartu h4 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
 .nj-kartu h4 {
   font-size: var(--bch-text-body);
 }

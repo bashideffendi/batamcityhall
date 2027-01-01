@@ -8,11 +8,11 @@ import ServiceWorkerRegister from "@/features/langit-laut/components/ServiceWork
 import { SITE_NAME, SITE_PRATINJAU, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 // Font di-self-host next/font: tidak ada request ke Google dari browser pengguna.
-// Newsreader tidak di-preload: peramban mengambilnya begitu CSS terbaca, dan ikon serta angka tidak menunggunya.
+// Newsreader tidak di-preload: peramban mengambilnya begitu CSS terbaca, dan ikon serta angka tidak menunggunya. Tanpa
+// ukuran optik (opsz), karena dipakai hanya untuk isi tulisan dan sumbu itu menggandakan beratnya.
 const display = Newsreader({
   subsets: ["latin"],
   style: ["normal"],
-  axes: ["opsz"],
   display: "swap",
   preload: false,
   variable: "--font-display",

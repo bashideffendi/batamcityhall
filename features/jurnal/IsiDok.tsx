@@ -2,10 +2,11 @@
 import Link from "next/link";
 import type { Infografik } from "@/features/infografik/data";
 import Sisipan from "@/features/infografik/Sisipan";
+import { penggal } from "@/lib/penggal";
 import { srcSetUnggahan, unggahanBerukuran } from "@/lib/gambar-unggahan";
 import { ketDanKredit, type Dok, type Sebaris } from "./dok";
 
-function Teks({ s }: { s: Sebaris }) {
+function Teks({ s, potong }: { s: Sebaris; potong?: boolean }) {
   if (s.type === "hardBreak") return <br />;
   return (s.marks ?? []).reduce<React.ReactNode>((isi, m) => {
     if (m.type === "bold") return <strong>{isi}</strong>;
@@ -19,10 +20,11 @@ function Teks({ s }: { s: Sebaris }) {
         {isi}
       </a>
     );
-  }, s.text);
+  }, potong ? penggal(s.text) : s.text);
 }
 
-const Baris = ({ isi }: { isi: Sebaris[] }) => isi.map((s, i) => <Teks key={i} s={s} />);
+/** `potong` untuk paragraf yang rata kanan-kiri. */
+const Baris = ({ isi, potong }: { isi: Sebaris[]; potong?: boolean }) => isi.map((s, i) => <Teks key={i} s={s} potong={potong} />);
 
 /** `infografik` adalah yang sudah terbit. Sisipan yang infografiknya tidak ada di sana dilewati. */
 export default function IsiDok({ dok, infografik }: { dok: Dok; infografik: Infografik[] }) {
@@ -31,7 +33,7 @@ export default function IsiDok({ dok, infografik }: { dok: Dok; infografik: Info
       case "paragraph":
         return (
           <p key={i}>
-            <Baris isi={b.content} />
+            <Baris isi={b.content} potong />
           </p>
         );
       case "heading":
@@ -45,7 +47,7 @@ export default function IsiDok({ dok, infografik }: { dok: Dok; infografik: Info
           <blockquote key={i}>
             {b.content.map((p, n) => (
               <p key={n}>
-                <Baris isi={p.content} />
+                <Baris isi={p.content} potong />
               </p>
             ))}
           </blockquote>

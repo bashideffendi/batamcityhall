@@ -242,7 +242,7 @@ export default function HariIni() {
           {angka.map((a) => (
             <div key={a.baris} data-baris={a.baris} data-keadaan={a.keadaan}>
               <dt>
-                {!satuKolom && <IkonKomik nama={a.ikon} ukuran={48} />}
+                <IkonKomik nama={a.ikon} ukuran={48} />
                 <Link href={a.href} prefetch={false}>
                   {a.nama}
                 </Link>

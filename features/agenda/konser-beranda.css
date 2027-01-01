@@ -1,0 +1,83 @@
+/* Konser di beranda: panel hitam di kedua tema, sama dengan Things to Do. */
+.mx-konser {
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
+  border: 1px solid var(--c-garis-hitam);
+  border-radius: 12px;
+  background: var(--c-hitam);
+  color: var(--c-di-hitam);
+}
+.mx .mx-konser .mx-label {
+  margin: 0;
+  border-bottom-color: var(--aksen);
+}
+.mx .mx-konser .bch-aksi {
+  color: inherit;
+}
+.mx-konser ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-konser li + li {
+  border-top: 1px solid var(--c-garis-hitam);
+}
+.mx-konser li a {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding-block: var(--sp-4);
+}
+/* Ukuran huruf di kartu tanggal mengikuti ukuran yang sudah dipakai beranda. */
+.mx-konser .ttd-tanggal b {
+  font-size: 1.75rem;
+}
+.mx-konser .ttd-tanggal b[data-ukuran] {
+  font-size: 1.25rem;
+}
+.mx-konser .ttd-tanggal span {
+  font-size: var(--fs-small);
+}
+.mx-konser .isi {
+  display: grid;
+  gap: 2px;
+  color: var(--c-di-hitam-2);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+.mx-konser .isi b {
+  color: var(--c-di-hitam);
+  font: 800 var(--fs-body) / 1.25 var(--bch-font-display);
+  letter-spacing: -0.01em;
+}
+.mx-konser .artis {
+  color: var(--aksen);
+  font-weight: 700;
+}
+.mx-konser li a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.mx-konser a:focus-visible {
+  outline-color: var(--aksen);
+}
+/* Dua kolom. Yang ganjil selebar panel, supaya tidak ada petak kosong. */
+@media (min-width: 701px) {
+  .mx-konser {
+    padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  }
+  .mx-konser ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-6);
+  }
+  .mx-konser li:nth-child(2) {
+    border-top: 0;
+  }
+  .mx-konser li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

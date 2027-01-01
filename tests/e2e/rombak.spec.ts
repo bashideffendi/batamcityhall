@@ -50,17 +50,18 @@ async function posterUtuh(page: Page) {
 }
 
 test.describe("menu", () => {
-  test("info kota di baris paling atas, rubrik di bawahnya, tanpa burger dan tanpa Lainnya", async ({ page }) => {
+  test("info kota di baris paling atas, rubrik di bawahnya, tanpa burger dan tanpa Lainnya", async ({ page }, info_) => {
     for (const h of ["/", "/tentang"]) {
       await page.goto(h);
       const info = page.locator('nav[aria-label="Info Kota"]');
       expect((await info.boundingBox())?.y, h).toBe(0);
       expect(teksBersih(await info.locator(".bch-info-gulir a").allTextContents()), h).toEqual(INFO);
-      const rubrik = page.locator('nav[aria-label="Rubrik"] .bch-menu-butir > a');
-      expect(teksBersih(await rubrik.allTextContents()), h).toEqual(RUBRIK);
+      // Di ponsel menunya di dasar layar dan diawali Beranda.
+      const rubrik = page.locator('nav[aria-label="Rubrik"] .bch-menu-butir > a:visible');
+      expect(teksBersih(await rubrik.allTextContents()), h).toEqual(info_.project.name === "hp" ? ["Beranda", ...RUBRIK] : RUBRIK);
       // Semua rubrik terlihat sekaligus, juga di ponsel, dan satu baris.
       for (const a of await rubrik.all()) await expect(a).toBeInViewport({ ratio: 1 });
-      const kotak = await page.locator(".bch-info a, .bch-menu-butir > a").evaluateAll((el) => el.map((e) => e.getBoundingClientRect().height));
+      const kotak = await page.locator(".bch-info a, .bch-menu-butir > a:visible").evaluateAll((el) => el.map((e) => e.getBoundingClientRect().height));
       expect(Math.min(...kotak), h).toBeGreaterThanOrEqual(44);
       await expect(page.getByRole("button", { name: /Buka menu|Lainnya/ })).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), h).toBeLessThanOrEqual(0);
@@ -74,21 +75,37 @@ test.describe("menu", () => {
     expect(await kaki.evaluateAll((a) => a.map((x) => x.getAttribute("href")))).toEqual(["tel:112", "tel:110", "tel:113", "tel:115", "tel:119"]);
   });
 
-  test("di ponsel jarak antarnama sama di baris info dan menu rubrik, dari tepi kiri yang sama", async ({ page }) => {
+  test("di ponsel menu rubrik menempel di dasar layar, lima kolom sama lebar, dan tidak menutupi kaki situs", async ({ page }) => {
     for (const w of [320, 360, 390, 430, 600]) {
       await page.setViewportSize({ width: w, height: 800 });
       await page.goto("/tentang");
       const ukur = (sel: string) =>
         page.locator(sel).evaluateAll((el) => {
           const k = el.map((e) => e.getBoundingClientRect());
-          return { kiri: k[0].left, kanan: k[k.length - 1].right, jarak: k.slice(1).map((r, i) => Math.round(r.left - k[i].right)) };
+          return { kiri: k[0].left, jarak: k.slice(1).map((r, i) => Math.round(r.left - k[i].right)), lebar: k.map((r) => r.width), dasar: k.map((r) => Math.round(r.bottom)) };
         });
       const [info, rubrik] = [await ukur(".bch-info-gulir a"), await ukur(".bch-menu-butir > a")];
       const merek = (await page.locator("header .bch-wordmark").boundingBox())!;
-      expect(new Set([...info.jarak, ...rubrik.jarak]).size, `${w}`).toBe(1);
-      expect([info.kiri, rubrik.kiri], `${w}`).toEqual([merek.x, merek.x]);
-      expect(rubrik.kanan, `${w}`).toBeLessThanOrEqual(w - 16);
+      expect(new Set(info.jarak).size, `${w}`).toBe(1);
+      expect(info.kiri, `${w}`).toBe(merek.x);
+      expect(rubrik.lebar.length, `${w}`).toBe(RUBRIK.length + 1);
+      expect(Math.max(...rubrik.lebar) - Math.min(...rubrik.lebar), `${w}`).toBeLessThan(1);
+      expect(rubrik.dasar, `${w}`).toEqual(rubrik.dasar.map(() => 800));
+      // Nama menu utuh di kolomnya, juga di layar 320 px.
+      expect(await page.locator(".bch-menu-butir > a").evaluateAll((el) => el.filter((e) => e.scrollWidth > e.clientWidth + 1).length), `${w}`).toBe(0);
     }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const hak = (await page.locator(".bch-footer").getByText("Barelang.co", { exact: false }).last().boundingBox())!;
+    const menu = (await page.locator(".bch-menu").boundingBox())!;
+    expect(hak.y + hak.height).toBeLessThanOrEqual(menu.y);
+  });
+
+  test("halaman tidak diam-diam mengunduh gambar halaman lain", async ({ page }) => {
+    const gambar: string[] = [];
+    page.on("request", (r) => r.resourceType() === "image" && gambar.push(new URL(r.url()).pathname));
+    await page.goto("/kolofon");
+    await page.waitForLoadState("networkidle");
+    expect(gambar.filter((g) => g.startsWith("/grafis/"))).toEqual([]);
   });
 
   test("menu yang sedang dibuka ditandai, dan di ponsel digeser ke dalam layar", async ({ page }) => {
@@ -107,20 +124,25 @@ test.describe("menu", () => {
     }
   });
 
-  test("baris info kota dan menu rubrik tetap di atas layar saat halaman digulir", async ({ page }, info) => {
+  test("baris info kota dan menu rubrik tetap di layar saat halaman digulir", async ({ page }, info) => {
     for (const h of ["/", "/jurnal/nongsa-dan-mandat-1829"]) {
       await page.goto(h);
       await page.evaluate(() => window.scrollTo(0, 900));
-      const puncak = page.locator(info.project.name === "hp" ? ".bch-pita-menu" : ".bch-kepala");
-      await expect.poll(() => puncak.evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(44);
+      const hp = info.project.name === "hp";
+      if (hp) {
+        const layar = page.viewportSize()!.height;
+        await expect.poll(() => page.locator(".bch-menu").evaluate((e) => Math.round(e.getBoundingClientRect().bottom)), h).toBe(layar);
+      } else {
+        await expect.poll(() => page.locator(".bch-kepala").evaluate((e) => Math.round(e.getBoundingClientRect().top)), h).toBe(44);
+      }
       expect((await page.locator(".bch-info").boundingBox())?.y, h).toBe(0);
       await expect(page.locator(".bch-info").getByRole("link", { name: "Cuaca", exact: true })).toBeInViewport({ ratio: 1 });
       // --kepala-h dipakai bagian lain yang ikut menempel, jadi harus sama dengan tinggi sebenarnya.
-      const [tinggi, token] = await page.evaluate(() => {
+      const [tinggi, token] = await page.evaluate((sel) => {
         const ukur = document.body.appendChild(document.createElement("div"));
         ukur.style.height = "var(--kepala-h)";
-        return [document.querySelector(".bch-kepala")!.getBoundingClientRect().bottom, ukur.getBoundingClientRect().height];
-      });
+        return [document.querySelector(sel)!.getBoundingClientRect().bottom, ukur.getBoundingClientRect().height];
+      }, hp ? ".bch-info" : ".bch-kepala");
       expect(Math.round(tinggi), h).toBe(Math.round(token));
     }
   });
@@ -222,7 +244,7 @@ test.describe("menu", () => {
       await page.goto("/jurnal");
       const kepala = page.locator("header.bch-kepala");
       await expect(kepala.getByRole("link", { name: "Cari", exact: true })).toHaveCount(1);
-      const kotak = await kepala.locator(".bch-wordmark, .bch-menu-butir, .bch-nav-tools > *").evaluateAll((el) =>
+      const kotak = await kepala.locator(".bch-wordmark, .bch-menu-butir:visible, .bch-nav-tools > *").evaluateAll((el) =>
         el.map((e) => {
           const k = e.getBoundingClientRect();
           return { tengah: k.top + k.height / 2, kiri: k.left, kanan: k.right };
