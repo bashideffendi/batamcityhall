@@ -289,11 +289,7 @@ export default function Sejarah() {
 
         <Lipat id="wisman" judul="Wisatawan Mancanegara" isi={`${WISMAN[0].tahun} sampai ${WISMAN.at(-1)!.tahun}`}>
           <p className="bch-measure mt-0">
-            BPS Kota Batam dan Dinas Pariwisata Kepulauan Riau mencatat kunjungan berikut. Angka lain ada di{" "}
-            <Link href="/cerita/angka" prefetch={false}>
-              Batam dalam Angka
-            </Link>
-            .
+            BPS Kota Batam dan Dinas Pariwisata Kepulauan Riau mencatat kunjungan berikut.
           </p>
           <GrafikWisman data={WISMAN} />
           <div className="bch-table-wrap mt-4">

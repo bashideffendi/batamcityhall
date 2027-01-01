@@ -101,16 +101,37 @@
    dan pas di 75% (pemilik, 31 Des 2026: "mau ukuran berapapun harusnya oke"). Kotaknya ikut meninggi bila judulnya panjang,
    jadi judul tidak pernah terpotong. Tinggi dasarnya dari ::before di sel yang sama dengan teksnya, bukan aspect-ratio: dengan
    aspect-ratio kotaknya tidak ikut meninggi. */
-.mx-utama > a {
+.mx-utama {
   position: relative;
+}
+/* Tulisan yang bergantian menempati sel yang sama, jadi tinggi kartunya mengikuti yang terpanjang dan tidak berubah-ubah. */
+.mx-slaid {
+  display: grid;
+  touch-action: pan-y pinch-zoom;
+}
+.mx-slaid > a {
+  position: relative;
+  grid-area: 1 / 1;
   display: grid;
   align-items: end;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: #000000;
   color: #ffffff;
+  /* Yang lama menghilang sesudah yang baru penuh, supaya tidak berkedip. */
+  transition:
+    opacity 0s var(--bch-dur-slow),
+    visibility 0s var(--bch-dur-slow);
 }
-.mx-utama > a::before {
+.mx-slaid > a:not([data-kini]) {
+  opacity: 0;
+  visibility: hidden;
+}
+.mx-slaid > a[data-kini] {
+  z-index: 1;
+  transition: opacity var(--bch-dur-slow) var(--bch-ease);
+}
+.mx-slaid > a::before {
   content: "";
   grid-area: 1 / 1;
   padding-top: calc(100% * 2 / 3);
@@ -146,7 +167,7 @@
   /* Judul dari dashboard bisa memuat kata yang lebih lebar dari layar ponsel. */
   overflow-wrap: anywhere;
 }
-.mx-utama > a:hover .mx-judul-utama {
+.mx-slaid > a:hover .mx-judul-utama {
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 5px;
@@ -158,6 +179,77 @@
 .mx-utama .jd-kaki,
 .mx-utama .jd-kaki b {
   color: #ffffff;
+}
+/* Bilah waktu dan tombol kartu besar. Di ponsel satu baris sendiri di bawah nama penulis, di layar lebar sebaris dengannya. */
+.mx-utama[data-berganti] .teks {
+  padding-bottom: calc(44px + var(--sp-3));
+}
+.mx-putar {
+  position: absolute;
+  inset: auto var(--sp-1) var(--sp-1) var(--sp-4);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  pointer-events: none;
+}
+.mx-putar .bilah {
+  display: flex;
+  flex: 1;
+  gap: var(--sp-1);
+  margin-right: var(--sp-2);
+}
+.mx-putar i {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+.mx-putar i > b {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+}
+.mx-putar i > b[data-jalan] {
+  transform-origin: 0 50%;
+  animation: mx-isi 8s linear;
+}
+@keyframes mx-isi {
+  from {
+    transform: scaleX(0);
+  }
+}
+.mx-utama:has(:focus-visible) .mx-putar i > b {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .mx-utama:hover .mx-putar i > b {
+    animation-play-state: paused;
+  }
+}
+.mx-putar button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .mx-putar button:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+}
+.mx-putar button:focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -3px;
 }
 
 /* Terbaru: baris bergambar kecil, dua kolom di layar lebar. */
@@ -487,8 +579,20 @@
 }
 
 @media (min-width: 640px) {
-  .mx-utama .teks {
+  .mx-utama .teks,
+  .mx-utama[data-berganti] .teks {
     padding: 128px var(--sp-6) var(--sp-6);
+  }
+  .mx-putar {
+    /* Tombol 44 px setinggi baris nama penulis. */
+    inset: auto var(--sp-3) 20px auto;
+  }
+  .mx-putar .bilah {
+    flex: none;
+    width: 140px;
+  }
+  .mx-utama[data-berganti] .jd-kaki {
+    max-width: calc(100% - 290px);
   }
   .mx-terbaru ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));

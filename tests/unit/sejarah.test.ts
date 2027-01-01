@@ -3,12 +3,10 @@ import { join } from "node:path";
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import fakta from "@/data/budaya/fakta_infografis.json";
 import perubahan from "@/data/sejarah/perubahan_fisik.json";
 import tokoh from "@/data/tokoh/tokoh.json";
 import arsip from "@/data/sejarah/sumber_arsip.json";
 import mentah from "@/data/sejarah/garis_waktu.json";
-import { ANGKA_RESMI, KELOMPOK_FAKTA, LINIMASA, LUAS_INVESTASI, SEMUA_FAKTA } from "@/features/sejarah/angka";
 import {
   GARIS_WAKTU,
   HALAMAN_TOKOH,
@@ -329,83 +327,5 @@ describe("Batam Dulu", () => {
     expect(ARSIP).toHaveLength(arsip.length);
     for (const a of ARSIP) expect(a.pakaiUlang, a.id).toBeTruthy();
     expect(JSON.stringify(ARSIP)).not.toMatch(/\.(jpg|jpeg|png|webp)/i);
-  });
-});
-
-describe("Angka Batam", () => {
-  it("semua fakta berangka tampil, masing-masing di satu kelompok", () => {
-    expect(SEMUA_FAKTA).toHaveLength(fakta.angka.length);
-    // Dua baris tanpa angka tidak tampil (pedoman prinsip 7).
-    expect(KELOMPOK_FAKTA.flatMap((k) => k.baris.map((b) => b.id)).sort()).toEqual(
-      fakta.angka
-        .map((a) => a.id)
-        .filter((id) => id !== "fi-023" && id !== "fi-024")
-        .sort(),
-    );
-    expect(LINIMASA).toHaveLength(fakta.linimasa_sejarah.length);
-  });
-
-  it("catatan penyusun tersaring", () => {
-    for (const b of SEMUA_FAKTA) {
-      expect(`${b.indikator} ${b.angka} ${b.tahun} ${b.status} ${b.catatan ?? ""}`, b.id).not.toMatch(CATATAN_PENYUSUN);
-    }
-    for (const k of ANGKA_RESMI)
-      for (const b of k.baris)
-        expect(`${b.label} ${b.angka} ${b.catatan ?? ""}`, b.indikator).not.toMatch(CATATAN_PENYUSUN);
-  });
-
-  it("angka kosong tidak diisi nol", () => {
-    for (const id of ["fi-023", "fi-024"]) {
-      expect(SEMUA_FAKTA.find((b) => b.id === id)!.angka).toBe("Belum ada angka");
-    }
-  });
-
-  it("status angka satu label atau kosong", () => {
-    for (const b of SEMUA_FAKTA) {
-      expect([null, "Tercatat", "Berbeda Versi", "Belum Terverifikasi"], b.id).toContain(b.status);
-    }
-    expect(SEMUA_FAKTA.find((x) => x.id === "fi-053")!.status).toBe("Berbeda Versi");
-    expect(SEMUA_FAKTA.find((x) => x.id === "fi-045")!.status).toBeNull();
-    expect(JSON.stringify(fakta.angka)).not.toMatch(/✅|⚠|⌛/);
-  });
-
-  it("1,79 juta tampil berlabel berbeda versi dan dinyatakan tidak dipakai", () => {
-    const b = SEMUA_FAKTA.find((x) => x.id === "fi-001")!;
-    expect(b.status).toBe("Berbeda Versi");
-    expect(b.catatan).toContain("Tidak kami pakai");
-  });
-
-  it("kampung tua tidak menyebut Perda 2/2004", () => {
-    const b = SEMUA_FAKTA.find((x) => x.id === "fi-065")!;
-    expect(`${b.tahun} ${b.catatan}`).not.toContain("2/2004");
-    expect(b.tahun).toContain("sejak 2019");
-  });
-
-  it("agama urut abjad, bukan peringkat", () => {
-    const a = KELOMPOK_FAKTA.find((k) => k.topik === "agama")!.baris.map((b) => b.indikator);
-    expect(a[0]).toBe("Buddha");
-    expect(a).toEqual([...a].sort((x, y) => x.localeCompare(y, "id")));
-  });
-
-  it("indikator angka resmi yang dipilih ada di data, dan yang internal tidak ikut", () => {
-    const semua = ANGKA_RESMI.flatMap((k) => k.baris.map((b) => b.indikator));
-    expect(semua.length).toBeGreaterThan(20);
-    for (const larang of [
-      "kode_wilayah_kemendikdasmen_kota_batam",
-      "ambang_kelengkapan_osm_school",
-      "relasi_kota_batam",
-      "usulan_tpu_baru_2023",
-      "pasar_induk_jodoh",
-    ])
-      expect(semua).not.toContain(larang);
-  });
-
-  it("tidak ada data pajak hotel", () => {
-    expect(JSON.stringify(ANGKA_RESMI)).not.toMatch(/pajak/i);
-  });
-
-  it("baris luas dan investasi bersumber", () => {
-    for (const b of LUAS_INVESTASI) expect(b.sumber.length, b.indikator).toBeGreaterThan(0);
-    expect(JSON.stringify(LUAS_INVESTASI)).not.toMatch(/Rempang/);
   });
 });

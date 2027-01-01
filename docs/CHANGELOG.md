@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2027-01-01 · Tulisan utama beranda berganti-ganti, halaman Batam dalam Angka dihapus
+
+- **Kartu besar beranda** berganti tiap delapan detik (pemilik: "ini bisa dibuat ganti ganti ga sih ga statis ini terus"). Isinya paling banyak lima tulisan, yang terbaru dari tiap rubrik. Berita yang sudah lewat seminggu tidak dipajang lagi. Ada tombol sebelumnya, berikutnya, dan jeda; di ponsel juga bisa digeser dengan jari.
+- **Tidak mengganggu pembaca:** pergantian berhenti selama kursor atau fokus ada di kartu, dan berhenti seterusnya sesudah pembaca memilih sendiri. Pengunjung yang meminta gerak dikurangi hanya melihat kartu diam. Gambar berikutnya baru diunduh menjelang gilirannya.
+- **Batam dalam Angka** (`/cerita/angka`) dihapus (pemilik: "page ini hapus aja"). Alamatnya dialihkan ke Dataset. Angka penduduk dan wisatawan tetap ada di Sejarah Batam.
+- **Gambar tulisan Galang** diganti, di tulisan dan infografiknya. Di gambar lama anak yang digendong tampak duduk di wajah orang dewasanya.
+
 ## 2027-01-01 · Foto asli di 13 tulisan
 
 Permintaan pemilik: foto pendukung diselipkan di badan tulisan, tetapi hanya yang memang penting dan dibutuhkan ceritanya.

@@ -14,7 +14,6 @@ const PINTU = [
   { href: "/cerita/nama-jalan", nama: "Nama Jalan", ikon: "jalan", ket: "Siapa di balik nama jalan di Batam" },
   { href: "/cerita/budaya", nama: "Budaya Melayu", ikon: "budaya", ket: "Tradisi, busana, dan kuliner acara" },
   { href: "/cerita/kamus", nama: "Kamus", ikon: "kamus", ket: "Melayu Kepri dan bahasa sehari-hari Batam" },
-  { href: "/cerita/angka", nama: "Batam dalam Angka", ikon: "angka", ket: "Penduduk, wisatawan, dan investasi" },
 ];
 
 /** Pintu ke semua halaman tentang Batam. Tidak ada di menu sejak 31 Des 2026, karena isinya sudah menjadi menu sendiri; alamatnya tetap jalan. */

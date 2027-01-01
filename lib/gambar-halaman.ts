@@ -40,7 +40,6 @@ export const GAMBAR_HALAMAN: Record<string, GambarHalaman> = {
   "/cerita/kampung-tua": { src: "/grafis/budaya/rumah-limas-potong.webp" },
   "/cerita/nama-jalan": ikon("penanda"),
   "/cerita/kamus": ikon("kamus"),
-  "/cerita/angka": ikon("angka"),
   "/berita": ikon("berita"),
   "/liputan": komik("tulisan"),
   "/jurnal": komik("tulisan"),

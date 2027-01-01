@@ -113,7 +113,9 @@ Bukan syarat pengalihan situs lama, dicatat supaya perbandingan tidak salah baca
 - Tambah dan ubah food court di `/admin/makanan` — e2e mode contoh, tayang 7 Nov 2026
 - Infografik di `/infografik` dan kaki situs dengan newsletter — e2e, tayang 7 Nov 2026
 - Rubrik Jurnal, topik, wilayah, dan infografik di dalam tulisan (30 Des 2026). Tambahan, tidak ada alamat yang berubah — unit dan e2e mode contoh, tayang 30 Des 2026
-- Lima infografik bawaan dihapus atas permintaan pemilik (30 Des 2026). Alamatnya dialihkan ke Batam dalam Angka, Nomor Darurat, dan Hidangan, jadi datanya tetap bisa dibaca — unit dan e2e, tayang 30 Des 2026
+- Lima infografik bawaan dihapus atas permintaan pemilik (30 Des 2026). Alamatnya dialihkan ke Sejarah Batam, tulisan Luas Batam, Nomor Darurat, dan Hidangan, jadi datanya tetap bisa dibaca — unit dan e2e, tayang 30 Des 2026
+- Halaman Batam dalam Angka dihapus atas permintaan pemilik (1 Jan 2027). Halaman ini tambahan, tidak ada di situs lama. Alamatnya dialihkan ke Dataset — e2e, belum tayang
+- Tulisan utama beranda berganti-ganti (1 Jan 2027): tambahan, tidak ada alamat yang berubah — unit dan e2e, belum tayang
 - Perbaikan audit 8 Nov 2026 (keamanan route, service worker, peta beranda dimuat lambat, versi kecil gambar): tidak mengubah fitur yang dibandingkan dengan situs lama — unit dan e2e, tayang 8 Nov 2026
 - Standar Redaksi, Log Koreksi, Aksesibilitas, JSON-LD, dan RSS (8 Nov 2026): tambahan, tidak ada di situs lama — unit dan e2e, tayang 8 Nov 2026
 - Menu Dataset di `/dataset` (9 Nov 2026, disusun ulang 31 Des 2026): 791 dataset dari 5 portal data, tambahan, tidak ada di situs lama — unit dan e2e, tayang 9 Nov 2026

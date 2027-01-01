@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import { salinanKecil } from "@/lib/gambar-kecil";
 import { versiIlustrasi } from "@/lib/ilustrasi";
 import Form from "next/form";
-import Image from "next/image";
 import IkonKomik from "@/components/site/IkonKomik";
 import Link from "next/link";
 import { preload } from "react-dom";
 import JsonLd from "@/components/site/JsonLd";
-import LabelRubrik from "@/components/site/LabelRubrik";
 import SampulBeranda from "@/components/site/SampulBeranda";
 import TautanSelengkapnya from "@/components/site/TautanSelengkapnya";
 import { daftarKata } from "@/features/budaya/data";
 import HariIniMuat from "@/features/hari-ini/HariIniMuat";
 import { ringkasKata } from "@/features/hari-ini/kata-hari-ini";
 import ModulKata from "@/features/hari-ini/ModulKata";
+import { pilihUtama } from "@/features/hari-ini/pilih-utama";
+import UtamaBerganti from "@/features/hari-ini/UtamaBerganti";
 import { BATAS_SATU_KOLOM, GAMBAR_DESKTOP } from "@/features/hari-ini/peta-dasar";
 import JajarPoster from "@/features/infografik/JajarPoster";
 import { BarisTulisan, KartuTulisan } from "@/features/jurnal/DaftarTulisan";
@@ -102,17 +102,20 @@ function SeksiTulisan({ id, nama, href, tulisan }: { id: string; nama: string; h
   );
 }
 
-// Susunan ala media (30 Des 2026): peta Batam di puncak, tulisan utama berdampingan dengan Hari Ini di Batam dan peta
-// radarnya, daftar Terbaru, konser terdekat (1 Jan 2027), lalu satu bagian per rubrik. Isinya tulisan sendiri; judul dari media lain hanya ada di
-// halaman Berita (pemilik, 30 Des 2026). Tulisan yang sudah tampil di atas tidak diulang di bawahnya. Urutan di sini adalah urutan ponsel dan pembaca layar. Desktop menatanya dalam 12 kolom lewat features/hari-ini/media.css.
+// Susunan ala media (30 Des 2026): peta Batam di puncak, lima tulisan utama yang berganti-ganti (1 Jan 2027) berdampingan
+// dengan Hari Ini di Batam dan peta radarnya, daftar Terbaru, konser terdekat (1 Jan 2027), lalu satu bagian per rubrik.
+// Isinya tulisan sendiri; judul dari media lain hanya ada di halaman Berita (pemilik, 30 Des 2026). Tulisan yang sudah
+// tampil di atas tidak diulang di bawahnya. Urutan di sini adalah urutan ponsel dan pembaca layar. Desktop menatanya dalam
+// 12 kolom lewat features/hari-ini/media.css.
 export default async function Beranda() {
   // Peta Hari Ini hanya tampil di layar lebar; di ponsel cukup empat angka.
   preload(GAMBAR_DESKTOP, { as: "image", media: `not all and ${BATAS_SATU_KOLOM}` });
   const [tulisan, infografik, agenda] = await Promise.all([semuaTulisan(), semuaInfografik(), agendaMendatang()]);
-  const [utama, ...lain] = tulisan;
+  const hariIni = hariIniWib();
+  const utama = pilihUtama(tulisan, hariIni);
+  const lain = tulisan.filter((t) => !utama.includes(t));
   const terbaru = lain.slice(0, JUMLAH_TERBARU);
   const sisa = lain.slice(JUMLAH_TERBARU);
-  const hariIni = hariIniWib();
   const konser = agenda.filter((a) => a.jenis === "konser");
   const acara = agenda.filter((a) => a.jenis !== "konser");
 
@@ -124,30 +127,19 @@ export default async function Beranda() {
         <h1 className="sr-only">
           {SITE_NAME}: {SITE_TAGLINE}
         </h1>
-        {utama && (
-          <article className="mx-utama">
-            <Link href={`/jurnal/${utama.slug}`} prefetch={false}>
-              <Image
-                className="bch-grafis"
-                src={salinanKecil(utama.gambar) ?? versiIlustrasi(utama.gambar)}
-                alt=""
-                width={1200}
-                height={800}
-                unoptimized
-                loading="eager"
-              />
-              <span className="teks">
-                <LabelRubrik nama={utama.rubrik} />
-                <h2 className="mx-judul-utama">{utama.judul}</h2>
-                <span className="mx-ringkas">{utama.ringkasan}</span>
-                <span className="jd-kaki bch-data">
-                  <b>{utama.penulis}</b>
-                  <span>{tanggalKartu(utama.tanggal)}</span>
-                  {utama.contoh && <span>Contoh</span>}
-                </span>
-              </span>
-            </Link>
-          </article>
+        {utama.length > 0 && (
+          <UtamaBerganti
+            slaid={utama.map((t) => ({
+              slug: t.slug,
+              rubrik: t.rubrik,
+              judul: t.judul,
+              ringkasan: t.ringkasan,
+              gambar: salinanKecil(t.gambar) ?? versiIlustrasi(t.gambar),
+              penulis: t.penulis,
+              tanggal: tanggalKartu(t.tanggal),
+              contoh: t.contoh,
+            }))}
+          />
         )}
 
         <HariIniMuat />

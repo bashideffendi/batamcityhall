@@ -48,7 +48,7 @@ test.describe("beranda bergaya media", () => {
       await page.setViewportSize({ width: w, height: h });
       for (const panjang of [false, true]) {
         const lebih = await page.evaluate((panjang) => {
-          const kotak = document.querySelector(".mx-utama > a")!;
+          const kotak = document.querySelector(".mx-slaid > a")!;
           if (panjang) {
             kotak.querySelector(".mx-judul-utama")!.textContent = "Luas Batam Dibandingkan Singapura, Tergantung Batam yang Mana yang Dimaksud Orang";
             kotak.querySelector(".mx-ringkas")!.textContent = "Kalimat ringkasan yang panjang. ".repeat(7);
@@ -61,11 +61,73 @@ test.describe("beranda bergaya media", () => {
     }
   });
 
+  test("tulisan utama berganti sendiri, berhenti begitu pembaca memilih, dan tingginya tetap", async ({ page }, info) => {
+    await page.goto("/");
+    const kartu = page.getByRole("region", { name: "Tulisan Pilihan" });
+    const judul = kartu.locator("a[data-kini] h2");
+    const n = await kartu.locator(".mx-slaid > a").count();
+    expect(n).toBeGreaterThanOrEqual(3);
+    expect(n).toBeLessThanOrEqual(5);
+    // Tema berselang-seling: satu rubrik paling banyak satu tulisan, dan tidak ada yang terulang di Terbaru.
+    const rubrik = await kartu.locator(".bch-label").allTextContents();
+    expect(new Set(rubrik).size).toBe(n);
+    const alamat = await kartu.locator(".mx-slaid > a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+    for (const h of alamat) await expect(page.locator(`.mx-terbaru a[href="${h}"]`)).toHaveCount(0);
+
+    const pertama = (await judul.textContent())!;
+    const tinggi = (await kartu.boundingBox())!.height;
+    await kartu.scrollIntoViewIfNeeded();
+    await expect(judul).not.toHaveText(pertama, { timeout: 15_000 });
+    // Sesudah memudar, pembaca layar hanya menemukan satu judul.
+    await expect(kartu.getByRole("heading", { level: 2 })).toHaveCount(1);
+    expect(Math.abs((await kartu.boundingBox())!.height - tinggi)).toBeLessThanOrEqual(1);
+
+    // Tombolnya cukup besar untuk jari, dan memilih sendiri menghentikan pergantian.
+    for (const b of await kartu.getByRole("button").all()) {
+      const k = (await b.boundingBox())!;
+      expect(Math.min(k.width, k.height)).toBeGreaterThanOrEqual(44);
+    }
+    await kartu.getByRole("button", { name: "Tulisan Sebelumnya" }).click();
+    await expect(judul).toHaveText(pertama);
+    await expect(kartu.getByRole("button", { name: "Putar Otomatis" })).toBeVisible();
+    await expect(kartu.locator(".bilah b[data-jalan]")).toHaveCount(0);
+    await kartu.getByRole("button", { name: "Tulisan Berikutnya" }).click();
+    await expect(judul).not.toHaveText(pertama);
+    const tujuan = await kartu.locator("a[data-kini]").getAttribute("href");
+    if (info.project.name !== "hp") {
+      await judul.click();
+      await expect(page).toHaveURL(new RegExp(`${tujuan}$`));
+    }
+  });
+
+  test("tulisan utama diam bila pengunjung meminta gerak dikurangi, dan tetap bisa digeser", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const kartu = page.getByRole("region", { name: "Tulisan Pilihan" });
+    await expect(kartu.getByRole("button", { name: "Tulisan Berikutnya" })).toBeVisible();
+    await expect(kartu.getByRole("button", { name: /Jeda|Putar/ })).toHaveCount(0);
+    await expect(kartu.locator(".bilah b[data-jalan]")).toHaveCount(0);
+    const judul = kartu.locator("a[data-kini] h2");
+    const pertama = (await judul.textContent())!;
+    const geser = (dari: number, ke: number) =>
+      kartu.locator(".mx-slaid").evaluate((el, [dari, ke]) => {
+        const sentuh = (x: number) => new Touch({ identifier: 1, target: el, clientX: x, clientY: 200 });
+        el.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [sentuh(dari)], changedTouches: [sentuh(dari)] }));
+        el.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], changedTouches: [sentuh(ke)] }));
+      }, [dari, ke]);
+    await expect(async () => {
+      await geser(300, 100);
+      await expect(judul).not.toHaveText(pertama, { timeout: 500 });
+    }).toPass();
+    await geser(100, 110);
+    await expect(judul).not.toHaveText(pertama);
+  });
+
   test("gambar tulisan utama tampil utuh dan tidak ikut tinggi jendela", async ({ page }, info) => {
     await page.goto("/");
     const ukur = () =>
       page.evaluate(() => {
-        const [k, g, l] = [".mx-utama > a", ".mx-utama .bch-grafis", ".mx-utama .bch-label"].map((s) => document.querySelector(s)!.getBoundingClientRect());
+        const [k, g, l] = [".mx-slaid > a", ".mx-utama .bch-grafis", ".mx-utama .bch-label"].map((s) => document.querySelector(s)!.getBoundingClientRect());
         return { tinggi: k.height, lebar: k.width, gambar: g.height, bersih: (l.top - k.top) / g.height };
       });
     // Zoom peramban hanya mengubah lebar dan tinggi jendela dalam px CSS.

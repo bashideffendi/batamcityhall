@@ -210,7 +210,6 @@ export const BAGIAN: Bagian[] = [
       { label: "Nama Jalan", href: "/cerita/nama-jalan" },
       { label: "Budaya Melayu", href: "/cerita/budaya" },
       { label: "Kamus", href: "/cerita/kamus" },
-      { label: "Batam dalam Angka", href: "/cerita/angka" },
     ],
   },
   {
@@ -256,7 +255,6 @@ const tautan = (id: string): ButirMenu => {
   return { label: b.nama, href: b.href };
 };
 const isiBagian = (id: string): ButirMenu[] => bagianDari(id).isi.map(({ label, href }) => ({ label, href, induk: id }));
-const ALAMAT_ANGKA = "/cerita/angka";
 /**
  * Halaman tentang Batam yang berdiri sebagai menu sendiri, tanpa submenu (pemilik, 31 Des 2026). Kamus tidak masuk menu;
  * jalannya dari Budaya Melayu dan Kata Hari Ini di beranda.
@@ -301,7 +299,7 @@ export const MENU_RUBRIK: Menu[] = [
     isi: [{ label: "Semua Liputan", href: "/liputan" }, ...LIPUTAN.filter(punyaTulisan).map((r) => ({ label: r.nama, href: r.href }))],
   },
   ...(punyaTulisan(cariRubrik("Opini")!) ? [{ id: "opini", nama: "Opini", href: "/opini", isi: [{ label: "Opini", href: "/opini" }] }] : []),
-  menuBagian("infografik", [{ label: "Batam dalam Angka", href: ALAMAT_ANGKA }]),
+  menuBagian("infografik"),
   menuBagian("dataset"),
 ];
 
@@ -309,7 +307,7 @@ export const MENU: Menu[] = [...MENU_INFO, ...MENU_RUBRIK];
 
 const cocokAlamat = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-/** Menu dan butir yang memuat alamat ini. Yang menang alamat terpanjang, jadi /cerita/angka masuk Infografik. */
+/** Menu dan butir yang memuat alamat ini. Yang menang alamat terpanjang. */
 export function menuDiAlamat(path: string): { menu: Menu; href: string } | undefined {
   return MENU.flatMap((menu) => menu.isi.map((s) => ({ menu, href: s.href })))
     .filter((x) => cocokAlamat(path, x.href))

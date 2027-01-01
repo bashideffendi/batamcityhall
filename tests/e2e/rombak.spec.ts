@@ -114,7 +114,7 @@ test.describe("menu", () => {
 
   test("menu yang sedang dibuka ditandai, dan di ponsel digeser ke dalam layar", async ({ page }) => {
     for (const [h, sel, nama] of [
-      ["/cerita/angka", ".bch-menu-butir", "Infografik"],
+      ["/infografik", ".bch-menu-butir", "Infografik"],
       ["/liputan/olahraga", ".bch-menu-butir", "Liputan"],
       ["/cerita/sejarah", ".bch-info-gulir", "Sejarah Batam"],
       ["/cerita/budaya", ".bch-info-gulir", "Budaya Melayu"],
@@ -706,7 +706,8 @@ test.describe("masukan 7 November", () => {
 
   test("alamat infografik lama yang dihapus membuka halaman yang memuat datanya", async ({ page }) => {
     for (const [lama, baru] of [
-      ["penduduk-batam-dari-1965", "/cerita/angka"],
+      ["penduduk-batam-dari-1965", "/cerita/sejarah"],
+      ["batam-sebagian-besar-laut", "/jurnal/luas-batam-singapura"],
       ["lima-nomor-darurat", "/info/darurat"],
       ["peta-rasa-batam", "/makan/hidangan"],
     ]) {

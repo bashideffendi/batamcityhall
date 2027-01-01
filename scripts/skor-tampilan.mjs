@@ -60,7 +60,6 @@ export const HALAMAN = [
   ["/cerita/kamus", "Kamus"],
   ["/cerita/budaya", "Budaya Melayu"],
   ["/komunitas", "Komunitas"],
-  ["/cerita/angka", "Batam dalam Angka"],
   ["/info", "Informasi Warga"],
   ["/info/direktori", "Direktori"],
   ["/info/direktori/kesehatan", "Direktori: kategori"],

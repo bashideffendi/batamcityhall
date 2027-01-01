@@ -1,6 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import fakta from "../../data/budaya/fakta_infografis.json" with { type: "json" };
 import garis from "../../data/sejarah/garis_waktu.json" with { type: "json" };
 import perubahan from "../../data/sejarah/perubahan_fisik.json" with { type: "json" };
 import arsip from "../../data/sejarah/sumber_arsip.json" with { type: "json" };
@@ -18,11 +17,11 @@ const tanpaGeserSamping = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
 test.describe("landing", () => {
-  test("menaut ke enam sub-halaman, tulisannya ada di rubrik Asal-Usul, Batam Dulu disembunyikan", async ({ page }) => {
+  test("menaut ke lima sub-halaman, tulisannya ada di rubrik Asal-Usul, Batam Dulu disembunyikan", async ({ page }) => {
     await page.goto("/cerita");
     await expect(page.locator("main")).not.toContainText(/LOKET/i);
     await expect(page.getByRole("heading", { level: 1, name: "Tentang Batam" })).toBeVisible();
-    for (const h of ["sejarah", "kampung-tua", "nama-jalan", "budaya", "kamus", "angka"]) {
+    for (const h of ["sejarah", "kampung-tua", "nama-jalan", "budaya", "kamus"]) {
       await expect(page.locator(`main a[href="/cerita/${h}"]`)).toHaveCount(1);
     }
     await expect(page.locator('main a[href^="/jurnal/"]')).toHaveCount(0);
@@ -133,11 +132,11 @@ test.describe("sejarah", () => {
       await page.goto("about:blank");
     }
     // Dari halaman lain di situs ini, tanpa memuat ulang.
-    await page.goto("/cerita/angka");
-    await page.locator('main a[href="/cerita/sejarah#penduduk"]').first().click();
-    await expect(page).toHaveURL(/\/cerita\/sejarah#penduduk$/);
-    await expect(page.locator("#penduduk")).toHaveAttribute("open", "");
-    await expect(page.locator("#penduduk")).toBeInViewport();
+    await page.goto("/log-koreksi");
+    await page.locator('main a[href="/cerita/sejarah#wisman"]').first().click();
+    await expect(page).toHaveURL(/\/cerita\/sejarah#wisman$/);
+    await expect(page.locator("#wisman")).toHaveAttribute("open", "");
+    await expect(page.locator("#wisman")).toBeInViewport();
   });
 
   test("semua item garis waktu tampil", async ({ page }) => {
@@ -244,24 +243,8 @@ test.describe("Batam Dulu", () => {
   });
 });
 
-test.describe("Angka", () => {
-  test("semua fakta berangka dan linimasa tampil dengan tahun, tanpa tautan sumber", async ({ page }) => {
-    await page.goto("/cerita/angka");
-    await expect(page.getByRole("heading", { level: 1, name: "Batam dalam Angka" })).toBeVisible();
-    await expect(page.locator("[data-fi]")).toHaveCount(fakta.angka.length - 2);
-    await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
-    await expect(page.locator("[data-linimasa] li")).toHaveCount(fakta.linimasa_sejarah.length);
-    await expect(page.locator("[data-ide] > li")).toHaveCount(fakta.ide_infografis.length);
-    await expect(page.locator('[data-fi="fi-023"]')).toHaveCount(0);
-    await expect(page.locator('[data-fi="fi-001"]')).toContainText("Tidak kami pakai");
-    await expect(page.locator('[data-resmi="jumlah_kecamatan"]')).toContainText("12");
-    const teks = await page.locator("main").innerText();
-    expect(teks).not.toMatch(/⚠|✅|⌛|di laporan|Perda 2\/2004|Belum dinilai|Dikutip sekunder/);
-  });
-});
-
 for (const tema of ["light", "dark"] as const) {
-  for (const url of ["/cerita", "/cerita/sejarah", "/cerita/dulu", "/cerita/angka"]) {
+  for (const url of ["/cerita", "/cerita/sejarah", "/cerita/dulu"]) {
     test(`axe ${url} tema ${tema}`, async ({ page }) => {
       await aturTema(page, tema);
       if (url === "/cerita/sejarah") await bukaSejarah(page);
@@ -275,7 +258,7 @@ for (const tema of ["light", "dark"] as const) {
   }
 }
 
-for (const url of ["/cerita", "/cerita/sejarah", "/cerita/dulu", "/cerita/angka"]) {
+for (const url of ["/cerita", "/cerita/sejarah", "/cerita/dulu"]) {
   test(`tanpa geser samping di 360 px: ${url}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 760 });
     if (url === "/cerita/sejarah") await bukaSejarah(page);

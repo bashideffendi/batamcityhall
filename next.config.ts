@@ -87,12 +87,12 @@ const nextConfig: NextConfig = {
       { source: "/cerita/kalender", destination: "/things-to-do", permanent: true },
       { source: "/cerita/komunitas", destination: "/komunitas", permanent: true },
       { source: "/info/berita", destination: "/berita", permanent: true },
-      // Infografik lama yang digambar dari data dihapus pemilik (30 Des 2026). Angkanya tetap ada di halaman ini.
-      ...["penduduk-batam-dari-1965", "batam-sebagian-besar-laut", "wisman-batam-2025"].map((s) => ({
-        source: `/infografik/${s}`,
-        destination: "/cerita/angka",
-        permanent: true,
-      })),
+      // Batam dalam Angka dihapus pemilik (1 Jan 2027). Angka penduduk dan wisatawan tetap ada di Sejarah, sisanya di Dataset.
+      { source: "/cerita/angka", destination: "/dataset", permanent: true },
+      // Infografik lama yang digambar dari data dihapus pemilik (30 Des 2026). Angkanya tetap ada di halaman tujuan ini.
+      { source: "/infografik/penduduk-batam-dari-1965", destination: "/cerita/sejarah#penduduk", permanent: true },
+      { source: "/infografik/wisman-batam-2025", destination: "/cerita/sejarah#wisman", permanent: true },
+      { source: "/infografik/batam-sebagian-besar-laut", destination: "/jurnal/luas-batam-singapura", permanent: true },
       { source: "/infografik/lima-nomor-darurat", destination: "/info/darurat", permanent: true },
       { source: "/infografik/peta-rasa-batam", destination: "/makan/hidangan", permanent: true },
       { source: "/main", destination: "/kartu-pos", permanent: true },

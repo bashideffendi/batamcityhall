@@ -69,7 +69,6 @@ describe("menu", () => {
     expect(di("/cerita/kampung-tua/nongsa-pantai")).toEqual(["kampung-tua", "/cerita/kampung-tua"]);
     expect(di("/cerita/kamus")).toBeUndefined();
     expect(di("/liputan/asal-usul")).toEqual(["liputan", "/liputan/asal-usul"]);
-    expect(di("/cerita/angka")).toEqual(["infografik", "/cerita/angka"]);
     expect(di("/dataset/tema/penduduk")).toEqual(["dataset", "/dataset"]);
     expect(di("/berita")).toEqual(["berita", "/berita"]);
     expect(di("/liputan/kuliner")).toEqual(["liputan", "/liputan/kuliner"]);

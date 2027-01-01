@@ -300,7 +300,11 @@ test("tulisan Liputan tampil di rubriknya, di Liputan, di beranda, dan di dropdo
   await expect(async () => {
     for (const h of ["/liputan/kuliner", "/liputan", "/jurnal", "/"]) {
       await page.goto(h);
-      await expect(page.locator(`main a[href="/jurnal/${slug}"]`).first(), h).toBeVisible();
+      const kartu = page.locator(`main a[href="/jurnal/${slug}"]`).first();
+      // Di beranda, tulisan terbaru dari tiap rubrik bergiliran di kartu besar: maju sampai gilirannya.
+      const maju = page.getByRole("button", { name: "Tulisan Berikutnya" });
+      for (let i = 0; h === "/" && i < 4 && (await kartu.getAttribute("data-kini")) === null && (await kartu.getAttribute("inert")) !== null; i++) await maju.click();
+      await expect(kartu, h).toBeVisible();
     }
     const menu = await (await page.request.get("/api/menu")).json();
     expect(menu.kuliner.map((k: { href: string }) => k.href)).toContain(`/jurnal/${slug}`);

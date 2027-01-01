@@ -131,9 +131,6 @@
   margin: 0;
   font-size: var(--bch-text-body);
 }
-.sj-judul-ide {
-  font-size: var(--bch-text-h3);
-}
 
 /* Grafik */
 .sj-figure {
@@ -371,43 +368,6 @@
 }
 
 /* Angka */
-.sj-ide {
-  display: grid;
-  gap: var(--bch-space-4);
-  margin: var(--bch-space-5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 720px) {
-  .sj-ide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.sj-ide-angka {
-  margin: 0;
-  font-family: var(--bch-font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--bch-text-data-lg);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-.sj-bilah {
-  display: flex;
-  gap: 2px;
-  height: 20px;
-  margin-top: var(--bch-space-3);
-}
-.sj-bilah span {
-  display: block;
-}
-.sj-bilah [data-bagian="laut"] {
-  background: var(--bch-sea-ink);
-  border-radius: var(--bch-radius-1) 0 0 var(--bch-radius-1);
-}
-.sj-bilah [data-bagian="darat"] {
-  background: var(--bch-rule-strong);
-  border-radius: 0 var(--bch-radius-1) var(--bch-radius-1) 0;
-}
 .sj-sel-angka {
   font-family: var(--bch-font-mono);
   font-variant-numeric: tabular-nums;
