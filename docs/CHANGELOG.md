@@ -2,7 +2,7 @@
 
 ## 2027-01-01 · Tampilan ponsel, konser di beranda, pencarian, dan daftar jenis di peta
 
-Permintaan pemilik ("audit ulang untuk tampilan mobile", "gimana kalo info konser juga taruh di home page", "harus sama ya tulisannya", "enakanya emg list ke bawah"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 10, 58, 59, dan 60, serta 5.3.
+Permintaan pemilik ("audit ulang untuk tampilan mobile", "gimana kalo info konser juga taruh di home page", "harus sama ya tulisannya", "enakanya emg list ke bawah"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 10, 58, 59, dan 60, serta 5.3.
 
 - **Menu rubrik di ponsel pindah ke dasar layar,** berikon, dengan Beranda di depan. Baris hitam tetap menempel di atas. Logo dan tombolnya ikut tergulir, jadi isi halaman mulai lebih tinggi.
 - **Konser di beranda,** tepat sesudah Terbaru: empat konser terdekat dengan tanggal, artis, tempat, jam, dan harga. Tiap baris membuka rinciannya di Things to Do. Agenda Mendatang tidak mengulanginya.
@@ -15,7 +15,7 @@ Permintaan pemilik ("audit ulang untuk tampilan mobile", "gimana kalo info konse
 
 ## 2027-01-01 · Halaman Kirim Tulisan
 
-Permintaan pemilik ("kayaknya kita perlu bikin begini, ada button kirim tulisan", lalu "kerjakan kirim tulisan"). Belum ditayangkan. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 57.
+Permintaan pemilik ("kayaknya kita perlu bikin begini, ada button kirim tulisan", lalu "kerjakan kirim tulisan"). Ditayangkan 1 Januari 2027. Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 57.
 
 - **Halaman `/kirim-tulisan`:** sebelas rubrik yang menerima tulisan, syarat, cara mengirim, dan yang terjadi setelah dikirim. Naskah dikirim lewat pesan Instagram atau Threads, karena domain ini belum punya alamat email.
 - **Tombol Kirim Tulisan di kepala situs,** di sebelah kotak cari. Di ponsel dan di layar 1024—1119 px labelnya Tulis. Di bawah 350 px tombolnya tidak tampil; tautannya tetap ada di kaki situs.
