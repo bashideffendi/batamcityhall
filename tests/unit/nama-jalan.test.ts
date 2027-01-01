@@ -7,7 +7,6 @@ import relasiRaw from "@/data/tokoh/relasi.json";
 import tokohRaw from "@/data/tokoh/tokoh.json";
 import { TEMPAT } from "@/features/direktori/data";
 import {
-  barisTokoh,
   CATATAN_HIKAYAT,
   JALAN_PETA,
   penamaanTokoh,
@@ -20,8 +19,10 @@ import {
   uraiProfil,
 } from "@/features/nama-jalan/data";
 import { GUGUS, H, LEBAR, W } from "@/features/nama-jalan/DiagramRelasi";
+import { KISAH_TOKOH, NAMA_PENDEK } from "@/features/nama-jalan/kisah";
 import { gayaNamaJalan, kotakJalan, LAYER_KLIK, warnaNama } from "@/features/nama-jalan/peta-lapisan";
 import { baseStyle, MAP_BOUNDS, PALET } from "@/features/peta/style";
+import { gambarAda, tulisanAda } from "./gambar-ada";
 
 // Kalimat yang ditujukan ke penyusun kartu. Tidak boleh sampai ke warga.
 const CATATAN_PENYUSUN =
@@ -84,10 +85,12 @@ describe("tokoh", () => {
     expect(tokohPerId.get("raja_ali_kelana")?.catatan.join(" ")).toContain("berbeda versi");
   });
 
-  it("baris untuk browser tidak membawa kisah dan sumber", () => {
-    expect(Object.keys(barisTokoh(TOKOH[0])).sort()).toEqual(
-      ["gelar", "id", "kelompok", "masaHidup", "nama", "ringkasan", "status"].sort(),
-    );
+  it("kisah dan nama pendek menunjuk tokoh yang ada, gambarnya lengkap dengan salinannya", () => {
+    for (const id of [...Object.keys(KISAH_TOKOH), ...Object.keys(NAMA_PENDEK)]) expect(tokohPerId.has(id), id).toBe(true);
+    for (const [id, k] of Object.entries(KISAH_TOKOH)) {
+      gambarAda(id, k.gambar);
+      tulisanAda(id, k.tulisan);
+    }
   });
 
   it("catatan hikayat menyebut dua versi", () => {

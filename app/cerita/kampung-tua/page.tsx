@@ -1,21 +1,22 @@
 import { kaidahJudul } from "@/lib/judul";
+import Ilustrasi from "@/components/site/Ilustrasi";
 import PembukaHalaman from "@/components/site/PembukaHalaman";
 import TautanKirim from "@/components/site/TautanKirim";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import BacaTulisan from "@/features/jurnal/BacaTulisan";
 import { NavKampungTua } from "@/features/kampung-tua/Bagian";
-import {
-  daftarPenanda,
-  ETIKA,
-  JUMLAH,
-  KAMPUNG,
-  KISAH_NAMA,
-  LAPISAN,
-  type Kampung,
-} from "@/features/kampung-tua/data";
+import { daftarPenanda, ETIKA, JUMLAH, KAMPUNG, KISAH_NAMA, LAPISAN, type Kampung } from "@/features/kampung-tua/data";
 import { IkonCeritaRakyat } from "@/features/kampung-tua/Ikon";
+import { KISAH_KAMPUNG } from "@/features/kampung-tua/kisah";
 import PetaKampungTuaMuat from "@/features/kampung-tua/PetaKampungTuaMuat";
+import "@/features/budaya/melayu.css";
 import "@/features/kampung-tua/kampung-tua.css";
+import "@/features/kampung-tua/kisah.css";
+
+// Tautan ke tulisan muncul sendiri begitu tulisan yang dijadwalkan tayang.
+export const revalidate = 300;
 
 const LEDE = "Kampung tua adalah permukiman yang sudah ada sebelum Batam dibangun sebagai kawasan industri.";
 
@@ -33,7 +34,45 @@ function perKecamatan(isi: Kampung[]) {
   return [...grup.entries()];
 }
 
-const namaPendek = (k: Kampung) => k.nama.replace(/^Kampung Tua /, "");
+const namaPendek = (k: Kampung) => k.nama.replace(/^Kampung (Tua )?/, "");
+
+const SYARAT = [
+  "Sudah ada sebelum Otorita Batam berdiri",
+  "Belum pernah diganti rugi",
+  "Punya bukti, seperti surat lama, kuburan tua, atau pohon berumur tua",
+];
+
+/** Empat hitungan yang paling sering dipakai, dari yang wilayahnya paling sempit. Semua angka ada di tabel di bawahnya. */
+const HITUNGAN: { angka: number; nama: string; isi: string }[] = [
+  { angka: 16, nama: "Ombudsman RI", isi: "Hanya Rempang dan Galang" },
+  { angka: 33, nama: "SK Wali Kota, 2004", isi: "Daratan Batam, penetapan pertama" },
+  { angka: 37, nama: "Rancangan Perda, 2019", isi: "Daratan Batam, angka yang dipakai sekarang" },
+  { angka: 134, nama: "Badan Pertanahan Kota Batam", isi: "Daratan Batam ditambah pulau-pulau sekitarnya" },
+];
+
+/** Satu kampung: gambar, nama yang menaut ke halamannya, dan kisahnya. Seluruh kartunya bisa ditekan. */
+function Kisah({ id, rupa }: { id: string; rupa: "utama" | "baris" | "kisi" | "pita" }) {
+  const k = KISAH_KAMPUNG[id];
+  const gambar = <Ilustrasi src={k.gambar} alt={k.alt} ukuran={rupa === "baris" ? "baris" : rupa === "kisi" ? "kisi" : "besar"} />;
+  const isi = (
+    <>
+      <h3>
+        <Link href={`/cerita/kampung-tua/${id}`} prefetch={false}>
+          {k.nama}
+        </Link>
+      </h3>
+      <p>{k.teks}</p>
+      <BacaTulisan slug={k.tulisan} />
+    </>
+  );
+  const kelas = { utama: "bm-utama", baris: "bm-baris", pita: "bm-pita", kisi: "" }[rupa];
+  return (
+    <article className={`ks-kartu ${kelas}`.trim()} data-kisah={id}>
+      {gambar}
+      {rupa === "baris" || rupa === "pita" ? <div>{isi}</div> : isi}
+    </article>
+  );
+}
 
 export default function KampungTua() {
   const penanda = daftarPenanda();
@@ -45,7 +84,7 @@ export default function KampungTua() {
   }));
 
   return (
-    <div className="bch-page">
+    <div className="bch-page bm">
       <PembukaHalaman judul="Kampung Tua">
         <p className="bch-lede">{LEDE}</p>
       </PembukaHalaman>
@@ -54,155 +93,188 @@ export default function KampungTua() {
 
       <PetaKampungTuaMuat penanda={penanda} lapisan={infoLapisan} />
 
-      <section id="apa-itu" className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-apa-itu">
-      <h2 id="judul-apa-itu" className="bch-judul-seksi">Apa Itu Kampung Tua</h2>
-      <p>
-        Perda No. 2/2004 (RTRW 2004—2014), menurut kajian STPN dan Batam Pos: “kelompok rumah yang berfungsi sebagai
-        lingkungan tempat tinggal penduduk asli Kota Batam sebelum tahun 1970 saat Batam mulai dibangun, yang
-        mengandung nilai sejarah, budaya tempatan, dan atau agama”. Perda No. 3/2021 (RTRW 2021—2041), menurut Batam
-        Pos, tidak memuat ketentuan spesifik soal perkampungan tua.
-      </p>
-      <p>Kriteria menurut surat Dinas Pertanahan Pemko, 25 April 2005, via STPN:</p>
-      <ul>
-        <li>sudah ada sebelum Otorita Batam berdiri;</li>
-        <li>belum pernah diganti rugi;</li>
-        <li>
-          punya bukti berupa surat lama, tapak kampung, situs purbakala, kuburan tua, tanaman budidaya berumur tua,
-          bangunan bernilai budaya, atau silsilah keluarga.
-        </li>
-      </ul>
+      <section id="kisah" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-kisah-kampung">
+        <h2 id="judul-kisah-kampung" className="bch-judul-seksi">Sepuluh Kampung dan Kisahnya</h2>
+        <div className="bm-adat">
+          <Kisah id="kt-nongsa-pantai" rupa="utama" />
+          <div className="bm-tiga">
+            <Kisah id="kt-kampung-melayu-batu-besar" rupa="baris" />
+            <Kisah id="kt-batu-besar" rupa="baris" />
+            <Kisah id="kt-tanjung-bemban" rupa="baris" />
+          </div>
+        </div>
+        <div className="bm-dua ks-jeda" data-kolom="3">
+          <Kisah id="kt-tanjung-uma" rupa="kisi" />
+          <Kisah id="kt-tanjung-riau" rupa="kisi" />
+          <Kisah id="kt-bagan" rupa="kisi" />
+        </div>
+        <Kisah id="hl-bulang-lintang" rupa="pita" />
+        <div className="bm-dua">
+          <Kisah id="hl-pulau-buluh" rupa="kisi" />
+          <Kisah id="hl-belakang-padang" rupa="kisi" />
+        </div>
+      </section>
+
+      <section id="apa-itu" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-apa-itu">
+        <h2 id="judul-apa-itu" className="bch-judul-seksi">Apa Itu Kampung Tua</h2>
+        <div className="bm-pita" data-balik="">
+          <Ilustrasi src="/grafis/kampung-apa-itu.webp" alt="Kakek berpeci di serambi rumah panggung menunjukkan surat lama dari dalam peti" />
+          <div>
+            <p className="ks-pokok">
+              Kelompok rumah tempat tinggal penduduk asli Batam dari sebelum 1970, saat pulau ini mulai dibangun.
+            </p>
+            <p>Pengertian itu dari Perda Kota Batam No. 2 Tahun 2004. Setahun kemudian Dinas Pertanahan menetapkan tiga syaratnya.</p>
+            <ol className="ks-langkah">
+              {SYARAT.map((s, i) => (
+                <li key={s}>
+                  <b aria-hidden="true">{i + 1}</b>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
       <section id="daftar" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-daftar">
-        <h2 id="judul-daftar" className="bch-judul-seksi">Semua Kampung</h2>
-        <p className="bch-measure">
-          Daftar {KAMPUNG.length} kampung, {penanda.length} di antaranya ada di peta. Sebagian besar titiknya masih perkiraan.
-        </p>
+        <h2 id="judul-daftar" className="bch-judul-seksi">Semua {KAMPUNG.length} Kampung</h2>
         {LAPISAN.map((l) => {
           const isi = KAMPUNG.filter((k) => k.lapisan === l.id);
           return (
-            <section key={l.id} data-lapisan-daftar={l.id} aria-labelledby={`lapisan-${l.id}`}>
-              <h3 id={`lapisan-${l.id}`} className="mt-5">
-                {kaidahJudul(l.nama)} <span className="bch-data">{isi.length}</span>
-              </h3>
-              <p className="bch-measure">{l.lede}</p>
-              {perKecamatan(isi).map(([kec, anggota]) => (
-                <div key={kec}>
-                  <h4 className="kt-kecamatan">{kec}</h4>
-                  <ul className="kt-daftar">
-                    {anggota.map((k) => {
-                      const ket = k.kelurahan;
-                      return (
+            <section key={l.id} className="ks-lapis" data-lapisan-daftar={l.id} aria-labelledby={`lapisan-${l.id}`}>
+              <div className="ks-kepala">
+                <h3 id={`lapisan-${l.id}`}>
+                  {kaidahJudul(l.nama)} <span>{isi.length}</span>
+                </h3>
+                <p>{l.lede}</p>
+              </div>
+              <div className="ks-baris">
+                {perKecamatan(isi).map(([kec, anggota]) => (
+                  <div key={kec}>
+                    <h4>{kec}</h4>
+                    <ul className="ks-cip">
+                      {anggota.map((k) => (
                         <li key={k.id} data-kampung={k.id}>
                           <Link href={`/cerita/kampung-tua/${k.id}`} prefetch={false}>
-                            <span className="kt-daftar-nama">
-                              {namaPendek(k)}
-                              {k.cerita_rakyat && (
-                                <span className="bch-badge" data-tone="info">
-                                  <IkonCeritaRakyat ukuran={12} />
-                                  Cerita Rakyat
-                                </span>
-                              )}
-                            </span>
-                            {ket && <span className="kt-daftar-ket">{ket}</span>}
+                            {namaPendek(k)}
                           </Link>
                         </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </section>
           );
         })}
       </section>
 
       <section id="jumlah" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-jumlah">
-        <h2 id="judul-jumlah" className="bch-judul-seksi">Mengapa Jumlahnya Berbeda</h2>
-        <p className="bch-measure">
-          Jumlah kampung tua bergantung pada siapa yang menghitung, kapan, dan wilayah mana yang dihitung.
-        </p>
-        <div className="bch-table-wrap mt-3">
-          <table className="bch-table bch-tabel-tumpuk" data-tabel-jumlah>
-            <thead>
-              <tr>
-                <th scope="col">Angka</th>
-                <th scope="col">Menurut</th>
-                <th scope="col">Konteks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {JUMLAH.map((b) => (
-                <tr key={b.angka}>
-                  <td data-label="Angka">
-                    <span className="bch-data">{b.angka}</span>
-                    {b.konflik && (
-                      <span className="bch-sel-kecil">
-                        <span className="bch-badge" data-tone="caution">
-                          Berbeda Versi
-                        </span>
-                      </span>
-                    )}
-                  </td>
-                  <td data-label="Menurut">{b.sumber}</td>
-                  <td data-label="Konteks">{b.konteks}</td>
+        <h2 id="judul-jumlah" className="bch-judul-seksi">Jumlahnya Tergantung Siapa yang Menghitung</h2>
+        <ol className="ks-hitung" data-hitungan>
+          {HITUNGAN.map((h) => (
+            <li key={h.angka} style={{ "--n": h.angka / 134 } as CSSProperties}>
+              <b>{h.angka}</b>
+              <p>
+                <strong>{h.nama}</strong>
+                {h.isi}
+              </p>
+              <span aria-hidden="true" />
+            </li>
+          ))}
+        </ol>
+        <details className="ks-lipat">
+          <summary>
+            <h3>Semua Hitungan dan Asalnya</h3>
+            <span>{JUMLAH.length} hitungan</span>
+          </summary>
+          <div className="bch-table-wrap">
+            <table className="bch-table bch-tabel-tumpuk" data-tabel-jumlah>
+              <thead>
+                <tr>
+                  <th scope="col">Angka</th>
+                  <th scope="col">Dihitung Oleh</th>
+                  <th scope="col">Keterangan</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="bch-measure mt-3" data-satu-data>
-          Satu Data Batam (Pemko) mencatat 37 kampung tua untuk 2020—2022, dan data lain di sana menyebut 24 lokasi per
-          Juni 2024 (Dinas Pertanahan). Kami tidak memilih salah satunya.
-        </p>
-        <div className="bch-prose">
-          <h3>Pegangan Kami</h3>
+              </thead>
+              <tbody>
+                {JUMLAH.map((b) => (
+                  <tr key={b.angka}>
+                    <td data-label="Angka">
+                      <span className="bch-data">{b.angka}</span>
+                      {b.konflik && (
+                        <span className="bch-sel-kecil">
+                          <span className="bch-badge" data-tone="caution">
+                            Berbeda Versi
+                          </span>
+                        </span>
+                      )}
+                    </td>
+                    <td data-label="Dihitung Oleh">{b.sumber}</td>
+                    <td data-label="Keterangan">{b.konteks}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p data-satu-data>
+            Satu Data Batam, situs data Pemko, mencatat 37 kampung tua untuk 2020—2022. Data lain di sana menyebut 24
+            lokasi per Juni 2024.
+          </p>
           <ul data-pegangan>
             <li>
-              Daratan Batam: daftar 37 versi Ranperda DPRD 2019 dan RKWB 2016, satu-satunya daftar terbuka yang memuat
-              nama, kelurahan, dan kecamatan sekaligus.
+              Daratan Batam di halaman ini memakai daftar 37 dari Ranperda DPRD 2019 dan Rumpun Khazanah Warisan Batam
+              (RKWB) 2016, satu-satunya daftar terbuka yang memuat nama, kelurahan, dan kecamatan sekaligus.
             </li>
-            <li>Rempang: 16 nama versi Ombudsman RI, yang memeriksa lapangan dengan merujuk SK 105/2004.</li>
-            <li>
-              Pulau sekitar: belum ada daftar terbuka. Kami hanya menampilkan situs yang dasarnya jelas, misalnya cagar
-              budaya SK Wali Kota No. 483/2022.
-            </li>
+            <li>Rempang dan Galang memakai 16 nama versi Ombudsman RI, yang memeriksa lapangan dengan merujuk SK 105/2004.</li>
+            <li>Pulau sekitar belum punya daftar terbuka. Yang tampil hanya situs yang dasarnya jelas, misalnya cagar budaya SK Wali Kota No. 483/2022.</li>
           </ul>
-        </div>
+        </details>
       </section>
 
-      <section id="kisah-nama" className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-kisah">
-        <h2 id="judul-kisah" className="bch-judul-seksi">Kisah Nama Tempat</h2>
-        <p>
-          Toponim lama ini sering disebut kampung tua, tetapi tidak ada di daftar 37. Karena itu tidak kami beri penanda
-          di peta.
+      <section id="kisah-nama" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-kisah">
+        <h2 id="judul-kisah" className="bch-judul-seksi">Asal Tiga Nama Tempat</h2>
+        <p className="kt-cerita-label ks-label">
+          <IkonCeritaRakyat /> Cerita rakyat, bukan catatan sejarah
         </p>
-        <div className="kt-cerita">
-          <p className="kt-cerita-label">
-            <IkonCeritaRakyat /> Cerita rakyat, bukan catatan sejarah
-          </p>
-          <dl className="bch-kartu-fakta m-0" data-kisah-nama>
-            {KISAH_NAMA.map((n) => (
-              <div key={n.nama}>
-                <dt>{n.nama}</dt>
-                <dd>{n.kisah}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="bm-dua" data-kolom="3" data-kisah-nama>
+          {KISAH_NAMA.map((n) => (
+            <article key={n.nama} className={n.href ? "ks-kartu" : undefined}>
+              <Ilustrasi src={n.gambar} alt={n.alt} ukuran="kisi" />
+              <h3>
+                {n.href ? (
+                  <Link href={n.href} prefetch={false}>
+                    {n.nama}
+                  </Link>
+                ) : (
+                  n.nama
+                )}
+              </h3>
+              <p>{n.kisah}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section id="etika" className="kt-bagian bch-seksi-rapat bch-prose" aria-labelledby="judul-etika">
+      <section id="etika" className="kt-bagian bch-seksi-rapat" aria-labelledby="judul-etika">
         <h2 id="judul-etika" className="bch-judul-seksi">Etika Berkunjung</h2>
-        <p>Kampung adalah rumah orang, bukan lokasi wisata.</p>
-        <ul>
-          {ETIKA.map((e) => (
-            <li key={e}>{e}</li>
-          ))}
-        </ul>
+        <div className="bm-pita">
+          <Ilustrasi src="/grafis/kampung-etika.webp" alt="Tamu melepas sandal di kaki tangga rumah panggung, tuan rumah menunggu di pintu" />
+          <div>
+            <p className="ks-pokok">Kampung adalah rumah orang, bukan lokasi wisata.</p>
+            <ol className="ks-langkah" data-kolom="2">
+              {ETIKA.map((e, i) => (
+                <li key={e}>
+                  <b aria-hidden="true">{i + 1}</b>
+                  <span>{e.replace(/ \(.*\)$/, "")}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
-      <p className="bch-measure mt-5" data-catatan-data>
+      <p className="bch-note mt-5" data-catatan-data>
         Data dihimpun pada November 2026. Sebagian lokasi masih perkiraan. <TautanKirim href="/koreksi">Kirim Koreksi</TautanKirim>
       </p>
     </div>

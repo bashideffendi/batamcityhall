@@ -35,21 +35,21 @@ export const LAPISAN: { id: LapisanId; awalan: string; nama: string; kicker: str
     awalan: "kt-",
     nama: "Daratan Batam",
     kicker: "Kampung tua, daftar 37",
-    lede: "Daftar 37 versi Ranperda DPRD 2019 dan surat RKWB 2016.",
+    lede: "Namanya dari rancangan perda kampung tua tahun 2019.",
   },
   {
     id: "rempang",
     awalan: "rg-",
     nama: "Rempang dan Galang",
     kicker: "Kampung tua, 16 nama versi Ombudsman RI",
-    lede: "Enam belas nama versi Ombudsman RI. Kartu di lapisan ini hanya memuat sejarah dan budaya.",
+    lede: "Namanya dari Ombudsman RI. Halaman tiap kampung hanya memuat sejarah dan budaya.",
   },
   {
     id: "hinterland",
     awalan: "hl-",
     nama: "Situs dan Kampung Lama",
     kicker: "Situs dan kampung lama, bukan klaim kampung tua resmi",
-    lede: "Tiga tempat di pulau sekitar. Belum ada daftar terbuka untuk wilayah ini, jadi kami tidak menyebutnya kampung tua resmi.",
+    lede: "Belum ada daftar terbuka untuk pulau-pulau ini, jadi ketiganya belum tentu kampung tua resmi.",
   },
 ];
 
@@ -181,6 +181,13 @@ const URL_DI_TEKS = /https?:\/\/\S+/g;
 export type BarisJumlah = { angka: string; sumber: string; konteks: string; tautan: string[]; konflik: boolean };
 
 /** Sembilan baris jumlah kampung tua. Diktum SK soal Hak Pengelolaan adalah status lahan, jadi tidak tampil. */
+// Nama media tidak ditulis di halaman ini (keputusan pemilik 31 Des 2026); lembaga yang mengeluarkan angkanya tetap disebut.
+const tanpaMedia = (s: string) =>
+  s
+    .replace("BP Batam (via CNN), media", "BP Batam")
+    .replace("Kemungkinan Batam Pos menyederhanakan.", "Kemungkinan angkanya disederhanakan.")
+    .replace("Batam Pos (2025)", "Laporan media (2025)");
+
 export const JUMLAH: BarisJumlah[] = jumlahRaw.map((b) => {
   const tautan = b.konteks.match(URL_DI_TEKS) ?? [];
   const merujukStpn = /\((sumber sama|STPN, link di atas)\)/.test(b.konteks);
@@ -191,8 +198,8 @@ export const JUMLAH: BarisJumlah[] = jumlahRaw.map((b) => {
     .trim();
   return {
     angka: rapiTeks(b.angka.replace(/\*\*/g, "")),
-    sumber: rapiTeks(b.sumber),
-    konteks: rapiTeks(konteks),
+    sumber: tanpaMedia(rapiTeks(b.sumber)),
+    konteks: tanpaMedia(rapiTeks(konteks)),
     tautan: merujukStpn ? [STPN] : tautan,
     konflik: b.angka.includes("berdasarkan SK 105/2004"),
   };
@@ -278,8 +285,24 @@ export const ETIKA = [
 ];
 
 /** Toponim lama yang bukan bagian daftar 37, jadi tidak diberi penanda di peta. Yang belum dirangkum tidak tampil. */
-export const KISAH_NAMA: { nama: string; kisah: string }[] = [
-  { nama: "Jodoh", kisah: "Kisah Putri Mayang dan Pangeran Bugis." },
-  { nama: "Kabil", kisah: "Dari “ma'bul” atau “Kabul”, ucapan Cik Awang asal Siak (1909)." },
-  { nama: "Muka Kuning", kisah: "Dari ikan seriding kuning." },
+export const KISAH_NAMA: { nama: string; kisah: string; gambar: string; alt: string; href?: string }[] = [
+  {
+    nama: "Jodoh",
+    kisah: "Dalam dongeng, Mah Bongsu merawat seekor ular yang terluka. Ular itu berubah menjadi pemuda lalu melamarnya.",
+    gambar: "/grafis/cerita-nama-jodoh.webp",
+    alt: "Perempuan berkebaya membalut luka seekor ular besar dengan kain putih",
+    href: "/jurnal/asal-nama-jodoh-batam",
+  },
+  {
+    nama: "Kabil",
+    kisah: "Dari “ma'bul”, artinya terkabul, yang diucapkan Cik Awang dari Siak, Sumatra, pada 1909.",
+    gambar: "/grafis/kampung-nama-kabil.webp",
+    alt: "Laki-laki Melayu turun dari perahu layar sambil menadahkan tangan berdoa",
+  },
+  {
+    nama: "Muka Kuning",
+    kisah: "Dari seriding kuning, sejenis ikan.",
+    gambar: "/grafis/kampung-nama-muka-kuning.webp",
+    alt: "Nelayan berdiri di sungai memegang ikan berkepala kuning",
+  },
 ];

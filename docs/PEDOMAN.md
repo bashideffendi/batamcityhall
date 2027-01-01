@@ -955,10 +955,10 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
 | Halaman | Judul | Lede |
 |---|---|---|
 | /cerita/sejarah | Sejarah Batam | Kota Batam menghitung umurnya dari selembar surat tahun 1829. Sesudah itu datang pabrik bata, Pertamina, bandara, waduk, kawasan industri, dan enam jembatan. Halaman ini menceritakannya dalam delapan babak, masing-masing dengan satu gambar. |
-| /cerita/kampung-tua | Kampung Tua | Kampung tua adalah permukiman yang sudah ada sebelum Batam dibangun sebagai kawasan industri. Halaman ini memuat asal-usul, penduduk awal, dan etika berkunjung. |
+| /cerita/kampung-tua | Kampung Tua | Kampung tua adalah permukiman yang sudah ada sebelum Batam dibangun sebagai kawasan industri. |
 | /cerita/kampung-tua/legalitas | Kronologi Legalitas Kampung Tua | Keputusan dan peristiwa penting tentang kampung tua disusun menurut tanggal. |
 | /cerita/rempang | Kronologi Rempang | Peristiwa di Pulau Rempang sejak 2023 disusun menurut tanggal, lengkap dengan keterangan pihak yang menyampaikannya. |
-| /cerita/nama-jalan | Siapa di Balik Nama Jalan | Halaman ini mengenalkan tokoh yang namanya dipakai untuk jalan, jembatan, dan gedung di Batam. |
+| /cerita/nama-jalan | Siapa di Balik Nama Jalan | Nama tokoh-tokoh ini dipakai untuk jalan, jembatan, dan gedung di Batam. |
 | /cerita/budaya | Budaya Melayu | Halaman ini merangkum tradisi Melayu yang masih dijalankan di Batam dan Kepulauan Riau. |
 | /cerita/kalender | Kalender Acara | Kalender ini memuat acara budaya dan komunitas di Batam sepanjang tahun. Tanggal dapat berubah. Tanyakan kepada penyelenggara sebelum datang. |
 | /cerita/kamus | Kamus Melayu Kepri dan Bahasa Batam | Kamus ini memuat 65 kata yang sering terdengar di Batam: kata Melayu Kepri, serapan dari Singapura dan Malaysia, dan istilah kawasan industri. |
@@ -968,6 +968,7 @@ Peringatan gelombang: tidak ada untuk perairan Batam.
 
 - **Kampung Tua.** Kalimat ini tetap ada di bawah lede karena merupakan janji isi, bukan catatan kerja: "Halaman ini tidak memuat batas wilayah, luas, atau status lahan."
 - **Kampung Tua, peta.** Legenda: "○ Lokasi perkiraan".
+- **Kampung Tua dan Nama Jalan, susunan (2 Jan 2027).** Pemilik: "kebanyakan teks panjang orang malas baca". Sesudah peta tampil kartu bergambar berisi satu atau dua kalimat, lalu semua nama dalam tombol per kecamatan atau kelompok. Tabel, daftar hubungan, dan bacaan terlipat. Gayanya bersama di `features/kampung-tua/kisah.css`. Kisah baru ditambahkan di `kisah.ts` masing-masing, lengkap dengan gambar yang cocok dengan kalimatnya dan slug tulisannya bila ada.
 - **Kampung Tua, kartu.** Label: Asal-usul nama · Penduduk awal · Berdiri sejak · Yang bisa dilihat · Etika berkunjung.
 - **Kronologi Rempang dan legalitas:**
   - Tulis "Terakhir diperbarui {5 November 2026}" di bawah judul.

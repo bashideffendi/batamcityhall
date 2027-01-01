@@ -10,6 +10,7 @@ import {
   JUMLAH,
   KALIMAT_REMPANG,
   KAMPUNG,
+  KISAH_NAMA,
   kampungPerId,
   labelLokasi,
   LEGALITAS,
@@ -17,9 +18,11 @@ import {
   lencanaStatus,
   titikKampung,
 } from "@/features/kampung-tua/data";
+import { KISAH_KAMPUNG } from "@/features/kampung-tua/kisah";
 import { PROFIL, profilUntuk } from "@/features/kampung-tua/profil";
 import { KRONOLOGI_REMPANG, LABEL_PIHAK, TANPA_TANGGAL } from "@/features/kampung-tua/rempang";
 import { tempatPerId } from "@/features/direktori/data";
+import { gambarAda, tulisanAda } from "./gambar-ada";
 
 // Luas, status sertifikat, dan istilah hak atas tanah. Dites sebagai teks yang sampai ke warga.
 const LAHAN = /\d\s*ha\b|hektar|sertifikat|\bSHM\b|\bHPL\b|hak pengelolaan|hak milik|\bbidang\b|hutan lindung/i;
@@ -92,6 +95,20 @@ describe("kartu kampung", () => {
     expect(kampungPerId.get("rg-tebing-tinggi")?.kelurahan).toBeNull();
     expect(kampungPerId.get("kt-tiban")?.kelurahan).toBe("Tiban Lama");
     expect(kampungPerId.get("kt-teluk-mata-ikan")?.suku_awal).toBe("Melayu");
+  });
+});
+
+describe("kisah bergambar", () => {
+  it("menunjuk kampung yang ada, gambarnya lengkap, tanpa topik lahan dan relokasi", () => {
+    for (const [id, k] of Object.entries(KISAH_KAMPUNG)) {
+      expect(kampungPerId.has(id), id).toBe(true);
+      expect(k.teks, id).not.toMatch(LAHAN);
+      expect(k.teks, id).not.toMatch(/relokasi/i);
+      gambarAda(id, k.gambar);
+      tulisanAda(id, k.tulisan);
+    }
+    expect(Object.keys(KISAH_KAMPUNG).filter((id) => id.startsWith("rg-"))).toEqual([]);
+    for (const n of KISAH_NAMA) gambarAda(n.nama, n.gambar);
   });
 });
 
@@ -176,8 +193,12 @@ describe("jumlah kampung tua", () => {
     for (const b of JUMLAH) expect(b.konteks, b.angka).not.toMatch(LAHAN);
   });
 
-  it("konflik STPN dan Batam Pos ditandai", () => {
-    expect(JUMLAH.filter((b) => b.konflik).map((b) => b.sumber)).toEqual(["Batam Pos (2025)"]);
+  it("angka yang bertentangan dengan STPN ditandai", () => {
+    expect(JUMLAH.filter((b) => b.konflik).map((b) => b.sumber)).toEqual(["Laporan media (2025)"]);
+  });
+
+  it("nama media tidak ditulis", () => {
+    for (const b of JUMLAH) expect(`${b.sumber} ${b.konteks}`, b.angka).not.toMatch(/Batam Pos|CNN|Tribun/);
   });
 });
 

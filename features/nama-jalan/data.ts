@@ -19,13 +19,6 @@ export const KELOMPOK: { id: string; nama: string }[] = [
 
 export type GrupStatus = "terverifikasi" | "beda_versi" | "belum_terverifikasi" | "hikayat";
 
-export const GRUP_STATUS: { id: GrupStatus; nama: string }[] = [
-  { id: "terverifikasi", nama: "Tercatat" },
-  { id: "beda_versi", nama: "Berbeda Versi" },
-  { id: "belum_terverifikasi", nama: "Belum Terverifikasi" },
-  { id: "hikayat", nama: "Cerita Rakyat" },
-];
-
 export type StatusTokoh = { grup: GrupStatus; teks: string; nada: Nada; hikayat: boolean };
 
 const BEDA_VERSI: StatusTokoh = { grup: "beda_versi", teks: "Berbeda Versi", nada: "caution", hikayat: false };
@@ -238,8 +231,6 @@ export type Tokoh = {
   sumber: string[];
   catatan: string[];
   ringkas: boolean;
-  gelarPendek: string | null;
-  masaPendek: string | null;
 };
 
 export const TOKOH: Tokoh[] = tokohRaw.map((t) => {
@@ -252,8 +243,6 @@ export const TOKOH: Tokoh[] = tokohRaw.map((t) => {
     nama: t.nama,
     gelar: awalKapital(nilai(p?.gelar) ?? nilai(t.gelar)),
     masaHidup: awalKapital(nilai(p?.masaHidup) ?? nilai(t.masa_hidup)),
-    gelarPendek: awalKapital(nilai(t.gelar)),
-    masaPendek: awalKapital(nilai(t.masa_hidup)),
     kelompok: t.kelompok,
     ringkasan: ringkasanTokoh(t.id, t.ringkasan),
     kisah: nilai(p?.kisah),
@@ -267,20 +256,6 @@ export const TOKOH: Tokoh[] = tokohRaw.map((t) => {
   };
 });
 export const tokohPerId = new Map(TOKOH.map((t) => [t.id, t]));
-
-export type BarisTokoh = Pick<Tokoh, "id" | "nama" | "kelompok" | "ringkasan" | "status"> & {
-  gelar: string | null;
-  masaHidup: string | null;
-};
-export const barisTokoh = (t: Tokoh): BarisTokoh => ({
-  id: t.id,
-  nama: t.nama,
-  gelar: t.gelarPendek,
-  masaHidup: t.masaPendek,
-  kelompok: t.kelompok,
-  ringkasan: t.ringkasan,
-  status: t.status,
-});
 
 /** Catatan umum di atas kartu hikayat (profil_tokoh.md, kelompok b). */
 export const CATATAN_HIKAYAT = [
@@ -448,22 +423,23 @@ export const GARIS_TANPA_KARTU: { judul: string; isi: string; sumber?: string }[
   },
 ];
 
-export const PENAMAAN_RESMI: { judul: string; isi: string }[] = [
+/** Empat hal tentang cara nama jalan ditetapkan, masing-masing satu angka atau tahun dan satu kalimat. */
+export const PENAMAAN_RESMI: { pokok: string; isi: string }[] = [
   {
-    judul: "Penetapan",
-    isi: "Nama ruas jalan ditetapkan Pemerintah Kota Batam lewat SK Wali Kota. Tribun Batam (2011) melaporkan SK itu memuat 230 ruas jalan, 62 di antaranya sudah dirilis dengan panjang 387 km. Perda Kota Batam No. 9/2001 Pasal 11 menyebut setiap jaringan jalan yang selesai dibangun ditetapkan kinerjanya, termasuk nama.",
+    pokok: "6 Jembatan",
+    isi: "Jembatan Barelang dinamai pada masa Otorita Batam, badan yang kini bernama BP Batam. Semuanya memakai nama tokoh Melayu.",
   },
   {
-    judul: "Evaluasi 2017",
-    isi: "Dinas Perhubungan mengevaluasi nama-nama jalan, misalnya usulan memperpanjang Jl. Engku Putri sampai Bundaran Madani. Hasilnya direncanakan dituangkan dalam Peraturan Wali Kota. Belum diketahui apakah peraturan itu sudah terbit.",
+    pokok: "230 Ruas",
+    isi: "Jumlah ruas jalan yang namanya ditetapkan dalam SK Wali Kota menurut laporan 2011. Waktu itu baru 62 ruas yang diumumkan.",
   },
   {
-    judul: "Usulan 2026",
-    isi: "Wali Kota Amsakar Achmad menyebut LAM Kepri dan Kota Batam sedang menginventarisasi usulan nama jalan, termasuk ruas baru Batam Centre ke Bandara. Menurut Riaukepri.com, surat LAM Batam No. 10/LAM-BATAM/V/2026 tertanggal 8 Mei 2026 memuat usulan final 46 nama simpang dan bundaran.",
+    pokok: "2017",
+    isi: "Dinas Perhubungan mengevaluasi nama-nama jalan, misalnya usulan memperpanjang Jalan Engku Putri sampai Bundaran Madani.",
   },
   {
-    judul: "Aset BP Batam",
-    isi: "Bandara dan Jembatan Barelang dibangun dan dinamai pada era Otorita Batam atau BP Batam, sehingga penjelasan nama jembatan bersumber dari BP Batam.",
+    pokok: "46 Nama",
+    isi: "Diusulkan Lembaga Adat Melayu (LAM) Batam untuk simpang dan bundaran, dalam surat tertanggal 8 Mei 2026.",
   },
 ];
 

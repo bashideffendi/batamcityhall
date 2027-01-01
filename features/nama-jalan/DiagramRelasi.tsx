@@ -114,12 +114,8 @@ export const GUGUS: Gugus[] = [
   },
 ];
 
-// `kode` dipakai CSS untuk bingkai simpul. `teks` adalah label yang tampil.
-const statusPendek = (id: string) => {
-  const t = tokohPerId.get(id)?.status;
-  if (t?.hikayat) return { kode: t.grup === "hikayat" ? "hikayat" : "semi-historis", teks: t.teks.toLowerCase() };
-  return { kode: "sejarah", teks: (t?.teks ?? "Tercatat").toLowerCase() };
-};
+// Bingkai simpul: garis putus-putus untuk tokoh hikayat.
+const bingkai = (id: string) => (tokohPerId.get(id)?.status.hikayat ? "hikayat" : "sejarah");
 
 /** Titik potong garis dari pusat simpul ke tepi kotaknya, supaya panah tidak tertutup kotak. */
 function tepiKotak(dari: Simpul, ke: Simpul) {
@@ -184,56 +180,60 @@ function Graf({ g }: { g: Gugus }) {
           const r = perId.get(t.relasi);
           return r ? <Garis key={t.relasi} gugus={g} tepi={t} relasi={r} /> : null;
         })}
-        {g.simpul.map((s) => {
-          const status = statusPendek(s.id);
-          return (
-            <a key={s.id} href={`/cerita/nama-jalan/${s.id}`} className="nj-simpul" data-status={status.kode}>
-              <rect x={s.x - W / 2} y={s.y - H / 2} width={W} height={H} rx={2} />
-              <text x={s.x} y={s.y - 3} textAnchor="middle" className="nj-simpul-nama">
-                {s.nama}
-              </text>
-              <text x={s.x} y={s.y + 14} textAnchor="middle" className="nj-simpul-status">
-                {status.teks}
-              </text>
-            </a>
-          );
-        })}
+        {g.simpul.map((s) => (
+          <a key={s.id} href={`/cerita/nama-jalan/${s.id}`} className="nj-simpul" data-status={bingkai(s.id)}>
+            <rect x={s.x - W / 2} y={s.y - H / 2} width={W} height={H} rx={6} />
+            <text x={s.x} y={s.y + 5} textAnchor="middle" className="nj-simpul-nama">
+              {s.nama}
+            </text>
+          </a>
+        ))}
       </svg>
     </figure>
   );
 }
 
+/** Dua silsilah besar masing-masing satu kolom, empat hubungan kecil bertumpuk di kolom ketiga. */
 export default function DiagramRelasi() {
+  const besar = GUGUS.filter((g) => g.tinggi > 400);
   return (
-    <>
-      <div className="nj-graf-kisi">
-        {GUGUS.map((g) => (
+    <div className="nj-graf-kisi">
+      {besar.map((g) => (
+        <Graf key={g.id} g={g} />
+      ))}
+      <div className="nj-graf-tumpuk">
+        {GUGUS.filter((g) => !besar.includes(g)).map((g) => (
           <Graf key={g.id} g={g} />
         ))}
       </div>
-      <h3 id="relasi-teks" className="mt-8">Hubungan yang Sama dalam Teks</h3>
-      <ol className="nj-relasi" data-relasi-teks>
-        {RELASI.map((r) => (
-          <li key={r.id}>
-            <Link href={`/cerita/nama-jalan/${r.a}`} prefetch={false}>
-              {r.namaA}
-            </Link>{" "}
-            dan{" "}
-            <Link href={`/cerita/nama-jalan/${r.b}`} prefetch={false}>
-              {r.namaB}
-            </Link>
-            : {r.jenis}.
-            {r.perluDicek && (
-              <>
-                {" "}
-                <span className="bch-badge" data-tone="caution">
-                  Belum Terverifikasi
-                </span>
-              </>
-            )}
-          </li>
-        ))}
-      </ol>
-    </>
+    </div>
+  );
+}
+
+/** Isi diagram dalam kalimat, untuk pembaca layar dan yang ingin rinciannya. */
+export function RelasiTeks() {
+  return (
+    <ol className="nj-relasi" data-relasi-teks>
+      {RELASI.map((r) => (
+        <li key={r.id}>
+          <Link href={`/cerita/nama-jalan/${r.a}`} prefetch={false}>
+            {r.namaA}
+          </Link>{" "}
+          dan{" "}
+          <Link href={`/cerita/nama-jalan/${r.b}`} prefetch={false}>
+            {r.namaB}
+          </Link>
+          : {r.jenis}.
+          {r.perluDicek && (
+            <>
+              {" "}
+              <span className="bch-badge" data-tone="caution">
+                Belum Terverifikasi
+              </span>
+            </>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }

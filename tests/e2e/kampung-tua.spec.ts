@@ -73,11 +73,28 @@ test.describe("Kampung Tua", () => {
     await expect(page.locator("[data-tabel-jumlah]")).toContainText("Berbeda Versi");
     await expect(page.locator("[data-satu-data]")).toContainText("24 lokasi");
     await expect(page.locator("[data-pegangan] li")).toHaveCount(3);
-    await expect(page.locator("[data-kisah-nama] > div")).toHaveCount(3);
+    await expect(page.locator("[data-kisah-nama] > article")).toHaveCount(3);
+    expect(await page.locator("[data-hitungan] b").allTextContents()).toEqual(["16", "33", "37", "134"]);
     await expect(
       page.locator('#daftar a[href^="http"], #jumlah a[href^="http"], #kisah-nama a[href^="http"]'),
     ).toHaveCount(0);
     expect(await page.locator("main").innerText()).not.toMatch(LAHAN);
+  });
+
+  test("sepuluh kisah bergambar, kartunya membuka halaman kampung yang bergambar sama", async ({ page }) => {
+    await page.goto("/cerita/kampung-tua");
+    const kisah = page.locator("#kisah [data-kisah]");
+    await expect(kisah).toHaveCount(10);
+    for (const g of await kisah.locator("img").all()) {
+      await g.scrollIntoViewIfNeeded();
+      await expect.poll(() => g.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    }
+    const uma = page.locator('[data-kisah="kt-tanjung-uma"]');
+    const nama = await uma.locator("img").getAttribute("src");
+    // Gambarnya tertutup tautan judul yang melebar ke seluruh kartu, jadi kliknya memang mengenai tautan itu.
+    await uma.locator("img").click({ force: true });
+    await expect(page).toHaveURL(/\/cerita\/kampung-tua\/kt-tanjung-uma$/);
+    await expect(page.locator(".ks-gambar img")).toHaveAttribute("src", nama!);
   });
 
   test("label kartu sesuai pedoman", async ({ page }) => {
@@ -199,9 +216,9 @@ test.describe("halaman bertanggal", () => {
 test.describe("Siapa di Balik Nama Jalan", () => {
   test("semua tokoh, nama tempat, dan relasi tampil", async ({ page }) => {
     await page.goto("/cerita/nama-jalan");
-    await expect(page.locator("[data-jumlah-tokoh]")).toHaveAttribute("data-jumlah-tokoh", String(tokoh.length));
+    await expect(page.locator("[data-tokoh]")).toHaveCount(tokoh.length);
     for (const t of tokoh) {
-      await expect(page.locator(`[data-tokoh="${t.id}"] h4 a`)).toHaveAttribute("href", `/cerita/nama-jalan/${t.id}`);
+      await expect(page.locator(`[data-tokoh="${t.id}"] a`)).toHaveAttribute("href", `/cerita/nama-jalan/${t.id}`);
     }
     await expect(page.locator("[data-tabel-penamaan] tbody tr")).toHaveCount(penamaan.length);
     for (const p of penamaan) await expect(page.locator(`[data-penamaan="${p.id}"]`)).toContainText(p.nama_tempat);
@@ -212,26 +229,33 @@ test.describe("Siapa di Balik Nama Jalan", () => {
     await expect(page.locator("[data-tautan-tempat]")).toHaveCount(18);
   });
 
-  test("filter kelompok dan status, hapus filter, kartu hikayat berbeda", async ({ page }) => {
+  test("sebelas kisah bergambar, tokoh hikayat ditandai, rincian panjang terlipat", async ({ page }) => {
     await page.goto("/cerita/nama-jalan");
-    const jumlah = page.locator("[data-jumlah-tokoh]");
-    await page.getByLabel("Kelompok").selectOption("b");
-    await expect(jumlah).toHaveAttribute("data-jumlah-tokoh", "8");
-    await expect(page.locator("[data-catatan-hikayat]")).toContainText("Hang Kasturi");
-    await page.getByLabel("Status").selectOption("hikayat");
-    await expect(jumlah).toHaveAttribute("data-jumlah-tokoh", "6");
-    await expect(page.locator('[data-tokoh="hang_tuah"] .nj-kartu')).toHaveAttribute("data-hikayat", "true");
-    await expect(page.locator('[data-tokoh="hang_tuah"]')).toContainText("Cerita Rakyat");
-    await page.getByRole("button", { name: "Hapus Saringan" }).click();
-    await expect(jumlah).toHaveAttribute("data-jumlah-tokoh", String(tokoh.length));
-    await expect(page.locator('[data-tokoh="nong_isa"] .nj-kartu')).toHaveAttribute("data-hikayat", "false");
+    const kisah = page.locator("#kisah [data-kisah]");
+    await expect(kisah).toHaveCount(11);
+    for (const g of await kisah.locator("img").all()) {
+      await g.scrollIntoViewIfNeeded();
+      await expect.poll(() => g.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    }
+    // Kartunya membuka halaman tokoh, tautan di bawahnya membuka tulisannya.
+    await expect(page.locator('[data-kisah="nong_isa"] [data-baca-tulisan] a')).toHaveAttribute("href", "/jurnal/nongsa-dan-mandat-1829");
+    await expect(page.locator('[data-kisah="nong_isa"] h3 a')).toHaveAttribute("href", "/cerita/nama-jalan/nong_isa");
+    const hikayat = page.locator('[data-kelompok="b"]');
+    await expect(hikayat.locator("[data-tokoh]")).toHaveCount(8);
+    await expect(hikayat).toContainText("bukan catatan sejarah");
+    const lipat = page.locator("#rincian details");
+    await expect(lipat).toHaveCount(4);
+    for (const l of await lipat.all()) await expect(l).not.toHaveAttribute("open", "");
+    await page.goto("/cerita/nama-jalan#daftar-nama");
+    await expect(page.locator("#daftar-nama")).toHaveAttribute("open", "");
+    await expect(page.locator("[data-tabel-penamaan]")).toBeVisible();
   });
 
   test("catatan Raja Ali, garis tanpa kartu, penamaan resmi, bacaan", async ({ page }) => {
     await page.goto("/cerita/nama-jalan");
-    await expect(page.locator("[data-catatan-raja-ali]")).toContainText("berbeda orang dari Raja Ali Haji");
+    await expect(page.locator("[data-catatan-raja-ali]")).toContainText("tiga Raja Ali yang berbeda orang");
     await expect(page.locator("[data-garis-tanpa-kartu]")).toContainText("1811 atau 1818, berbeda versi");
-    await expect(page.locator("[data-penamaan-resmi] > div")).toHaveCount(4);
+    await expect(page.locator("[data-penamaan-resmi] > li")).toHaveCount(4);
     await expect(page.locator("[data-bacaan] li")).toHaveCount(10);
   });
 

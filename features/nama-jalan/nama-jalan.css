@@ -2,77 +2,9 @@
 .nj-bagian {
   scroll-margin-top: var(--bch-space-5);
 }
-.nj-filter {
-  display: grid;
-  gap: var(--bch-space-3);
-  margin-top: var(--bch-space-4);
-  max-width: var(--bch-measure);
-  align-items: end;
-}
-@media (min-width: 720px) {
-  .nj-filter {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
-  }
-}
-/* Kelompok tokoh dan tabel nama tempat bisa dilipat. */
-.nj-lipatan {
-  margin-top: var(--bch-space-4);
-  border-top: 2px solid var(--bch-rule-strong);
-}
-.nj-lipatan details {
-  padding-bottom: 0;
-  border-bottom: var(--bch-stroke-base) solid var(--bch-rule);
-}
-.nj-lipatan details[open] {
-  padding-bottom: var(--bch-space-5);
-}
-.nj-lipatan summary {
-  display: flex;
-  align-items: baseline;
-  gap: 4px 12px;
-  padding: var(--bch-space-3) 0;
-  cursor: pointer;
-  list-style: none;
-}
-.nj-lipatan summary::-webkit-details-marker {
-  display: none;
-}
-.nj-lipatan summary h3 {
+.bm .nj-catatan {
   margin: 0;
-}
-.nj-lipatan summary span {
   color: var(--c-ink-2);
-  font-size: var(--fs-small);
-}
-.nj-lipatan summary::after {
-  content: "+";
-  margin-left: auto;
-  font: 700 24px/1 var(--bch-font-sans);
-}
-.nj-lipatan details[open] > summary::after {
-  content: "−";
-}
-.nj-lipatan summary:hover h3 {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-/* Pembeda sejarah dan hikayat: bentuk garis dan kata, bukan warna saja. */
-.nj-kartu[data-hikayat="true"] {
-  border-style: dashed;
-}
-/* Di ponsel seluruh kartunya membuka halaman tokoh itu. */
-@media (max-width: 700px) {
-  .nj-kartu {
-    position: relative;
-  }
-  .nj-kartu h4 a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-}
-.nj-kartu h4 {
-  font-size: var(--bch-text-body);
 }
 
 /* Peta jalan. Warna tiap jalan dari data/tokoh/jalan.json (--t terang, --g gelap), sama dengan garisnya di peta. */
@@ -201,10 +133,20 @@
   gap: var(--bch-space-5);
   margin-top: var(--bch-space-4);
 }
-@media (min-width: 900px) {
+.nj-graf-tumpuk {
+  display: grid;
+  gap: var(--bch-space-5);
+}
+@media (min-width: 720px) {
   .nj-graf-kisi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
+  }
+}
+@media (min-width: 1100px) {
+  .nj-graf-kisi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
   }
 }
 .nj-graf {
@@ -245,8 +187,7 @@
   stroke: var(--bch-ink);
   stroke-width: 1;
 }
-.nj-simpul[data-status="hikayat"] rect,
-.nj-simpul[data-status="semi-historis"] rect {
+.nj-simpul[data-status="hikayat"] rect {
   stroke-dasharray: 5 3;
 }
 .nj-simpul:hover rect {
@@ -265,14 +206,9 @@
   text-decoration: underline;
   fill: var(--bch-ink);
 }
-.nj-simpul-status {
-  font-size: 11.5px;
-  fill: var(--bch-ink-muted);
-}
 /* Di ponsel diagram mengecil 0,9 kali; teksnya dibesarkan supaya tetap 12 px di layar. */
 @media (max-width: 640px) {
-  .nj-label,
-  .nj-simpul-status {
+  .nj-label {
     font-size: 13.4px;
   }
   .nj-simpul-nama {
@@ -280,7 +216,8 @@
   }
 }
 .nj-relasi {
-  max-width: var(--bch-measure);
+  columns: 2;
+  column-gap: 40px;
   padding-left: var(--bch-space-5);
 }
 .nj-relasi li {
@@ -297,11 +234,8 @@
 }
 
 
-@media (max-width: 640px) {
-  .nj-ringkas {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+@media (max-width: 760px) {
+  .nj-relasi {
+    columns: 1;
   }
 }

@@ -1,4 +1,6 @@
 import { bagikan } from "@/lib/bagikan";
+import Ilustrasi from "@/components/site/Ilustrasi";
+import BacaTulisan from "@/features/jurnal/BacaTulisan";
 import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import TautanKirim from "@/components/site/TautanKirim";
@@ -16,9 +18,13 @@ import {
   titikKampung,
 } from "@/features/kampung-tua/data";
 import { IkonCeritaRakyat } from "@/features/kampung-tua/Ikon";
+import { KISAH_KAMPUNG } from "@/features/kampung-tua/kisah";
 import { LABEL_BUTIR, profilUntuk } from "@/features/kampung-tua/profil";
 import { rapiTeks } from "@/features/sejarah/rapi";
 import "@/features/kampung-tua/kampung-tua.css";
+import "@/features/kampung-tua/kisah.css";
+
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return KAMPUNG.map((k) => ({ id: k.id }));
@@ -51,10 +57,18 @@ export default async function KartuKampung({ params }: Props) {
   const titik = titikKampung(k);
   const tokoh = TOKOH_TERKAIT[k.id] ?? [];
   const lokasi = lokasiKampung(k);
+  const kisah = KISAH_KAMPUNG[k.id];
 
   return (
     <div className="bch-page bch-baca">
       <Remah jejak={[{ nama: "Kampung Tua", href: "/cerita/kampung-tua" }]} kini={k.nama} tampil={lapisan.nama} />
+
+      {kisah && (
+        <div className="ks-gambar">
+          <Ilustrasi src={kisah.gambar} alt={kisah.alt} />
+          <BacaTulisan slug={kisah.tulisan} />
+        </div>
+      )}
 
       <article className="bch-card bch-kartu-museum mt-3">
         <h1>{k.nama}</h1>

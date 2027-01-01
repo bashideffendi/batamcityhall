@@ -1,4 +1,6 @@
 import { bagikan } from "@/lib/bagikan";
+import Ilustrasi from "@/components/site/Ilustrasi";
+import BacaTulisan from "@/features/jurnal/BacaTulisan";
 import Remah from "@/components/site/Remah";
 import type { Metadata } from "next";
 import { KIRIMAN_AKTIF } from "@/lib/site";
@@ -14,8 +16,12 @@ import {
   tokohPerId,
   tempatTokoh,
 } from "@/features/nama-jalan/data";
+import { KISAH_TOKOH } from "@/features/nama-jalan/kisah";
 import "@/features/kampung-tua/kampung-tua.css";
+import "@/features/kampung-tua/kisah.css";
 import "@/features/nama-jalan/nama-jalan.css";
+
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return TOKOH.map((t) => ({ id: t.id }));
@@ -36,10 +42,18 @@ export default async function KartuTokoh({ params }: Props) {
   const tempat = tempatTokoh(t.id);
   const relasi = relasiTokoh(t.id);
   const kelompok = KELOMPOK.find((k) => k.id === t.kelompok)?.nama;
+  const kisah = KISAH_TOKOH[t.id];
 
   return (
     <div className="bch-page bch-baca">
       <Remah jejak={[{ nama: "Nama Jalan", href: "/cerita/nama-jalan" }]} kini={t.nama} tampil={kelompok} />
+
+      {kisah && (
+        <div className="ks-gambar">
+          <Ilustrasi src={kisah.gambar} alt={kisah.alt} />
+          <BacaTulisan slug={kisah.tulisan} />
+        </div>
+      )}
 
       <article className="bch-card bch-kartu-museum nj-kartu mt-3" data-hikayat={t.status.hikayat}>
         <h1>{t.nama}</h1>

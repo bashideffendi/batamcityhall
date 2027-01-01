@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2027-01-02 · Kampung Tua dan Nama Jalan bergambar dan lebih pendek
+
+Pemilik: "kayaknya page ini perlu dipercantik juga kayak yg lainnya" (Kampung Tua) dan "bagian bahwanya kebanyakan teks panjang orang malas baca" (Nama Jalan).
+
+- **Kampung Tua:** sepuluh kampung dan pulau tampil sebagai kartu bergambar. Lima puluh enam nama menjadi tombol per kecamatan. Empat hitungan jumlah kampung menjadi batang, sembilan hitungan lengkapnya terlipat. Asal nama Jodoh, Kabil, dan Muka Kuning serta etika berkunjung ikut bergambar.
+- **Nama Jalan:** kisah sebelas tokoh bergambar, lalu 46 tokoh sebagai tombol per kelompok. Silsilah menjadi tiga kolom. Daftar 61 nama tempat, 23 hubungan, garis keluarga, dan bacaan terlipat. Saringan kelompok dan status dihapus.
+- **Tautan ke tulisan** muncul di kartu yang punya tulisan di Jurnal. Yang masih dijadwalkan baru tampil setelah tayang.
+- **Enam belas gambar baru.** Halaman kampung dan tokoh yang punya kisah memakai gambar yang sama di atasnya.
+- **Nama media** tidak lagi ditulis di tabel jumlah kampung dan di Penamaan Resmi.
+
 ## 2027-01-02 · Seri Sejarah di beranda bergambar
 
 Pemilik menunjuk kotak warna Seri Sejarah Batam: "ini dipercantik atau dihapus aja, terserahmu".
