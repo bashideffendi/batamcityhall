@@ -38,6 +38,7 @@
     "loket pajak"
   ],
   "berkas": {
+    "lib/kata-dicari.ts": ["tidak-baku"],
     "app/layout.tsx": [
       "dan-simbol"
     ],

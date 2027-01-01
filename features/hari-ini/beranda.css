@@ -156,19 +156,146 @@
  * semuanya (kendali di atas dan bawah peta diukur 1 Jan 2027), supaya halaman tidak bergeser.
  */
 .mx-tempat {
-  --peta-tinggi: clamp(440px, calc(100svh - 330px), 680px);
-  --peta-kendali: 156px;
+  --peta-tinggi: clamp(440px, calc(100svh - 280px), 680px);
+  --peta-kendali: 106px;
 }
 .br-peta-muat {
   display: grid;
   place-items: center;
   height: calc(var(--peta-tinggi) + var(--peta-kendali));
 }
-.br-pilah {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+/* Daftar jenis di kiri, peta di kanan, satu bingkai: daftarnya selalu terlihat dan tidak menutupi peta. */
+.br-kerja {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  height: var(--peta-tinggi);
   margin-top: var(--bch-space-3);
+  border: 1.5px solid var(--bch-ink);
+  border-radius: var(--bch-radius-panel);
+  overflow: hidden;
+  background: var(--bch-paper);
+}
+.br-daftar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1.5px solid var(--bch-ink);
+}
+.br-daftar-alat {
+  flex: none;
+  display: flex;
+  border-bottom: 1.5px solid var(--bch-ink);
+}
+.br-daftar-alat button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--bch-space-2);
+  border: 0;
+  background: none;
+  color: var(--bch-ink);
+  font: 600 0.875rem/1 var(--bch-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.br-daftar-alat button + button {
+  border-left: 1px solid var(--bch-rule);
+}
+.br-daftar-alat button:disabled {
+  color: var(--bch-ink-muted);
+  font-weight: 400;
+  cursor: default;
+}
+.br-daftar-alat .br-daftar-tutup,
+.br-daftar-buka {
+  display: none;
+}
+.br-daftar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.br-daftar-isi {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.br-daftar-isi > li + li {
+  border-top: 1px solid var(--bch-rule);
+}
+.br-daftar-baris {
+  display: flex;
+  align-items: stretch;
+}
+.br-daftar-baris label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 48px 4px var(--bch-space-3);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.br-daftar-baris label:not(:last-child) {
+  padding-right: 4px;
+}
+.br-daftar-baris:hover {
+  background: var(--bch-paper-2);
+}
+.br-daftar-baris input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--bch-ink);
+  cursor: pointer;
+}
+.br-daftar-isi > li > .br-daftar-baris .br-daftar-nama {
+  font-weight: 600;
+}
+.br-daftar-nama {
+  flex: 1;
+  min-width: 0;
+}
+.br-daftar-baris .bch-data {
+  flex: none;
+  color: var(--bch-ink-muted);
+  font-size: 0.8125rem;
+}
+/* Yang tidak dicentang memudar, jadi sekali lihat kelihatan mana yang sedang tampil di peta. */
+.br-daftar-baris label:has(input:not(:checked, :indeterminate)) > svg {
+  opacity: 0.35;
+}
+.br-daftar-baris button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bch-ink);
+  cursor: pointer;
+}
+.br-daftar-baris button[aria-expanded="true"] svg,
+.br-daftar-buka[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.br-daftar li li label {
+  min-height: 40px;
+  padding-left: 40px;
+  font-size: 0.875rem;
+}
+.br-daftar li li:last-child {
+  padding-bottom: 6px;
+}
+.br-daftar button:focus-visible {
+  outline: 2px solid var(--bch-link);
+  outline-offset: -4px;
 }
 .br-tempat .bch-pil {
   flex: none;
@@ -178,15 +305,9 @@
   background: var(--bch-ink);
   color: var(--bch-paper);
 }
-.br-pilah .bch-pil:has(> span) {
-  padding: 0 11px 0 6px;
-}
 .app-root.br-peta {
   position: relative;
-  height: var(--peta-tinggi);
-  margin-top: var(--bch-space-3);
-  border: 1.5px solid var(--bch-ink);
-  border-radius: var(--bch-radius-panel);
+  min-width: 0;
   overflow: hidden;
   background: var(--bch-map-sea);
 }
@@ -223,22 +344,6 @@
 .br-zoom svg {
   display: block;
   margin: auto;
-}
-.br-rinci {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 68px;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  pointer-events: none;
-}
-.br-rinci .bch-pil {
-  height: 36px;
-  padding: 0 12px;
-  pointer-events: auto;
 }
 .br-dasar {
   position: absolute;
@@ -283,7 +388,7 @@
   padding: var(--bch-space-3);
   background: var(--bch-paper);
 }
-.br-tempat[data-penuh] .app-root.br-peta {
+.br-tempat[data-penuh] .br-kerja {
   flex: 1;
   height: auto;
   min-height: 0;
@@ -404,25 +509,56 @@
     --peta-tinggi: clamp(380px, calc(100svh - 320px), 520px);
     --peta-kendali: 256px;
   }
-  /* Satu baris yang digeser ke samping, sampai tepi layar. */
-  .br-pilah,
-  .br-rinci {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  .br-daftar-buka {
+    display: flex;
+    align-items: center;
+    gap: var(--bch-space-2);
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--bch-space-2);
+    padding: 0 var(--bch-space-3);
+    border: 1.5px solid var(--bch-ink);
+    border-radius: var(--radius-sm);
+    background: var(--bch-paper);
+    color: var(--bch-ink);
+    font: 600 0.9375rem/1.25 var(--bch-font-sans);
+    text-align: left;
+    cursor: pointer;
   }
-  .br-pilah {
-    margin-inline: calc(var(--br-tepi, 16px) * -1);
-    padding-inline: var(--br-tepi, 16px);
+  .br-daftar-buka span {
+    flex: 1;
+    min-width: 0;
+    color: var(--bch-ink-muted);
+    font-weight: 400;
+    text-align: right;
   }
-  .br-pilah .bch-pil,
-  .br-lapisan .bch-pil,
-  .br-rinci .bch-pil {
+  /* Lembar di bagian bawah peta: titik yang berubah tetap terlihat di atasnya. */
+  .br-kerja {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .br-daftar {
+    display: none;
+  }
+  .br-daftar[data-buka] {
+    display: flex;
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 8;
+    max-height: 64%;
+    border-right: 0;
+    border-top: 1.5px solid var(--bch-ink);
+    background: var(--bch-paper);
+  }
+  .br-daftar-alat .br-daftar-tutup {
+    display: block;
+    background: var(--bch-ink);
+    color: var(--bch-paper);
+  }
+  .br-daftar li li label {
+    min-height: 44px;
+  }
+  .br-lapisan .bch-pil {
     height: 44px;
-  }
-  .br-rinci {
-    pointer-events: auto;
   }
   .br-dasar button {
     height: 44px;
@@ -446,7 +582,6 @@
     top: 12px;
     bottom: auto;
   }
-  .app-root.br-peta:has(.peta-kartu) .br-rinci,
   .app-root.br-peta .peta-kartu .bch-card-rule {
     display: none;
   }

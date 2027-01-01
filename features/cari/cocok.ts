@@ -42,25 +42,38 @@ function pemeriksa(k: string, terakhir: boolean): (teks: string) => boolean {
   return (teks) => pola.test(teks);
 }
 
-/**
- * Semua kata harus ada. Nama yang memuat semua kata tampil lebih dulu, lalu yang diawali kata pertama.
- * Anggota pertama dari `teks` adalah namanya.
- */
-export function cariDi<T>(daftar: T[], q: string, teks: (x: T) => string[]): T[] {
-  const kata = pecah(q);
-  if (!kata.length) return [];
-  const periksa = kata.map((k, i) => pemeriksa(k, i === kata.length - 1));
-  const semuaAda = (t: string) => periksa.every((ada) => ada(t));
-  const hasil: { x: T; skor: number }[] = [];
-  for (const x of daftar) {
+/** Teks yang sudah dirapikan, supaya ribuan tempat tidak dirapikan ulang tiap huruf diketik. */
+export type Siap<T> = { x: T; nama: string; semua: string }[];
+
+/** Anggota pertama dari `teks` adalah namanya. */
+export const siapkan = <T>(daftar: T[], teks: (x: T) => string[]): Siap<T> =>
+  daftar.map((x) => {
     const bagian = teks(x).map(rapikan);
-    if (!semuaAda(denganEjaan(bagian.join(" ")))) continue;
-    const nama = denganEjaan(bagian[0]);
-    const lengkap = semuaAda(nama);
-    hasil.push({ x, skor: (lengkap ? 0 : 2) + (nama.startsWith(kata[0]) ? 0 : 1) });
+    return { x, nama: denganEjaan(bagian[0]), semua: denganEjaan(bagian.join(" ")) };
+  });
+
+/**
+ * Semua kata harus ada. Nama yang memuat semua kata tampil lebih dulu, lalu yang diawali kata pertama. `varian`
+ * berisi kata yang diketik lalu padanannya (lib/kata-dicari.ts); yang cocok dengan padanan tampil sesudahnya.
+ */
+export function cariSiap<T>(daftar: Siap<T>, varian: string[]): T[] {
+  const cara = varian.flatMap((q) => {
+    const kata = pecah(q);
+    if (!kata.length) return [];
+    const periksa = kata.map((k, i) => pemeriksa(k, i === kata.length - 1));
+    return [{ awal: kata[0], semuaAda: (t: string) => periksa.every((ada) => ada(t)) }];
+  });
+  const hasil: { x: T; skor: number }[] = [];
+  for (const { x, nama, semua } of daftar) {
+    const ke = cara.findIndex((c) => c.semuaAda(semua));
+    if (ke < 0) continue;
+    const { awal, semuaAda } = cara[ke];
+    hasil.push({ x, skor: ke * 4 + (semuaAda(nama) ? 0 : 2) + (nama.startsWith(awal) ? 0 : 1) });
   }
   return hasil.sort((a, b) => a.skor - b.skor).map((h) => h.x);
 }
+
+export const cariDi = <T>(daftar: T[], q: string, teks: (x: T) => string[]): T[] => cariSiap(siapkan(daftar, teks), [q]);
 
 /** Menu yang membuat sebuah tempat ikut ditemukan, untuk ditulis di barisnya. Kosong bila namanya sudah menjelaskan. */
 export function menuCocok(q: string, nama: string, menu: string[] = []): string | undefined {

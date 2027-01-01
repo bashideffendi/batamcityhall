@@ -407,14 +407,17 @@ test.describe("Kartu Pos", () => {
 });
 
 test.describe("beranda dan peta", () => {
-  test("tidak ada klaster berangka, jenis tempat langsung terlihat di atas peta", async ({ page }) => {
+  test("tidak ada klaster berangka, jenis tempat berupa daftar ke bawah", async ({ page }, info) => {
     await page.goto("/");
     await page.locator(".mx-tempat").scrollIntoViewIfNeeded();
     await expect(page.locator(".peta, .maplibregl-map").first()).toBeAttached({ timeout: 45_000 });
     await expect(page.locator('[class*="cluster"], [class*="klaster"]')).toHaveCount(0);
+    if (info.project.name === "hp") await page.getByRole("button", { name: /^Jenis Tempat/ }).click();
     const jenis = page.getByRole("group", { name: "Jenis tempat" });
-    await expect(jenis.getByRole("button", { name: "Semua" })).toHaveAttribute("aria-pressed", "true");
-    await expect(jenis.getByRole("button")).toHaveCount(9);
+    await expect(jenis.getByRole("checkbox", { checked: true })).toHaveCount(8);
+    const kotak = await jenis.getByRole("checkbox").evaluateAll((semua) => semua.map((el) => el.getBoundingClientRect()).map((k) => [k.x, k.y]));
+    expect(new Set(kotak.map(([x]) => Math.round(x))).size).toBe(1);
+    expect(kotak.every(([, y], i) => !i || y > kotak[i - 1][1])).toBe(true);
   });
 
   test("peta tidak memakai sumber atau lapisan klaster", async ({ page }) => {

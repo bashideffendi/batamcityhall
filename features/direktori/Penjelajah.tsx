@@ -8,6 +8,7 @@ import { isOpenNow } from "@/features/makan/lib/format";
 import { useSekarang } from "@/features/makan/lib/waktu";
 import { KECAMATAN } from "@/lib/data/konstanta";
 import { ejaanLain } from "@/lib/ejaan";
+import { cariBertahap, susunKosakata, type Kosakata } from "@/lib/kata-dicari";
 import { namaRingkas } from "@/lib/nama-ringkas";
 import type { BarisIndeks } from "./data";
 
@@ -104,6 +105,10 @@ export default function Penjelajah({ kategori, kepala, children }: Props) {
     m.addAll(baris);
     return m;
   }, [baris]);
+  const kosakata = useMemo(() => {
+    let kata: Kosakata | undefined;
+    return () => (kata ??= susunKosakata((baris ?? []).map((b) => `${b.nama} ${b.sl}`)));
+  }, [baris]);
 
   const ubah = (bagian: Partial<Filter>) => {
     const baru = { ...f, ...bagian };
@@ -117,7 +122,9 @@ export default function Penjelajah({ kategori, kepala, children }: Props) {
     let urut = baris;
     if (f.q.trim() && mesin) {
       const perId = new Map(baris.map((b) => [b.id, b]));
-      urut = mesin.search(f.q.trim()).flatMap((r) => perId.get(String(r.id)) ?? []);
+      const cari = (varian: string[]) => [...new Set(varian.flatMap((v) => mesin.search(v).map((r) => String(r.id))))];
+      const { hasil: id } = cariBertahap(f.q.trim(), cari, (h) => h.length > 0, kosakata);
+      urut = id.flatMap((i) => perId.get(i) ?? []);
     }
     return urut.filter(
       (b) =>
@@ -126,7 +133,7 @@ export default function Penjelajah({ kategori, kepala, children }: Props) {
         (!f.igd || b.i) &&
         (!f.buka || bukaSekarang(b, sekarang)),
     );
-  }, [baris, mesin, f, sekarang]);
+  }, [baris, mesin, kosakata, f, sekarang]);
 
   if (gagal) {
     return (

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { KECAMATAN } from "@/lib/data/konstanta";
 import { ejaanLain } from "@/lib/ejaan";
+import { cariBertahap, susunKosakata, type Kosakata } from "@/lib/kata-dicari";
 import BarisTempat from "./BarisTempat";
 import type { BarisTempat as Baris, Jenis } from "./data";
 import PetaKategori, { type PinKategori } from "./PetaKategori";
@@ -49,11 +50,9 @@ const pecah = (s: string) =>
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
+const teksBaris = (b: Baris) => `${b.n} ${b.a ?? ""} ${b.m}`;
 /** Semua kata yang diketik harus menjadi awal salah satu kata di baris itu. "mi" dan "mie" dianggap sama. */
-function cocok(b: Baris, kata: string[]): boolean {
-  const isi = pecah(`${b.n} ${b.a ?? ""} ${b.m}`);
-  return kata.every((k) => isi.some((i) => i.startsWith(k) || i === ejaanLain(k)));
-}
+const cocok = (isi: string[], kata: string[]) => kata.every((k) => isi.some((i) => i.startsWith(k) || i === ejaanLain(k)));
 
 const LEBAR = "(min-width: 801px)";
 const pantauLebar = (f: () => void) => {
@@ -130,12 +129,24 @@ export default function JelajahKategori({
     window.history.replaceState(null, "", `${window.location.pathname}${keUrl(baru)}`);
   };
 
-  const kata = useMemo(() => pecah(f.q), [f.q]);
-  const ada = kata.length > 0 || !!f.c || f.igd;
-  const tersaring = useMemo(
-    () => (semua ?? []).filter((b) => (!f.c || b.c === f.c) && (!f.igd || b.igd) && (!kata.length || cocok(b, kata))),
-    [semua, f.c, f.igd, kata],
-  );
+  const q = f.q.trim();
+  const ada = !!q || !!f.c || f.igd;
+  const siap = useMemo(() => {
+    const isi = (semua ?? []).map((b) => ({ b, isi: pecah(teksBaris(b)) }));
+    let kata: Kosakata | undefined;
+    return { isi, kosakata: () => (kata ??= susunKosakata((semua ?? []).map(teksBaris))) };
+  }, [semua]);
+  // Nama yang diketik dicari di seluruh kategori dulu, jadi kecamatan yang kosong tidak dianggap salah ketik.
+  const dicari = useMemo(() => {
+    if (!q) return semua ?? [];
+    const cari = (varian: string[]) => {
+      const kata = varian.map(pecah).filter((k) => k.length);
+      const urutan = siap.isi.map((s) => ({ b: s.b, ke: kata.findIndex((k) => cocok(s.isi, k)) })).filter((x) => x.ke >= 0);
+      return urutan.sort((a, b) => Math.min(a.ke, 1) - Math.min(b.ke, 1)).map((x) => x.b);
+    };
+    return cariBertahap(q, cari, (h) => h.length > 0, siap.kosakata).hasil;
+  }, [q, semua, siap]);
+  const tersaring = useMemo(() => dicari.filter((b) => (!f.c || b.c === f.c) && (!f.igd || b.igd)), [dicari, f.c, f.igd]);
   const hasil = useMemo(
     () => (semua ? (aktif ? tersaring.filter((b) => b.g === aktif) : tersaring) : awal),
     [semua, aktif, tersaring, awal],

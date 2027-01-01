@@ -1,8 +1,9 @@
 "use client";
 
 import type { Map as MapLibre } from "maplibre-gl";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { IkonLingkaran, JENIS_PETA, KELOMPOK_PETA, KELOMPOK_URUT, type KelompokId } from "@/components/map/icons";
+import { IkonLingkaran, JENIS_PETA, KELOMPOK_PETA, KELOMPOK_URUT } from "@/components/map/icons";
 import { useSiteTheme } from "@/components/site/useSiteTheme";
 import { useNow } from "@/features/langit-laut/hooks/useBrowser";
 import { useOfs } from "@/features/langit-laut/hooks/useOfs";
@@ -22,6 +23,7 @@ import { ageMinutesOf } from "@/features/langit-laut/lib/radar";
 import { RADAR_OLD_MIN } from "@/features/langit-laut/lib/status";
 import { namaRingkas } from "@/lib/nama-ringkas";
 import { cariPin, type PesanLokasi } from "./CariPeta";
+import DaftarJenis from "./DaftarJenis";
 import { jenisDari, jenisPenting } from "./jenis-tempat";
 import KartuPin from "./KartuPin";
 import LapisanTempat, { type FiturPin } from "./LapisanTempat";
@@ -77,9 +79,13 @@ const ZOOM_PASTI = 16.5;
 const ZOOM_PERKIRAAN = 14;
 
 const JENIS = new Map(JENIS_PETA.map((j) => [j.id, j]));
+const SEMUA_JENIS: ReadonlySet<string> = new Set(JENIS.keys());
+const TANPA_JENIS: ReadonlySet<string> = new Set();
 
 type PinBerjenis = PinPeta & { jenis: string };
 
+/** Bagian tinggi peta yang ditutup daftar jenis di ponsel (max-height .br-daftar[data-buka] di beranda.css). */
+const LEMBAR_DAFTAR = 0.64;
 /** Lebar kartu tempat dan tombol zoom di sisi kanan peta. */
 const LEBAR_KARTU = 400;
 /** Di lebar ini kartu tempat menjadi lembar bawah (beranda.css). */
@@ -162,7 +168,11 @@ function CariTempat({ pins, onPilih }: { pins: PinPeta[]; onPilih: (p: PinPeta) 
               </button>
             </li>
           ))}
-          {!hasil.length && <li className="br-cari-kosong">Tidak ada hasil untuk “{q.trim()}”. Coba kata lain.</li>}
+          {!hasil.length && (
+            <li className="br-cari-kosong">
+              Tidak ada di peta ini. <Link href={`/cari?${new URLSearchParams({ q: q.trim() })}`}>Cari “{q.trim()}” di seluruh situs</Link>
+            </li>
+          )}
         </ul>
       )}
     </div>
@@ -178,9 +188,11 @@ export default function PetaTempat() {
   const [map, setMap] = useState<MapLibre | null>(null);
   const [semuaPin, setSemuaPin] = useState<PinBerjenis[] | null>(null);
   const [pinGagal, setPinGagal] = useState(false);
-  // Satu kelompok sekali pilih. null: titik tempat disembunyikan supaya lapisan cuaca terbaca.
-  const [kelompok, setKelompok] = useState<"semua" | KelompokId | null>("semua");
-  const [jenis, setJenis] = useState<string | null>(null);
+  const [pilihan, setPilihan] = useState(SEMUA_JENIS);
+  // Titik disembunyikan sendiri supaya lapisan cuaca terbaca, lalu kembali saat lapisannya dimatikan.
+  const [tersembunyi, setTersembunyi] = useState(false);
+  const [daftarBuka, setDaftarBuka] = useState(false);
+  const idDaftar = useId();
   const [lapisan, setLapisan] = useState(LAPISAN_MATI);
   const [dasar, setDasar] = useState<DasarPeta>("peta");
   const [penuh, setPenuh] = useState(false);
@@ -243,19 +255,29 @@ export default function PetaTempat() {
     for (const p of semuaPin ?? []) m.set(p.jenis, (m.get(p.jenis) ?? 0) + 1 + p.lain.length);
     return m;
   }, [semuaPin]);
-  const jenisKelompok = JENIS_PETA.filter((j) => j.kelompok === kelompok && jumlah.has(j.id));
+  const semuaDipilih = [...jumlah.keys()].every((j) => pilihan.has(j));
+  const kelompokDipilih = KELOMPOK_URUT.filter((k) => JENIS_PETA.some((j) => j.kelompok === k && jumlah.has(j.id) && pilihan.has(j.id)));
 
-  const pilihKelompok = (k: KelompokId) => {
-    setKelompok(k === kelompok ? "semua" : k);
-    setJenis(null);
+  const ubahPilihan = (ids: string[], nyala: boolean) => {
+    const baru = new Set(pilihan);
+    for (const id of ids) if (nyala) baru.add(id); else baru.delete(id);
+    // Jenis yang belum punya titik tidak ikut menahan "Hapus Semua".
+    setPilihan([...baru].some((j) => jumlah.has(j)) ? baru : TANPA_JENIS);
+    setTersembunyi(false);
   };
 
   const ubahLapisan = (id: Lapisan) => {
     const baru = { ...lapisan, [id]: !lapisan[id] };
     setLapisan(baru);
     const adaLapisan = baru.radar || baru.gelombang || baru.kamera;
-    if (adaLapisan && kelompok === "semua") setKelompok(null);
-    if (!adaLapisan && kelompok === null) setKelompok("semua");
+    if (adaLapisan && semuaDipilih) {
+      setPilihan(TANPA_JENIS);
+      setTersembunyi(true);
+    }
+    if (!adaLapisan && tersembunyi) {
+      setPilihan(SEMUA_JENIS);
+      setTersembunyi(false);
+    }
     // Warna gelombang hanya terbaca di atas peta biasa.
     if (baru.gelombang) setDasar("peta");
   };
@@ -280,20 +302,15 @@ export default function PetaTempat() {
 
   const pilih = useMemo(() => semuaPin?.find((p) => p.id === pilihId) ?? null, [semuaPin, pilihId]);
   const tampil = useMemo(
-    () =>
-      (semuaPin ?? []).filter(
-        (p) =>
-          p.id === pilihId ||
-          kelompok === "semua" ||
-          (JENIS.get(p.jenis)?.kelompok === kelompok && (jenis === null || p.jenis === jenis)),
-      ),
-    [semuaPin, kelompok, jenis, pilihId],
+    () => (semuaPin ?? []).filter((p) => p.id === pilihId || pilihan.has(p.jenis)),
+    [semuaPin, pilihan, pilihId],
   );
 
   const fitur = useMemo(() => tampil.map(keFitur), [tampil]);
 
   const ubahPilih = useCallback((id: string | null) => {
     setPilihId(id);
+    if (id) setDaftarBuka(false);
     const u = new URL(window.location.href);
     if (id) u.searchParams.set("tempat", id);
     else u.searchParams.delete("tempat");
@@ -321,6 +338,12 @@ export default function PetaTempat() {
     const { clientWidth: w, clientHeight: h } = map.getContainer();
     if (layarSempit() ? y > 0.45 * h : x > w - LEBAR_KARTU) keTitik(p, 0);
   };
+
+  // Di ponsel daftar jenis menutupi bagian bawah peta, jadi pulaunya digeser ke bagian yang masih terlihat.
+  useEffect(() => {
+    if (!map || !layarSempit()) return;
+    map.easeTo({ padding: { top: 0, left: 0, right: 0, bottom: daftarBuka ? LEMBAR_DAFTAR * map.getContainer().clientHeight : 0 }, animate: !gerakTenang() });
+  }, [map, daftarBuka]);
 
   // Tautan ?tempat=: bawa peta ke pin itu setelah data dan peta siap.
   const sudahBawa = useRef(false);
@@ -353,7 +376,8 @@ export default function PetaTempat() {
   };
 
   const sedikit = tampil.length <= SEDIKIT;
-  const adaTitik = kelompok !== null;
+  const adaTitik = pilihan.size > 0;
+  const adaLapisan = lapisan.radar || lapisan.gelombang || lapisan.kamera;
   const banyak = tampil.reduce((n, p) => n + 1 + p.lain.length, 0);
 
   const onMati = useCallback((slug: string, lastSeen: number | null) => {
@@ -387,98 +411,86 @@ export default function PetaTempat() {
         </p>
       )}
 
-      <div className="br-pilah" role="group" aria-label="Jenis tempat">
-        <button
-          type="button"
-          className="bch-pil"
-          aria-pressed={kelompok === "semua"}
-          onClick={() => {
-            setKelompok("semua");
-            setJenis(null);
-          }}
-        >
-          Semua
-        </button>
-        {KELOMPOK_URUT.map((k) => (
-          <button key={k} type="button" className="bch-pil" aria-pressed={kelompok === k} onClick={() => pilihKelompok(k)}>
-            <IkonLingkaran glyph={JENIS_PETA.find((j) => j.kelompok === k)?.glyph ?? ""} warna={KELOMPOK_PETA[k].warna} ukuran={24} />
-            {KELOMPOK_PETA[k].nama}
-          </button>
-        ))}
-      </div>
+      <button type="button" className="br-daftar-buka" aria-expanded={daftarBuka} aria-controls={idDaftar} onClick={() => setDaftarBuka(!daftarBuka)}>
+        Jenis Tempat
+        <span>
+          {semuaDipilih
+            ? "Semua"
+            : kelompokDipilih.length > 2
+              ? `${kelompokDipilih.length} Dipilih`
+              : kelompokDipilih.map((k) => KELOMPOK_PETA[k].nama).join(", ") || "Tidak Ada"}
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
 
-      <div
-        className="app-root br-peta"
-        onPointerDown={(e) => e.pointerType === "mouse" && setAktif(true)}
-        onPointerLeave={() => setAktif(false)}
-      >
-        <PetaKerja
-          theme={theme === "dark" ? "dark" : "light"}
-          opsi={{
-            bounds: TAMPILAN_TEMPAT,
-            maxBounds: MAP_BOUNDS,
-            koperatif: !aktif && !penuh,
-            pesanGulir: "Klik peta dulu, lalu gulir untuk memperbesar",
-            selubung: true,
-            tanpaAtribusi: true,
-            zoomMaks: ZOOM_TEMPAT,
-            dasar,
-          }}
+      <div className="br-kerja">
+        <DaftarJenis id={idDaftar} jumlah={jumlah} pilihan={pilihan} ubah={ubahPilihan} buka={daftarBuka} onTutup={() => setDaftarBuka(false)} />
+        <div
+          className="app-root br-peta"
+          onPointerDown={(e) => e.pointerType === "mouse" && setAktif(true)}
+          onPointerLeave={() => setAktif(false)}
         >
-          <KendaliPeta onMap={setMap} penuh={penuh} onPenuh={() => setPenuh(!penuh)} />
-          {semuaPin && (
-            <LapisanTempat
-              fitur={fitur}
-              pilihId={pilihId}
-              onPilih={pilihDiPeta}
-              zoomIkon={sedikit ? 0 : undefined}
-              zoomNama={sedikit ? 11 : ZOOM_NAMA}
-              latarGelap={theme === "dark" || dasar !== "peta"}
-            />
-          )}
-          {lapisan.radar && <RadarLayer url={urlRadar} opacity={0.85} onBroken={tanpaAksi} />}
-          {lapisan.gelombang && ofs.ofs?.baserun && validOfs && (ofs.ofs.source === "copernicus") === (sumberGelombang === "copernicus") && (
-            <OfsField
-              sumber={sumberGelombang}
-              baserun={ofs.ofs.baserun}
-              valid={validOfs}
-              opacity={0.4}
-              onTilesDown={ubinGelombangDown}
-            />
-          )}
-          {lapisan.gelombang && <LandMask theme={theme === "dark" ? "dark" : "light"} onStatus={ofs.setMaskOk} />}
-          {lapisan.kamera && (
-            <CctvLayer onPick={setKamera} dead={mati} />
-          )}
-          {saya && (
-            <PetaMarker posisi={saya} className="br-saya-penanda">
-              <i className="br-saya" aria-label="Lokasimu" />
-            </PetaMarker>
-          )}
-        </PetaKerja>
-        {jenisKelompok.length > 1 && (
-          <div className="br-rinci" role="group" aria-label={`Jenis ${KELOMPOK_PETA[kelompok as KelompokId].nama}`}>
-            {jenisKelompok.map((j) => (
-              <button key={j.id} type="button" className="bch-pil" aria-pressed={jenis === j.id} onClick={() => setJenis(jenis === j.id ? null : j.id)}>
-                {j.nama} <span className="bch-data">{jumlah.get(j.id)}</span>
+          <PetaKerja
+            theme={theme === "dark" ? "dark" : "light"}
+            opsi={{
+              bounds: TAMPILAN_TEMPAT,
+              maxBounds: MAP_BOUNDS,
+              koperatif: !aktif && !penuh,
+              pesanGulir: "Klik peta dulu, lalu gulir untuk memperbesar",
+              selubung: true,
+              tanpaAtribusi: true,
+              zoomMaks: ZOOM_TEMPAT,
+              dasar,
+            }}
+          >
+            <KendaliPeta onMap={setMap} penuh={penuh} onPenuh={() => setPenuh(!penuh)} />
+            {semuaPin && (
+              <LapisanTempat
+                fitur={fitur}
+                pilihId={pilihId}
+                onPilih={pilihDiPeta}
+                zoomIkon={sedikit ? 0 : undefined}
+                zoomNama={sedikit ? 11 : ZOOM_NAMA}
+                latarGelap={theme === "dark" || dasar !== "peta"}
+              />
+            )}
+            {lapisan.radar && <RadarLayer url={urlRadar} opacity={0.85} onBroken={tanpaAksi} />}
+            {lapisan.gelombang && ofs.ofs?.baserun && validOfs && (ofs.ofs.source === "copernicus") === (sumberGelombang === "copernicus") && (
+              <OfsField
+                sumber={sumberGelombang}
+                baserun={ofs.ofs.baserun}
+                valid={validOfs}
+                opacity={0.4}
+                onTilesDown={ubinGelombangDown}
+              />
+            )}
+            {lapisan.gelombang && <LandMask theme={theme === "dark" ? "dark" : "light"} onStatus={ofs.setMaskOk} />}
+            {lapisan.kamera && (
+              <CctvLayer onPick={setKamera} dead={mati} />
+            )}
+            {saya && (
+              <PetaMarker posisi={saya} className="br-saya-penanda">
+                <i className="br-saya" aria-label="Lokasimu" />
+              </PetaMarker>
+            )}
+          </PetaKerja>
+          <div className="br-dasar" role="group" aria-label="Pilihan peta">
+            {PILIHAN_DASAR.map((d) => (
+              <button key={d.id} type="button" aria-pressed={dasar === d.id} onClick={() => pilihDasar(d.id)}>
+                {d.nama}
               </button>
             ))}
           </div>
-        )}
-        <div className="br-dasar" role="group" aria-label="Pilihan peta">
-          {PILIHAN_DASAR.map((d) => (
-            <button key={d.id} type="button" aria-pressed={dasar === d.id} onClick={() => pilihDasar(d.id)}>
-              {d.nama}
-            </button>
-          ))}
+          {dasar !== "peta" && (
+            <a className="br-kredit-satelit" href={KREDIT_SATELIT.href} target="_blank" rel="noopener noreferrer">
+              {KREDIT_SATELIT.teks}
+            </a>
+          )}
+          {pilih && <KartuPin pin={pilih} onTutup={() => ubahPilih(null)} onDekat={pilih.perkiraan ? undefined : () => keTitik(pilih, 17.5)} />}
+          {pinGagal && <p className="br-pesan-peta">Data tempat tidak dapat dimuat. Coba muat ulang dalam beberapa saat.</p>}
         </div>
-        {dasar !== "peta" && (
-          <a className="br-kredit-satelit" href={KREDIT_SATELIT.href} target="_blank" rel="noopener noreferrer">
-            {KREDIT_SATELIT.teks}
-          </a>
-        )}
-        {pilih && <KartuPin pin={pilih} onTutup={() => ubahPilih(null)} onDekat={pilih.perkiraan ? undefined : () => keTitik(pilih, 17.5)} />}
-        {pinGagal && <p className="br-pesan-peta">Data tempat tidak dapat dimuat. Coba muat ulang dalam beberapa saat.</p>}
       </div>
 
       <div className="br-bawah">
@@ -495,6 +507,7 @@ export default function PetaTempat() {
         <p className="br-keadaan" role="status">
           {[
             adaTitik && semuaPin && `${banyak.toLocaleString("id-ID")} tempat`,
+            !adaTitik && !adaLapisan && "Belum ada jenis tempat yang dipilih",
             lapisan.radar && urlRadar && `Radar pukul ${citra?.time} WIB`,
             lapisan.radar && !urlRadar && (frames.data || frames.error) && "Radar belum tersedia",
             lapisan.gelombang && ofs.failed && "Gelombang belum tersedia",

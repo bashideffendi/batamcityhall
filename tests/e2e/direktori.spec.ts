@@ -470,22 +470,60 @@ test.describe("pin di peta beranda", () => {
     expect(berat.some((u) => u.includes("pin.json"))).toBe(true);
   });
 
-  test("jenis tempat: satu ketukan menyaring, ketukan kedua kembali ke semua", async ({ page }) => {
+  test("daftar jenis tempat: hapus semua, pilih satu, buka rinciannya, pilih semua", async ({ page }, info) => {
     await page.goto("/");
     await tungguPin(page);
     const semua = await pinTampil(page);
     expect(semua).toBeGreaterThan(0);
-    const ibadah = page.getByRole("button", { name: "Ibadah", exact: true });
-    await ibadah.click();
-    await expect(ibadah).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(() => pinTampil(page)).toBeLessThan(semua);
+    const ponsel = info.project.name === "hp";
+    const buka = page.getByRole("button", { name: /^Jenis Tempat/ });
+    if (ponsel) {
+      await expect(buka).toContainText("Semua");
+      await buka.click();
+    }
+    const daftar = page.getByRole("group", { name: "Jenis tempat" });
+    await daftar.getByRole("button", { name: "Hapus Semua" }).click();
+    await expect.poll(() => pinTampil(page)).toBe(0);
+    await expect(page.locator(".br-keadaan")).toHaveText("Belum ada jenis tempat yang dipilih");
+
+    const ibadah = daftar.getByRole("checkbox", { name: /^Ibadah/ });
+    await ibadah.check();
+    await expect.poll(() => pinTampil(page)).toBeGreaterThan(0);
     const sekelompok = await pinTampil(page);
-    // Rincian jenis muncul di atas peta dan menyaring lagi.
-    await page.getByRole("group", { name: "Jenis Ibadah" }).getByRole("button", { name: /^Gereja/ }).click();
+    expect(sekelompok).toBeLessThan(semua);
+
+    await daftar.getByRole("button", { name: "Rincian Ibadah" }).click();
+    await daftar.getByRole("checkbox", { name: /^Gereja/ }).uncheck();
     await expect.poll(() => pinTampil(page)).toBeLessThan(sekelompok);
-    expect(await pinTampil(page)).toBeGreaterThan(0);
-    await ibadah.click();
+    await expect(ibadah).toHaveJSProperty("indeterminate", true);
+
+    await daftar.getByRole("button", { name: "Pilih Semua" }).click();
     await expect.poll(() => pinTampil(page)).toBe(semua);
+    if (ponsel) {
+      await daftar.getByRole("button", { name: "Selesai" }).click();
+      await expect(daftar).toBeHidden();
+    }
+  });
+
+  test("yang dihapus sendiri tetap kosong setelah lapisan hujan dimatikan", async ({ page }, info) => {
+    await page.goto("/");
+    await tungguPin(page);
+    if (info.project.name === "hp") await page.getByRole("button", { name: /^Jenis Tempat/ }).click();
+    await page.getByRole("button", { name: "Hapus Semua" }).click();
+    const hujan = page.getByRole("button", { name: "Radar Hujan" });
+    await hujan.click();
+    await hujan.click();
+    await expect(hujan).toHaveAttribute("aria-pressed", "false");
+    await expect.poll(() => pinTampil(page)).toBe(0);
+  });
+
+  test("yang tidak ada di peta bisa dicari di seluruh situs", async ({ page }) => {
+    await page.goto("/");
+    await tungguPin(page);
+    await page.getByLabel("Cari tempat atau kecamatan").fill("potong rambut");
+    await page.getByRole("link", { name: "Cari “potong rambut” di seluruh situs" }).click();
+    await expect(page).toHaveURL(/\/cari\?q=potong/);
+    await expect(page.locator(".bch-cari-hasil")).toContainText("Salon dan Pangkas Rambut");
   });
 
   test("hujan, gelombang, dan CCTV: titik tempat menyingkir, lalu kembali", async ({ page }) => {
