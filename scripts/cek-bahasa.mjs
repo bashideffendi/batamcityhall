@@ -110,6 +110,8 @@ export const ATURAN = [
   { id: "tautan-umum", re: /\b(klik di sini|baca selengkapnya|lihat selengkapnya)\b/i },
   { id: "label-kondisi", re: /\b(penderita|penyandang cacat|orang cacat)\b/i, indonesia: true },
   { id: "tanya-yakin", re: /\bapakah (kamu|anda) yakin\b/i },
+  // Label gambar menyebut isinya, bukan cara menggambarnya (PEDOMAN, blok Tampilan media dan rubrik butir 62)
+  { id: "label-gambar", re: /\b([Ss]atu (gambar|tetes|kotak|titik) mewakili|[Dd]ari Dekat)\b/ },
 ];
 
 /** Atribut JSX dan properti objek yang isinya bukan teks untuk pembaca. */

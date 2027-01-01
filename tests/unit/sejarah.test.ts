@@ -167,13 +167,20 @@ describe("delapan babak", () => {
     const html = renderToStaticMarkup(
       createElement(Fragment, null, ...["pabrik-bata", "waduk"].map((id) => GAMBAR_BABAK[id].isi)),
     );
-    // Satu gambar bata 1.000 bata; satu tetes 10 liter per detik.
-    expect(html.match(/<rect[^>]*height="34"/g)).toHaveLength(30);
+    // Satu tetes 10 liter per detik. Di gambar pabrik bata angkanya tertulis.
+    expect(html).toContain("<strong>30.000</strong> bata per hari");
     expect([...html.matchAll(/data-tetes="(\d+)"/g)].map((m) => Number(m[1]) * 10)).toEqual([30, 60, 210, 2200]);
     const css = readFileSync(join(process.cwd(), "features/sejarah/babak.css"), "utf8");
     for (const m of css.matchAll(/calc\(100% \/ (\d+)\) calc\(100% \/ (\d+)\)/g))
       expect(Number(m[1]) * Number(m[2])).toBe(448);
     expect(Math.round((320 * 10_000) / (105 * 68))).toBe(448);
+  });
+});
+
+describe("label gambar", () => {
+  it("memberi informasi, bukan menerangkan gambarnya sendiri", () => {
+    const html = renderToStaticMarkup(createElement(Fragment, null, ...Object.values(GAMBAR_BABAK).map((g) => g.isi)));
+    expect(html + JSON.stringify(BABAK)).not.toMatch(/mewakili|dari dekat|diperbesar|berskala/i);
   });
 });
 

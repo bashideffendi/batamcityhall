@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2027-01-01 · Gambar Sejarah Batam, peta Koridor 7, dan kutipan lama
+
+Permintaan pemilik ("itukan cuma ilustrasi, mau kau zoom juga ngga ada informasi disana", "yg satu gambar mewakili 100 bata itu yg mematahkan kelucuan gambarnya", "untuk apa kutipan 2012 kau posting di 2026?"). Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 62 dan 63.
+
+- **Pabrik bata di Sejarah Batam** sekarang satu ilustrasi penuh: pekerja memegang bata terakhir, tetapi tempatnya sudah ditempati ayam. Tiga puluh gambar bata dan keterangan "satu gambar mewakili 1.000 bata" dihapus.
+- **Waduk:** keterangan "satu tetes mewakili" dihapus, dan judulnya menjadi Air per Detik pada 1979 dan pada 2023.
+- **Peta jembatan:** judul "dari Dekat" menjadi Empat Jembatan Menuju Rempang. Petanya tetap karena memuat nama Tonton, Nipah, dan Setokok.
+- **Berita Koridor 7:** judul peta keduanya menjadi Lewat Jalan Tengku Sulung.
+- **Beda Jembatan Barelang dan Golden Gate:** komentar wisatawan dari 2014 dihapus beserta rujukannya.
+- Pemeriksa bahasa menolak label gambar seperti itu.
+
 ## 2027-01-01 · 23 cerita ditulis ulang supaya bercerita
 
 Permintaan pemilik ("aku ga menikmati, ga membacanya mengalir, ga bisa menangkap isi ceritanya", lalu "coba berita yg udah tampil dan akan tampil diperbaiki"). Aturannya di PEDOMAN, blok Tampilan media dan rubrik butir 61.

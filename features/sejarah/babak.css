@@ -216,11 +216,34 @@
   font: 800 44px/1 var(--bch-font-display);
   letter-spacing: -0.03em;
 }
-.bk-arti {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  font: 500 15px/1.4 var(--bch-font-sans);
+
+/* 2. Ilustrasi penuh sampai bingkai. Angkanya di sudut yang hanya berisi bata, jadi orang dan ayamnya tidak tertutup. */
+.bk-lukis {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 3 / 2;
+}
+.bk-lukis img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bk-lukis .bk-besar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 10px 16px 11px;
+  border: solid var(--hitam);
+  border-width: 0 3px 3px 0;
+  background: var(--kuning);
+}
+.bk-lukis strong {
+  display: block;
+  margin: 0 0 3px;
 }
 
 /* Peta dan labelnya */
@@ -409,7 +432,7 @@
   font-weight: 800;
 }
 
-/* 7. Sebelum, sesudah, dan dari dekat. Lebar kolomnya menurut bentuk petanya, jadi ketiganya sama tinggi. Garis pemisahnya
+/* 7. Sebelum, sesudah, dan empat jembatan menuju Rempang. Lebar kolomnya menurut bentuk petanya, jadi ketiganya sama tinggi. Garis pemisahnya
    celah antarkolom, supaya lebar tiap peta tidak berkurang dan gambarnya penuh sampai bingkai. */
 .bk-jembatan {
   display: grid;

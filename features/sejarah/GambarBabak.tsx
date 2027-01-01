@@ -68,68 +68,25 @@ const Mandat = () => (
   />
 );
 
-/** 2. Tiga puluh bata bertumpuk 8, 7, 6, 5, dan 4; satu gambar bata mewakili 1.000 bata. */
-function Bata() {
-  const [lebar, tinggi, lantai] = [54, 34, 226];
-  const bata = [8, 7, 6, 5, 4].flatMap((n, baris) =>
-    Array.from({ length: n }, (_, i) => ({
-      x: 8 + baris * (lebar / 2) + i * lebar,
-      y: lantai - tinggi * (baris + 1),
-      tua: (i + baris) % 3 === 0,
-    })),
-  );
-  return (
-    <div className="bk-susun">
-      <p className="bk-besar">
-        <strong>30.000</strong> bata per hari
-      </p>
-      <svg viewBox="0 0 600 230" aria-hidden="true" className="bk-svg">
-        <path
-          d="M508 62C480 60 476 34 500 30C500 10 530 4 540 18C560 6 584 20 574 38C590 50 574 68 556 62C546 72 522 72 508 62Z"
-          fill="#fff"
-          strokeWidth="3"
-          {...GARIS}
-        />
-        <path d="M494 226L506 76H564L576 226Z" fill="#F2684A" strokeWidth="3.5" {...GARIS} />
-        <path
-          d="M503.5 108H566.5M500.9 140H569.1M498.4 172H571.6M495.9 202H574.1M524 76V108M548 76V108M536 108V140M514 140V172M556 140V172M536 172V202M514 202V226M558 202V226"
-          strokeWidth="2"
-          fill="none"
-          {...GARIS}
-        />
-        <rect x="499" y="66" width="72" height="13" rx="3" fill="#FFF6E0" strokeWidth="3.5" {...GARIS} />
-        {bata.map((b) => (
-          <g key={`${b.x}-${b.y}`}>
-            <rect
-              x={b.x}
-              y={b.y}
-              width={lebar}
-              height={tinggi}
-              rx="3"
-              fill={b.tua ? "#D9472B" : "#F2684A"}
-              strokeWidth="3.5"
-              {...GARIS}
-            />
-            <path
-              d={`M${b.x + 9} ${b.y + 9}H${b.x + lebar - 20}`}
-              stroke="#fff"
-              strokeWidth="3"
-              strokeLinecap="round"
-              opacity=".7"
-            />
-          </g>
-        ))}
-        <path d="M0 227H600" strokeWidth="4" {...GARIS} />
-      </svg>
-      <p className="bk-arti">
-        <svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="27" height="17" rx="2" fill="#F2684A" strokeWidth="2.5" {...GARIS} />
-        </svg>
-        Satu gambar mewakili 1.000 bata.
-      </p>
-    </div>
-  );
-}
+/** 2. Ilustrasi Codex. Angkanya ditulis di gambar, tanpa keterangan satu gambar berarti berapa bata. */
+const Bata = () => (
+  <div className="bk-lukis">
+    <p className="bk-besar">
+      <strong>30.000</strong> bata per hari
+    </p>
+    {/* eslint-disable-next-line @next/next/no-img-element -- dua ukuran sudah disiapkan di srcSet */}
+    <img
+      src="/grafis/sejarah/pabrik-bata.webp"
+      srcSet="/grafis/sejarah/pabrik-bata-kecil.webp 640w, /grafis/sejarah/pabrik-bata.webp 1200w"
+      sizes="(max-width: 800px) 94vw, 600px"
+      alt=""
+      width={1200}
+      height={800}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+);
 
 /** 3. Langkah 1971 diarsir tanpa batas karena peta lampiran keputusannya belum pernah kami lihat. */
 const Pulau = () => (
@@ -192,7 +149,7 @@ const Landasan = () => (
   </div>
 );
 
-/** 5. Satu tetes mewakili 10 liter per detik. Tahunnya ditulis karena kedua sisi bukan satu waktu. */
+/** 5. Jumlah tetesnya debit dibagi 10 liter per detik. Tahunnya ditulis karena kedua sisi bukan satu waktu. */
 const Tetes = ({ k, b, hp }: { k: number; b: number; hp?: [number, number] }) => (
   <div
     className="bk-tetes"
@@ -204,7 +161,7 @@ const Waduk = () => (
   <div className="bk-susun">
     <div className="bk-waduk">
       <div>
-        <h3>Pada 1979</h3>
+        <h3>Air per Detik pada 1979</h3>
         <ul>
           <li>
             <p>
@@ -227,21 +184,13 @@ const Waduk = () => (
         </ul>
       </div>
       <div>
-        <h3>Pada 2023</h3>
+        <h3>Air per Detik pada 2023</h3>
         <p>
           Duriangkang <b>sekitar 2.200 liter</b>
         </p>
         <Tetes k={20} b={11} />
       </div>
     </div>
-    <p className="bk-arti">
-      <span
-        className="bk-tetes"
-        style={{ "--k": 1, "--b": 1, "--kh": 1, "--bh": 1 } as React.CSSProperties}
-        aria-hidden="true"
-      />
-      Satu tetes mewakili 10 liter air per detik.
-    </p>
   </div>
 );
 
@@ -269,7 +218,7 @@ const Batamindo = () => (
   </div>
 );
 
-/** 7. Tonton, Nipah, dan Setokok terlalu kecil di peta besar, jadi empat jembatan pertama digambar lagi dari dekat. */
+/** 7. Tonton, Nipah, dan Setokok terlalu kecil di peta besar, jadi bagian itu punya peta sendiri dengan nama pulaunya. */
 const BESAR: Label[] = [
   { nama: "Batam", x: 24, y: 6.5 },
   { nama: "Rempang", x: 58, y: 56.1, arah: "kiri" },
@@ -287,7 +236,7 @@ const Jembatan = () => (
       <Peta berkas="barelang" w={320} h={419} label={BESAR} />
     </div>
     <div>
-      <h3>Empat Jembatan Pertama dari Dekat</h3>
+      <h3>Empat Jembatan Menuju Rempang</h3>
       <Peta
         berkas="barelang-dekat"
         w={320}
@@ -439,7 +388,7 @@ function Jalur({ hp }: { hp: boolean }) {
 
 export const GAMBAR_BABAK: Record<string, { warna: string; isi: ReactNode; penuh?: boolean; lebar?: boolean }> = {
   mandat: { warna: "#7FBCF5", isi: <Mandat />, penuh: true },
-  "pabrik-bata": { warna: "#FFD12E", isi: <Bata /> },
+  "pabrik-bata": { warna: "#FFD12E", isi: <Bata />, penuh: true },
   "proyek-negara": { warna: "#7FBCF5", isi: <Pulau /> },
   bandara: { warna: "#F2684A", isi: <Landasan /> },
   waduk: { warna: "#FFF6E0", isi: <Waduk /> },
